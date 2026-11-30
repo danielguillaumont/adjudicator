@@ -1,0 +1,252 @@
+{
+  "Result": "Failed",
+  "FailedCount": 1,
+  "PassedCount": 1,
+  "ErrorCount": 1,
+  "InvestigateCount": 1,
+  "SkippedCount": 1,
+  "NotRunCount": 1,
+  "TotalCount": 6,
+  "ExecutedAt": "2026-10-02T06:04:11Z",
+  "TotalDuration": "00:00:31",
+  "UserDuration": "00:00:31",
+  "DiscoveryDuration": "00:00:02",
+  "FrameworkDuration": "00:00:01",
+  "TenantId": "8a3f6c21-5e9d-4b07-a1c4-2f7e9b0d6c35",
+  "TenantName": "Harbourline Dental Group (fictional)",
+  "Account": "collector@harbourline.example",
+  "CurrentVersion": "2.1.0",
+  "LatestVersion": "2.1.0",
+  "SchemaVersion": "2.1",
+  "CatalogVersion": "2.1.0",
+  "Tests": [
+    {
+      "Index": 1,
+      "Id": "MT.1001",
+      "Title": "At least one Conditional Access policy is configured with device compliance.",
+      "Name": "MT.1001: At least one Conditional Access policy is configured with device compliance.",
+      "HelpUrl": "https://maester.dev/docs/tests/MT.1001",
+      "Severity": "Medium",
+      "Tag": [
+        "Maester",
+        "Security",
+        "All",
+        "MT.1001"
+      ],
+      "Result": "Passed",
+      "ScriptBlock": "\n        Test-MtExample | Should -Be $true\n    ",
+      "ScriptBlockFile": "/maester-tests/entra/Test.ps1",
+      "ErrorRecord": [],
+      "Block": "Maester/Entra",
+      "Duration": "00:00:00.250",
+      "ResultDetail": {
+        "TestTitle": "At least one Conditional Access policy is configured with device compliance.",
+        "TestDescription": "At least one Conditional Access policy is configured with device compliance.",
+        "TestResult": "Well done.",
+        "TestSkipped": null,
+        "SkippedReason": null,
+        "Severity": "Medium",
+        "Service": "Graph",
+        "TestInvestigate": false
+      },
+      "Product": "entra",
+      "Source": "Maester",
+      "Suite": null
+    },
+    {
+      "Index": 2,
+      "Id": "MT.1007",
+      "Title": "At least one Conditional Access policy is configured to require MFA for all users.",
+      "Name": "MT.1007: At least one Conditional Access policy is configured to require MFA for all users.",
+      "HelpUrl": "https://maester.dev/docs/tests/MT.1007",
+      "Severity": "High",
+      "Tag": [
+        "Maester",
+        "Security",
+        "All",
+        "MT.1007"
+      ],
+      "Result": "Failed",
+      "ScriptBlock": "\n        Test-MtExample | Should -Be $true\n    ",
+      "ScriptBlockFile": "/maester-tests/entra/Test.ps1",
+      "ErrorRecord": [],
+      "Block": "Maester/Entra",
+      "Duration": "00:00:00.250",
+      "ResultDetail": {
+        "TestTitle": "At least one Conditional Access policy is configured to require MFA for all users.",
+        "TestDescription": "At least one Conditional Access policy is configured to require MFA for all users.",
+        "TestResult": "The policy \"Require MFA for all users\" (d4b2c1e0-7f3a-4e6b-9c58-1a2b3c4d5e6f) is disabled. Owner: it-lead@harbourline.example",
+        "TestSkipped": null,
+        "SkippedReason": null,
+        "Severity": "High",
+        "Service": "Graph",
+        "TestInvestigate": false
+      },
+      "Product": "entra",
+      "Source": "Maester",
+      "Suite": null
+    },
+    {
+      "Index": 3,
+      "Id": "MT.1012",
+      "Title": "At least one Conditional Access policy is configured to require MFA for risky sign-ins.",
+      "Name": "MT.1012: At least one Conditional Access policy is configured to require MFA for risky sign-ins.",
+      "HelpUrl": "https://maester.dev/docs/tests/MT.1012",
+      "Severity": "Medium",
+      "Tag": [
+        "Maester",
+        "Security",
+        "All",
+        "MT.1012"
+      ],
+      "Result": "Skipped",
+      "ScriptBlock": "\n        Test-MtExample | Should -Be $true\n    ",
+      "ScriptBlockFile": "/maester-tests/entra/Test.ps1",
+      "ErrorRecord": [],
+      "Block": "Maester/Entra",
+      "Duration": "00:00:00.250",
+      "ResultDetail": {
+        "TestTitle": "At least one Conditional Access policy is configured to require MFA for risky sign-ins.",
+        "TestDescription": "At least one Conditional Access policy is configured to require MFA for risky sign-ins.",
+        "TestResult": "Well done.",
+        "TestSkipped": "NotLicensedEntraIDP2",
+        "SkippedReason": "This test requires a Microsoft Entra ID P2 licence.",
+        "Severity": "Medium",
+        "Service": "Graph",
+        "TestInvestigate": false
+      },
+      "Product": "entra",
+      "Source": "Maester",
+      "Suite": null
+    },
+    {
+      "Index": 4,
+      "Id": "MT.1068",
+      "Title": "Restrict non-admin users from creating tenants.",
+      "Name": "MT.1068: Restrict non-admin users from creating tenants.",
+      "HelpUrl": "https://maester.dev/docs/tests/MT.1068",
+      "Severity": "Medium",
+      "Tag": [
+        "Maester",
+        "Security",
+        "All",
+        "MT.1068"
+      ],
+      "Result": "NotRun",
+      "ScriptBlock": "\n        Test-MtExample | Should -Be $true\n    ",
+      "ScriptBlockFile": "/maester-tests/entra/Test.ps1",
+      "ErrorRecord": [],
+      "Block": "Maester/Entra",
+      "Duration": "00:00:00.250",
+      "ResultDetail": {
+        "TestTitle": "Restrict non-admin users from creating tenants.",
+        "TestDescription": "Restrict non-admin users from creating tenants.",
+        "TestResult": "This test was not run.",
+        "TestSkipped": null,
+        "SkippedReason": null,
+        "Severity": "Medium",
+        "Service": "Graph",
+        "TestInvestigate": false
+      },
+      "Product": "entra",
+      "Source": "Maester",
+      "Suite": null
+    },
+    {
+      "Index": 5,
+      "Id": "MT.1039",
+      "Title": "Ensure MailTips are enabled for end users",
+      "Name": "MT.1039: Ensure MailTips are enabled for end users",
+      "HelpUrl": "https://maester.dev/docs/tests/MT.1039",
+      "Severity": "Low",
+      "Tag": [
+        "Maester",
+        "Security",
+        "All",
+        "MT.1039"
+      ],
+      "Result": "Error",
+      "ScriptBlock": "\n        Test-MtExample | Should -Be $true\n    ",
+      "ScriptBlockFile": "/maester-tests/entra/Test.ps1",
+      "ErrorRecord": [],
+      "Block": "Maester/Exchange",
+      "Duration": "00:00:00.250",
+      "ResultDetail": {
+        "TestTitle": "Ensure MailTips are enabled for end users",
+        "TestDescription": "Ensure MailTips are enabled for end users",
+        "TestResult": "Exchange Online connection failed from 198.51.100.24.",
+        "TestSkipped": "Error",
+        "SkippedReason": null,
+        "Severity": "Low",
+        "Service": "Graph",
+        "TestInvestigate": false
+      },
+      "Product": "entra",
+      "Source": "Maester",
+      "Suite": null
+    },
+    {
+      "Index": 6,
+      "Id": "MT.1032",
+      "Title": "Limited number of Global Admins are assigned.",
+      "Name": "MT.1032: Limited number of Global Admins are assigned.",
+      "HelpUrl": "https://maester.dev/docs/tests/MT.1032",
+      "Severity": "High",
+      "Tag": [
+        "Maester",
+        "Security",
+        "All",
+        "MT.1032"
+      ],
+      "Result": "Investigate",
+      "ScriptBlock": "\n        Test-MtExample | Should -Be $true\n    ",
+      "ScriptBlockFile": "/maester-tests/entra/Test.ps1",
+      "ErrorRecord": [],
+      "Block": "Maester/Entra",
+      "Duration": "00:00:00.250",
+      "ResultDetail": {
+        "TestTitle": "Limited number of Global Admins are assigned.",
+        "TestDescription": "Limited number of Global Admins are assigned.",
+        "TestResult": "Review 6 Global Admins, including breakglass-01@harbourline.example.",
+        "TestSkipped": null,
+        "SkippedReason": null,
+        "Severity": "High",
+        "Service": "Graph",
+        "TestInvestigate": true
+      },
+      "Product": "entra",
+      "Source": "Maester",
+      "Suite": null
+    }
+  ],
+  "Blocks": [
+    {
+      "Name": "Maester/Entra",
+      "Result": "Failed",
+      "FailedCount": 1,
+      "PassedCount": 1,
+      "ErrorCount": 0,
+      "InvestigateCount": 1,
+      "SkippedCount": 1,
+      "NotRunCount": 1,
+      "TotalCount": 5,
+      "Tag": [
+        "Maester"
+      ]
+    },
+    {
+      "Name": "Maester/Exchange",
+      "Result": "Passed",
+      "FailedCount": 0,
+      "PassedCount": 0,
+      "ErrorCount": 1,
+      "InvestigateCount": 0,
+      "SkippedCount": 0,
+      "NotRunCount": 0,
+      "TotalCount": 1,
+      "Tag": [
+        "Maester"
+      ]
+    }
+  ]
+}
