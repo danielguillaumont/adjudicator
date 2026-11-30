@@ -55,6 +55,13 @@ class Settings(BaseSettings):
     graph_client_id: str = ""
     graph_certificate: Path | None = None
 
+    # Excommunicado remediation. Generating scripts is always available; direct
+    # execution is off unless ADJ_ENABLE_REMEDIATION=1, and then uses a separate,
+    # write-capable app registration (never the read-only one above).
+    enable_remediation: bool = False
+    remediation_client_id: str = ""
+    remediation_certificate: Path | None = None
+
     def resolved_database_url(self) -> str:
         if self.database_url:
             return self.database_url

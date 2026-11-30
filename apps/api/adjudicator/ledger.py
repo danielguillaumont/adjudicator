@@ -51,6 +51,13 @@ ENTRY_TYPES: Final = {
     "campaign.sheet_exported": "Reviewer sheet exported",
     "campaign.sheet_imported": "Reviewer sheet imported",
     "campaign.completed": "Access review completed",
+    "remediation.planned": "Revocations planned",
+    "remediation.script_generated": "Revocation script generated",
+    "remediation.dry_run": "Revocation dry run",
+    "remediation.executed": "Revocation carried out",
+    "remediation.failed": "Revocation failed",
+    "remediation.verified": "Revocation verified",
+    "remediation.not_observed": "Revocation not observed",
 }
 
 
