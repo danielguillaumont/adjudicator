@@ -136,9 +136,9 @@ export default function ImportPage() {
           title="Import results"
           description="Upload ScubaGear or Maester output. The file is kept unchanged and hashed; check details are redacted before they're stored."
         />
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
           <form onSubmit={onSubmit} noValidate className="space-y-5" aria-describedby="import-help">
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className={fieldLabel}>Tool</legend>
               <div className="mt-1.5 grid grid-cols-2 gap-2">
                 {(Object.keys(TOOLS) as Tool[]).map((key) => (

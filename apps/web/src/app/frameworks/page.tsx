@@ -307,7 +307,7 @@ function FrameworkCards({
 
 function ControlsTable({ detail }: { detail: FrameworkDetail }) {
   return (
-    <div className="overflow-x-auto rounded-[10px] border border-border-subtle">
+    <div className="relative overflow-x-auto rounded-[10px] border border-border-subtle">
       <table className="w-full min-w-[820px] text-left text-[13px]">
         <thead>
           <tr className="h-9 border-b border-border-subtle text-[12px] text-text-muted">
