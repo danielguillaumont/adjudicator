@@ -120,6 +120,25 @@ $env:PW_CHANNEL = "chrome"; npm run screenshots
 npm run build && npm run screenshots
 ```
 
+### Demo GIFs
+
+`scripts/demo/make_gif.py` turns screenshots into the README's GIFs. It needs Pillow in its own virtual environment (see the script's header).
+
+- `docs/demo.gif` (v1.0) is built from `npm run screenshots`.
+- `docs/excommunicado.gif` (v1.1) is built from `npm run release-gif`. That run drives one access review from the new Global Admin alert to a verified revocation and saves `docs/screenshots/release-v1.1/*.png`. To verify the revocation, it adds a fictional day-95 snapshot to the throwaway e2e database (`scripts/demo/later_snapshot.py`). It is not part of `test:e2e`.
+
+```powershell
+# PowerShell, from apps/web
+npm run build; npm run release-gif
+..\..\.gifenv\Scripts\python ..\..\scripts\demo\make_gif.py --release v1.1
+```
+
+```bash
+# bash, from apps/web
+npm run build && npm run release-gif
+../../.gifenv/bin/python ../../scripts/demo/make_gif.py --release v1.1
+```
+
 ## Conventions
 
 - Business logic lives in pure modules (no FastAPI imports) under `apps/api/adjudicator/`.

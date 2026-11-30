@@ -11,6 +11,7 @@ any other database. Playwright starts this for you; to run it by hand:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -31,6 +32,16 @@ def main() -> int:
     try:
         from adjudicator.cli import main as adj
 
+        # The release GIF (e2e/release-gif.spec.ts) adds a later snapshot to this same
+        # throwaway database, so tell it where the database is.
+        state_file = os.environ.get("ADJ_E2E_STATE_FILE")
+        if state_file:
+            Path(state_file).write_text(
+                json.dumps(
+                    {"dataDir": str(data_dir), "databaseUrl": os.environ["ADJ_DATABASE_URL"]}
+                ),
+                encoding="utf-8",
+            )
         for command in (["db", "upgrade"], ["demo", "seed", "--apply"]):
             if adj(command) != 0:
                 print(f"adj {' '.join(command)} failed", file=sys.stderr)

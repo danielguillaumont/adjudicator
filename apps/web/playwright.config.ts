@@ -1,3 +1,6 @@
+import os from "node:os";
+import path from "node:path";
+
 import { defineConfig, devices } from "@playwright/test";
 
 /**
@@ -12,6 +15,8 @@ const WEB_PORT = 3100;
 const isWindows = process.platform === "win32";
 const python =
   process.env.ADJ_E2E_PYTHON ?? (isWindows ? "../api/.venv/Scripts/python.exe" : "../api/.venv/bin/python");
+// Where the throwaway API says its database is (used only by the release GIF).
+export const E2E_STATE_FILE = path.join(os.tmpdir(), `adjudicator-e2e-${API_PORT}.json`);
 
 export default defineConfig({
   testDir: "./e2e",
@@ -27,14 +32,17 @@ export default defineConfig({
   },
   projects: [
     // Every end-to-end test, including axe checks and identity-verified screen loads.
-    { name: "e2e" },
+    { name: "e2e", testIgnore: /release-gif\.spec\.ts/ },
     // `npm run screenshots`: the same screen checks, also saving docs/screenshots/*.png.
     { name: "capture", testMatch: /screens\.spec\.ts/ },
+    // `npm run release-gif`: frames for docs/excommunicado.gif (adds a fictional later snapshot).
+    { name: "release-gif", testMatch: /release-gif\.spec\.ts/ },
   ],
   webServer: [
     {
       command: `"${python}" ../../scripts/e2e/serve_api.py --port ${API_PORT}`,
       url: `http://127.0.0.1:${API_PORT}/api/health`,
+      env: { ADJ_E2E_STATE_FILE: E2E_STATE_FILE },
       timeout: 180_000,
       reuseExistingServer: false,
       stdout: "pipe",
