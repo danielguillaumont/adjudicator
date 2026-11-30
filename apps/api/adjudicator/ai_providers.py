@@ -55,6 +55,12 @@ def urllib_transport(
         ) from None
 
 
+def _default_transport() -> Transport:
+    # A factory, not a class-level default: a function stored on the class
+    # would look like a method to static analysis (and to ``Class.transport``).
+    return urllib_transport
+
+
 def _http_problem(status: int) -> ProviderFailure:
     if status in (401, 403):
         return ProviderFailure(
@@ -106,7 +112,7 @@ class AnthropicProvider:
     api_key: str = field(repr=False)
     model: str
     timeout: float = 120.0
-    transport: Transport = urllib_transport
+    transport: Transport = field(default_factory=_default_transport)
     name: ProviderName = "anthropic"
 
     def __post_init__(self) -> None:
@@ -157,7 +163,7 @@ class OpenAIProvider:
     api_key: str = field(repr=False)
     model: str
     timeout: float = 120.0
-    transport: Transport = urllib_transport
+    transport: Transport = field(default_factory=_default_transport)
     name: ProviderName = "openai"
 
     def __post_init__(self) -> None:
