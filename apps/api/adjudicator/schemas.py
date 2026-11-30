@@ -86,35 +86,103 @@ class CheckResultRead(ApiModel):
     attributes: dict[str, Any]
 
 
-class FrameworkRead(ApiModel):
-    id: uuid.UUID
+class MappingCounts(ApiModel):
+    approved: int = 0
+    pending: int = 0
+    rejected: int = 0
+
+
+class FrameworkSummary(ApiModel):
     key: str
     name: str
     version: str
     licence: str
+    source: str | None
     text_included: bool
+    control_count: int
+    mapped_control_count: int
+    owner_text_count: int
+    mappings: MappingCounts
+    ai_available: bool
 
 
-class ControlRead(ApiModel):
-    id: uuid.UUID
-    framework_id: uuid.UUID
-    ref: str
-    title: str
-    text: str | None
-    family: str | None
-    freshness_days: int
-
-
-class MappingRead(ApiModel):
+class ControlMappingRow(ApiModel):
     id: uuid.UUID
     check_ref: str
-    control_id: uuid.UUID
+    check_title: str
+    origin: MappingOrigin
+    status: MappingStatus
+
+
+class ControlRow(ApiModel):
+    ref: str
+    title: str
+    family: str | None
+    text: str | None
+    text_source: Literal["catalog", "owner"] | None
+    mappings: list[ControlMappingRow]
+
+
+class FrameworkDetail(FrameworkSummary):
+    controls: list[ControlRow]
+
+
+class MappingRow(ApiModel):
+    id: uuid.UUID
+    check_ref: str
+    check_title: str
+    tool: Tool
+    framework: str
+    framework_name: str
+    control_ref: str
+    control_title: str
     origin: MappingOrigin
     status: MappingStatus
     rationale: str
     citation_excerpt: str | None
+    suggested_by: str | None
     created_at: datetime
     decided_at: datetime | None
+    decided_by: str | None
+    decision_note: str | None
+
+
+class MappingDecisionRequest(ApiModel):
+    decision: Literal["approve", "reject"]
+    note: str | None = Field(default=None, max_length=500)
+
+
+class OwnerMappingRequest(ApiModel):
+    check_ref: str = Field(max_length=120)
+    framework: str = Field(max_length=60)
+    control_ref: str = Field(max_length=80)
+    rationale: str = Field(max_length=300)
+
+
+class SuggestionRequest(ApiModel):
+    check_ref: str = Field(max_length=120)
+    framework: str = Field(max_length=60)
+    consent: bool = False
+
+
+class SuggestionResponse(ApiModel):
+    created: list[MappingRow]
+    already_mapped: list[str]
+    message: str
+
+
+class CheckRow(ApiModel):
+    check_ref: str
+    tool: Tool
+    title: str
+    approved_mappings: int
+
+
+class AiStatus(ApiModel):
+    enabled: bool
+    provider: str
+    model: str | None
+    sends: str
 
 
 class RulingRead(ApiModel):

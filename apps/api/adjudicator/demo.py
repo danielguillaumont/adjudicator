@@ -23,6 +23,16 @@ from adjudicator.models import Tenant
 
 FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline"
 ACTOR = "demo seed"
+# Maester checks that get example suggestions against CISA SCuBA, so the mapping
+# review queue isn't empty in the demo. They come from the offline keyword
+# provider, never a real model, and are labelled as such.
+DEMO_SUGGESTION_CHECKS = (
+    "maester:MT.1007",
+    "maester:MT.1009",
+    "maester:MT.1032",
+    "maester:MT.1052",
+)
+DEMO_SUGGESTION_FRAMEWORK = "cisa-scuba"
 
 
 @dataclass(frozen=True)
@@ -80,6 +90,47 @@ def seed(session: Session, data_dir: Path, fixture_dir: Path = FIXTURE_DIR) -> S
     return SeedReport(tenant=tenant.display_name, imported=imported, already_present=present)
 
 
+def seed_suggestions(session: Session) -> int:
+    """Pending example suggestions from the offline provider. Idempotent."""
+    from adjudicator.ai_providers import OfflineProvider
+    from adjudicator.frameworks import store_suggestions
+    from adjudicator.mapping_suggestions import CheckSource, ControlSource, suggest
+    from adjudicator.models import Check, Control, Framework
+
+    framework = session.scalar(select(Framework).where(Framework.key == DEMO_SUGGESTION_FRAMEWORK))
+    if framework is None:
+        return 0
+    controls = [
+        ControlSource(ref=c.ref, text=c.text)
+        for c in session.scalars(
+            select(Control).where(Control.framework_id == framework.id).order_by(Control.position)
+        )
+        if c.text
+    ]
+    provider = OfflineProvider()
+    created = 0
+    for check_ref in DEMO_SUGGESTION_CHECKS:
+        check = session.get(Check, check_ref)
+        if check is None:
+            continue
+        suggestions = suggest(
+            provider,
+            check=CheckSource(check_ref=check.check_ref, title=check.title),
+            framework_name=framework.name,
+            controls=controls,
+            consent=True,
+        )
+        stored = store_suggestions(
+            session,
+            check_ref=check_ref,
+            framework_key=framework.key,
+            suggestions=suggestions,
+            suggested_by=f"{provider.name}:{provider.model} (demo)",
+        )
+        created += len(stored.created)
+    return created
+
+
 def seed_demo(*, apply: bool) -> int:
     story = load_story()
     files = story["files"]
@@ -93,10 +144,20 @@ def seed_demo(*, apply: bool) -> int:
         print(f"Demo seed (dry run). Would import {plan}")
         print("Nothing was written. Run `adj demo seed --apply` to seed.")
         return 0
+    from adjudicator.catalogs import load_bundle
+    from adjudicator.frameworks import sync_catalogs
+
+    settings = get_settings()
     with get_session_factory()() as session:
-        report = seed(session, get_settings().data_dir)
+        synced = sync_catalogs(
+            session, load_bundle(settings.catalog_dir), data_dir=settings.data_dir
+        )
+        report = seed(session, settings.data_dir)
+        suggested = seed_suggestions(session)
+    print(synced.message())
     print(
         f"Demo seed applied for {report.tenant}: {report.imported} runs imported, "
-        f"{report.already_present} already present."
+        f"{report.already_present} already present; {suggested} example mapping "
+        "suggestions added for review."
     )
     return 0
