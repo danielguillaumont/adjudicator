@@ -8,8 +8,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 1 (domain model and fixtures), branch `phase-1-domain-model`.
-- **Next step:** Phase 2 (importers).
+- **Current phase:** Phase 2 (importers), branch `phase-2-importers`.
+- **Next step:** Phase 3 (evidence ledger): every import, document, mapping approval, ruling and exception appends a signed, hash-chained `LedgerEntry`. Hook point: `adjudicator/importer.py::import_run` (append after the run is written, same transaction).
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -68,3 +68,21 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 - CI: PostgreSQL service for the API job (the PostgreSQL migration test must run, not skip); ruff now covers `scripts/`.
 
 **Known gaps:** none against the Phase 1 criteria.
+
+**Merged:** PR #35 (squash), CI green first time.
+
+### Phase 2: Importers (2026-11-30)
+
+**Delivered**
+- Pure parsers in `adjudicator/parsers/` (`scubagear-1`, `maester-1`): UTF-8 with or without BOM, stdlib `html.parser` to strip ScubaGear's embedded HTML (no regex on HTML), outcome mapping per ADR 0004, owner overrides (Omitted / Incorrect result) kept next to the original result, Maester `Tag`/`Block` kept. Refusals are specific ("This is Maester output, not ScubaGear…"); 50 MB cap, JSON depth 64 (linear pre-scan), 5,000 results.
+- `adjudicator/redaction.py`: UPNs/emails, GUIDs and IPv4/IPv6 become HMAC-salted tokens (`user-…`, `id-…`, `ip-…`) per tenant before storage, including override notes and attributes.
+- `adjudicator/artifacts.py`: content-addressed raw files under `data/artifacts/<ab>/<sha256>`, atomic write, 0600. Never served by the API.
+- `adjudicator/importer.py`: tenant detection by Microsoft tenant ID (first import creates the tenant; mismatches are refused), idempotent by SHA-256, check upsert, redacted results.
+- API: `GET /api/tenants`, `GET /api/runs`, `GET /api/runs/{id}`, `POST /api/runs` (multipart). Writes need `X-Adjudicator-Client`; unknown `Host` headers are refused (ADR 0005).
+- CLI: `adj import scubagear|maester PATH [--tenant ID]` (file or folder). `adj demo seed [--apply]` now imports the 97 Harbourline runs (dry run by default, idempotent). The API image includes `fixtures/harbourline`.
+- Web: **Import results** screen (tool, file, tenant, result notice, recent runs); Overview empty state links to it; the proxy forwards the client header and refuses bodies over 51 MB.
+- Docs: `docs/importing.md`, ADR 0004 (outcome mapping), ADR 0005 (request guards).
+
+**Known gaps**
+- The demo exception in `story.json` is not seeded yet: it needs controls (Phase 4) and the exceptions API (Phase 5).
+- The artifact permission test runs only on POSIX (CI); Windows has no 0600 mode.

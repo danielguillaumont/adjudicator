@@ -102,6 +102,18 @@ jobs:
         run: |
           curl -fsS http://127.0.0.1:3000/ | grep -q 'Security evidence for Microsoft 365'
           curl -fsS http://127.0.0.1:3000/api/health | grep -q '"database":"ok"'
+      - name: Upload through the web proxy (writes need the client header)
+        run: |
+          f=$(ls fixtures/harbourline/maester/*.json | head -1)
+          code=$(curl -s -o /dev/null -w '%{http_code}' -F tool=maester -F "file=@$f" http://127.0.0.1:3000/api/runs)
+          test "$code" = 403
+          curl -fsS -H 'X-Adjudicator-Client: ci' -F tool=maester -F "file=@$f" http://127.0.0.1:3000/api/runs | grep -q '"created":true'
+      - name: Demo seed imports the whole fixture story
+        run: |
+          ADJ_DEMO=1 docker compose up -d --wait --wait-timeout 300
+          count=$(curl -fsS 'http://127.0.0.1:3000/api/runs?limit=500' | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')
+          echo "runs: $count"
+          test "$count" = 97
       - name: Ports are published on loopback only
         run: |
           docker compose ps --format '{{.Ports}}' | tee ports.txt
