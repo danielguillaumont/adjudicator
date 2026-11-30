@@ -185,7 +185,7 @@ def _manual(
         .where(
             EvidenceItem.tenant_id == tenant_id,
             EvidenceItem.control_id.in_(ids),
-            EvidenceItem.kind.in_(("document", "screenshot")),
+            EvidenceItem.kind.in_(("document", "screenshot", "access_review")),
             EvidenceItem.collected_at <= at,
         )
         .order_by(EvidenceItem.collected_at)

@@ -69,7 +69,7 @@ from adjudicator.status import STATUS_LABELS
 from adjudicator.timeline import Coverage, DayStatus
 
 FORMAT: Final = writ_verify.FORMAT
-_EXTENSIONS: Final = {"application/pdf": "pdf", "image/png": "png"}
+_EXTENSIONS: Final = {"application/pdf": "pdf", "image/png": "png", "application/json": "json"}
 _SAFE: Final = re.compile(r"[^A-Za-z0-9._-]+")
 
 

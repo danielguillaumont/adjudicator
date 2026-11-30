@@ -54,6 +54,18 @@ export type Overview = {
   drift: DriftRow[];
   staleRulings: StaleRulingRow[];
   exceptions: ExceptionRow[];
+  /** Excommunicado coverage; only present for the current moment and once there's a snapshot. */
+  access?: AccessOverview | null;
+};
+
+export type AccessOverview = {
+  summary: string;
+  snapshotTakenAt: string | null;
+  lastReview: { id: string; name: string; completedAt: string } | null;
+  privilegedUnreviewed: number;
+  stale: number;
+  openCampaigns: number;
+  overdueCampaigns: number;
 };
 
 export function getOverview(tenantId?: string): Promise<Overview> {

@@ -36,6 +36,7 @@ import {
   filterControls,
   filterCount,
   filterLabel,
+  EVIDENCE_KIND_LABELS,
   formatBytes,
   rulingProblem,
   utcDay,
@@ -369,7 +370,7 @@ function EvidencePanel({ docket, onDone, readOnly }: { docket: ControlDocket; on
             <li key={item.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-2.5">
               <span className="text-text-primary">{item.title}</span>
               <span className="text-[12px] text-text-muted">
-                {item.kind === "document" ? "PDF" : "PNG"} · {formatBytes(item.size)} ·{" "}
+                {EVIDENCE_KIND_LABELS[item.kind] ?? item.kind} · {formatBytes(item.size)} ·{" "}
                 <span className="font-technical">{shortHash(item.sha256)}</span> · {utcDay(item.collectedAt)}
               </span>
             </li>

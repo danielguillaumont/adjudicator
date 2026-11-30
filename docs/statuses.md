@@ -58,6 +58,10 @@ Each docket's **Over the period** section and every writ show a status for each 
 | **Current** | The grant was reviewed and has not changed since. |
 | **Stale** | The grant was reviewed, but the underlying assignment changed afterwards. |
 
+The newest completed access review (campaign) whose scope covers a grant decides its status. A grant that no completed review has ever covered is also **Unreviewed**. It is counted separately, as "never in a review's scope", so the headline only counts what's new since a review. "Changed" means the account was enabled or disabled, its privilege changed, or the assignment itself changed; a new sign-in doesn't count. See [access-reviews.md](access-reviews.md#coverage-and-staleness).
+
+Inside a completed review, each item also shows what the latest snapshot says now: **Unchanged**, **Changed since** or **Gone**. Gone usually means a revocation was carried out.
+
 ## Unknown data from Microsoft Graph
 
 An identity snapshot says what it couldn't see. There are three cases:

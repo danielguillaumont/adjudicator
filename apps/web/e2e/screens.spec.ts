@@ -91,6 +91,42 @@ const SCREENS: Screen[] = [
     markers: [TENANT, "Access changes, 15 Oct 2026 → 27 Nov 2026", "Privileged roles", "Global Administrator", "Guests by home domain"],
   },
   {
+    // Excommunicado: review coverage and the list of access reviews (campaigns).
+    name: "access-campaigns",
+    url: fixed("/access/campaigns"),
+    path: "/access/campaigns",
+    heading: "Campaigns",
+    markers: ["Review coverage", "Needs a review", "Autumn access review"],
+  },
+  {
+    // The demo's completed access review: summary, evidence links and an item with its recommendations.
+    name: "access-review",
+    url: async (page) => {
+      const response = await page.request.get("/api/access/campaigns");
+      const list = (await response.json()) as { campaigns: { id: string; name: string }[] };
+      const autumn = list.campaigns.find((c) => c.name === "Autumn access review");
+      expect(autumn, "the demo seed has a completed access review").toBeTruthy();
+      return `/access/campaigns/review?campaign=${autumn?.id}`;
+    },
+    path: "/access/campaigns/review",
+    heading: "Autumn access review",
+    markers: ["Completed 20 Oct 2026: 55 kept, 7 to revoke", "Evidence for", "Recommendations"],
+  },
+  {
+    name: "access-new",
+    url: fixed("/access/campaigns/new"),
+    path: "/access/campaigns/new",
+    heading: "New access review",
+    markers: ["What to review", "flagged by a rule"],
+  },
+  {
+    name: "access-settings",
+    url: fixed("/access/campaigns/settings"),
+    path: "/access/campaigns/settings",
+    heading: "Review settings",
+    markers: ["Recognised partner domains", "Break-glass accounts", "Global Administrator limit"],
+  },
+  {
     name: "frameworks",
     url: fixed("/frameworks"),
     path: "/frameworks",

@@ -2,6 +2,27 @@
 
 ## Unreleased — v1.1 "Excommunicado"
 
+### Phase 10: Review campaigns
+- **Access reviews (campaigns).** Choose what to review:
+  - privileged roles;
+  - other roles;
+  - guests;
+  - app permissions;
+  - chosen groups.
+
+  Name a reviewer for each, and set a due date. Items are frozen from the latest identity snapshot.
+- **Review workspace:** items on the left, and the account's facts and recommendations on the right.
+  - **K**, **R** and **N** record keep, revoke and needs info.
+  - Revokes, and keeping privileged access, need a justification.
+  - Bulk decisions still give one ledger entry per item.
+- **Recommendations** come from eight deterministic rules, each explained in one sentence and documented in `docs/review-rules.md`. They never guess at sign-in or PIM.
+- **Offline reviewer sheets:** export a reviewer's items to Excel or CSV and import the filled-in sheet. Each row is HMAC-checked, and one edited or foreign row refuses the whole file.
+- **Completion** freezes the decisions, stores a redacted report, and attaches it as evidence to NIST PR.AA-05, SOC 2 CC6.2 and CC6.3, and ISO 5.15 and 5.18. The report appears in dockets and writs.
+- **Coverage:** the Campaigns screen and the Overview show grants that are unreviewed since the last review, and reviewed grants that have since changed (stale).
+- **Review settings:** partner domains, break-glass accounts and the Global Administrator limit.
+- **Demo:** a completed "Autumn access review" on the day-45 snapshot. The demo ledger now has 176 entries.
+- **Dependencies:** `defusedxml` added, for safe XLSX parsing; `types-defusedxml` for type checking.
+
 ### Phase 9: Identity snapshots from Microsoft Graph
 - **`adj collect identity`** takes a read-only snapshot of a tenant through Microsoft Graph:
   - users and guests;

@@ -31,7 +31,7 @@ from adjudicator.database import Base
 TOOLS: Final = ("scubagear", "maester", "manual")
 OUTCOMES: Final = ("pass", "fail", "warn", "manual", "skipped", "error", "not_applicable")
 RESULT_OVERRIDES: Final = ("omitted", "incorrect")
-EVIDENCE_KINDS: Final = ("check_result", "document", "screenshot", "note")
+EVIDENCE_KINDS: Final = ("check_result", "document", "screenshot", "note", "access_review")
 MAPPING_ORIGINS: Final = ("curated", "ai_suggested", "owner")
 MAPPING_STATUSES: Final = ("pending", "approved", "rejected")
 RULING_DECISIONS: Final = ("effective", "ineffective", "not_applicable")
@@ -46,6 +46,10 @@ ASSIGNMENT_TYPES: Final = (
     "app_permission",
     "delegated_grant",
 )
+# Overdue is computed (open and past due), never stored; see ADR 0013.
+CAMPAIGN_STATUSES: Final = ("open", "completed")
+REVIEW_DECISIONS: Final = ("keep", "revoke", "needs_info")
+ITEM_GROUPS: Final = ("privileged_roles", "other_roles", "guests", "app_permissions", "groups")
 
 DEFAULT_CONTROL_FRESHNESS_DAYS: Final = 7
 DEFAULT_RULING_FRESHNESS_DAYS: Final = 90
@@ -414,6 +418,97 @@ class AccessGrant(Base):
     __table_args__ = (
         UniqueConstraint("snapshot_id", "grant_fingerprint", name="uq_grant_snapshot_fingerprint"),
         _one_of("assignment_type", ASSIGNMENT_TYPES, "ck_grant_assignment_type"),
+    )
+
+
+class AccessSettings(Base):
+    """Per-tenant inputs to the review rules. Break-glass accounts are raw object IDs (local)."""
+
+    __tablename__ = "access_settings"
+
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), primary_key=True
+    )
+    partner_domains: Mapped[list[Any]] = mapped_column(JSON, default=list)
+    break_glass_object_ids: Mapped[list[Any]] = mapped_column(JSON, default=list)
+    global_admin_limit: Mapped[int] = mapped_column(Integer, default=4)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    __table_args__ = (CheckConstraint("global_admin_limit > 0", name="access_ga_limit_positive"),)
+
+
+class ReviewCampaign(Base):
+    """An access review (Campaign). Items are frozen from one identity snapshot."""
+
+    __tablename__ = "review_campaigns"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"))
+    snapshot_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("identity_snapshots.id", ondelete="RESTRICT")
+    )
+    name: Mapped[str] = mapped_column(String(200))
+    # {"groups": [...item groups], "groupKeys": [...resource keys]}
+    scope: Mapped[dict[str, Any]] = mapped_column(JSON)
+    # {item group: reviewer label}
+    reviewers: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    due_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    status: Mapped[str] = mapped_column(String(ENUM_LENGTH), default="open")
+    hmac_key_ref: Mapped[str] = mapped_column(String(100))
+    created_by: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    completed_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    report_sha256: Mapped[str | None] = mapped_column(ForeignKey("artifacts.sha256"))
+
+    items: Mapped[list[ReviewItem]] = relationship(
+        back_populates="campaign", order_by="ReviewItem.position"
+    )
+
+    __table_args__ = (_one_of("status", CAMPAIGN_STATUSES, "ck_campaign_status"),)
+
+
+class ReviewItem(Base):
+    """One grant to decide on. What was reviewed is frozen; the decision is the latest one.
+
+    Every decision is also a ledger entry, so history lives in the ledger.
+    """
+
+    __tablename__ = "review_items"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    campaign_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("review_campaigns.id", ondelete="RESTRICT"), index=True
+    )
+    position: Mapped[int] = mapped_column(Integer)
+    item_group: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    reviewer_label: Mapped[str] = mapped_column(String(200))
+    grant_fingerprint: Mapped[str] = mapped_column(String(64), index=True)
+    # sha256 of the grant's reviewable state (enabled, kind, attributes, ...).
+    state_hash: Mapped[str] = mapped_column(String(64))
+    principal_object_id: Mapped[str] = mapped_column(String(64))
+    principal_key: Mapped[str] = mapped_column(String(64))
+    principal_label: Mapped[str] = mapped_column(String(300))
+    principal_kind: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    resource_key: Mapped[str] = mapped_column(String(200))
+    resource_name: Mapped[str] = mapped_column(String(300))
+    privileged: Mapped[bool] = mapped_column(Boolean, default=False)
+    assignment_type: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    scope: Mapped[str] = mapped_column(String(300))
+    # Frozen facts shown to the reviewer: enabled, sign-in, owners, credentials.
+    facts: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    # [{code, message, suggestion}]
+    recommendations: Mapped[list[Any]] = mapped_column(JSON, default=list)
+    decision: Mapped[str | None] = mapped_column(String(ENUM_LENGTH))
+    justification: Mapped[str | None] = mapped_column(Text)
+    decided_by: Mapped[str | None] = mapped_column(String(200))
+    decided_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    campaign: Mapped[ReviewCampaign] = relationship(back_populates="items")
+
+    __table_args__ = (
+        UniqueConstraint("campaign_id", "grant_fingerprint", name="uq_item_campaign_grant"),
+        _one_of("decision", REVIEW_DECISIONS, "ck_item_decision"),
+        _one_of("item_group", ITEM_GROUPS, "ck_item_group"),
     )
 
 

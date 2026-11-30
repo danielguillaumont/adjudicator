@@ -12,7 +12,7 @@ import { TableScroll } from "@/components/ui/table-scroll";
 import { PRODUCT_NAME } from "@/lib/branding";
 import { type ControlStatus, utcDay } from "@/lib/dockets-format";
 import { type Overview, getOverview } from "@/lib/overview";
-import { ageText, collectionLine, postureLine } from "@/lib/overview-format";
+import { accessLine, ageText, collectionLine, postureLine } from "@/lib/overview-format";
 import { OUTCOME_LABELS, TOOLS, formatUtc, outcomeSummary } from "@/lib/runs-format";
 
 type Load = { state: "loading" } | { state: "ready"; data: Overview } | { state: "error"; message: string };
@@ -204,6 +204,35 @@ function Attention({ data }: { data: Overview }) {
   );
 }
 
+function AccessReviews({ data }: { data: Overview }) {
+  const access = data.access;
+  if (!access) return null;
+  const open = access.openCampaigns - access.overdueCampaigns;
+  return (
+    <section aria-labelledby="access-title">
+      <SectionTitle aside="Excommunicado">
+        <span id="access-title">Access reviews</span>
+      </SectionTitle>
+      <div className="rounded-[10px] border border-border-subtle bg-surface p-4 text-[13px]">
+        <p className={`text-[14px] font-semibold ${access.privilegedUnreviewed > 0 ? "text-warning-text" : "text-text-primary"}`} data-testid="access-summary">
+          {access.summary}
+        </p>
+        <p className="mt-1 text-text-secondary">{accessLine(access)}</p>
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          <Link href="/access/campaigns" className={linkClass}>
+            Review coverage and campaigns
+          </Link>
+          {open > 0 || access.overdueCampaigns > 0 ? (
+            <span className={access.overdueCampaigns > 0 ? "text-warning-text" : "text-text-muted"}>
+              {open} open{access.overdueCampaigns > 0 ? `, ${access.overdueCampaigns} overdue` : ""}
+            </span>
+          ) : null}
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export default function OverviewPage() {
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [tenantId, setTenantId] = useState<string | undefined>(undefined);
@@ -259,6 +288,7 @@ export default function OverviewPage() {
             <Frameworks data={data} />
             <Collection data={data} />
             <Drift data={data} />
+            <AccessReviews data={data} />
             <Attention data={data} />
           </div>
         )}
