@@ -1,0 +1,43 @@
+# What Adjudicator does
+
+A tour of the features, with links to the detail. The [README](../README.md) has the short version; the [live demo](https://danielguillaumont.github.io/adjudicator/demo/) has the real app on fictional data.
+
+## Evidence (since v1.0)
+
+- **Imports.** Upload ScubaGear (`ScubaResults*.json`) or Maester (`TestResults*.json`) output, or use `adj import`. Results are redacted on import: user names, emails, object IDs and IPs become stable tokens. See [importing](importing.md).
+- **Runs and drift.** See what changed between any run and the previous one. The overview shows collection gaps and recent drift.
+- **Ledger (evidence history).** An append-only, Ed25519-signed, hash-linked record of every import, decision and export. Check it with `adj ledger verify` or on the Ledger screen. See [ledger](ledger.md).
+- **Dockets (a control and its evidence).** Each docket holds:
+  - mapped check results and run history;
+  - manual evidence files;
+  - a named status with reasons (Satisfied, Partial, Failing, No evidence, Stale, Excepted);
+  - a **View as of** date, to see any past day;
+  - a daily timeline over the period: "Satisfied on 84 of 90 days · Failing 3 · Unknown 3". Days without a run are unknown, never passing.
+
+  See [statuses](statuses.md).
+- **Rulings (attestations) and exceptions.** Human sign-offs and accepted risks, with expiry dates. A ruling goes stale by itself when its evidence changes or its freshness window ends.
+- **Writs (evidence packs).** A signed zip for one framework and period: a self-contained report, the coverage table, the signed ledger entries behind it and `verify.py` for the auditor. See the [sample writ](sample-writ/README.md) and the [writ docs](writs.md).
+- **Frameworks and mappings.** NIST CSF 2.0, CISA SCuBA, CIS Microsoft 365, ISO/IEC 27001:2022 Annex A and SOC 2. Suggested check-to-control mappings are reviewed before they count. See [frameworks](frameworks.md).
+
+## Excommunicado: access reviews (since v1.1)
+
+- **Identity snapshots** (`adj collect identity`): users, guests, roles, groups and app permissions, collected **read-only** with a certificate or device-code sign-in (no client secrets). Data your licence doesn't provide, such as sign-in activity or PIM, shows as **unknown**, never as "never signed in". See [identity](identity.md) and [Graph permissions](graph-permissions.md).
+- **Access reviews (campaigns).** Keep or revoke each grant (K / R / N), with a justification wherever it matters and deterministic [recommendations](review-rules.md), each explained in one sentence. Offline XLSX sheets for reviewers who never sign in, with tampered rows refused. Grants that appear after a review show as **unreviewed**. A completed review is evidence for NIST CSF PR.AA-05, SOC 2 CC6.2/CC6.3 and ISO 27001 A.5.15/A.5.18. See [access reviews](access-reviews.md).
+- **Excommunication (approved revocations).** Adjudicator **generates** a reviewed PowerShell script (with `-WhatIf`) and never changes your tenant by default. Guardrails in code: it never removes the last Global Admin, never touches break-glass accounts or your own account, never deletes anyone, and stops at the first unexpected error. The next snapshot **verifies** each revocation. Direct execution is an opt-in CLI feature with a separate app registration, a dry run and the tenant's domain typed back. See [remediation](remediation.md).
+- **Continuous collection and alerts.** A [collector script](collection.md) for Windows Scheduled Tasks uploads Maester and ScubaGear results with a revocable, upload-only ingest token. [Alerts](alerts.md) go to Microsoft Teams or a webhook for new privileged access, drift, stale rulings, overdue reviews and expiring app credentials. Payloads are redacted.
+
+## Security model in full
+
+1. **Local first.** Every service binds to `127.0.0.1`, and writes need a client header. To let collectors on other machines in, turn on owner sign-in first: Argon2id, strict cookies, CSRF tokens, rate-limited. `adj serve` refuses to listen elsewhere without it. Ingest tokens can only upload. See [collection](collection.md).
+2. **Tamper-evident.** The ledger is append-only, hash-linked and signed with a key generated locally in `data/keys/` (permissions 0600). The key is never logged or exported; writs carry only the public key.
+3. **Redacted by default.** Raw tool output is never shown in the UI and goes into a writ only if you opt in, with a warning.
+4. **Uploads are untrusted.** They have size and depth limits, are parsed safely, and are refused when they don't match the tool you chose.
+5. **Read-only towards Microsoft 365 by default.** Identity snapshots use read-only Graph permissions. Revocations are a script you review and run yourself. Nothing writes to a tenant through the web app, webhooks or ingest.
+
+See the [threat model](threat-model.md).
+
+## More
+
+- [Development and the local check](development.md), [the brand guide](brand/brand.md) and [the design system](product/design-system.md)
+- [Architecture decisions](adr/) and [progress](progress.md)
+- [Changelog](../CHANGELOG.md)
