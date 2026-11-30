@@ -91,6 +91,32 @@ def _write_owner_only(path: Path, data: bytes) -> None:
     os.chmod(path, 0o600)
 
 
+SHEET_SECRET_FILE: Final = "review-sheets.key"  # noqa: S105  # nosec B105 - a file name
+
+
+def load_or_create_secret(data_dir: Path, name: str = SHEET_SECRET_FILE) -> bytes:
+    """A 32-byte local secret (0600), created on first use. Never logged or exported.
+
+    Used to derive per-campaign HMAC keys for offline reviewer sheets. Losing it
+    only means sheets exported before can't be imported; nothing else depends on it.
+    """
+    path = data_dir / KEY_DIR / name
+    if path.exists():
+        data = path.read_bytes()
+        if len(data) != 32:
+            raise SigningKeyMissing(f"{path} is damaged. Delete it to create a new one.")
+        return data
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with contextlib.suppress(OSError):
+        os.chmod(path.parent, 0o700)
+    secret = os.urandom(32)
+    try:
+        _write_owner_only(path, secret)
+    except FileExistsError:  # created concurrently
+        return path.read_bytes()
+    return secret
+
+
 _CACHE: dict[Path, tuple[float, SigningKey]] = {}
 
 
