@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 
+import { TimelinePanel } from "@/components/dockets/timeline-panel";
 import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/buttons";
 import { PageBody, PageHeader, SectionTitle } from "@/components/ui/page";
@@ -411,11 +412,13 @@ function DocketDetail({
   notice,
   onDone,
   readOnly,
+  endDay,
 }: {
   docket: ControlDocket;
   notice: string | null;
   onDone: (r: DocketWrite) => void;
   readOnly: boolean;
+  endDay: string;
 }) {
   return (
     <article aria-labelledby="docket-title" className="min-w-0 space-y-8">
@@ -452,6 +455,7 @@ function DocketDetail({
           </p>
         )}
       </header>
+      <TimelinePanel key={`${docket.framework}-${docket.ref}-${endDay}`} docket={docket} endDay={endDay} />
       <section>
         <SectionTitle>Control text</SectionTitle>
         {docket.text ? (
@@ -710,7 +714,13 @@ function DocketsScreen() {
             {detail?.state === "loading" && <LoadingRows label="Loading the docket" />}
             {detail?.state === "error" && <ErrorState title="Can't load this control" message={detail.message} />}
             {detail?.state === "ready" && (
-              <DocketDetail docket={detail.data} notice={notice} onDone={onDone} readOnly={Boolean(at)} />
+              <DocketDetail
+                docket={detail.data}
+                notice={notice}
+                onDone={onDone}
+                readOnly={Boolean(at)}
+                endDay={(at ?? new Date().toISOString()).slice(0, 10)}
+              />
             )}
           </div>
         </div>
