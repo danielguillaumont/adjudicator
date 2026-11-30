@@ -85,6 +85,7 @@ class DriftEvent:
     run_id: str
     executed_at: datetime
     previous_executed_at: datetime
+    previous_run_id: str = ""
 
     @property
     def is_regression(self) -> bool:
@@ -110,7 +111,14 @@ def drift_events(runs: Iterable[RunOutcomes], *, limit: int | None = None) -> li
                 if was != now and "skipped" not in (was, now):
                     events.append(
                         DriftEvent(
-                            ref, cur.tool, was, now, cur.run_id, cur.executed_at, prev.executed_at
+                            ref,
+                            cur.tool,
+                            was,
+                            now,
+                            cur.run_id,
+                            cur.executed_at,
+                            prev.executed_at,
+                            prev.run_id,
                         )
                     )
     events.sort(key=lambda e: (e.executed_at, e.check_ref), reverse=True)
