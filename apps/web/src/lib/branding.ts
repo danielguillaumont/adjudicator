@@ -1,7 +1,7 @@
 /** Product naming lives here so a rename is one change (see docs/adr/0001-name.md). */
 export const PRODUCT_NAME = "Adjudicator";
 export const PRODUCT_TAGLINE = "Tamper-evident security evidence for Microsoft 365.";
-export const PRODUCT_VERSION = "1.0.0";
+export const PRODUCT_VERSION = "1.1.0";
 export const BRAND_INITIAL = "A";
 
 export const ACCESS_MODULE_NAME = "Excommunicado";

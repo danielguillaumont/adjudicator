@@ -1,6 +1,23 @@
 # Changelog
 
-## Unreleased — v1.1 "Excommunicado"
+## v1.1.0 — "Excommunicado" (released 2026-11-30)
+
+Access reviews for every Entra tenant, not just the ones with Entra ID P2. Excommunicado takes read-only identity snapshots from Microsoft Graph and runs access reviews with deterministic recommendations. It generates the revocation script, verifies each revocation in the next snapshot, and records every step in the signed ledger. It also flags privileged access granted since the last review. The demo data is fictional.
+
+### Highlights
+- **Excommunicado (access reviews):** keep or revoke each grant, with recommendations and offline reviewer sheets. New access since a review shows as unreviewed. A completed review is evidence for PR.AA-05, CC6.2/CC6.3 and A.5.15/A.5.18.
+- **Excommunication (approved revocations):** a generated PowerShell script with guardrails in code, verified by the next snapshot. Direct execution is opt-in, CLI only.
+- **Identity snapshots:** read-only Microsoft Graph collection with certificate or device-code sign-in. Data the licence doesn't provide is unknown, never inferred.
+- **Continuous collection and alerts:** a PowerShell collector with upload-only ingest tokens, optional owner sign-in, and alerts to Teams or webhooks.
+- **Period coverage:** a daily timeline per control. Days without a run are unknown.
+
+### Release
+- README: an Excommunicado section and the release GIF (`docs/excommunicado.gif`): from the new Global Admin alert, through a review and its revocations, to verification in the next snapshot.
+  - It is recorded by `npm run release-gif`, then `scripts/demo/make_gif.py --release v1.1`.
+  - The GIF adds a fictional day-95 snapshot, derived in code from the day-88 recording (`scripts/demo/later_snapshot.py`). It is used only there; the demo itself is unchanged.
+- The sample writ was regenerated. It now includes the period-coverage table and the completed access review as PR.AA-05 evidence, and has key ID `225b6e0849af2b32`. Screenshots were regenerated.
+- Versions bumped to 1.1.0.
+
 
 ### Phase 12: Continuous collection and alerts
 - **Collector script** (`collectors/Invoke-AdjudicatorCollection.ps1`, Windows PowerShell 5.1 and PowerShell 7):
