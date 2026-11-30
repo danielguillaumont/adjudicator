@@ -30,6 +30,7 @@ import json
 import re
 import shutil
 import subprocess
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -271,7 +272,37 @@ def build_pages(out: Path, m: dict[str, Any], sha: str) -> None:
     (target / "index.html").write_text(page, encoding="utf-8")
 
 
-INLINE_SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.DOTALL)
+class InlineScripts(HTMLParser):
+    """Collects the exact text of every inline <script> (any case), for CSP hashes.
+
+    Script content is raw text to the parser, so what it collects is exactly what the
+    browser hashes.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.bodies: list[str] = []
+        self._current: list[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "script" and not any(name == "src" for name, _ in attrs):
+            self._current = []
+
+    def handle_data(self, data: str) -> None:
+        if self._current is not None:
+            self._current.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script" and self._current is not None:
+            self.bodies.append("".join(self._current))
+            self._current = None
+
+
+def inline_scripts(text: str) -> list[str]:
+    parser = InlineScripts()
+    parser.feed(text)
+    parser.close()
+    return parser.bodies
 
 
 def flatten_segments(target: Path) -> None:
@@ -309,7 +340,7 @@ def add_demo(out: Path, export: Path) -> int:
                 "'sha256-"
                 + base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
                 + "'"
-                for body in INLINE_SCRIPT.findall(text)
+                for body in inline_scripts(text)
                 if body
             }
         )
