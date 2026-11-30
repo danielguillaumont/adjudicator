@@ -179,6 +179,9 @@ class Framework(Base):
     version: Mapped[str] = mapped_column(String(50))
     licence: Mapped[str] = mapped_column(String(200))
     text_included: Mapped[bool] = mapped_column(Boolean)
+    source: Mapped[str | None] = mapped_column(String(500))
+    # sha256 of the catalog file last synced, so a re-sync can tell what changed.
+    catalog_sha256: Mapped[str | None] = mapped_column(String(64))
 
     controls: Mapped[list[Control]] = relationship(back_populates="framework")
 
@@ -194,6 +197,13 @@ class Control(Base):
     text: Mapped[str | None] = mapped_column(Text)
     family: Mapped[str | None] = mapped_column(String(200))
     freshness_days: Mapped[int] = mapped_column(Integer, default=DEFAULT_CONTROL_FRESHNESS_DAYS)
+    # Text the owner attached from their own licensed copy (`adj catalog import-text`).
+    # Local only: never committed, never sent to an AI provider, never exported
+    # unless the owner opts in.
+    owner_text: Mapped[str | None] = mapped_column(Text)
+    owner_text_imported_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    # Order within the catalog (CSF lists Govern first; CIS and ISO run numerically).
+    position: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
     framework: Mapped[Framework] = relationship(back_populates="controls")
 
@@ -215,8 +225,12 @@ class Mapping(Base):
     status: Mapped[str] = mapped_column(String(ENUM_LENGTH))
     rationale: Mapped[str] = mapped_column(Text, default="")
     citation_excerpt: Mapped[str | None] = mapped_column(Text)
+    # For AI suggestions: "provider:model" that proposed it.
+    suggested_by: Mapped[str | None] = mapped_column(String(200))
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     decided_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    decided_by: Mapped[str | None] = mapped_column(String(200))
+    decision_note: Mapped[str | None] = mapped_column(Text)
 
     control: Mapped[Control] = relationship()
     check: Mapped[Check] = relationship()

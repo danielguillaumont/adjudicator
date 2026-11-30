@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     )
 
     data_dir: Path = ROOT_DIR / "data"
+    # Framework catalogs and curated mappings (shipped in the repo and the image).
+    catalog_dir: Path = ROOT_DIR / "catalogs"
     database_url: str = ""
     host: str = "127.0.0.1"
     port: int = 8400
@@ -45,7 +47,7 @@ class Settings(BaseSettings):
     ai_provider: str = "disabled"
     ai_model: str = ""
     ai_api_key: str = ""
-    ai_timeout_seconds: float = 30.0
+    ai_timeout_seconds: float = 120.0
 
     def resolved_database_url(self) -> str:
         if self.database_url:
