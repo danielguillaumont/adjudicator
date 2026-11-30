@@ -39,6 +39,17 @@ A ruling records a person's decision on a control (`effective`, `ineffective`, `
 | **Current** | The evidence fingerprint is unchanged and the ruling is within its freshness window (default 90 days). |
 | **Stale** | The evidence changed since the ruling, or the ruling is older than its freshness window. The UI names the check, the change and the day the new outcome began. |
 
+## Period coverage (timeline)
+
+Each docket's **Over the period** section and every writ show a status for each day of a period, measured from runs.
+
+- **A day has a status only if a tool with checks mapped to the control ran that day** (UTC). For example, Maester for MT checks or ScubaGear for MS checks. That status is the control's status at the end of the day, by the rules above.
+- **Every other day is Unknown.** For a control mapped only to a weekly ScubaGear run, six days in seven are unknown. That is the honest answer, not a gap in the product.
+- **A satisfied day whose evidence is older than the control's freshness window counts as Stale**, not Satisfied.
+- A control with no mapped checks has no daily status.
+- **Coverage** counts the days per status: "Satisfied on 78 of 90 days · Stale 3 · Partial 4 · Unknown 5". The counts always add up to the days in the period.
+- **Check changes** list every mapped check whose result changed between two consecutive runs of the same tool, with links to both runs.
+
 ## Access reviews (Excommunicado)
 
 | Status | Rule |

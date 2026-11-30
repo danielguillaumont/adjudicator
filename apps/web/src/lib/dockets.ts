@@ -1,6 +1,7 @@
 import { CLIENT_HEADER, apiJson } from "@/lib/api";
 import type { ControlStatus, ReviewStatus, RulingDecision } from "@/lib/dockets-format";
 import type { Outcome, Tool } from "@/lib/runs-format";
+import type { DayStatus, TimelineDay } from "@/lib/timeline-format";
 
 export type StatusInfo = {
   status: ControlStatus;
@@ -157,4 +158,37 @@ export function uploadEvidence(
     { method: "POST", headers: { [CLIENT_HEADER]: "web" }, body: form },
     120_000,
   );
+}
+
+export type TimelineChange = {
+  checkRef: string;
+  title: string | null;
+  tool: string;
+  before: Outcome;
+  after: Outcome;
+  at: string;
+  runId: string;
+  previousAt: string;
+  previousRunId: string;
+};
+
+export type ControlTimeline = {
+  tenantId: string;
+  framework: string;
+  ref: string;
+  periodFrom: string;
+  periodTo: string;
+  mappedChecks: number;
+  days: TimelineDay[];
+  coverage: { days: number; counts: Record<DayStatus, number>; line: string };
+  changes: TimelineChange[];
+};
+
+export function getControlTimeline(
+  framework: string,
+  ref: string,
+  period: { from: string; to: string },
+): Promise<ControlTimeline> {
+  const query = new URLSearchParams({ from: period.from, to: period.to });
+  return apiJson<ControlTimeline>(`/dockets/${enc(framework)}/controls/${enc(ref)}/timeline?${query.toString()}`);
 }

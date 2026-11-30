@@ -32,7 +32,7 @@ import uuid
 import zipfile
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import UTC, date, datetime, time, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Final
 
@@ -44,6 +44,7 @@ from adjudicator.artifacts import read_blob
 from adjudicator.branding import PRODUCT_NAME
 from adjudicator.dockets import ControlDocket, check_titles, framework_dockets
 from adjudicator.drift import cadence, day_coverage, drift_events
+from adjudicator.history import control_timelines
 from adjudicator.keys import load_or_create, public_key_id, public_key_pem
 from adjudicator.ledger import EntryView, append, iter_entries, stored_public_key, verify_database
 from adjudicator.models import (
@@ -60,12 +61,14 @@ from adjudicator.models import (
     utcnow,
 )
 from adjudicator.overview import runs_with_outcomes
+from adjudicator.period import Period, PeriodProblem
+from adjudicator.period import parse_period as _parse_period
 from adjudicator.provenance import canonical_bytes, sha256_bytes
 from adjudicator.redaction import redact
 from adjudicator.status import STATUS_LABELS
+from adjudicator.timeline import Coverage, DayStatus
 
 FORMAT: Final = writ_verify.FORMAT
-MAX_PERIOD_DAYS: Final = 400
 _EXTENSIONS: Final = {"application/pdf": "pdf", "image/png": "png"}
 _SAFE: Final = re.compile(r"[^A-Za-z0-9._-]+")
 
@@ -77,51 +80,13 @@ class WritRefused(ValueError):
 # ------------------------------------------------------------------ period
 
 
-@dataclass(frozen=True)
-class Period:
-    """Whole UTC days, ``start`` to ``end`` inclusive."""
-
-    start: date
-    end: date
-
-    @property
-    def start_at(self) -> datetime:
-        return datetime.combine(self.start, time.min, tzinfo=UTC)
-
-    @property
-    def end_at(self) -> datetime:
-        """Exclusive: midnight after the last day."""
-        return datetime.combine(self.end + timedelta(days=1), time.min, tzinfo=UTC)
-
-    @property
-    def days(self) -> int:
-        return (self.end - self.start).days + 1
-
-
 def parse_period(start: str | date, end: str | date, *, today: date) -> Period:
-    def as_date(value: str | date, what: str) -> date:
-        if isinstance(value, date):
-            return value
-        try:
-            return date.fromisoformat(value)
-        except ValueError:
-            raise WritRefused(
-                f"The {what} date must look like 2026-09-01, not {value!r}."
-            ) from None
-
-    period = Period(as_date(start, "start"), as_date(end, "end"))
-    if period.start > period.end:
-        raise WritRefused("The period starts after it ends. Swap the dates.")
-    if period.end > today:
-        raise WritRefused(
-            f"The period ends in the future ({period.end}). End it on or before {today}."
+    try:
+        return _parse_period(
+            start, end, today=today, too_long_hint="Export one writ per audit period."
         )
-    if period.days > MAX_PERIOD_DAYS:
-        raise WritRefused(
-            f"The period is {period.days} days; a writ covers at most {MAX_PERIOD_DAYS}. "
-            "Export one per audit period."
-        )
-    return period
+    except PeriodProblem as problem:
+        raise WritRefused(str(problem)) from None
 
 
 # ------------------------------------------------------------------ content
@@ -182,6 +147,9 @@ class ControlView:
     documents: list[str] = field(default_factory=list)
     ruling: dict[str, Any] | None = None
     exception_ids: list[str] = field(default_factory=list)
+    # Measured daily status over the period (only for controls with mapped checks).
+    coverage: Coverage | None = None
+    days: tuple[DayStatus, ...] = ()
 
 
 @dataclass
@@ -389,6 +357,9 @@ def collect(
     documents: list[dict[str, Any]] = []
     rulings: list[dict[str, Any]] = []
     exceptions: list[dict[str, Any]] = []
+    timelines = control_timelines(
+        session, tenant, [d.control for d in end_dockets], period, now=now
+    )
     for docket in end_dockets:
         control = docket.control
         start = start_dockets[control.id]
@@ -401,6 +372,9 @@ def collect(
             end=StatusView.of(docket),
             checks=list(docket.checks),
         )
+        if docket.checks:
+            view.coverage = timelines[control.id].coverage
+            view.days = timelines[control.id].days
         rows = [row for ref in docket.checks for row in results_by_ref.get(ref, [])]
         if rows:
             results[f"controls/{view.folder}/results.json"] = rows
@@ -627,6 +601,16 @@ def package(
                     "documents": c.documents,
                     "ruling": c.ruling,
                     "exceptionIds": c.exception_ids,
+                    "coverage": (
+                        {
+                            "days": c.coverage.days,
+                            "counts": dict(c.coverage.counts),
+                            "summary": c.coverage.line,
+                        }
+                        if c.coverage
+                        else None
+                    ),
+                    "dailyStatus": [{"day": d.day.isoformat(), "status": d.status} for d in c.days],
                 }
                 for c in content.controls
             ]

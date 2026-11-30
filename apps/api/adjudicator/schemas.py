@@ -519,3 +519,46 @@ class WritList(ApiModel):
     tenant: TenantRead | None
     key_id: str | None
     writs: list[WritRow]
+
+
+# ------------------------------------------------------------------ timelines (Phase 8)
+
+DayStatusName = Literal[
+    "satisfied", "stale", "partial", "failing", "excepted", "no_evidence", "unknown"
+]
+
+
+class TimelineDay(ApiModel):
+    day: date
+    status: DayStatusName
+    reasons: list[str]
+
+
+class TimelineCoverage(ApiModel):
+    days: int
+    counts: dict[str, int]
+    line: str
+
+
+class TimelineChange(ApiModel):
+    check_ref: str
+    title: str | None
+    tool: str
+    before: str
+    after: str
+    at: datetime
+    run_id: uuid.UUID
+    previous_at: datetime
+    previous_run_id: uuid.UUID
+
+
+class ControlTimelineResponse(ApiModel):
+    tenant_id: uuid.UUID
+    framework: str
+    ref: str
+    period_from: date
+    period_to: date
+    mapped_checks: int
+    days: list[TimelineDay]
+    coverage: TimelineCoverage
+    changes: list[TimelineChange]

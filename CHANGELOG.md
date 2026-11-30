@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — v1.1 "Excommunicado"
+
+### Phase 8: Timeline and period coverage
+- **Dockets: Over the period.** Each docket shows:
+  - a strip of daily statuses for any period (default: the 90 days ending on the viewed day);
+  - measured coverage ("Satisfied on 78 of 90 days · Stale 3 · Partial 4 · Unknown 5");
+  - the unknown days;
+  - every mapped check change, linked to the run before and the run that changed.
+- **A day has a status only if a tool with checks mapped to the control ran that day.** Every other day is Unknown and never counted as satisfied. A satisfied day on stale evidence counts as Stale.
+- **Writs** gain a coverage table, plus `coverage` and `dailyStatus` per control in `controls.json`.
+- `GET /api/dockets/{framework}/controls/{ref}/timeline?from=&to=`.
+- Drift events now carry the previous run's ID.
+
 ## v1.0.0 — "Ledger" (released 2026-11-30)
 
 Adjudicator's first release. It turns Maester and ScubaGear output for a Microsoft 365 tenant into a tamper-evident evidence history, maps it to five frameworks, and exports signed evidence packs that an auditor can verify offline. Everything runs locally. The demo data is fictional.

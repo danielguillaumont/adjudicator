@@ -50,7 +50,7 @@ const SCREENS: Screen[] = [
     url: fixed("/dockets?framework=nist-csf-2&control=PR.AA-03"),
     path: "/dockets",
     heading: "Dockets",
-    markers: [TENANT, "Users, services, and hardware are authenticated", "Mapped checks", "Ruling"],
+    markers: [TENANT, "Users, services, and hardware are authenticated", "Over the period", "Mapped checks", "Ruling"],
   },
   {
     // The README hero: the day the demo's MFA drift starts, with the ruling it made stale.
