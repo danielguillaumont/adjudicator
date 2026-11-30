@@ -94,6 +94,17 @@ export function linkedSummary(entryType: string, payload: LedgerPayload): string
     const n = typeof payload.wouldChange === "number" ? payload.wouldChange : 0;
     return `Dry run: ${n} revocation${n === 1 ? "" : "s"} would be carried out, nothing changed`;
   }
+  if (entryType === "owner.password_set") {
+    const name = text(payload.username) ?? "owner";
+    return payload.created === true ? `Owner account “${name}” created` : `Owner password changed for “${name}”`;
+  }
+  if (entryType === "ingest_token.created") return `Ingest token “${text(payload.name) ?? "unnamed"}” created (upload runs only)`;
+  if (entryType === "ingest_token.revoked") return `Ingest token “${text(payload.name) ?? "unnamed"}” revoked`;
+  if (entryType === "alert_channel.created") {
+    const kind = payload.kind === "teams" ? "Microsoft Teams" : "webhook";
+    return `Alert channel “${text(payload.name) ?? "unnamed"}” added (${kind})`;
+  }
+  if (entryType === "alert_channel.removed") return `Alert channel “${text(payload.name) ?? "unnamed"}” removed`;
   const subject = `${text(payload.principal) ?? "account"} · ${text(payload.resource) ?? "access"}`;
   if (entryType === "remediation.executed") return `Revoked by Adjudicator: ${subject}`;
   if (entryType === "remediation.failed") return `Revocation failed: ${subject}`;
@@ -133,5 +144,7 @@ export function linkedHref(entryType: string, payload: LedgerPayload): string | 
     return campaignId ? `/access/campaigns/review?campaign=${encodeURIComponent(campaignId)}` : "/access/campaigns";
   }
   if (entryType === "access.settings_changed") return "/access/campaigns/settings";
+  if (entryType.startsWith("ingest_token.")) return "/collection";
+  if (entryType.startsWith("alert_channel.")) return "/alerts";
   return null;
 }

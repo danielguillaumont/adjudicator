@@ -12,6 +12,8 @@ export const destinations = {
   frameworks: { href: "/frameworks", label: "Frameworks", description: "Controls and check mappings" },
   snapshots: { href: "/access/snapshots", label: "Snapshots", description: "Who has access, from Microsoft Graph" },
   campaigns: { href: "/access/campaigns", label: "Campaigns", description: "Access reviews: keep or revoke each grant" },
+  collection: { href: "/collection", label: "Collection", description: "Ingest tokens for scheduled collectors" },
+  alerts: { href: "/alerts", label: "Alerts", description: "Webhooks and Microsoft Teams" },
 } as const;
 
 export type Destination = keyof typeof destinations;
@@ -19,7 +21,7 @@ export type Destination = keyof typeof destinations;
 export const navigationGroups: { label: string; items: Destination[] }[] = [
   { label: "Evidence", items: ["overview", "import", "runs", "dockets", "ledger", "writs"] },
   { label: "Excommunicado · Access reviews", items: ["campaigns", "snapshots"] },
-  { label: "Setup", items: ["frameworks"] },
+  { label: "Setup", items: ["frameworks", "collection", "alerts"] },
 ];
 
 function under(pathname: string, href: string): boolean {

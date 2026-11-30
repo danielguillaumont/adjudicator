@@ -1,4 +1,4 @@
-import { API_PREFIX, CLIENT_HEADER, apiJson } from "@/lib/api";
+import { API_PREFIX, apiJson, writeHeaders } from "@/lib/api";
 import type {
   CampaignStatus,
   CoverageStatus,
@@ -116,7 +116,7 @@ const enc = encodeURIComponent;
 function send<T>(path: string, method: string, body: unknown, timeoutMs?: number): Promise<T> {
   return apiJson<T>(
     path,
-    { method, headers: { "Content-Type": "application/json", [CLIENT_HEADER]: "web" }, body: JSON.stringify(body) },
+    { method, headers: writeHeaders({ "Content-Type": "application/json" }), body: JSON.stringify(body) },
     timeoutMs,
   );
 }
@@ -180,7 +180,7 @@ export function exportSheet(
   return withTimeout(async (signal) => {
     const response = await fetch(`${API_PREFIX}/access/campaigns/${enc(campaignId)}/sheets`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", [CLIENT_HEADER]: "web" },
+      headers: writeHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({ reviewer, format }),
       cache: "no-store",
       signal,
@@ -203,7 +203,7 @@ export function importSheet(campaignId: string, file: File): Promise<CampaignWri
   form.set("file", file);
   return apiJson<CampaignWrite>(
     `/access/campaigns/${enc(campaignId)}/sheets/import`,
-    { method: "POST", headers: { [CLIENT_HEADER]: "web" }, body: form },
+    { method: "POST", headers: writeHeaders(), body: form },
     120_000,
   );
 }
@@ -241,7 +241,7 @@ export function downloadScript(campaignId: string): Promise<{ blob: Blob; fileNa
   return withTimeout(async (signal) => {
     const response = await fetch(`${API_PREFIX}/access/campaigns/${enc(campaignId)}/remediation/script`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", [CLIENT_HEADER]: "web" },
+      headers: writeHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({ includeRawIds: true }),
       cache: "no-store",
       signal,

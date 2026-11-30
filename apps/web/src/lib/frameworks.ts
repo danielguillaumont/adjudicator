@@ -1,4 +1,4 @@
-import { CLIENT_HEADER, apiJson } from "@/lib/api";
+import { apiJson, writeHeaders } from "@/lib/api";
 import type { FrameworkSummary, MappingOrigin, MappingStatus } from "@/lib/frameworks-format";
 
 export type ControlMapping = {
@@ -46,7 +46,7 @@ export type AiStatus = { enabled: boolean; provider: string; model: string | nul
 
 export type SuggestionResponse = { created: MappingRow[]; alreadyMapped: string[]; message: string };
 
-const WRITE_HEADERS = { "content-type": "application/json", [CLIENT_HEADER]: "web" };
+const jsonWriteHeaders = () => writeHeaders({ "content-type": "application/json" });
 
 export function listFrameworks(): Promise<FrameworkSummary[]> {
   return apiJson<FrameworkSummary[]>("/frameworks");
@@ -67,7 +67,7 @@ export function listMappings(query: { status?: MappingStatus; framework?: string
 export function decideMapping(id: string, decision: "approve" | "reject", note?: string): Promise<MappingRow> {
   return apiJson<MappingRow>(`/mappings/${encodeURIComponent(id)}/decision`, {
     method: "POST",
-    headers: WRITE_HEADERS,
+    headers: jsonWriteHeaders(),
     body: JSON.stringify({ decision, note: note?.trim() || null }),
   });
 }
@@ -85,7 +85,7 @@ export function getAiStatus(): Promise<AiStatus> {
 export function suggestMappings(checkRef: string, framework: string, consent: boolean): Promise<SuggestionResponse> {
   return apiJson<SuggestionResponse>(
     "/mappings/suggestions",
-    { method: "POST", headers: WRITE_HEADERS, body: JSON.stringify({ checkRef, framework, consent }) },
+    { method: "POST", headers: jsonWriteHeaders(), body: JSON.stringify({ checkRef, framework, consent }) },
     150_000,
   );
 }

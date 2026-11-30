@@ -1,4 +1,4 @@
-import { CLIENT_HEADER, apiJson } from "@/lib/api";
+import { apiJson, writeHeaders } from "@/lib/api";
 import type { ControlStatus, EvidenceKind, ReviewStatus, RulingDecision } from "@/lib/dockets-format";
 import type { Outcome, Tool } from "@/lib/runs-format";
 import type { DayStatus, TimelineDay } from "@/lib/timeline-format";
@@ -121,7 +121,7 @@ export function getControlDocket(framework: string, ref: string, at?: string | n
 function postJson<T>(path: string, body: unknown): Promise<T> {
   return apiJson<T>(path, {
     method: "POST",
-    headers: { "Content-Type": "application/json", [CLIENT_HEADER]: "web" },
+    headers: writeHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify(body),
   });
 }
@@ -155,7 +155,7 @@ export function uploadEvidence(
   form.set("file", file);
   return apiJson<DocketWrite>(
     `/dockets/${enc(framework)}/controls/${enc(ref)}/evidence`,
-    { method: "POST", headers: { [CLIENT_HEADER]: "web" }, body: form },
+    { method: "POST", headers: writeHeaders(), body: form },
     120_000,
   );
 }

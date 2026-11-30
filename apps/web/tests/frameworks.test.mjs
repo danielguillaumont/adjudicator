@@ -57,5 +57,5 @@ test("mapping and catalog ledger entries get readable summaries", () => {
 test("frameworks sit in the Setup group", () => {
   assert.equal(activeDestination("/frameworks"), "frameworks");
   assert.match(destinations.frameworks.description, /mappings/);
-  assert.deepEqual(navigationGroups.find((g) => g.label === "Setup")?.items, ["frameworks"]);
+  assert.equal(navigationGroups.find((g) => g.label === "Setup")?.items[0], "frameworks");
 });
