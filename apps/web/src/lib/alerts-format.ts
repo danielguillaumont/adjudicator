@@ -35,11 +35,14 @@ export function deliveryLine(delivery: Delivery | null): string {
 
 /** The PowerShell to run the collector with a freshly created token. */
 export function collectorCommand(origin: string, tool: "Maester" | "ScubaGear" = "Maester"): string {
+  const tokenFile = String.raw`"$env:USERPROFILE\.adjudicator\ingest-token.xml"`;
+  const script = String.raw`.\collectors\Invoke-AdjudicatorCollection.ps1`;
   return [
     "# Once: store the token for your Windows account (DPAPI-protected).",
-    "Read-Host -AsSecureString 'Ingest token' | Export-Clixml \"$env:USERPROFILE\.adjudicator\ingest-token.xml\"",
+    String.raw`New-Item -ItemType Directory -Force "$env:USERPROFILE\.adjudicator" | Out-Null`,
+    `Read-Host -AsSecureString 'Ingest token' | Export-Clixml ${tokenFile}`,
     "# Each run (or as a Scheduled Task):",
-    `.\collectors\Invoke-AdjudicatorCollection.ps1 -AdjudicatorUrl ${origin} -Tool ${tool} -TokenPath "$env:USERPROFILE\.adjudicator\ingest-token.xml"`,
+    `${script} -AdjudicatorUrl ${origin} -Tool ${tool} -TokenPath ${tokenFile}`,
   ].join("\n");
 }
 

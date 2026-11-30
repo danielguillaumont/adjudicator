@@ -44,6 +44,10 @@ test("the collector command never contains a token", () => {
   const command = collectorCommand("http://127.0.0.1:3000");
   assert.match(command, /Invoke-AdjudicatorCollection\.ps1 -AdjudicatorUrl http:\/\/127\.0\.0\.1:3000 -Tool Maester -TokenPath/);
   assert.doesNotMatch(command, /adj_ingest_/);
+  // Windows paths keep their backslashes.
+  assert.ok(command.includes(String.raw`.\collectors\Invoke-AdjudicatorCollection.ps1`));
+  assert.ok(command.includes(String.raw`"$env:USERPROFILE\.adjudicator\ingest-token.xml"`));
+  assert.ok(command.includes(String.raw`New-Item -ItemType Directory -Force "$env:USERPROFILE\.adjudicator"`));
 });
 
 test("collection and alerts are Setup destinations", () => {
