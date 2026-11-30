@@ -59,6 +59,8 @@ jobs:
         run: ruff check --output-format github . ../../scripts && ruff format --check . ../../scripts
       - name: mypy
         run: mypy adjudicator
+      - name: Catalog schema and licensing checks
+        run: python -m adjudicator.cli catalog validate
       - name: pytest (PostgreSQL migration tests must run, not skip)
         run: pytest -q -rs | tee pytest.txt && ! grep -q "SKIPPED.*ADJ_TEST_POSTGRES_URL" pytest.txt
       - name: bandit
@@ -117,7 +119,7 @@ jobs:
       - name: Ledger verifies inside the container (PostgreSQL, key in the data volume)
         run: |
           docker compose exec -T api adj ledger verify | tee verify.txt
-          grep -q 'Ledger verified: 98 entries' verify.txt
+          grep -q 'Ledger verified: 99 entries' verify.txt
           docker compose exec -T api sh -c 'stat -c %a /data/keys/ledger-ed25519.pem' | grep -qx 600
       - name: Ports are published on loopback only
         run: |
