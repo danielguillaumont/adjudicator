@@ -1,0 +1,55 @@
+"""Runtime settings. Every variable is prefixed ``ADJ_``; see ``.env.example``."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def _repo_root() -> Path:
+    """The repository root (``apps/api/adjudicator/config.py`` -> three levels up)."""
+    parents = Path(__file__).resolve().parents
+    return parents[3] if len(parents) > 3 else parents[-1]
+
+
+ROOT_DIR = _repo_root()
+ENV_FILE = ROOT_DIR / ".env"
+
+
+class Settings(BaseSettings):
+    """Local-first defaults: SQLite in ``data/``, loopback only, AI disabled."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="ADJ_",
+        env_file=ENV_FILE,
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    data_dir: Path = ROOT_DIR / "data"
+    database_url: str = ""
+    host: str = "127.0.0.1"
+    port: int = 8400
+    demo: bool = False
+    # Browser origins allowed to call the API directly. The web app normally
+    # proxies through its own origin, so this rarely needs changing.
+    cors_origins: list[str] = ["http://127.0.0.1:3000", "http://localhost:3000"]
+
+    # AI provider: disabled unless explicitly configured. The model name always
+    # comes from configuration, never from code.
+    ai_provider: str = "disabled"
+    ai_model: str = ""
+    ai_api_key: str = ""
+    ai_timeout_seconds: float = 30.0
+
+    def resolved_database_url(self) -> str:
+        if self.database_url:
+            return self.database_url
+        return f"sqlite+pysqlite:///{(self.data_dir / 'adjudicator.sqlite3').as_posix()}"
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()
