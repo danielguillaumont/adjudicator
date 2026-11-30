@@ -9,7 +9,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from adjudicator.drift import RunOutcomes, day_coverage, diff_runs, drift_events
+from adjudicator.drift import RunOutcomes, cadence, day_coverage, diff_runs, drift_events
 
 T0 = datetime(2026, 10, 1, 6, tzinfo=UTC)
 
@@ -104,3 +104,27 @@ def test_day_coverage_counts_unknown_days() -> None:
     )
     with pytest.raises(ValueError):
         day_coverage(runs, end=end, days=0)
+
+
+def test_cadence_names_only_gaps_longer_than_usual() -> None:
+    start, end = date(2026, 9, 1), date(2026, 9, 30)
+    daily = [start + timedelta(days=n) for n in range(30) if n not in (9, 20, 21)]
+    result = cadence(daily, start=start, end=end)
+    assert result.usual_days == 1
+    assert result.long_gaps == (
+        (date(2026, 9, 10), date(2026, 9, 10)),
+        (date(2026, 9, 21), date(2026, 9, 22)),
+    )
+
+    weekly = [date(2026, 9, 3), date(2026, 9, 10), date(2026, 9, 17), date(2026, 10, 1)]
+    result = cadence(weekly, start=start, end=date(2026, 10, 1))
+    assert result.usual_days == 7
+    assert result.long_gaps == ((date(2026, 9, 18), date(2026, 9, 30)),)
+
+
+def test_cadence_without_enough_runs_treats_every_empty_stretch_as_a_gap() -> None:
+    start, end = date(2026, 9, 1), date(2026, 9, 10)
+    assert cadence([], start=start, end=end).long_gaps == ((start, end),)
+    one = cadence([date(2026, 9, 5)], start=start, end=end)
+    assert one.usual_days is None
+    assert one.long_gaps == ((start, date(2026, 9, 4)), (date(2026, 9, 6), end))

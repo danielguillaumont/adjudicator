@@ -43,6 +43,7 @@ ENTRY_TYPES: Final = {
     "ruling.recorded": "Ruling recorded",
     "exception.created": "Exception created",
     "catalog.synced": "Catalogs loaded",
+    "writ.exported": "Writ exported",
 }
 
 

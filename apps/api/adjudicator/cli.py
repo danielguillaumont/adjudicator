@@ -6,6 +6,7 @@ import argparse
 import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
+from typing import Any
 
 from adjudicator import __version__
 from adjudicator.branding import CLI_NAME, PRODUCT_NAME, PRODUCT_TAGLINE
@@ -194,6 +195,110 @@ def _cmd_ledger_verify(args: argparse.Namespace) -> int:
     return 1
 
 
+def _cmd_ledger_key(_args: argparse.Namespace) -> int:
+    from adjudicator.keys import public_key_id, public_key_pem
+    from adjudicator.ledger import stored_public_key
+
+    key = stored_public_key(get_settings().data_dir)
+    if key is None:
+        print("No ledger key yet. It is created with the first ledger entry.", file=sys.stderr)
+        return 1
+    print(f"Key ID: {public_key_id(key)}")
+    print("Give auditors this ID; they check writs with `verify.py WRIT.zip --key-id ID`.")
+    print(public_key_pem(key), end="")
+    return 0
+
+
+def _find_tenant(session: Any, value: str | None) -> Any:
+    """A tenant by id, primary domain or display name; the only one when omitted."""
+    import uuid
+
+    from sqlalchemy import func, or_, select
+
+    from adjudicator.dockets import resolve_tenant
+    from adjudicator.models import Tenant
+
+    if value is None:
+        return resolve_tenant(session, None)
+    try:
+        return resolve_tenant(session, uuid.UUID(value))
+    except ValueError:
+        pass
+    matches = list(
+        session.scalars(
+            select(Tenant).where(
+                or_(
+                    func.lower(Tenant.primary_domain) == value.lower(),
+                    func.lower(Tenant.display_name) == value.lower(),
+                )
+            )
+        )
+    )
+    if len(matches) != 1:
+        from adjudicator.dockets import NotFound
+
+        raise NotFound(f"No single tenant matches {value!r}. Use its id or primary domain.")
+    return matches[0]
+
+
+def _cmd_export_writ(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import DocketProblem, get_framework
+    from adjudicator.models import utcnow
+    from adjudicator.writ import WritRefused, export_writ, parse_period
+
+    settings = get_settings()
+    now = utcnow()
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+            framework = get_framework(session, args.framework)
+            period = parse_period(args.period_from, args.period_to, today=now.date())
+        except (DocketProblem, WritRefused) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        if args.include_raw:
+            print(
+                "WARNING: --include-raw adds the raw tool output, which is NOT redacted: it "
+                "contains user names, object IDs and IP addresses.",
+                file=sys.stderr,
+            )
+        try:
+            writ = export_writ(
+                session,
+                data_dir=settings.data_dir,
+                tenant=tenant,
+                framework=framework,
+                period=period,
+                include_raw=args.include_raw,
+                actor="owner via CLI",
+                now=now,
+            )
+        except WritRefused as error:
+            session.rollback()
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+    out = Path(args.out) if args.out else Path.cwd() / writ.file_name
+    if out.is_dir():
+        out = out / writ.file_name
+    out.write_bytes(writ.data)
+    ledger = writ.manifest["ledger"]
+    print(f"Wrote {out} ({len(writ.data):,} bytes, {len(writ.manifest['files']) + 1} files).")
+    print(
+        f"Covers ledger entries 1 to {ledger['headSeq']}; recorded as ledger entry "
+        f"{writ.ledger_seq}. Key ID {writ.manifest['publicKey']['keyId']}."
+    )
+    print(f"Verify it: adj verify {out.name}")
+    return 0
+
+
+def _cmd_verify(args: argparse.Namespace) -> int:
+    from adjudicator.writ_verify import main as verify_main
+
+    argv = [str(args.writ)] + (["--key-id", args.key_id] if args.key_id else [])
+    return verify_main(argv)
+
+
 def _cmd_demo_seed(args: argparse.Namespace) -> int:
     from adjudicator.demo import seed_demo
 
@@ -271,6 +376,31 @@ def build_parser() -> argparse.ArgumentParser:
         "--skip-artifacts", action="store_true", help="Don't re-hash artifact files on disk."
     )
     verify.set_defaults(handler=_cmd_ledger_verify)
+    ledger_commands.add_parser(
+        "key", help="Print the ledger's public key and key ID (to give to auditors)."
+    ).set_defaults(handler=_cmd_ledger_key)
+
+    export = commands.add_parser("export", help="Export evidence.")
+    export_commands = export.add_subparsers(dest="export_command", required=True, metavar="WHAT")
+    writ = export_commands.add_parser(
+        "writ", help="Export a signed writ (evidence pack) for one framework and period."
+    )
+    writ.add_argument("--tenant", help="Tenant id or primary domain. Default: the only tenant.")
+    writ.add_argument("--framework", required=True, help="Framework key, e.g. nist-csf-2.")
+    writ.add_argument("--from", dest="period_from", required=True, help="First day, YYYY-MM-DD.")
+    writ.add_argument("--to", dest="period_to", required=True, help="Last day, YYYY-MM-DD.")
+    writ.add_argument("--out", help="Output file or folder. Default: the current folder.")
+    writ.add_argument(
+        "--include-raw",
+        action="store_true",
+        help="Also include raw tool output (NOT redacted). Off by default.",
+    )
+    writ.set_defaults(handler=_cmd_export_writ)
+
+    verify_writ = commands.add_parser("verify", help="Verify a writ (evidence pack) offline.")
+    verify_writ.add_argument("writ", type=Path, help="The writ .zip file.")
+    verify_writ.add_argument("--key-id", help="The signing key ID you expect.")
+    verify_writ.set_defaults(handler=_cmd_verify)
 
     demo = commands.add_parser("demo", help="Fictional demo data.")
     demo_commands = demo.add_subparsers(dest="demo_command", required=True, metavar="ACTION")

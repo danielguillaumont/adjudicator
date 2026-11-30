@@ -75,7 +75,7 @@ def _aware(value: datetime) -> datetime:
     return value if value.tzinfo is not None else value.replace(tzinfo=UTC)
 
 
-def _runs_with_outcomes(session: Session, runs: list[CollectionRun]) -> list[RunOutcomes]:
+def runs_with_outcomes(session: Session, runs: list[CollectionRun]) -> list[RunOutcomes]:
     if not runs:
         return []
     outcomes: dict[uuid.UUID, dict[str, str]] = {run.id: {} for run in runs}
@@ -148,7 +148,7 @@ def build_overview(session: Session, tenant: Tenant, at: datetime) -> Overview:
 
     events = [
         e
-        for e in drift_events(_runs_with_outcomes(session, drift_runs))
+        for e in drift_events(runs_with_outcomes(session, drift_runs))
         if e.executed_at > window_start
     ][:DRIFT_LIMIT]
     titles = {
