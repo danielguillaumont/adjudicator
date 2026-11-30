@@ -24,6 +24,11 @@
 - `adj demo seed --apply` imports the fictional Harbourline story.
 - The API refuses writes without the `X-Adjudicator-Client` header and requests for unknown hosts.
 
+### Phase 3: Evidence ledger
+- New **Ledger** (evidence history): every import and new tenant is recorded in an append-only, hash-linked chain signed with a key generated on this machine.
+- `adj ledger verify` and the Ledger screen check every link, signature and stored file, and name the first entry that doesn't verify.
+- The database refuses updates and deletes of ledger entries (triggers on SQLite and PostgreSQL), and so does the application.
+
 ## v0.3.0 — Evidence Match (The Continental)
 
 - Slice 3E2B (release candidate): align desktop/mobile version labels, package metadata and recruiter-first README; add the opt-in, manually reviewed fictional screenshot publication workflow and release-candidate checklist. The Git tag and GitHub release remain pending final acceptance.

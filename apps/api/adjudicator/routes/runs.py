@@ -11,6 +11,7 @@ from fastapi import (
     Depends,
     File,
     Form,
+    Header,
     HTTPException,
     Query,
     Response,
@@ -26,6 +27,7 @@ from adjudicator.importer import ImportRefused, import_run
 from adjudicator.models import CheckResult, CollectionRun, Tenant
 from adjudicator.parsers.common import MAX_UPLOAD_BYTES, ParseError
 from adjudicator.schemas import ImportResponse, RunDetail, RunResultRow, RunSummary, TenantRead
+from adjudicator.security import CLIENT_HEADER, actor_for
 
 router = APIRouter(prefix="/api", tags=["Runs"])
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -145,11 +147,17 @@ async def upload_run(
     tool: Annotated[UploadTool, Form()],
     file: Annotated[UploadFile, File()],
     tenant_id: Annotated[uuid.UUID | None, Form(alias="tenantId")] = None,
+    client: Annotated[str, Header(alias=CLIENT_HEADER)] = "unknown",
 ) -> ImportResponse:
     data = await _read_capped(file)
     try:
         outcome = import_run(
-            session, tool=tool, data=data, data_dir=get_settings().data_dir, tenant_id=tenant_id
+            session,
+            tool=tool,
+            data=data,
+            data_dir=get_settings().data_dir,
+            tenant_id=tenant_id,
+            actor=actor_for(client),
         )
     except ParseError as error:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error)) from None

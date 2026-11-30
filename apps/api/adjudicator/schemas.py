@@ -173,3 +173,36 @@ class ImportResponse(ApiModel):
     tenant_created: bool
     message: str
     run: RunSummary
+
+
+class LedgerRow(ApiModel):
+    seq: int
+    tenant_id: uuid.UUID | None
+    tenant_name: str | None
+    entry_type: str
+    entry_label: str
+    actor: str
+    payload: dict[str, Any]
+    payload_sha256: str
+    prev_hash: str
+    entry_hash: str
+    created_at: datetime
+    verified: bool
+    problem: str | None
+
+
+class LedgerPage(ApiModel):
+    entries: list[LedgerRow]
+    next_before_seq: int | None
+    entry_types: dict[str, str]
+
+
+class LedgerVerifyResult(ApiModel):
+    ok: bool
+    checked: int
+    artifacts_checked: int
+    head_seq: int | None
+    head_hash: str | None
+    broken_seq: int | None
+    message: str
+    public_key_id: str | None

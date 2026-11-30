@@ -17,6 +17,7 @@ from alembic.autogenerate import compare_metadata
 from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
 from sqlalchemy import Engine, create_engine, inspect, text
+from sqlalchemy.exc import DatabaseError
 
 from adjudicator import models  # noqa: F401  (registers tables)
 from adjudicator.database import Base
@@ -47,6 +48,33 @@ def _round_trip(engine: Engine) -> None:
         assert set(inspect(connection).get_table_names()) <= {"alembic_version"}
     with engine.begin() as connection:
         command.upgrade(_config(connection), "head")
+    _assert_append_only(engine)
+
+
+def _assert_append_only(engine: Engine) -> None:
+    """After migrating, the database itself refuses to change or remove ledger rows."""
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO ledger_entries (seq, entry_type, actor, payload, payload_sha256, "
+                "prev_hash, entry_hash, signature, created_at) VALUES (1, 'tenant.created', "
+                "'migration test', '{}', :h, :prev, :h, :sig, CURRENT_TIMESTAMP)"
+            ),
+            {"h": "a" * 64, "prev": "0" * 64, "sig": "b" * 128},
+        )
+    statements = [
+        "UPDATE ledger_entries SET actor = 'x'",
+        "DELETE FROM ledger_entries",
+    ]
+    if engine.dialect.name == "postgresql":
+        statements.append("TRUNCATE ledger_entries")
+    for statement in statements:
+        with engine.connect() as connection, pytest.raises(DatabaseError, match="append-only"):
+            connection.execute(text(statement))
+    with engine.connect() as connection:
+        assert connection.execute(text("SELECT actor FROM ledger_entries")).scalar_one() == (
+            "migration test"
+        )
 
 
 def test_sqlite_upgrade_downgrade_upgrade(tmp_path: Path) -> None:

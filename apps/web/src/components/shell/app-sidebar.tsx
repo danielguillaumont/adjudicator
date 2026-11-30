@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileUp, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { FileUp, LayoutDashboard, ScrollText, type LucideIcon } from "lucide-react";
 
 import { BrandMark } from "@/components/shell/brand-mark";
 import { PRODUCT_VERSION } from "@/lib/branding";
@@ -11,6 +11,7 @@ import { activeDestination, destinations, navigationGroups, type Destination } f
 const icons: Record<Destination, LucideIcon> = {
   overview: LayoutDashboard,
   import: FileUp,
+  ledger: ScrollText,
 };
 
 function SidebarItem({

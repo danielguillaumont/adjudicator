@@ -19,6 +19,12 @@ CLIENT_HEADER: Final = "X-Adjudicator-Client"
 SAFE_METHODS: Final = frozenset({"GET", "HEAD", "OPTIONS"})
 
 
+def actor_for(client: str) -> str:
+    """Ledger actor for an HTTP write: there are no accounts, so name the client."""
+    name = "".join(c for c in client if c.isalnum() or c in "-_. ")[:40].strip() or "unknown"
+    return f"owner via {name}"
+
+
 class RequireClientHeader(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         if request.method not in SAFE_METHODS and not request.headers.get(CLIENT_HEADER):

@@ -1,0 +1,27 @@
+# The Ledger (evidence history)
+
+Every import is recorded in the Ledger, and from later phases so is every uploaded document, mapping decision, Ruling (attestation) and Exception. Entries are never edited or removed. Each one is hash-linked to the entry before it and signed with a key that exists only on this machine, so any change to history is detectable. The format is in `docs/adr/0006-ledger-format.md`.
+
+## Verify it
+
+```powershell
+# PowerShell, from apps/api
+.\.venv\Scripts\adj ledger verify
+```
+
+```bash
+# bash, from apps/api (or: docker compose exec api adj ledger verify)
+.venv/bin/adj ledger verify
+```
+
+On success it prints the number of entries, confirms that the chain and every signature are intact and every stored file still matches its hash, and prints the head (the last entry's number and hash). On failure it exits with code 1 and names the first broken entry and what is wrong, for example `Entry 42: the payload was changed after it was recorded.` Use `--skip-artifacts` for a faster check that doesn't re-hash stored files.
+
+The **Ledger** screen runs the same check when it opens, and marks each entry it lists as verified.
+
+## Back up the key with the database
+
+The signing key is `data/keys/ledger-ed25519.pem`. It is created the first time something is recorded, readable only by you, and never logged, committed or exported; evidence packs include only the public key. **If the key is lost, old entries can no longer be verified,** and Adjudicator refuses to create a new key while entries exist. Back up `data/keys/` together with the database. In Docker both live in the `adjudicator_data` and `adjudicator_pg` volumes.
+
+## What it can't prove on its own
+
+Someone with write access to the database could delete the newest entries, because nothing after them links to them. Keep the head printed by `adj ledger verify` somewhere else, or export an evidence pack (Phase 7), which records the head in a signed manifest.

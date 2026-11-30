@@ -8,8 +8,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 2 (importers), branch `phase-2-importers`.
-- **Next step:** Phase 3 (evidence ledger): every import, document, mapping approval, ruling and exception appends a signed, hash-chained `LedgerEntry`. Hook point: `adjudicator/importer.py::import_run` (append after the run is written, same transaction).
+- **Current phase:** Phase 3 (evidence ledger), branch `phase-3-ledger`.
+- **Next step:** Phase 4 (frameworks and mappings): YAML catalogs under `catalogs/` (SCuBA and NIST CSF 2.0 with text; CIS, SOC 2 and ISO 27001 as IDs and titles only), curated mappings, AI-suggested mappings with the fake provider. Ledger `mapping.decided` entries go through `ledger.append`.
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -86,3 +86,20 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 **Known gaps**
 - The demo exception in `story.json` is not seeded yet: it needs controls (Phase 4) and the exceptions API (Phase 5).
 - The artifact permission test runs only on POSIX (CI); Windows has no 0600 mode.
+
+**Merged:** PR #36 (squash), CI green first time, including the Compose demo seed (97 runs).
+
+### Phase 3: Evidence ledger (2026-11-30)
+
+**Delivered**
+- `adjudicator/ledger.py`: one global hash chain; `entry_hash = sha256(prev_hash || canonical_json({seq, tenantId, type, actor, createdAt, payloadSha256}))`, Ed25519 signature over the hash (ADR 0006). Appends happen in the caller's transaction (PostgreSQL advisory lock). Imports append `run.imported`; tenant creation appends `tenant.created`.
+- `adjudicator/keys.py`: the key is created on first append in `data/keys/` (0600, folder 0700) and never logged. Appends are refused if entries exist but the key is gone.
+- Append-only three ways: no code path, ORM guards (`LedgerImmutable` on modify, delete or bulk update/delete), and database triggers (migration `0002`: SQLite and PostgreSQL, PostgreSQL also refuses TRUNCATE).
+- `adj ledger verify [--skip-artifacts]`: walks the chain, checks signatures and re-hashes artifact files, and reports the first broken entry precisely (exit 1).
+- API: `GET /api/ledger` (filter by type or tenant, paged, per-entry verified flag) and `GET /api/ledger/verify`. No write routes.
+- Web: **Ledger** screen (evidence history) with the verification banner, an entry-type filter, linked run/file/tenant, per-entry check and paging.
+- Docs: `docs/ledger.md` and ADR 0006. CI runs `adj ledger verify` inside the Compose stack and checks the key's file mode.
+
+**Known gaps**
+- Removing the newest entries is not detectable from the database alone (documented). Writs anchor the head in Phase 7.
+- Key permission tests run only on POSIX (CI and the Compose container).

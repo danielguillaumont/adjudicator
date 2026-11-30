@@ -114,6 +114,11 @@ jobs:
           count=$(curl -fsS 'http://127.0.0.1:3000/api/runs?limit=500' | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')
           echo "runs: $count"
           test "$count" = 97
+      - name: Ledger verifies inside the container (PostgreSQL, key in the data volume)
+        run: |
+          docker compose exec -T api adj ledger verify | tee verify.txt
+          grep -q 'Ledger verified: 98 entries' verify.txt
+          docker compose exec -T api sh -c 'stat -c %a /data/keys/ledger-ed25519.pem' | grep -qx 600
       - name: Ports are published on loopback only
         run: |
           docker compose ps --format '{{.Ports}}' | tee ports.txt

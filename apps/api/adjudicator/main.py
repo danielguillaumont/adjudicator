@@ -10,7 +10,7 @@ from adjudicator import __version__
 from adjudicator.branding import PRODUCT_NAME, PRODUCT_TAGLINE
 from adjudicator.config import get_settings
 from adjudicator.database import database_ok
-from adjudicator.routes import runs
+from adjudicator.routes import ledger, runs
 from adjudicator.security import CLIENT_HEADER, RequireClientHeader
 
 system = APIRouter(prefix="/api", tags=["System"])
@@ -41,6 +41,7 @@ def create_app() -> FastAPI:
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
     app.include_router(system)
     app.include_router(runs.router)
+    app.include_router(ledger.router)
     return app
 
 
