@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="referrer" content="no-referrer">
+<title>Sample writ (evidence pack) · Adjudicator</title>
+<meta name="description" content="A signed evidence pack exported from Adjudicator's fictional demo: NIST CSF 2.0 for one quarter. Download it and verify it offline with python verify.py.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d0e">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/favicon.ico" sizes="48x48">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adjudicator sample writ (evidence pack)">
+<meta property="og:description" content="A signed, offline-verifiable evidence pack from the fictional demo.">
+<meta property="og:url" content="{{siteUrl}}sample-writ/">
+<meta property="og:image" content="{{siteUrl}}assets/brand/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{siteUrl}}assets/brand/social-preview.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="lockup" href="../" aria-label="Adjudicator home">
+      <img src="../assets/brand/mark.svg" alt="" width="34" height="34">
+      <span class="lockup-name">Adjudicator</span>
+    </a>
+    <nav aria-label="Site">
+      <ul class="nav">
+        <li><a href="../">Home</a></li>
+        <li><a href="../demo/">Live demo</a></li>
+        <li><a href="{{repoUrl}}">GitHub</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme" id="theme-toggle" aria-pressed="false">
+      <span class="theme-label">Light theme</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <p class="eyebrow">Sample writ</p>
+    <h1>Sample writ (evidence pack)</h1>
+    <p class="lede">A writ is a signed zip for one framework and one period: the evidence, a self-contained report, the signed ledger entries behind it, and a verifier for the auditor. This one comes from the <strong>fictional</strong> demo tenant, Harbourline Dental Group (fictional), for NIST CSF 2.0 from 1 September to 29 November 2026.</p>
+
+    <div class="ctas">
+      <a class="button primary" href="{{archive}}" download>Download the writ (.zip, {{archiveSize}})</a>
+      <a class="button" href="summary.html">Read its report</a>
+    </div>
+
+    <section class="panel" aria-labelledby="verify-title">
+      <h2 id="verify-title">How to verify it</h2>
+      <p>You need Python 3.10 or later and the <code>cryptography</code> package. <code>verify.py</code> is inside the zip; it makes no network requests.</p>
+      <div class="code-pair">
+        <figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>python -m pip install cryptography
+Expand-Archive .\{{archive}} -DestinationPath .\writ
+python .\writ\verify.py .\{{archive}} --key-id {{keyId}}</code></pre></figure>
+        <figure><figcaption>bash</figcaption><pre tabindex="0"><code>python3 -m pip install cryptography
+unzip -o {{archive}} verify.py
+python3 verify.py {{archive}} --key-id {{keyId}}</code></pre></figure>
+      </div>
+      <p>Expected output (from this build):</p>
+      <pre tabindex="0"><code>{{verifyOutput}}</code></pre>
+      <p>Change any byte of any file in the zip and verification fails, naming the file.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="facts-title">
+      <h2 id="facts-title">What's in it</h2>
+      <dl class="facts">
+        <dt>Public key ID</dt><dd><code>{{keyId}}</code></dd>
+        <dt>Files signed</dt><dd>{{files}}</dd>
+        <dt>Ledger entries</dt><dd>{{entries}}, an unbroken signed chain</dd>
+        <dt>Verified in</dt><dd>{{verifyMs}} ms on the build machine (median of 5 runs of <code>verify.py</code>)</dd>
+        <dt>Redaction</dt><dd>On: people appear as stable tokens. Raw tool output is not included.</dd>
+        <dt>Keys</dt><dd>Only the demo ledger's public key. The private key never leaves the machine that signed it.</dd>
+      </dl>
+      <p>What a writ contains and what verifying it proves: <a href="{{repoUrl}}/blob/main/docs/writs.md">docs/writs.md</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Everything in this evidence pack is fictional. <a href="../">Adjudicator</a> is open source under the MIT licence.</p>
+  </div>
+</footer>
+</body>
+</html>
