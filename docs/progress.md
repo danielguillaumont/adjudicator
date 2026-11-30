@@ -8,8 +8,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 4 (frameworks and mappings), branch `phase-4-frameworks`.
-- **Next step:** Phase 5 (dockets, rulings and exceptions): status computation over approved mappings (pure module + property tests), rulings with evidence fingerprints and staleness, exceptions (seed the demo exception from `story.json`), manual evidence upload, Playwright e2e.
+- **Current phase:** Phase 5 (dockets, rulings and exceptions), branch `phase-5-dockets`.
+- **Next step:** Phase 6 (Overview and design pass): Overview with per-framework status counts, latest runs and age, recent drift, stale rulings and expiring exceptions; Runs list/detail/diff; design consistency, keyboard and focus, WCAG AA; screenshot capture scripts (the old `scripts/v03/` ones are in git history at tag `v0.3.0`) and axe-core checks.
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -114,10 +114,25 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 - API: `GET /api/frameworks`, `/api/frameworks/{key}`, `/api/mappings`, `/api/checks`, `/api/ai`; `POST /api/mappings`, `/api/mappings/{id}/decision`, `/api/mappings/suggestions`.
 - CLI: `adj catalog validate|sync|list|import-text`. `adj db upgrade` syncs catalogs and creates the SQLite folder on a fresh clone.
 - Web: **Frameworks** screen (Setup group) with the review queue (approval cards), the suggestion panel with consent, framework cards and the control table.
-- The demo seed adds 3 labelled offline example suggestions. The Compose ledger now has 99 entries.
+- The demo seed adds 3 labelled offline example suggestions. The Compose ledger had 99 entries after Phase 4.
 - CI and check scripts run `adj catalog validate`. Docs: `docs/frameworks.md`, ADR 0007.
 
 **Known gaps**
 - The Anthropic and OpenAI providers are tested only against recorded fake responses; no live call has been made, and none will be without Daniel's key.
 - Catalog sync never retires controls removed from a catalog (ADR 0007).
 - CIS coverage is limited to the recommendations Maester tests (not the whole benchmark).
+
+### Phase 5: Dockets, rulings and exceptions (2026-11-30)
+
+**Delivered**
+- `adjudicator/status.py` (pure): control status, stale overlay and reasons; ruling evidence fingerprints over outcomes and file hashes, with plain-language change descriptions. Tested over every combination of 0–3 checks × 8 outcomes × files × exception (2,340 cases), plus Hypothesis properties.
+- `adjudicator/dockets.py`: point-in-time latest results, dockets per framework, rulings (staleness via `reviews.py`), exceptions (≤ 365 days, active/expired/scheduled) and manual PDF/PNG evidence. Every write is ledgered (`ruling.recorded`, `exception.created`, `document.added`).
+- API: `GET /api/dockets/{framework}`, `GET /api/dockets/{framework}/controls/{ref}`, `POST …/rulings`, `POST …/exceptions`, `POST …/evidence`, `GET /api/exceptions`, all with `?at=` and `tenantId`.
+- Web: **Dockets** screen (Evidence group) with a status-filtered navigator, a detail pane and forms for a ruling, an exception and evidence. Status chips follow design system §20.
+- Demo seed records the story's exception (2026-10-22 → 2026-11-21). The Compose ledger now has 100 entries.
+- Playwright e2e (`apps/web/e2e`, `scripts/e2e/serve_api.py`) and a CI job. ADR 0008; `docs/statuses.md` details.
+- Fixes found along the way: CI `run` steps now use bash with pipefail (`pytest | tee` could hide failures); phone-width horizontal scrolling on Import, Frameworks and Dockets.
+
+**Known gaps**
+- Manual evidence files are not viewable or downloadable in the UI (by design for now; exports in Phase 7 include them).
+- Exceptions can't be revoked early; a short new expiry is the workaround. Revocation would be a new ledgered entry type (later phase if needed).

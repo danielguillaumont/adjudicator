@@ -108,3 +108,12 @@ v0.1.0 was tagged and released after backend/frontend CI checks passed.
 - New **Frameworks** screen: browse controls and their mapped checks, and approve or reject suggestions. Every decision is recorded in the ledger.
 - Optional AI mapping suggestions (Anthropic or OpenAI, off by default). They need consent for each request, send no tenant data, and are rejected unless every quote appears word for word in the control. They wait for your approval.
 - `adj catalog validate|sync|list`. `adj db upgrade` now also loads the catalogs, and works on a fresh clone without a `data/` folder.
+
+### Phase 5: Dockets, rulings and exceptions
+- New **Dockets** screen (a control and its evidence): a control navigator with status filters (Failing, Partial, Stale, No evidence, Excepted, Satisfied) and search. Each control shows its text, mapped checks with their latest result and last 30 runs, manual evidence, the ruling and exceptions.
+- Control statuses follow `docs/statuses.md` exactly: named, with reasons, no scores. They can be computed for any past moment (`?at=`), and a gap in collection shows as **Stale**, never as passing.
+- **Rulings** (attestations) record a decision and a note against a fingerprint of the evidence. They go stale when a check's outcome changes, a mapping or file changes, or the freshness window ends, and the reason names the check and the day.
+- **Exceptions** need a justification, an owner and an expiry of at most 365 days. Expired exceptions drop off on their own and stay listed as expired. The demo includes the story's legacy-authentication exception.
+- Attach PDF or PNG evidence to a control (up to 20 MB, identified by its bytes). Rulings, exceptions and files are all recorded in the ledger.
+- End-to-end tests (Playwright) in CI: open a failing control, add an exception, see the status change and the ledger entry.
+- Fixes: CI steps now fail when a piped command fails, and the Import, Frameworks and Dockets screens no longer scroll sideways on phones.
