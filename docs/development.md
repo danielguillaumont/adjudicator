@@ -34,7 +34,7 @@ Needs Python 3.12 and Node 24 (22.6+ works). The API defaults to SQLite at `data
 py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python -m pip install --no-deps -e .
-.\.venv\Scripts\adj db upgrade
+.\.venv\Scripts\adj db upgrade       # migrates, then loads catalogs/ (frameworks, mappings)
 .\.venv\Scripts\adj serve            # http://127.0.0.1:8400
 ```
 
@@ -43,7 +43,7 @@ py -3.12 -m venv .venv
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python -m pip install --no-deps -e .
-.venv/bin/adj db upgrade
+.venv/bin/adj db upgrade             # migrates, then loads catalogs/ (frameworks, mappings)
 .venv/bin/adj serve                  # http://127.0.0.1:8400
 ```
 

@@ -22,6 +22,19 @@ export function linkedSummary(entryType: string, payload: LedgerPayload): string
   if (entryType === "tenant.created") {
     return text(payload.displayName) ?? "Tenant";
   }
+  if (entryType === "mapping.decided") {
+    const check = text(payload.checkRef) ?? "check";
+    const control = text(payload.controlRef) ?? "control";
+    const framework = text(payload.framework);
+    const verb = payload.decision === "approve" ? "Approved" : payload.decision === "reject" ? "Rejected" : "Decided";
+    return `${verb} ${check} → ${framework ? `${framework} ` : ""}${control}`;
+  }
+  if (entryType === "catalog.synced") {
+    const catalogs = Array.isArray(payload.catalogs) ? payload.catalogs.length : 0;
+    const changes = (payload.changes ?? {}) as Record<string, unknown>;
+    const added = typeof changes.mappingsAdded === "number" ? changes.mappingsAdded : 0;
+    return `${catalogs} framework catalogs, ${added} curated mappings added`;
+  }
   return "";
 }
 

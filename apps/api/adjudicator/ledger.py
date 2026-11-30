@@ -42,6 +42,7 @@ ENTRY_TYPES: Final = {
     "mapping.decided": "Mapping decided",
     "ruling.recorded": "Ruling recorded",
     "exception.created": "Exception created",
+    "catalog.synced": "Catalogs loaded",
 }
 
 

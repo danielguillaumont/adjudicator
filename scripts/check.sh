@@ -22,8 +22,11 @@ step "Name check"
 
 if [ "$MODE" != "--web-only" ]; then
   cd "$ROOT/apps/api"
-  step "ruff";      "$PY" -m ruff check --output-format concise . ../../scripts && "$PY" -m ruff format --check . ../../scripts
+  # One command per line: set -e ignores a failure that isn't last in an && list.
+  step "ruff check";  "$PY" -m ruff check --output-format concise . ../../scripts
+  step "ruff format"; "$PY" -m ruff format --check . ../../scripts
   step "mypy";      "$PY" -m mypy adjudicator
+  step "catalogs";  "$PY" -m adjudicator.cli catalog validate
   step "pytest";    "$PY" -m pytest -q
   step "bandit";    "$PY" -m bandit -q -c pyproject.toml -r adjudicator
   step "pip-audit"; "$PY" -m pip_audit -r requirements.txt

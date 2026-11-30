@@ -1,6 +1,7 @@
 """Alembic environment. The URL comes from Adjudicator settings, never alembic.ini."""
 
 from logging.config import fileConfig
+from pathlib import Path
 
 from alembic import context
 from sqlalchemy import Connection, engine_from_config, pool
@@ -51,6 +52,10 @@ def run_migrations_online() -> None:
     if supplied is not None:
         _run_with(supplied)
         return
+    url = config.get_main_option("sqlalchemy.url") or ""
+    if url.startswith("sqlite") and ":memory:" not in url:
+        # A fresh clone has no data/ folder yet; SQLite won't create it.
+        Path(url.split("///", 1)[-1]).parent.mkdir(parents=True, exist_ok=True)
     engine = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
