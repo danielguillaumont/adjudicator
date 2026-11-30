@@ -1,10 +1,10 @@
-# The Continental — Design System
+# Adjudicator — Design System
 
 ## Status
 
-Version: v0.0A
+Version: v1.0 (carried over from the original v0.0A system, retargeted for Adjudicator)
 
-This document defines the initial visual and interaction system for The Continental.
+This document defines the visual and interaction system for Adjudicator.
 
 These decisions are intentionally concrete so the application does not invent new spacing, colors, typography, or component behavior on every screen.
 
@@ -14,7 +14,7 @@ The system can evolve when real usage exposes a problem, but changes should be d
 
 # 1. Visual Direction
 
-The Continental is a dark, precise, information-dense professional application with subtle luxury hospitality influence.
+Adjudicator is a dark, precise, information-dense security evidence application with a subtle, restrained theme.
 
 The visual hierarchy should come primarily from:
 
@@ -77,7 +77,7 @@ Primary text should be a slightly warm ivory rather than pure white.
 
 ---
 
-## Continental Brand Accent
+## Brand Accent
 
 | Token | Value | Purpose |
 | --- | --- | --- |
@@ -124,7 +124,8 @@ Brand colors and status colors are separate systems.
 
 Use for:
 
-- Supported
+- Satisfied
+- Current ruling
 - successful sync
 - completed workflow
 - successful operation
@@ -143,8 +144,9 @@ Use for:
 Use for:
 
 - Partial
+- Stale
+- Excepted
 - needs attention
-- stale
 - incomplete
 
 ---
@@ -160,8 +162,8 @@ Use for:
 
 Use for:
 
-- failure
-- destructive action
+- Failing
+- destructive action (revoke, remove)
 - validation failure
 - disconnected integration
 
@@ -184,9 +186,9 @@ Use for:
 
 ---
 
-## Not Demonstrated
+## No evidence / Unknown
 
-Not Demonstrated should not look like a failure.
+No evidence, Unknown (days without a run) and Unreviewed must not look like a failure.
 
 Use a neutral treatment.
 
@@ -214,10 +216,9 @@ Long-form source content may use a light surface inside the dark application.
 
 Possible uses:
 
-- original job posting
-- resume preview
-- imported document
-- generated application material
+- a control's full text
+- an uploaded policy document
+- the self-contained writ summary
 
 The light surface should appear intentionally as a document.
 
@@ -254,7 +255,7 @@ This should represent approximately 95% of interface text.
 
 Use sparingly for:
 
-- The Continental wordmark
+- the Adjudicator wordmark
 - onboarding brand moments
 - selected editorial headings
 - future public landing page
@@ -519,7 +520,7 @@ Do not add mobile bottom navigation in v0.0.
 
 # 10. Shape
 
-The Continental should feel slightly more architectural than a typical rounded SaaS interface.
+Adjudicator should feel slightly more architectural than a typical rounded SaaS interface.
 
 ## Border Radius
 
@@ -625,52 +626,21 @@ Theme-specific symbols may be introduced only if their meaning remains obvious w
 
 ## Sidebar Structure
 
-Initial v0.0 / v0.1 navigation:
+Groups, each added only when its features exist:
 
-### Primary
+- **Evidence:** Overview, Runs, Dockets (controls and evidence), Ledger (evidence history), Writs (evidence packs)
+- **Excommunicado · Access reviews:** Snapshots, Campaigns (access reviews)
+- **Setup:** Frameworks, Settings
 
-- Lobby
-- Armory
-
-Only add:
-
-- Dossiers
-- Contracts
-- Archive
-- High Table
-- Mission Control
-
-when those features actually exist.
-
-### Secondary / Bottom
-
-- Settings
-
-Charon terminology may appear once integrations exist.
-
----
+Every themed term carries its plain label in the item description.
 
 ## Navigation Item
 
-Height:
+Height: `36px` minimum (two-line items may grow to `48px`).
 
-`36px`
+Padding: `8px 10px`. Gap between icon and text: `10px`.
 
-Padding:
-
-`8px 10px`
-
-Gap between icon and text:
-
-`10px`
-
-Active state should use:
-
-- slightly raised surface
-- stronger text
-- restrained gold detail
-
-Do not fill the entire active item bright gold.
+Active state uses a slightly raised surface, stronger text and a restrained gold left edge. Do not fill the active item gold.
 
 ---
 
@@ -701,9 +671,9 @@ Dark theme:
 
 Examples:
 
-- Add Evidence
-- Create Dossier
-- Save Changes
+- Import run
+- Record ruling
+- Export writ
 - Approve
 
 Avoid having three primary buttons visible together.
@@ -868,93 +838,49 @@ Large panel padding:
 
 # 20. Status Chips
 
-Requirement states are always shown with text and icon.
+Statuses are always shown with **text and an icon**. Colour is reinforcement, not meaning. No percentage scores.
 
-## Supported
+| Status | Icon | Tokens |
+| --- | --- | --- |
+| Satisfied | `✓` | success |
+| Partial | `◐` | warning |
+| Failing | `✕` | danger |
+| No evidence | `—` | neutral-status |
+| Stale | `◷` | warning (overlay chip beside the base status) |
+| Excepted | `⊘` | info |
+| Unknown (no run that day) | `?` | neutral-status |
 
-`✓ Supported`
+Rulings and access-review decisions: **Current** (success), **Stale** (warning), **Unreviewed** (neutral-status).
 
-Use success tokens.
+Status chip height: approximately `24px`. Text: 12px / medium. Padding: `4px 8px`.
 
-## Partial
-
-`◐ Partial`
-
-Use warning tokens.
-
-## Not Demonstrated
-
-`— Not Demonstrated`
-
-Use neutral status tokens.
-
-Status chip height:
-
-approximately `24px`
-
-Text:
-
-12px / medium
-
-Padding:
-
-`4px 8px`
-
-Color is reinforcement, not meaning.
+The rules behind each status live in `docs/statuses.md`; the UI shows one-sentence reasons.
 
 ---
 
 # 21. Evidence Component
 
-Evidence is a signature component.
-
-It must remain visually consistent throughout the product.
+Evidence is a signature component and must look the same everywhere.
 
 ## Compact Evidence Chip
 
-May display:
-
-- source icon
-- evidence title or abbreviated source
-- verification state
-
-Example:
-
-`◆ MCAP · Shodan Automation`
-
----
+May display the tool, check reference and outcome, e.g. `◆ ScubaGear · MS.AAD.3.1v1 · Fail`.
 
 ## Evidence Source Card
 
-May display:
-
-- evidence title
-- source type
-- related project / experience
-- date
-- skills
-- verification status
-- short excerpt
-- inspect action
-
-Recommended structure:
+May display: check title, tool and version, run time, outcome, redacted details excerpt, artifact SHA-256 (short), and an inspect action.
 
 ```text
-SOURCE TYPE                         VERIFIED
+SCUBAGEAR 1.6 · 2026-10-02 06:00 UTC            ✕ Fail
 
-MCAP · Shodan Automation
+MS.AAD.3.1v1 · Phishing-resistant MFA SHALL be enforced
 
-Automated recurring external exposure reporting using
-Python and Azure DevOps.
+Conditional Access policy "Require MFA" is disabled.
 
-Python · Azure DevOps · Security Automation
-
-Jul 2026                              View source →
+sha256 4f2c…9a1e                               View run →
 ```
 
-The component should communicate:
-
-**This is evidence, and I can inspect it.**
+The component communicates: **this is evidence, and I can inspect it.**
 
 ---
 
@@ -1034,10 +960,10 @@ Example:
 ```text
 No evidence yet
 
-Evidence is the source material The Continental uses to
-support your skills and career claims.
+Adjudicator builds a tamper-evident history from ScubaGear
+and Maester results. Nothing has been imported yet.
 
-[ Add your first evidence ]
+[ Import a run ]
 ```
 
 Avoid unnecessary illustrations.
@@ -1083,10 +1009,10 @@ Errors should answer:
 Example:
 
 ```text
-Evidence assessment failed
+Import failed
 
-Your Dossier and extracted requirements are safe.
-No assessment results were saved.
+The file is not a ScubaGear report (no MetaData or Results).
+Nothing was saved.
 
 [ Try again ]
 ```
@@ -1097,7 +1023,7 @@ Do not show raw stack traces to users.
 
 # 28. Approval Cards
 
-Approval becomes important when Winston or Charon can take consequential actions.
+Approval matters wherever a suggestion (AI mapping, questionnaire answer) or an action (revocation) has consequences.
 
 Approval cards should clearly display:
 
@@ -1123,12 +1049,10 @@ Reserve:
 
 Potential future actions:
 
-- Search evidence
-- Open Dossier
-- Add Evidence
-- Add Project
-- Create Contract
-- Open application
+- Open control
+- Import run
+- Open campaign
+- Verify ledger
 
 The command palette supplements navigation.
 
@@ -1214,136 +1138,40 @@ Minimum v0.0 requirements:
 
 # 33. Initial Component Kit
 
-The first shared component system should include:
+Shared components live in `apps/web/src/components/ui/`. Use them before writing new markup:
 
-- Button
-- IconButton
-- Input
-- Textarea
-- Select
-- Search / Combobox
-- Card / Surface
-- PageHeader
-- SectionHeader
-- Badge
-- StatusChip
-- SidebarItem
-- Breadcrumb
-- Table
-- EmptyState
-- ErrorState
-- Skeleton
-- Toast
-- Drawer
-- Modal
-- EvidenceChip
-- EvidenceCard
+- Buttons (`Button`, `LinkButton`, `buttonClass`)
+- Page layout (`PageBody`, `PageHeader`, `SectionTitle`)
+- States (`EmptyState`, `ErrorState`, `LoadingRows`)
+- Status chips (added with the first status screen)
 
-Later additions:
-
-- ApprovalCard
-- Timeline
-- Stepper
-- ChartContainer
-- CommandPalette
-
-Do not build later components until a real feature needs them.
+Add a component only when a real feature needs it.
 
 ---
 
-# 34. v0.0 App Shell Specification
-
-The first implemented shell should contain:
+# 34. App Shell Specification
 
 ```text
 ┌─────────────────────────────────────────────────────────┐
-│ SIDEBAR │ CONTEXT BAR                                   │
-│         ├───────────────────────────────────────────────┤
-│ Brand   │                                               │
-│         │                                               │
-│ Lobby   │              MAIN WORKSPACE                   │
-│ Armory  │                                               │
-│         │                                               │
-│         │                                               │
-│         │                                               │
-│ Settings│                                               │
+│ SIDEBAR  │ CONTEXT BAR                                  │
+│          ├──────────────────────────────────────────────┤
+│ Brand    │                                              │
+│ Evidence │              MAIN WORKSPACE                  │
+│ Access   │                                              │
+│ reviews  │                                              │
+│ Setup    │                                              │
 └─────────────────────────────────────────────────────────┘
 ```
 
-Desktop:
-
-- 232px sidebar
-- 52px context bar
-- dark canvas
-- subtle sidebar border
-- 32–40px page gutters
-
-The Lobby becomes the first realistic screen used to pressure-test this system.
+Desktop: 232px sidebar, 52px context bar, dark canvas, subtle sidebar border, 32–40px page gutters.
 
 ---
 
-# 35. First Lobby Direction
+# 35. Overview Direction
 
-The v0.0 Lobby is not a fake finished dashboard.
+The Overview shows tenant posture at a glance: count of controls per status per framework, latest runs and their age, recent drift events, stale rulings and expiring exceptions. **No score.**
 
-Its purpose is to prove the visual system.
-
-It may contain seeded examples such as:
-
-## Header
-
-```text
-Lobby
-
-Your career intelligence workspace.
-```
-
-Primary action:
-
-`Add Evidence`
-
----
-
-## Current Focus
-
-A restrained panel showing:
-
-- evidence count
-- recent project
-- profile completeness or setup state
-- one useful next action
-
-Do not create fake analytics.
-
----
-
-## Recent Evidence
-
-Compact evidence rows.
-
-This pressure-tests:
-
-- metadata
-- evidence chips
-- row density
-- typography
-- hover states
-
----
-
-## Getting Started
-
-Small checklist:
-
-```text
-✓ Continental initialized
-○ Add first experience
-○ Add first project
-○ Attach evidence
-○ Link evidence to a skill
-```
-
-This gives the empty early product something useful to display without pretending advanced functionality exists.
+With no data it shows a single empty state that says what Adjudicator does and how to load the fictional demo (`ADJ_DEMO=1`).
 
 ---
 
