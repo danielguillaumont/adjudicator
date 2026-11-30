@@ -83,6 +83,14 @@ const SCREENS: Screen[] = [
     markers: [TENANT, "Status at the end of the period", "Rulings (attestations)", "Verify this writ"],
   },
   {
+    // Excommunicado (access reviews): the newest snapshot, with the new Global Admin in the diff.
+    name: "access-snapshots",
+    url: fixed("/access/snapshots"),
+    path: "/access/snapshots",
+    heading: "Identity snapshots",
+    markers: [TENANT, "Access changes, 15 Oct 2026 → 27 Nov 2026", "Privileged roles", "Global Administrator", "Guests by home domain"],
+  },
+  {
     name: "frameworks",
     url: fixed("/frameworks"),
     path: "/frameworks",

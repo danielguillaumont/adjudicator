@@ -52,6 +52,14 @@ export function linkedSummary(entryType: string, payload: LedgerPayload): string
     const added = typeof changes.mappingsAdded === "number" ? changes.mappingsAdded : 0;
     return `${catalogs} framework catalogs, ${added} curated mappings added`;
   }
+  if (entryType === "identity.snapshot") {
+    const taken = text(payload.takenAt);
+    const counts = (payload.counts ?? {}) as Record<string, unknown>;
+    const grants = typeof counts.grants === "number" ? `, ${counts.grants} grants` : "";
+    const partial = payload.completeness === "partial" ? " (partial)" : "";
+    const when = taken ? ` from ${taken.slice(0, 16).replace("T", " ")} UTC` : "";
+    return `Identity snapshot${when}${grants}${partial}`;
+  }
   return "";
 }
 
@@ -72,5 +80,7 @@ export function linkedHref(entryType: string, payload: LedgerPayload): string | 
   }
   if (entryType === "mapping.decided" || entryType === "catalog.synced") return "/frameworks";
   if (entryType === "writ.exported") return "/writs";
+  const snapshotId = typeof payload.snapshotId === "string" ? payload.snapshotId : null;
+  if (entryType === "identity.snapshot" && snapshotId) return `/access/snapshots?snapshot=${encodeURIComponent(snapshotId)}`;
   return null;
 }
