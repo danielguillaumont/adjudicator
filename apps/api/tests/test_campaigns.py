@@ -523,3 +523,24 @@ def test_no_access_card_without_snapshots(
     with Session(engine) as session:
         demo.ensure_demo_tenant(session, demo.load_story(), data_dir)
     assert client.get("/api/overview").json()["access"] is None
+
+
+def test_the_demo_review_is_seeded_after_an_upload_created_the_tenant(
+    engine: Engine, data_dir: Path
+) -> None:
+    """CI uploads one Maester run before seeding; that tenant isn't flagged as demo."""
+    session = Session(engine)
+    sync_catalogs(session, BUNDLE, data_dir=data_dir)
+    story = demo.load_story()
+    info = story["tenant"]
+    session.add(
+        Tenant(
+            display_name=info["display_name"],
+            tenant_guid=info["tenant_guid"],
+            primary_domain=info["primary_domain"],
+            is_demo=False,
+        )
+    )
+    session.commit()
+    assert demo.seed_identity(session, data_dir) == 3
+    assert demo.seed_access_review(session, data_dir) == 1

@@ -287,9 +287,11 @@ def seed_access_review(
     from adjudicator.redaction import token
 
     story_path = identity_dir / "story.json"
-    tenant = session.scalar(select(Tenant).where(Tenant.is_demo.is_(True)))
-    if tenant is None or not story_path.is_file():
+    if not story_path.is_file():
         return 0
+    # The same tenant the other seeds use, found by GUID: an upload before seeding
+    # may already have created it without the demo flag.
+    tenant = ensure_demo_tenant(session, load_story(FIXTURE_DIR), data_dir)
     if session.scalar(select(ReviewCampaign).where(ReviewCampaign.tenant_id == tenant.id)):
         return 0
     snapshots = list(
