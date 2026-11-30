@@ -9,8 +9,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 9 (identity snapshots from Microsoft Graph), branch `phase-9-identity`.
-- **Next step:** Phase 10 (review campaigns).
+- **Current phase:** Phase 10 (review campaigns), branch `phase-10-campaigns`.
+- **Next step:** Phase 11 (remediation: generated scripts, guarded direct execution, verification).
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -273,3 +273,33 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 **Known gaps**
 - Group member lists in Graph v1.0 omit service principals (a documented Microsoft issue), so an app's group memberships may be incomplete.
 - PIM eligibility is tested only with a mocked P2 response; the fictional tenant has P1.
+
+### Phase 10: Review campaigns (2026-11-30)
+
+**Delivered**
+- **Pure modules:**
+  - `access_review.py`: item groups; the eight recommendation rules; the state hash; coverage (unreviewed, current or stale against the newest covering review); justification rules.
+  - `review_sheets.py`: hand-written XLSX and CSV writers; a defusedxml reader with size, member, ratio and row limits; per-campaign HMAC row checks; all-or-nothing validation.
+- **Storage:** migration 0005 (`access_settings`, `review_campaigns`, `review_items`, and the `access_review` evidence kind). The local sheet secret is `data/keys/review-sheets.key` (0600).
+- **Service and API:** `campaigns.py` and `/api/access/*` (settings, groups, coverage, campaigns, preview, decisions, sheets, import, complete). Six new ledger types.
+- **Completion:** freezes the decisions, stores a redacted JSON report artifact, and adds `access_review` evidence to PR.AA-05, CC6.2, CC6.3, 5.15 and 5.18, so it shows in dockets and writs.
+- **Overview:** an access-review card (present time only).
+- **Web:** Excommunicado · Access reviews → **Campaigns**:
+  - coverage and the list of reviews;
+  - the new-review form, with a live preview;
+  - the two-pane review workspace (K/R/N, filters, search, bulk select, sheets, completion);
+  - the completed summary, with evidence links;
+  - review settings;
+  - ledger rows link to their review;
+  - dockets label the report.
+- **Demo:** "Autumn access review" on the day-45 snapshot, completed 20 Oct 2026. It has 62 items: 55 keep and 7 revoke. The Practice manager's 21 guest decisions go through a real CSV export and import. The demo ledger now has 176 entries, and CI expects that.
+- **Docs:** `docs/access-reviews.md`, `docs/review-rules.md`, ADR 0013, `docs/statuses.md` (access reviews), `docs/threat-model.md` (sheet HMAC, hostile XLSX, decisions, redaction).
+- **Tests:**
+  - `test_access_review.py`: every rule against the fixture story (the disabled Global Admin; 3 inactive guests; 7 Global Admins over a limit of 4; standing admin only with P2; Legacy backup agent with no owner; Payroll export's credential on day 88 but not day 45; the oldvendor guest; break-glass), unknown sign-in never inactive, scope grouping, justification rules, **the day-70 Global Admin unreviewed after the day-45 review**, and the leaver's memberships stale.
+  - `test_review_sheets.py`: XLSX and CSV round trips; an Excel-style re-save with shared strings; tampered, foreign, duplicate and unknown rows; entity expansion and XXE refused; zip bomb; wrong files.
+  - `test_campaigns.py`: the demo review and its ledger; staleness through the API; evidence in dockets and the writ; create, preview and errors; decisions, bulk and justifications; completion blocked and then frozen; overdue; sheets over HTTP (round trip, tampered row with nothing applied, foreign campaign); settings; the overview card; **no raw identifier in any access response**.
+  - Web: `tests/campaigns.test.mjs`. Playwright `e2e/campaign.spec.ts`: a full campaign from creation to completion, through to the docket and the ledger. Screen and axe checks for `access-campaigns`, `access-review`, `access-new` and `access-settings` at both viewports.
+
+**Known gaps**
+- Reviewers are labels, not accounts. Anyone using the app can record a decision for any reviewer. Owner login arrives in Phase 12.
+- Revocations are not carried out yet; Phase 11 adds generated remediation scripts and verification.

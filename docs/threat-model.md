@@ -13,6 +13,8 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 | **Licensed framework text** | CIS, ISO and SOC 2 text that an owner attached locally. Their licences don't allow redistribution. |
 | **Graph credentials** (v1.1) | The reader app's certificate, or a device-code token. Both are read-only, but they can read the whole directory. |
 | **Identity snapshots** (v1.1) | Every user, guest, role, group and app permission in a tenant. The raw snapshot holds real names. |
+| **Access review decisions** (v1.1) | Who decided to keep or revoke which access, and why. Auditors rely on them. |
+| **The review-sheet secret** (`data/keys/review-sheets.key`) | Whoever holds it can forge rows on an offline reviewer sheet. |
 
 ## Trust boundaries
 
@@ -44,6 +46,10 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 | **Information disclosure:** a client secret is committed or stored | Sign-in | There is no secret code path: certificate (key outside the repo) or device code only. | `test_graph_auth.py::test_no_secret_based_sign_in_exists` |
 | **Information disclosure:** names, UPNs or object IDs from a snapshot in the UI | Identity API | Only salted tokens leave the API. Group and app names pass through `redact()`. `adj identity whois` resolves tokens locally, in the CLI only. | `test_identity.py::test_nothing_identifying_leaves_the_api` |
 | **Repudiation:** "that access wasn't there" | Identity snapshots | Each raw snapshot is content-addressed and ledgered with its hash and counts. | `test_identity.py::test_storing_is_idempotent_and_ledgered` |
+| **Tampering:** a reviewer sheet is edited to change what is decided on | Offline sheets | Every row carries an HMAC over item, reviewer, account, access and type, keyed per campaign from a local secret (0600, never exported). An edited or foreign row refuses the whole file, and nothing is applied. | `test_review_sheets.py::test_an_edited_row_is_refused_by_number`, `test_campaigns.py::test_a_tampered_sheet_is_refused_and_nothing_is_applied` |
+| **Denial of service / XXE:** a hostile .xlsx | Sheet import | 5 MB cap; zip member, total-size and compression-ratio limits; XML parsed with `defusedxml` with DTDs forbidden; row cap. CSV cells that would start a formula are prefixed with `'` on export. | `test_review_sheets.py::test_xml_entities_are_refused`, `::test_a_zip_bomb_is_refused` |
+| **Repudiation:** "I never revoked that" / "nobody reviewed it" | Access reviews | Each decision is its own ledger entry (also in bulk) with actor, channel (app or sheet) and a hash of the justification. Completion stores a hashed report and attaches it as evidence. | `test_campaigns.py::test_the_demo_review_is_complete_and_fully_ledgered` |
+| **Information disclosure:** identities in a review or its report | Access API, reports | Only `user-…`/`id-…` tokens and redacted names leave the API or enter the report. Scope groups and break-glass accounts are chosen by token. | `test_campaigns.py::test_nothing_identifying_leaves_the_access_api` |
 
 ## Out of scope for v1.0
 
