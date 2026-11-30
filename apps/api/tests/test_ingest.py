@@ -3,6 +3,11 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import subprocess
+import threading
+import time
 import uuid
 from collections.abc import Iterator
 from pathlib import Path
@@ -220,3 +225,92 @@ def test_with_login_on_a_collector_still_uploads_but_reads_nothing(
     for path in READS:
         assert secured.get(path, headers={"Authorization": f"Bearer {token}"}).status_code == 403
         assert secured.get(path).status_code == 401
+
+
+# ------------------------------------------------------------------ the real collector script
+
+POWERSHELL = shutil.which("pwsh") or shutil.which("powershell")
+COLLECTOR = Path(__file__).resolve().parents[3] / "collectors" / "Invoke-AdjudicatorCollection.ps1"
+
+
+@pytest.fixture
+def live_api(engine: Engine) -> Iterator[str]:
+    """The API on a real loopback port, so the collector's HTTP upload is exercised."""
+    import uvicorn
+
+    from adjudicator.main import create_app
+
+    server = uvicorn.Server(
+        uvicorn.Config(create_app(), host="127.0.0.1", port=0, log_level="error")
+    )
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    deadline = time.monotonic() + 20
+    while not server.started:
+        assert time.monotonic() < deadline, "the API didn't start"
+        time.sleep(0.05)
+    port = server.servers[0].sockets[0].getsockname()[1]
+    yield f"http://127.0.0.1:{port}"
+    server.should_exit = True
+    thread.join(timeout=10)
+
+
+@pytest.mark.skipif(POWERSHELL is None, reason="Neither pwsh nor Windows PowerShell is installed.")
+def test_the_collector_script_uploads_a_results_file(
+    client: TestClient, engine: Engine, live_api: str
+) -> None:
+    tenant = _harbourline(engine)
+    token = _create(client, tenant, name="Scheduled task")["token"]
+    results = _story_path("maester", 52)
+    command = [
+        str(POWERSHELL),
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        str(COLLECTOR),
+        "-AdjudicatorUrl",
+        live_api,
+        "-Tool",
+        "Maester",
+        "-ResultFile",
+        str(results),
+    ]
+    env = {**os.environ, "ADJ_INGEST_TOKEN": token}
+    done = subprocess.run(
+        command, capture_output=True, text=True, timeout=120, env=env, check=False
+    )
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "Maester: imported" in done.stdout
+    assert token not in done.stdout + done.stderr
+    with Session(engine) as session:
+        runs = session.scalars(select(CollectionRun)).all()
+        assert len(runs) == 2
+    again = subprocess.run(
+        command, capture_output=True, text=True, timeout=120, env=env, check=False
+    )
+    assert again.returncode == 0 and "Maester: already imported" in again.stdout
+    env["ADJ_INGEST_TOKEN"] = "adj_ingest_000000000000_" + "A" * 43
+    refused = subprocess.run(
+        command, capture_output=True, text=True, timeout=120, env=env, check=False
+    )
+    assert refused.returncode == 1
+    assert "HTTP 401" in refused.stderr and "revoked" in refused.stderr
+
+
+def test_the_github_actions_example_uses_oidc_and_no_secret_sign_in() -> None:
+    import yaml
+
+    path = Path(__file__).resolve().parents[3] / "examples" / "github-actions" / "collect.yml"
+    text = path.read_text(encoding="utf-8")
+    workflow = yaml.safe_load(text)
+    assert text.startswith("# EXAMPLE ONLY.")
+    assert workflow["permissions"] == {"id-token": "write", "contents": "read"}
+    steps = workflow["jobs"]["maester"]["steps"]
+    login = next(s for s in steps if str(s.get("uses", "")).startswith("azure/login@"))
+    assert set(login["with"]) == {"client-id", "tenant-id", "allow-no-subscriptions"}
+    assert "client-secret" not in text and "AZURE_CLIENT_SECRET" not in text
+    upload = steps[-1]
+    assert upload["env"] == {"ADJ_INGEST_TOKEN": "${{ secrets.ADJ_INGEST_TOKEN }}"}
+    assert "Invoke-AdjudicatorCollection.ps1" in upload["run"]
