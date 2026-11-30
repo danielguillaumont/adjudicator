@@ -54,7 +54,7 @@ test.describe("explainer", () => {
     // Every measured number has a value and a source.
     const stats = page.locator(".stats li");
     expect(await stats.count()).toBeGreaterThanOrEqual(6);
-    await expect(stats.locator(".stat-source").first()).toHaveAttribute("href", /github\.com/);
+    await expect(stats.locator(".stat-source").first()).toHaveAttribute("href", /^https:\/\/github\.com\/danielguillaumont\/adjudicator\//);
     await noAxeViolations(page, "landing (dark)");
 
     await page.getByRole("button", { name: "Light theme" }).click();
