@@ -24,4 +24,8 @@ The signing key is `data/keys/ledger-ed25519.pem`. It is created the first time 
 
 ## What it can't prove on its own
 
-Someone with write access to the database could delete the newest entries, because nothing after them links to them. Keep the head printed by `adj ledger verify` somewhere else, or export an evidence pack (Phase 7), which records the head in a signed manifest.
+Someone with write access to the database could delete the newest entries, because nothing after them links to them. Keep the head printed by `adj ledger verify` somewhere else, or export a [writ](writs.md) (evidence pack). It carries the chain up to the head in a signed manifest, and the export itself is recorded as a **Writ exported** entry.
+
+## Share the key ID, not the key
+
+`adj ledger key` prints the public key and its 16-character key ID. Give auditors the ID through a channel other than the writ itself, so `verify.py --key-id` can prove a writ was signed by your ledger.
