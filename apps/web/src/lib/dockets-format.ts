@@ -139,3 +139,17 @@ export function formatBytes(size: number): string {
 export function utcDay(iso: string): string {
   return iso.slice(0, 10);
 }
+
+/**
+ * The point in time a docket view is for, from the ``at`` URL parameter: a day
+ * (YYYY-MM-DD, meaning the end of that UTC day) or a full ISO time. Anything
+ * else, or a time in the future, means "now" (null).
+ */
+export function asOf(value: string | null, now: Date): string | null {
+  if (!value) return null;
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T23:59:59Z` : value;
+  const time = new Date(iso);
+  if (Number.isNaN(time.getTime())) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value) && time.toISOString().slice(0, 10) !== value) return null;
+  return time.getTime() >= now.getTime() ? null : time.toISOString().replace(".000Z", "Z");
+}

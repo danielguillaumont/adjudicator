@@ -27,6 +27,7 @@ import {
   FILTER_ORDER,
   type RulingDecision,
   type StatusFilter,
+  asOf,
   checkCoverage,
   evidenceProblem,
   exceptionProblem,
@@ -176,7 +177,7 @@ function useWrite(onDone: (result: DocketWrite) => void) {
   return { busy, error, setError, run };
 }
 
-function RulingPanel({ docket, onDone }: { docket: ControlDocket; onDone: (r: DocketWrite) => void }) {
+function RulingPanel({ docket, onDone, readOnly }: { docket: ControlDocket; onDone: (r: DocketWrite) => void; readOnly: boolean }) {
   const [decision, setDecision] = useState<RulingDecision>("effective");
   const [note, setNote] = useState("");
   const [freshness, setFreshness] = useState("90");
@@ -214,6 +215,7 @@ function RulingPanel({ docket, onDone }: { docket: ControlDocket; onDone: (r: Do
       ) : (
         <p className="text-[13px] text-text-secondary">No ruling yet. A ruling records whether the control works, with a note.</p>
       )}
+      {!readOnly && (
       <form onSubmit={submit} className="mt-4 grid gap-3 rounded-[10px] border border-border-subtle p-4 md:grid-cols-[180px_1fr_120px]">
         <div>
           <label htmlFor="ruling-decision" className={labelClass}>Decision</label>
@@ -253,11 +255,12 @@ function RulingPanel({ docket, onDone }: { docket: ControlDocket; onDone: (r: Do
         </div>
         {write.error && <p role="alert" className="text-[13px] text-danger-text md:col-span-3">{write.error}</p>}
       </form>
+      )}
     </section>
   );
 }
 
-function ExceptionPanel({ docket, onDone }: { docket: ControlDocket; onDone: (r: DocketWrite) => void }) {
+function ExceptionPanel({ docket, onDone, readOnly }: { docket: ControlDocket; onDone: (r: DocketWrite) => void; readOnly: boolean }) {
   const [justification, setJustification] = useState("");
   const [ownerName, setOwnerName] = useState("");
   const [expiresOn, setExpiresOn] = useState("");
@@ -300,6 +303,7 @@ function ExceptionPanel({ docket, onDone }: { docket: ControlDocket; onDone: (r:
           </li>
         ))}
       </ul>
+      {!readOnly && (
       <form onSubmit={submit} className="mt-4 grid gap-3 rounded-[10px] border border-border-subtle p-4 md:grid-cols-[1fr_200px_170px]">
         <div>
           <label htmlFor="exception-justification" className={labelClass}>Justification</label>
@@ -328,11 +332,12 @@ function ExceptionPanel({ docket, onDone }: { docket: ControlDocket; onDone: (r:
         </div>
         {write.error && <p role="alert" className="text-[13px] text-danger-text md:col-span-3">{write.error}</p>}
       </form>
+      )}
     </section>
   );
 }
 
-function EvidencePanel({ docket, onDone }: { docket: ControlDocket; onDone: (r: DocketWrite) => void }) {
+function EvidencePanel({ docket, onDone, readOnly }: { docket: ControlDocket; onDone: (r: DocketWrite) => void; readOnly: boolean }) {
   const [title, setTitle] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [inputKey, setInputKey] = useState(0);
@@ -370,6 +375,7 @@ function EvidencePanel({ docket, onDone }: { docket: ControlDocket; onDone: (r: 
           ))}
         </ul>
       )}
+      {!readOnly && (
       <form onSubmit={submit} className="mt-4 grid gap-3 rounded-[10px] border border-border-subtle p-4 md:grid-cols-[1fr_1fr]">
         <div>
           <label htmlFor="evidence-title-input" className={labelClass}>Title</label>
@@ -395,11 +401,22 @@ function EvidencePanel({ docket, onDone }: { docket: ControlDocket; onDone: (r: 
         </div>
         {write.error && <p role="alert" className="text-[13px] text-danger-text md:col-span-2">{write.error}</p>}
       </form>
+      )}
     </section>
   );
 }
 
-function DocketDetail({ docket, notice, onDone }: { docket: ControlDocket; notice: string | null; onDone: (r: DocketWrite) => void }) {
+function DocketDetail({
+  docket,
+  notice,
+  onDone,
+  readOnly,
+}: {
+  docket: ControlDocket;
+  notice: string | null;
+  onDone: (r: DocketWrite) => void;
+  readOnly: boolean;
+}) {
   return (
     <article aria-labelledby="docket-title" className="min-w-0 space-y-8">
       <header>
@@ -415,6 +432,17 @@ function DocketDetail({ docket, notice, onDone }: { docket: ControlDocket; notic
         </div>
         <Reasons items={docket.status.reasons} />
         <Reasons items={docket.status.staleReasons} tone="text-warning-text" />
+        {docket.ruling?.reviewStatus === "stale" && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
+            <span className="text-text-secondary">
+              Ruling (attestation): {DECISION_LABELS[docket.ruling.decision]}, recorded {utcDay(docket.ruling.createdAt)}
+            </span>
+            <ReviewChip status="stale" />
+            <a href="#ruling-title" className="text-text-primary underline decoration-text-muted underline-offset-2">
+              Why
+            </a>
+          </div>
+        )}
         {notice && (
           <p role="status" className="mt-3 text-[13px] text-success-text">
             {notice}{" "}
@@ -441,9 +469,9 @@ function DocketDetail({ docket, notice, onDone }: { docket: ControlDocket; notic
         <SectionTitle aside={`Stale after ${docket.freshnessDays} days`}>Mapped checks</SectionTitle>
         <ChecksTable docket={docket} />
       </section>
-      <RulingPanel docket={docket} onDone={onDone} />
-      <ExceptionPanel docket={docket} onDone={onDone} />
-      <EvidencePanel docket={docket} onDone={onDone} />
+      <RulingPanel docket={docket} onDone={onDone} readOnly={readOnly} />
+      <ExceptionPanel docket={docket} onDone={onDone} readOnly={readOnly} />
+      <EvidencePanel docket={docket} onDone={onDone} readOnly={readOnly} />
     </article>
   );
 }
@@ -531,6 +559,7 @@ function DocketsScreen() {
   const params = useSearchParams();
   const frameworkKey = params.get("framework") ?? "nist-csf-2";
   const selected = params.get("control");
+  const at = asOf(params.get("at"), new Date());
   const filter = (FILTER_ORDER as string[]).includes(params.get("status") ?? "")
     ? (params.get("status") as StatusFilter)
     : "all";
@@ -560,19 +589,19 @@ function DocketsScreen() {
   }, []);
 
   const loadSummary = useCallback(() => {
-    getDocketSummary(frameworkKey)
+    getDocketSummary(frameworkKey, at)
       .then((data) => setSummary({ state: "ready", data }))
       .catch((error: Error) => setSummary({ state: "error", message: error.message }));
-  }, [frameworkKey]);
+  }, [frameworkKey, at]);
 
   useEffect(loadSummary, [loadSummary]);
 
   useEffect(() => {
     if (!selected) return;
-    getControlDocket(frameworkKey, selected)
+    getControlDocket(frameworkKey, selected, at)
       .then((data) => setDetail({ state: "ready", data }))
       .catch((error: Error) => setDetail({ state: "error", message: error.message }));
-  }, [frameworkKey, selected]);
+  }, [frameworkKey, selected, at]);
 
   const onDone = useCallback(
     (result: DocketWrite) => {
@@ -611,6 +640,22 @@ function DocketsScreen() {
             ))}
           </select>
         </div>
+        <div className="w-full max-w-[200px]">
+          <label htmlFor="docket-at" className={labelClass}>View as of (UTC day)</label>
+          <input
+            id="docket-at"
+            type="date"
+            value={at ? at.slice(0, 10) : ""}
+            max={new Date().toISOString().slice(0, 10)}
+            onChange={(event) => {
+              setSummary({ state: "loading" });
+              if (selected) setDetail({ state: "loading" });
+              setNotice(null);
+              setParam({ at: event.target.value || null });
+            }}
+            className={`${fieldClass} h-9`}
+          />
+        </div>
         {summary.state === "ready" && (
           <p className="text-[12px] text-text-muted">
             {summary.data.tenantName} · statuses as of {formatUtc(summary.data.at)}
@@ -618,6 +663,25 @@ function DocketsScreen() {
           </p>
         )}
       </div>
+      {at && (
+        <div role="note" className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border border-info-border bg-info-surface px-4 py-3 text-[13px] text-info-text">
+          <span>
+            Viewing statuses as of {formatUtc(at)}, from the evidence recorded by then. Rulings, exceptions and files can
+            only be added in the present.
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setSummary({ state: "loading" });
+              if (selected) setDetail({ state: "loading" });
+              setParam({ at: null });
+            }}
+            className="font-semibold underline underline-offset-2"
+          >
+            Back to now
+          </button>
+        </div>
+      )}
       {summary.state === "loading" && <LoadingRows label="Loading controls" />}
       {summary.state === "error" && (
         <ErrorState title="Can't load dockets" message={summary.message} action={<Button onClick={loadSummary}>Try again</Button>} />
@@ -645,7 +709,9 @@ function DocketsScreen() {
             )}
             {detail?.state === "loading" && <LoadingRows label="Loading the docket" />}
             {detail?.state === "error" && <ErrorState title="Can't load this control" message={detail.message} />}
-            {detail?.state === "ready" && <DocketDetail docket={detail.data} notice={notice} onDone={onDone} />}
+            {detail?.state === "ready" && (
+              <DocketDetail docket={detail.data} notice={notice} onDone={onDone} readOnly={Boolean(at)} />
+            )}
           </div>
         </div>
       )}

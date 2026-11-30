@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  asOf,
   FILTER_ORDER,
   STATUS_META,
   checkCoverage,
@@ -86,4 +87,15 @@ test("ruling, exception and document ledger entries read plainly", () => {
 test("dockets sit in the Evidence group before the ledger", () => {
   assert.equal(activeDestination("/dockets"), "dockets");
   assert.deepEqual(navigationGroups[0].items, ["overview", "import", "runs", "dockets", "ledger", "writs"]);
+});
+
+test("asOf reads a past day or time and ignores the future and nonsense", () => {
+  const now = new Date("2026-11-30T09:00:00Z");
+  assert.equal(asOf("2026-10-01", now), "2026-10-01T23:59:59Z");
+  assert.equal(asOf("2026-10-01T10:00:00Z", now), "2026-10-01T10:00:00Z");
+  assert.equal(asOf("2026-11-30", now), null);
+  assert.equal(asOf("2027-01-01", now), null);
+  assert.equal(asOf("2026-02-30", now), null);
+  assert.equal(asOf("yesterday", now), null);
+  assert.equal(asOf(null, now), null);
 });
