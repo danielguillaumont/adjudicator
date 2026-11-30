@@ -79,3 +79,6 @@ writ-*.zip
 
 # Local venv for scripts/demo/make_gif.py
 .gifenv/
+
+# Pinned dev tools saved locally (e.g. Pester for the collector tests)
+.tools/

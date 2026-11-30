@@ -32,6 +32,21 @@ if [ "$MODE" != "--web-only" ]; then
   step "pip-audit"; "$PY" -m pip_audit -r requirements.txt
 fi
 
+if [ "$MODE" != "--web-only" ]; then
+  # The collector's Pester tests (Pester 5.7.1 is downloaded once into .tools, hash-checked).
+  if command -v pwsh >/dev/null 2>&1; then PS_SHELL=pwsh
+  elif command -v powershell.exe >/dev/null 2>&1; then PS_SHELL=powershell.exe
+  else PS_SHELL=""; fi
+  step "collector (Pester)"
+  if [ -n "$PS_SHELL" ]; then
+    PS_TESTS="$ROOT/collectors/tests/Run-Tests.ps1"
+    if command -v cygpath >/dev/null 2>&1; then PS_TESTS="$(cygpath -w "$PS_TESTS")"; fi
+    "$PS_SHELL" -NoProfile -ExecutionPolicy Bypass -File "$PS_TESTS" -Install
+  else
+    echo "SKIPPED: no PowerShell (pwsh) on this machine; CI runs these tests."
+  fi
+fi
+
 if [ "$MODE" != "--api-only" ]; then
   cd "$ROOT/apps/web"
   step "eslint";    npm run -s lint
