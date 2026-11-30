@@ -383,6 +383,8 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
     - token claims.
   - Web: format and ledger tests; the Playwright campaign e2e now checks the revocation, the opt-in and the script download; the access-review screen check covers the new section.
 
+**Deviation from BUILD_PLAN (ADR 0014, decision 5):** the plan allows "remove the role or membership, or disable a guest". Revoking a guest's access removes the guest's group membership instead of disabling the account. Disabling would need `User.ReadWrite.All`, which the remediation app should never hold, and a review decides on a grant, not on an account.
+
 **Known gaps**
 - The PowerShell tests skip when neither `pwsh` nor Windows PowerShell is installed. GitHub's Ubuntu runners have `pwsh`, and Daniel's machine has Windows PowerShell 5.1.
 - Nothing has been run against a real tenant. Direct execution and the script are exercised only against mocks and stubs; Phase 14 runs the script against the lab.
