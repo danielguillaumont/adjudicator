@@ -1,0 +1,52 @@
+"""Versioned parsers for tool output. Pure modules."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+from adjudicator.parsers import maester, scubagear
+from adjudicator.parsers.common import ParsedRun, ParseError, ToolName, decode_json
+
+PARSERS: dict[ToolName, Callable[[bytes], ParsedRun]] = {
+    "scubagear": scubagear.parse,
+    "maester": maester.parse,
+}
+LABELS: dict[ToolName, str] = {"scubagear": "ScubaGear", "maester": "Maester"}
+
+
+def detect_tool(data: bytes) -> ToolName | None:
+    """Best guess at which tool wrote ``data``; None when neither."""
+    try:
+        document = decode_json(data, tool_label="tool")
+    except ParseError:
+        return None
+    if scubagear.looks_like_scubagear(document):
+        return "scubagear"
+    if maester.looks_like_maester(document):
+        return "maester"
+    return None
+
+
+def parse_for_tool(tool: ToolName, data: bytes) -> ParsedRun:
+    """Parse ``data`` as ``tool`` output, naming the right tool when it is the other one."""
+    try:
+        return PARSERS[tool](data)
+    except ParseError:
+        other = detect_tool(data)
+        if other is not None and other != tool:
+            raise ParseError(
+                f"This is {LABELS[other]} output, not {LABELS[tool]}. "
+                f"Choose {LABELS[other]} and upload it again."
+            ) from None
+        raise
+
+
+__all__ = [
+    "LABELS",
+    "PARSERS",
+    "ParseError",
+    "ParsedRun",
+    "ToolName",
+    "detect_tool",
+    "parse_for_tool",
+]
