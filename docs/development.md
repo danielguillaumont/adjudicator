@@ -63,6 +63,10 @@ npm run dev
 
 If the API runs elsewhere, set `ADJ_API_URL` (PowerShell: `$env:ADJ_API_URL = "http://127.0.0.1:8400"`; bash: `export ADJ_API_URL=http://127.0.0.1:8400`). The web server proxies `/api/*` to it, so the browser only ever talks to `127.0.0.1:3000`.
 
+### Demo data and imports
+
+`adj demo seed --apply` imports the fictional Harbourline fixtures; `adj import scubagear|maester PATH` imports real output. See `docs/importing.md`.
+
 ### 3. Optional: PostgreSQL instead of SQLite
 
 Run any local PostgreSQL 17 and set `ADJ_DATABASE_URL=postgresql+psycopg://USER:PASSWORD@127.0.0.1:PORT/DB` in `.env`.

@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     # Browser origins allowed to call the API directly. The web app normally
     # proxies through its own origin, so this rarely needs changing.
     cors_origins: list[str] = ["http://127.0.0.1:3000", "http://localhost:3000"]
+    # Host headers the API answers to (blocks DNS rebinding). "api" is the
+    # Docker Compose service name the web container uses.
+    allowed_hosts: list[str] = ["127.0.0.1", "localhost", "api"]
 
     # AI provider: disabled unless explicitly configured. The model name always
     # comes from configuration, never from code.

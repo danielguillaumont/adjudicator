@@ -1,0 +1,204 @@
+"""Import a tool's output file into a tenant. No FastAPI imports.
+
+Flow: size check -> parse (refuses files that aren't the claimed tool) ->
+resolve the tenant -> idempotency check by SHA-256 -> store the raw artifact
+-> upsert checks -> write the run and redacted results.
+"""
+
+from __future__ import annotations
+
+import uuid
+from dataclasses import dataclass
+from pathlib import Path
+
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from adjudicator.artifacts import sha256_hex, store_artifact
+from adjudicator.models import Check, CheckResult, CollectionRun, Tenant
+from adjudicator.parsers import LABELS, ParsedRun, ToolName, parse_for_tool
+from adjudicator.parsers.common import MAX_UPLOAD_BYTES, ParseError
+from adjudicator.redaction import redact, redact_value
+
+UNKNOWN_DOMAIN = "unknown.invalid"
+
+
+class ImportRefused(ValueError):
+    """The file is valid but can't go into this tenant. The message is safe to show."""
+
+
+@dataclass(frozen=True)
+class ImportOutcome:
+    run: CollectionRun
+    created: bool
+    tenant_created: bool
+    message: str
+
+
+def _describe(run: CollectionRun, tool: ToolName) -> str:
+    when = run.executed_at.strftime("%Y-%m-%d %H:%M UTC")
+    return f"{LABELS[tool]} run from {when}"
+
+
+def resolve_tenant(
+    session: Session, parsed: ParsedRun, tenant_id: uuid.UUID | None, *, demo: bool = False
+) -> tuple[Tenant, bool]:
+    """The tenant this run belongs to, creating one from the file when none exists."""
+    if tenant_id is not None:
+        tenant = session.get(Tenant, tenant_id)
+        if tenant is None:
+            raise ImportRefused(
+                "That tenant doesn't exist. Pick a tenant from the list and try again."
+            )
+        if parsed.tenant_guid and tenant.tenant_guid and parsed.tenant_guid != tenant.tenant_guid:
+            raise ImportRefused(
+                f"This file is from Microsoft tenant {parsed.tenant_guid} "
+                f"({parsed.tenant_name or 'unnamed'}), but {tenant.display_name} is "
+                f"{tenant.tenant_guid}. Choose the matching tenant or leave it on 'Detect'."
+            )
+        if parsed.tenant_guid and not tenant.tenant_guid:
+            clash = session.scalar(select(Tenant).where(Tenant.tenant_guid == parsed.tenant_guid))
+            if clash is not None:
+                raise ImportRefused(
+                    f"This file belongs to {clash.display_name}, which already exists."
+                )
+            tenant.tenant_guid = parsed.tenant_guid
+        return tenant, False
+    if parsed.tenant_guid:
+        tenant = session.scalar(select(Tenant).where(Tenant.tenant_guid == parsed.tenant_guid))
+        if tenant is not None:
+            return tenant, False
+    else:
+        tenants = session.scalars(select(Tenant).limit(2)).all()
+        if len(tenants) == 1:
+            return tenants[0], False
+        if tenants:
+            raise ImportRefused(
+                "This file doesn't name its tenant. Choose the tenant it belongs to."
+            )
+    tenant = Tenant(
+        display_name=parsed.tenant_name or "Imported tenant",
+        tenant_guid=parsed.tenant_guid,
+        primary_domain=parsed.tenant_domain or UNKNOWN_DOMAIN,
+        is_demo=demo,
+    )
+    session.add(tenant)
+    session.flush()
+    return tenant, True
+
+
+def _upsert_checks(session: Session, parsed: ParsedRun) -> None:
+    refs = [r.check_ref for r in parsed.results]
+    known = {
+        c.check_ref: c for c in session.scalars(select(Check).where(Check.check_ref.in_(refs)))
+    }
+    for result in parsed.results:
+        check = known.get(result.check_ref)
+        if check is None:
+            session.add(
+                Check(
+                    check_ref=result.check_ref,
+                    tool=parsed.tool,
+                    title=result.title,
+                    help_url=result.help_url,
+                )
+            )
+        else:
+            check.title = result.title
+            check.help_url = result.help_url or check.help_url
+
+
+def import_run(
+    session: Session,
+    *,
+    tool: ToolName,
+    data: bytes,
+    data_dir: Path,
+    tenant_id: uuid.UUID | None = None,
+    demo: bool = False,
+) -> ImportOutcome:
+    """Import one file. Commits on success; importing the same file twice is a no-op."""
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise ParseError(f"The file is larger than {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.")
+    parsed = parse_for_tool(tool, data)
+    digest = sha256_hex(data)
+    tenant, tenant_created = resolve_tenant(session, parsed, tenant_id, demo=demo)
+
+    existing = session.scalar(
+        select(CollectionRun).where(
+            CollectionRun.tenant_id == tenant.id, CollectionRun.artifact_sha256 == digest
+        )
+    )
+    if existing is not None:
+        session.rollback()
+        return ImportOutcome(
+            run=existing,
+            created=False,
+            tenant_created=False,
+            message=f"Already imported: this file is the {_describe(existing, tool)}. "
+            "Nothing changed.",
+        )
+
+    store_artifact(session, data_dir, data, "application/json")
+    _upsert_checks(session, parsed)
+    run = CollectionRun(
+        tenant_id=tenant.id,
+        tool=parsed.tool,
+        tool_version=parsed.tool_version,
+        executed_at=parsed.executed_at,
+        artifact_sha256=digest,
+        parser_version=parsed.parser_version,
+    )
+    session.add(run)
+    session.flush()
+    salt = tenant.redaction_salt
+    session.add_all(
+        CheckResult(
+            run_id=run.id,
+            check_ref=r.check_ref,
+            outcome=r.outcome,
+            severity=r.severity,
+            details_redacted=redact(r.details, salt),
+            original_outcome=r.original_outcome,
+            override=r.override,
+            override_note_redacted=redact(r.override_note, salt) if r.override_note else None,
+            attributes=redact_value(r.attributes, salt),
+        )
+        for r in parsed.results
+    )
+    try:
+        session.commit()
+    except IntegrityError:
+        # A concurrent import of the same file won the race.
+        session.rollback()
+        winner = session.scalar(
+            select(CollectionRun).where(
+                CollectionRun.tenant_id == tenant.id, CollectionRun.artifact_sha256 == digest
+            )
+        )
+        if winner is None:
+            raise
+        return ImportOutcome(winner, False, False, f"Already imported: {_describe(winner, tool)}.")
+    return ImportOutcome(
+        run=run,
+        created=True,
+        tenant_created=tenant_created,
+        message=f"Imported the {_describe(run, tool)} with {len(parsed.results)} results "
+        f"into {tenant.display_name}.",
+    )
+
+
+FILE_PATTERNS: dict[ToolName, str] = {
+    "scubagear": "ScubaResults*.json",
+    "maester": "TestResults-*.json",
+}
+
+
+def collect_files(tool: ToolName, path: Path) -> list[Path]:
+    """``path`` itself when it's a file, else every matching file below it, sorted."""
+    if path.is_file():
+        return [path]
+    if path.is_dir():
+        return sorted(p for p in path.rglob(FILE_PATTERNS[tool]) if p.is_file())
+    raise FileNotFoundError(f"{path} doesn't exist.")

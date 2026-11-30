@@ -151,3 +151,25 @@ class LedgerEntryRead(ApiModel):
     entry_hash: str
     signature: str
     created_at: datetime
+
+
+class RunSummary(RunRead):
+    tenant_name: str
+    result_count: int
+    outcome_counts: dict[Outcome, int]
+
+
+class RunResultRow(CheckResultRead):
+    title: str
+    help_url: str | None
+
+
+class RunDetail(RunSummary):
+    results: list[RunResultRow]
+
+
+class ImportResponse(ApiModel):
+    created: bool
+    tenant_created: bool
+    message: str
+    run: RunSummary

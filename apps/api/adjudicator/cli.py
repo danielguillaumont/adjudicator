@@ -39,6 +39,56 @@ def _cmd_db_upgrade(_args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_import(args: argparse.Namespace) -> int:
+    import uuid
+
+    from sqlalchemy.exc import OperationalError, ProgrammingError
+
+    from adjudicator.database import get_session_factory
+    from adjudicator.importer import ImportRefused, collect_files, import_run
+    from adjudicator.parsers import LABELS, ParseError
+
+    try:
+        tenant_id = uuid.UUID(args.tenant) if args.tenant else None
+    except ValueError:
+        print(
+            f"error: --tenant must be a tenant id (a UUID), not {args.tenant!r}.", file=sys.stderr
+        )
+        return 2
+    try:
+        files = collect_files(args.tool, Path(args.path))
+    except FileNotFoundError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    if not files:
+        print(f"error: no {LABELS[args.tool]} results files found in {args.path}.", file=sys.stderr)
+        return 2
+    failures = 0
+    with get_session_factory()() as session:
+        for path in files:
+            try:
+                outcome = import_run(
+                    session,
+                    tool=args.tool,
+                    data=path.read_bytes(),
+                    data_dir=get_settings().data_dir,
+                    tenant_id=tenant_id,
+                )
+            except (ParseError, ImportRefused) as error:
+                session.rollback()
+                failures += 1
+                print(f"refused  {path.name}: {error}", file=sys.stderr)
+                continue
+            except (OperationalError, ProgrammingError):
+                print(
+                    "error: the database isn't set up. Run `adj db upgrade` first.", file=sys.stderr
+                )
+                return 2
+            label = "imported" if outcome.created else "present "
+            print(f"{label} {path.name}: {outcome.message}")
+    return 1 if failures else 0
+
+
 def _cmd_demo_seed(args: argparse.Namespace) -> int:
     from adjudicator.demo import seed_demo
 
@@ -63,6 +113,19 @@ def build_parser() -> argparse.ArgumentParser:
     db_commands = db.add_subparsers(dest="db_command", required=True, metavar="ACTION")
     upgrade = db_commands.add_parser("upgrade", help="Apply all migrations.")
     upgrade.set_defaults(handler=_cmd_db_upgrade)
+
+    importer = commands.add_parser("import", help="Import tool output (a file or a folder).")
+    import_tools = importer.add_subparsers(dest="tool", required=True, metavar="TOOL")
+    for tool, label in (
+        ("scubagear", "ScubaGear ScubaResults_*.json"),
+        ("maester", "Maester TestResults-*.json"),
+    ):
+        tool_parser = import_tools.add_parser(tool, help=f"Import {label} files.")
+        tool_parser.add_argument(
+            "path", metavar="PATH", help="A results file, or a folder to search."
+        )
+        tool_parser.add_argument("--tenant", help="Tenant id. Default: detect from the file.")
+        tool_parser.set_defaults(handler=_cmd_import)
 
     demo = commands.add_parser("demo", help="Fictional demo data.")
     demo_commands = demo.add_subparsers(dest="demo_command", required=True, metavar="ACTION")

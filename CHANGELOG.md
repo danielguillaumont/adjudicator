@@ -15,6 +15,15 @@
 - Deterministic fixture generator for the fictional Harbourline Dental Group: 90 days of Maester and ScubaGear output with an MFA drift, a legacy-auth exception, a collector outage and a privileged-access warning.
 - Parser contract fixtures: a trimmed CISA ScubaGear 2.0.0 sample (CC0) and hand-written Maester 2.1 and 1.x results.
 
+### Phase 2: Importers
+- Import ScubaGear and Maester results from the new **Import results** screen, `adj import scubagear|maester PATH` or `POST /api/runs`. Re-importing the same file is a no-op with a clear message.
+- Raw files are kept, content-addressed and owner-only; they are never shown in the UI.
+- Check details are redacted before storage: UPNs, emails, object IDs and IPs become stable per-tenant tokens.
+- ScubaGear owner overrides (Omitted, Incorrect result) are kept alongside the tool's original result.
+- Files that aren't the chosen tool's output are refused with the reason; uploads are capped at 50 MB.
+- `adj demo seed --apply` imports the fictional Harbourline story.
+- The API refuses writes without the `X-Adjudicator-Client` header and requests for unknown hosts.
+
 ## v0.3.0 — Evidence Match (The Continental)
 
 - Slice 3E2B (release candidate): align desktop/mobile version labels, package metadata and recruiter-first README; add the opt-in, manually reviewed fictional screenshot publication workflow and release-candidate checklist. The Git tag and GitHub release remain pending final acceptance.

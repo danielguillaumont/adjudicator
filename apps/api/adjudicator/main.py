@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from adjudicator import __version__
 from adjudicator.branding import PRODUCT_NAME, PRODUCT_TAGLINE
 from adjudicator.config import get_settings
 from adjudicator.database import database_ok
+from adjudicator.routes import runs
+from adjudicator.security import CLIENT_HEADER, RequireClientHeader
 
 system = APIRouter(prefix="/api", tags=["System"])
 
@@ -26,14 +29,18 @@ def version() -> dict[str, str]:
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title=f"{PRODUCT_NAME} API", version=__version__, description=PRODUCT_TAGLINE)
+    # Starlette runs the last-added middleware first: hosts, then CORS, then writes.
+    app.add_middleware(RequireClientHeader)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "PUT", "DELETE"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", CLIENT_HEADER],
     )
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
     app.include_router(system)
+    app.include_router(runs.router)
     return app
 
 
