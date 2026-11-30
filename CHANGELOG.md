@@ -100,3 +100,11 @@ Started v0.2 Dossier Slice 2A: additive Opportunity/Requirement schema, source-p
 - Corrected mobile navigation's release label to v0.1.
 
 v0.1.0 was tagged and released after backend/frontend CI checks passed.
+
+### Phase 4: Frameworks and mappings
+- Ships five framework catalogs. NIST CSF 2.0 and CISA SCuBA include full text. CIS Microsoft 365, ISO/IEC 27001:2022 and SOC 2 ship as IDs with short neutral titles only, and their licensed text is never included.
+- `adj catalog import-text` attaches your own licensed text to those IDs on your machine only.
+- Curated mappings link every fixture check to NIST CSF 2.0, each with a one-line reason. ScubaGear and Maester CIS checks also map to their own SCuBA or CIS item automatically.
+- New **Frameworks** screen: browse controls and their mapped checks, and approve or reject suggestions. Every decision is recorded in the ledger.
+- Optional AI mapping suggestions (Anthropic or OpenAI, off by default). They need consent for each request, send no tenant data, and are rejected unless every quote appears word for word in the control. They wait for your approval.
+- `adj catalog validate|sync|list`. `adj db upgrade` now also loads the catalogs, and works on a fresh clone without a `data/` folder.

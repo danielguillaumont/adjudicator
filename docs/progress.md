@@ -8,8 +8,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 3 (evidence ledger), branch `phase-3-ledger`.
-- **Next step:** Phase 4 (frameworks and mappings): YAML catalogs under `catalogs/` (SCuBA and NIST CSF 2.0 with text; CIS, SOC 2 and ISO 27001 as IDs and titles only), curated mappings, AI-suggested mappings with the fake provider. Ledger `mapping.decided` entries go through `ledger.append`.
+- **Current phase:** Phase 4 (frameworks and mappings), branch `phase-4-frameworks`.
+- **Next step:** Phase 5 (dockets, rulings and exceptions): status computation over approved mappings (pure module + property tests), rulings with evidence fingerprints and staleness, exceptions (seed the demo exception from `story.json`), manual evidence upload, Playwright e2e.
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -103,3 +103,21 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 **Known gaps**
 - Removing the newest entries is not detectable from the database alone (documented). Writs anchor the head in Phase 7.
 - Key permission tests run only on POSIX (CI and the Compose container).
+
+### Phase 4: Frameworks and mappings (2026-11-30)
+
+**Delivered**
+- `catalogs/`: NIST CSF 2.0 (106 subcategories, public domain, extracted from CSWP 29 by `scripts/catalogs/extract_nist_csf.py`) and CISA SCuBA (109 policies, CC0, from the vendored ScubaGear sample). CIS M365 v7.0.0 (the 144 IDs Maester tests; a subagent collected them from Maester's MIT-licensed tests), ISO/IEC 27001:2022 Annex A (93) and SOC 2 TSC (61), as IDs plus self-written titles of 60 characters or fewer.
+- `catalogs/mappings/`: 25 Maester and 109 ScubaGear curated NIST mappings with rationales. Automatic ScubaGear→SCuBA and Maester CIS→CIS mappings.
+- `adjudicator/catalogs.py` (pure schema and licensing validation), `frameworks.py` (additive sync ledgered as `catalog.synced`, owner text, decisions ledgered as `mapping.decided`), `mapping_suggestions.py` (grounded request and all-or-nothing validation), `ai_providers.py` (Anthropic, OpenAI, offline; stdlib HTTPS).
+- Migration `0003`: framework source and catalog hash, control position and owner text, mapping `suggested_by`, `decided_by` and `decision_note`.
+- API: `GET /api/frameworks`, `/api/frameworks/{key}`, `/api/mappings`, `/api/checks`, `/api/ai`; `POST /api/mappings`, `/api/mappings/{id}/decision`, `/api/mappings/suggestions`.
+- CLI: `adj catalog validate|sync|list|import-text`. `adj db upgrade` syncs catalogs and creates the SQLite folder on a fresh clone.
+- Web: **Frameworks** screen (Setup group) with the review queue (approval cards), the suggestion panel with consent, framework cards and the control table.
+- The demo seed adds 3 labelled offline example suggestions. The Compose ledger now has 99 entries.
+- CI and check scripts run `adj catalog validate`. Docs: `docs/frameworks.md`, ADR 0007.
+
+**Known gaps**
+- The Anthropic and OpenAI providers are tested only against recorded fake responses; no live call has been made, and none will be without Daniel's key.
+- Catalog sync never retires controls removed from a catalog (ADR 0007).
+- CIS coverage is limited to the recommendations Maester tests (not the whole benchmark).
