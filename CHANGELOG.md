@@ -10,6 +10,11 @@
 - Added `scripts/check.ps1` / `scripts/check.sh` and CI for ruff, mypy, pytest, bandit, pip-audit, ESLint, web tests, Next.js build, npm audit, CodeQL, a name check and a fresh-clone Compose smoke test.
 - ADRs 0001–0003; design system and principles rewritten for Adjudicator; `docs/statuses.md` and `docs/development.md` added.
 
+### Phase 1: Domain model and fixtures
+- New domain model and Alembic baseline: tenants, content-addressed artifacts, collection runs, checks and results (with owner overrides), frameworks, controls, mappings, rulings, exceptions and ledger entries. Works on SQLite and PostgreSQL; migrations are tested up and down on both.
+- Deterministic fixture generator for the fictional Harbourline Dental Group: 90 days of Maester and ScubaGear output with an MFA drift, a legacy-auth exception, a collector outage and a privileged-access warning.
+- Parser contract fixtures: a trimmed CISA ScubaGear 2.0.0 sample (CC0) and hand-written Maester 2.1 and 1.x results.
+
 ## v0.3.0 — Evidence Match (The Continental)
 
 - Slice 3E2B (release candidate): align desktop/mobile version labels, package metadata and recruiter-first README; add the opt-in, manually reviewed fictional screenshot publication workflow and release-candidate checklist. The Git tag and GitHub release remain pending final acceptance.

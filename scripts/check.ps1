@@ -30,8 +30,8 @@ Invoke-Step 'Name check' { & $Python (Join-Path $Root 'scripts\ci\check_names.py
 if (-not $WebOnly) {
     Push-Location (Join-Path $Root 'apps\api')
     try {
-        Invoke-Step 'ruff check' { & $Python -m ruff check --output-format concise . }
-        Invoke-Step 'ruff format' { & $Python -m ruff format --check . }
+        Invoke-Step 'ruff check' { & $Python -m ruff check --output-format concise . ..\..\scripts }
+        Invoke-Step 'ruff format' { & $Python -m ruff format --check . ..\..\scripts }
         Invoke-Step 'mypy' { & $Python -m mypy adjudicator }
         Invoke-Step 'pytest' { & $Python -m pytest -q }
         Invoke-Step 'bandit' { & $Python -m bandit -q -c pyproject.toml -r adjudicator }

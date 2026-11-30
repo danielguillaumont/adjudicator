@@ -29,6 +29,18 @@ jobs:
     name: API (ruff, mypy, pytest, bandit, pip-audit)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: adj_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d adj_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ADJ_TEST_POSTGRES_URL: postgresql+psycopg://postgres:ci-only@127.0.0.1:5432/adj_test
     defaults:
       run:
         working-directory: apps/api
@@ -44,11 +56,11 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m pip install --no-deps -e .
       - name: ruff
-        run: ruff check --output-format github . && ruff format --check .
+        run: ruff check --output-format github . ../../scripts && ruff format --check . ../../scripts
       - name: mypy
         run: mypy adjudicator
-      - name: pytest
-        run: pytest -q
+      - name: pytest (PostgreSQL migration tests must run, not skip)
+        run: pytest -q -rs | tee pytest.txt && ! grep -q "SKIPPED.*ADJ_TEST_POSTGRES_URL" pytest.txt
       - name: bandit
         run: bandit -q -c pyproject.toml -r adjudicator
       - name: pip-audit
