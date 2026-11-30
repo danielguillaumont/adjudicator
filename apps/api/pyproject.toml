@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adjudicator"
-version = "1.0.0.dev0"
+version = "1.0.0"
 description = "Tamper-evident security evidence for Microsoft 365."
 requires-python = ">=3.12,<3.13"
 license = "MIT"
