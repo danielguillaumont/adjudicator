@@ -60,8 +60,37 @@ export function linkedSummary(entryType: string, payload: LedgerPayload): string
     const when = taken ? ` from ${taken.slice(0, 16).replace("T", " ")} UTC` : "";
     return `Identity snapshot${when}${grants}${partial}`;
   }
+  if (entryType === "campaign.created") {
+    const items = typeof payload.items === "number" ? `, ${payload.items} items` : "";
+    return `Access review “${text(payload.name) ?? "untitled"}” started${items}`;
+  }
+  if (entryType === "review.decided") {
+    const decision = DECISION_WORDS[text(payload.decision) ?? ""] ?? "Decided";
+    const via = payload.via === "sheet" ? " (offline sheet)" : "";
+    return `${decision}: ${text(payload.principal) ?? "account"} · ${text(payload.resource) ?? "access"}${via}`;
+  }
+  if (entryType === "campaign.sheet_exported") {
+    const rows = typeof payload.rows === "number" ? `${payload.rows} rows` : "rows";
+    return `Reviewer sheet for ${text(payload.reviewer) ?? "all reviewers"}, ${rows} (${text(payload.format) ?? "file"})`;
+  }
+  if (entryType === "campaign.sheet_imported") {
+    const decided = typeof payload.decided === "number" ? payload.decided : 0;
+    return `Reviewer sheet imported, ${decided} decision${decided === 1 ? "" : "s"} recorded`;
+  }
+  if (entryType === "campaign.completed") {
+    const counts = (payload.counts ?? {}) as Record<string, unknown>;
+    const revoke = typeof counts.revoke === "number" ? `, ${counts.revoke} to revoke` : "";
+    return `Access review “${text(payload.name) ?? "untitled"}” completed${revoke}`;
+  }
+  if (entryType === "access.settings_changed") {
+    const limit = typeof payload.globalAdminLimit === "number" ? `Global Admin limit ${payload.globalAdminLimit}` : "";
+    const domains = Array.isArray(payload.partnerDomains) ? `${payload.partnerDomains.length} partner domains` : "";
+    return [domains, limit].filter(Boolean).join(", ") || "Access review settings";
+  }
   return "";
 }
+
+const DECISION_WORDS: Record<string, string> = { keep: "Keep", revoke: "Revoke", needs_info: "Needs info" };
 
 /** The artifact this entry commits to, if any (short form for display). */
 export function linkedArtifact(payload: LedgerPayload): string | null {
@@ -82,5 +111,10 @@ export function linkedHref(entryType: string, payload: LedgerPayload): string | 
   if (entryType === "writ.exported") return "/writs";
   const snapshotId = typeof payload.snapshotId === "string" ? payload.snapshotId : null;
   if (entryType === "identity.snapshot" && snapshotId) return `/access/snapshots?snapshot=${encodeURIComponent(snapshotId)}`;
+  const campaignId = typeof payload.campaignId === "string" ? payload.campaignId : null;
+  if (entryType.startsWith("campaign.") || entryType === "review.decided") {
+    return campaignId ? `/access/campaigns/review?campaign=${encodeURIComponent(campaignId)}` : "/access/campaigns";
+  }
+  if (entryType === "access.settings_changed") return "/access/campaigns/settings";
   return null;
 }

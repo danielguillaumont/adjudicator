@@ -1,5 +1,5 @@
 import { CLIENT_HEADER, apiJson } from "@/lib/api";
-import type { ControlStatus, ReviewStatus, RulingDecision } from "@/lib/dockets-format";
+import type { ControlStatus, EvidenceKind, ReviewStatus, RulingDecision } from "@/lib/dockets-format";
 import type { Outcome, Tool } from "@/lib/runs-format";
 import type { DayStatus, TimelineDay } from "@/lib/timeline-format";
 
@@ -50,7 +50,7 @@ export type DocketCheck = {
 export type ManualEvidenceRow = {
   id: string;
   title: string;
-  kind: "document" | "screenshot";
+  kind: EvidenceKind;
   mediaType: string;
   size: number;
   sha256: string;

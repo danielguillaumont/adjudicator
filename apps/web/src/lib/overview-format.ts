@@ -64,3 +64,18 @@ export function changeCountLine(counts: Partial<Record<ChangeKind, number>>, unc
   const head = parts.length ? parts.join(" · ") : "No changes";
   return `${head} · ${unchanged} unchanged`;
 }
+
+/** "1 stale grant · latest snapshot 27 Nov 2026" for the overview's access card. */
+export function accessLine(a: { stale: number; snapshotTakenAt: string | null; lastReview: { completedAt: string } | null }): string {
+  const parts: string[] = [];
+  parts.push(a.stale === 1 ? "1 reviewed grant changed since" : `${a.stale} reviewed grants changed since`);
+  if (a.snapshotTakenAt) parts.push(`latest snapshot ${shortDay(a.snapshotTakenAt)}`);
+  return parts.join(" · ");
+}
+
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function shortDay(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "unknown" : `${d.getUTCDate()} ${SHORT_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}

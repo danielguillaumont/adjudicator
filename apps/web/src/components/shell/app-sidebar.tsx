@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Camera, FileArchive, FileUp, FolderOpen, History, LayoutDashboard, Library, ScrollText, type LucideIcon } from "lucide-react";
+import { Camera, ClipboardCheck, FileArchive, FileUp, FolderOpen, History, LayoutDashboard, Library, ScrollText, type LucideIcon } from "lucide-react";
 
 import { BrandMark } from "@/components/shell/brand-mark";
 import { PRODUCT_VERSION } from "@/lib/branding";
@@ -17,6 +17,7 @@ const icons: Record<Destination, LucideIcon> = {
   ledger: ScrollText,
   frameworks: Library,
   snapshots: Camera,
+  campaigns: ClipboardCheck,
 };
 
 function SidebarItem({

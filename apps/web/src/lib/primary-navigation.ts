@@ -11,13 +11,14 @@ export const destinations = {
   ledger: { href: "/ledger", label: "Ledger", description: "Evidence history, signed and hash-linked" },
   frameworks: { href: "/frameworks", label: "Frameworks", description: "Controls and check mappings" },
   snapshots: { href: "/access/snapshots", label: "Snapshots", description: "Who has access, from Microsoft Graph" },
+  campaigns: { href: "/access/campaigns", label: "Campaigns", description: "Access reviews: keep or revoke each grant" },
 } as const;
 
 export type Destination = keyof typeof destinations;
 
 export const navigationGroups: { label: string; items: Destination[] }[] = [
   { label: "Evidence", items: ["overview", "import", "runs", "dockets", "ledger", "writs"] },
-  { label: "Excommunicado · Access reviews", items: ["snapshots"] },
+  { label: "Excommunicado · Access reviews", items: ["campaigns", "snapshots"] },
   { label: "Setup", items: ["frameworks"] },
 ];
 

@@ -5,6 +5,15 @@ export type StatusFilter = ControlStatus | "stale" | "all";
 export type ReviewStatus = "current" | "stale";
 export type RulingDecision = "effective" | "ineffective" | "not_applicable";
 
+export type EvidenceKind = "document" | "screenshot" | "access_review";
+
+/** How a piece of manual evidence is described in a docket. */
+export const EVIDENCE_KIND_LABELS: Record<EvidenceKind, string> = {
+  document: "PDF",
+  screenshot: "PNG",
+  access_review: "Access review report (JSON)",
+};
+
 export const MAX_EXCEPTION_DAYS = 365;
 export const MAX_EVIDENCE_BYTES = 20 * 1024 * 1024;
 
