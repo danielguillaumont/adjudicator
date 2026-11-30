@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -305,6 +306,137 @@ def _cmd_demo_seed(args: argparse.Namespace) -> int:
     return seed_demo(apply=args.apply)
 
 
+def _print_snapshot(outcome: Any) -> None:
+    snapshot = outcome.snapshot
+    print(outcome.message)
+    for gap in snapshot.missing_scopes or []:
+        print(f"  missing  {gap['section']}: {gap['reason']}")
+    for name, reason in sorted((snapshot.unknowns or {}).items()):
+        print(f"  unknown  {name}: {reason}")
+
+
+def _cmd_collect_identity(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.graph_auth import (
+        SignInProblem,
+        certificate_token_provider,
+        device_code_token_provider,
+    )
+    from adjudicator.graph_client import GraphClient, GraphError
+    from adjudicator.identity_collect import collect
+    from adjudicator.identity_store import SnapshotRefused, store_snapshot
+
+    settings = get_settings()
+    client_id = args.client_id or settings.graph_client_id
+    if not client_id:
+        print(
+            "error: no app (client) ID. Pass --client-id or set ADJ_GRAPH_CLIENT_ID "
+            "(see docs/graph-permissions.md).",
+            file=sys.stderr,
+        )
+        return 2
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        if not tenant.tenant_guid:
+            print(
+                f"error: {tenant.display_name} has no Microsoft tenant ID yet. Import a Maester "
+                "or ScubaGear run for it first, so the tenant ID is known.",
+                file=sys.stderr,
+            )
+            return 2
+        if tenant.is_demo:
+            print(
+                "error: the demo tenant is fictional; there is nothing to collect.", file=sys.stderr
+            )
+            return 2
+        try:
+            if args.device_code:
+                provider = device_code_token_provider(
+                    tenant=tenant.tenant_guid, client_id=client_id
+                )
+            else:
+                certificate = args.certificate or settings.graph_certificate
+                if certificate is None:
+                    print(
+                        "error: pass --certificate PATH (a PEM with the private key and "
+                        "certificate) or --device-code. Client secrets are not supported.",
+                        file=sys.stderr,
+                    )
+                    return 2
+                provider = certificate_token_provider(
+                    tenant=tenant.tenant_guid, client_id=client_id, certificate=Path(certificate)
+                )
+            with GraphClient(provider) as client:
+                raw = collect(client, tenant_guid=tenant.tenant_guid)
+        except (SignInProblem, GraphError) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        if args.save:
+            Path(args.save).write_text(json.dumps(raw, indent=1), encoding="utf-8")
+            print(f"Saved the raw snapshot (not redacted) to {args.save}.")
+        try:
+            outcome = store_snapshot(
+                session, tenant=tenant, raw=raw, data_dir=settings.data_dir, actor="owner via CLI"
+            )
+        except SnapshotRefused as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        _print_snapshot(outcome)
+    return 0
+
+
+def _cmd_import_identity(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.identity_store import SnapshotRefused, load_raw, store_snapshot
+
+    path = Path(args.path)
+    if not path.is_file():
+        print(f"error: {path} is not a file.", file=sys.stderr)
+        return 2
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+            outcome = store_snapshot(
+                session,
+                tenant=tenant,
+                raw=load_raw(path.read_bytes()),
+                data_dir=get_settings().data_dir,
+                actor="owner via CLI",
+            )
+        except (NotFound, SnapshotRefused) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        _print_snapshot(outcome)
+    return 0
+
+
+def _cmd_identity_whois(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.identity_store import whois
+
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        matches = whois(session, get_settings().data_dir, tenant, args.token)
+    if not matches:
+        print(f"No one in the newest snapshot matches {args.token}.")
+        return 1
+    print("Local lookup only: this name is never shown in the app or sent anywhere.")
+    for match in matches:
+        print("  " + "  ".join(f"{k}: {v}" for k, v in match.items()))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     settings = get_settings()
     parser = argparse.ArgumentParser(prog=CLI_NAME, description=PRODUCT_TAGLINE)
@@ -366,6 +498,48 @@ def build_parser() -> argparse.ArgumentParser:
         )
         tool_parser.add_argument("--tenant", help="Tenant id. Default: detect from the file.")
         tool_parser.set_defaults(handler=_cmd_import)
+    identity_import = import_tools.add_parser(
+        "identity", help="Store a raw identity snapshot saved by `adj collect identity --save`."
+    )
+    identity_import.add_argument("path", metavar="PATH", help="The raw snapshot JSON file.")
+    identity_import.add_argument("--tenant", help="Tenant id or primary domain.")
+    identity_import.set_defaults(handler=_cmd_import_identity)
+
+    collect_parser = commands.add_parser(
+        "collect", help="Collect from Microsoft Graph (read-only)."
+    )
+    collect_commands = collect_parser.add_subparsers(
+        dest="collect_command", required=True, metavar="WHAT"
+    )
+    identity = collect_commands.add_parser(
+        "identity",
+        help="Take an identity snapshot: users, guests, roles, groups and apps.",
+        description="Read-only. Certificate sign-in (app registration) or device code "
+        "(your own account). See docs/graph-permissions.md.",
+    )
+    identity.add_argument("--tenant", help="Tenant id or primary domain. Default: the only one.")
+    identity.add_argument("--client-id", help="App (client) ID. Default: ADJ_GRAPH_CLIENT_ID.")
+    sign_in = identity.add_mutually_exclusive_group()
+    sign_in.add_argument(
+        "--certificate",
+        help="PEM with private key and certificate. Default: ADJ_GRAPH_CERTIFICATE.",
+    )
+    sign_in.add_argument(
+        "--device-code", action="store_true", help="Sign in with your own account in a browser."
+    )
+    identity.add_argument("--save", help="Also save the raw snapshot (NOT redacted) to this file.")
+    identity.set_defaults(handler=_cmd_collect_identity)
+
+    identity_tools = commands.add_parser("identity", help="Identity snapshots (local tools).")
+    identity_commands = identity_tools.add_subparsers(
+        dest="identity_command", required=True, metavar="ACTION"
+    )
+    whois_parser = identity_commands.add_parser(
+        "whois", help="Show who a token like user-3f9a... is. Local only, never in the app."
+    )
+    whois_parser.add_argument("token", help="A user-, name- or id- token from the app.")
+    whois_parser.add_argument("--tenant", help="Tenant id or primary domain.")
+    whois_parser.set_defaults(handler=_cmd_identity_whois)
 
     ledger = commands.add_parser("ledger", help="The evidence ledger.")
     ledger_commands = ledger.add_subparsers(dest="ledger_command", required=True, metavar="ACTION")
