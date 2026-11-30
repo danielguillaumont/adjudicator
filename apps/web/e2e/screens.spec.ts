@@ -127,6 +127,22 @@ const SCREENS: Screen[] = [
     markers: ["Recognised partner domains", "Break-glass accounts", "Global Administrator limit"],
   },
   {
+    name: "collection",
+    url: fixed("/collection"),
+    path: "/collection",
+    heading: "Collection",
+    markers: ["New ingest token", "Ingest tokens", "Run the collector", "Invoke-AdjudicatorCollection.ps1"],
+  },
+  {
+    // Current alerts (a dry run), channels and the form. Which alerts show depends
+    // on what other tests reviewed, so the markers don't name one.
+    name: "alerts",
+    url: fixed("/alerts"),
+    path: "/alerts",
+    heading: "Alerts",
+    markers: ["Current alerts", "A dry run: nothing is sent from this list", "Channels", "Add a channel"],
+  },
+  {
     name: "frameworks",
     url: fixed("/frameworks"),
     path: "/frameworks",

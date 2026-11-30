@@ -17,6 +17,9 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 | **The review-sheet secret** (`data/keys/review-sheets.key`) | Whoever holds it can forge rows on an offline reviewer sheet. |
 | **The remediation app's credentials** (v1.1, optional) | A certificate or token that can remove roles, memberships and app permissions. Off unless `ADJ_ENABLE_REMEDIATION=1`. |
 | **The revocation script** (v1.1) | It holds real object IDs, so it can run. Whoever runs it changes the tenant with their own sign-in. |
+| **The owner's password and sessions** (v1.1, optional) | With sign-in on, they are the only way into an exposed instance. |
+| **Ingest tokens** (v1.1) | Whoever holds one can upload runs into one tenant. |
+| **Alert webhook URLs** (v1.1) | Teams Workflows URLs carry a signature: whoever has one can post into the channel. |
 
 ## Trust boundaries
 
@@ -25,6 +28,7 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 3. **The data folder and the database.** Anyone with file-system or database access is outside what the app can stop. The ledger is designed so that their changes are **detected**, not prevented.
 4. **The writ, once it leaves.** An auditor receives a zip and has to be able to trust it without trusting us.
 5. **Microsoft Graph** (v1.1). Responses are untrusted input. The reader never acts on the tenant. Only remediation can, through a script the owner runs, or the CLI behind a feature flag with a separate app.
+6. **Collectors and webhooks** (v1.1). A collector on another machine reaches the API with an ingest token, over HTTPS once the app is exposed, which requires owner sign-in. Webhook receivers get redacted digests and nothing else.
 
 ## STRIDE
 
@@ -58,6 +62,15 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 | **Tampering:** a partial batch leaves an unknown state | Remediation | The batch stops at the first unexpected error and reports what was done, what failed and what wasn't attempted. Each outcome is ledgered. | `test_remediation_execute.py::test_the_batch_stops_at_the_first_unexpected_error`, `test_remediation.py::test_the_script_stops_at_the_first_unexpected_error` |
 | **Information disclosure:** the revocation script leaks object IDs | Script download | An explicit opt-in (a ticked acknowledgement; `includeRawIds: true` in the API), `Cache-Control: no-store`, never stored. Only its SHA-256 goes into the ledger. Remediation rows, views and ledger entries carry tokens only, and Graph error messages are redacted. | `test_remediation_store.py::test_the_script_download_is_an_explicit_ledgered_opt_in`, `::test_the_remediation_view_has_labels_and_no_raw_ids` |
 | **Repudiation:** "the access was removed" / "nobody ran that" | Remediation | Plans, downloads, dry runs, executions and verifications are each ledgered. Verification comes from a later snapshot, not from the script's say-so. | `test_remediation_store.py::test_the_day_88_snapshot_verifies_one_revocation_and_not_the_other` |
+| **Spoofing:** someone else uses an exposed instance | API | Sign-in is off on loopback and required before `adj serve` binds elsewhere. One owner, set on the server (`adj owner set-password`), Argon2id. Sessions are server-side, 12 h absolute and 2 h idle; only a hash of the cookie is stored. | `test_auth.py::test_serving_off_loopback_needs_login`, `::test_without_a_session_only_public_routes_answer`, `::test_sessions_expire_when_idle_and_store_only_a_hash` |
+| **Spoofing:** session fixation | Sign-in | Sign-in always issues a new random session and revokes the one the browser presented. | `test_auth.py::test_a_session_id_planted_before_sign_in_is_never_used`, `::test_signing_in_again_ends_the_previous_session` |
+| **Spoofing:** password guessing | Sign-in | 5 failures per client and 50 overall per 15 minutes, then `429`. A wrong username costs the same as a wrong password. | `test_auth.py::test_failed_sign_ins_are_rate_limited`, `::test_a_wrong_username_gets_the_same_answer` |
+| **Spoofing:** a cross-site write with the owner's session | API | `SameSite=Strict`, `HttpOnly`, `Secure` cookies; the client header forces a preflight; writes need `X-CSRF-Token` equal to the session's token. | `test_auth.py::test_signing_in_sets_strict_httponly_secure_cookies`, `::test_writes_need_the_csrf_token` |
+| **Elevation / disclosure:** an ingest token is used to read data | Ingest | Any request carrying an ingest token is refused except `POST /api/ingest/runs`; the answer holds a run ID only. Tokens are tenant-scoped, Argon2-hashed, shown once, revocable and ledgered. | `test_ingest.py::test_an_ingest_token_cant_read_anything`, `::test_with_login_on_a_collector_still_uploads_but_reads_nothing`, `::test_a_token_is_shown_once_and_stored_only_as_a_hash`, `::test_a_file_from_another_tenant_is_refused` |
+| **Information disclosure:** the collector leaks its token | Collector | Read from a DPAPI-protected file or an environment variable, never printed; HTTPS required except to loopback; redirects not followed. | `Invoke-AdjudicatorCollection.Tests.ps1` ("never puts the token in its output", "refuses plain HTTP to another host"), `test_ingest.py::test_the_collector_script_uploads_a_results_file` |
+| **Information disclosure:** a webhook URL leaks | Alerts | Never returned by the API (host only), never ledgered or logged; delivery errors name the exception type only. | `test_alerts.py::test_the_api_never_returns_or_ledgers_the_url`, `::test_an_unreachable_webhook_never_leaks_its_url` |
+| **Information disclosure / SSRF:** alerts send tenant data or reach internal services | Alerts | Payloads hold redacted tokens only. HTTPS required except loopback, no credentials in the URL, redirects not followed, 10 s timeout. Only the owner can add channels. | `test_alerts.py::test_alerts_carry_no_raw_identities`, `::test_urls_must_be_https_except_to_this_machine`, `::test_redirects_are_not_followed` |
+| **Denial of service:** alert floods | Alerts | One digest per channel per dispatch (20 listed), each alert sent once per channel; a failure marks nothing, so nothing is lost or repeated. | `test_alerts.py::test_new_alerts_are_delivered_once`, `::test_a_failed_delivery_is_retried_next_time`, `::test_payloads_are_a_digest_with_a_limit` |
 
 ## Out of scope for v1.0
 

@@ -7,11 +7,29 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from adjudicator import __version__
+from adjudicator.auth import CSRF_HEADER, LoginThrottle
 from adjudicator.branding import PRODUCT_NAME, PRODUCT_TAGLINE
 from adjudicator.config import get_settings
 from adjudicator.database import database_ok
-from adjudicator.routes import access, dockets, frameworks, identity, ledger, overview, runs, writs
-from adjudicator.security import CLIENT_HEADER, RequireClientHeader
+from adjudicator.routes import (
+    access,
+    alerts,
+    auth,
+    collection,
+    dockets,
+    frameworks,
+    identity,
+    ledger,
+    overview,
+    runs,
+    writs,
+)
+from adjudicator.security import (
+    CLIENT_HEADER,
+    IngestTokensOnlyIngest,
+    RequireClientHeader,
+    RequireOwnerSession,
+)
 
 system = APIRouter(prefix="/api", tags=["System"])
 
@@ -29,14 +47,19 @@ def version() -> dict[str, str]:
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title=f"{PRODUCT_NAME} API", version=__version__, description=PRODUCT_TAGLINE)
-    # Starlette runs the last-added middleware first: hosts, then CORS, then writes.
+    app.state.login_throttle = LoginThrottle()
+    # Starlette runs the last-added middleware first: hosts, CORS, the client
+    # header on writes, ingest tokens kept to ingest, then (if on) owner login.
+    if settings.require_login:
+        app.add_middleware(RequireOwnerSession)
+    app.add_middleware(IngestTokensOnlyIngest)
     app.add_middleware(RequireClientHeader)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "PUT", "DELETE"],
-        allow_headers=["Content-Type", CLIENT_HEADER],
+        allow_headers=["Content-Type", CLIENT_HEADER, CSRF_HEADER],
     )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
     app.include_router(system)
@@ -48,6 +71,9 @@ def create_app() -> FastAPI:
     app.include_router(writs.router)
     app.include_router(identity.router)
     app.include_router(access.router)
+    app.include_router(auth.router)
+    app.include_router(collection.router)
+    app.include_router(alerts.router)
     return app
 
 

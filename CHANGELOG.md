@@ -2,6 +2,35 @@
 
 ## Unreleased — v1.1 "Excommunicado"
 
+### Phase 12: Continuous collection and alerts
+- **Collector script** (`collectors/Invoke-AdjudicatorCollection.ps1`, Windows PowerShell 5.1 and PowerShell 7):
+  - runs Maester and/or ScubaGear with your existing sign-in, then uploads the JSON results;
+  - the token comes from a DPAPI-protected file or `ADJ_INGEST_TOKEN` and is never printed;
+  - HTTPS is required except to this machine;
+  - it stops at the first failed upload with the API's reason;
+  - Pester tests run on both PowerShell editions in CI.
+- **Ingest tokens** (Setup → Collection):
+  - shown once and stored as an Argon2 hash;
+  - scoped to `runs:write` for one tenant;
+  - revocable, and creating and revoking are ledgered;
+  - a token can only call `POST /api/ingest/runs`; everything else is refused.
+- **Scheduling guides** for Windows Scheduled Tasks and cron (collection, identity snapshots, alerts), and an example GitHub Actions workflow that uses OIDC (workload identity federation), so there is no client secret.
+- **Optional owner sign-in** (`ADJ_REQUIRE_LOGIN=1`, `adj owner set-password`):
+  - Argon2id; server-side sessions (12 hours, 2 hours idle);
+  - `HttpOnly` / `Secure` / `SameSite=Strict` cookies and a CSRF token on writes;
+  - a fresh session on every sign-in (no fixation);
+  - failed sign-ins are rate-limited;
+  - `adj serve` refuses a non-loopback address without sign-in.
+- **Alerts** (Setup → Alerts) to generic JSON webhooks and Microsoft Teams (Workflows; an Adaptive Card):
+  - kinds: new privileged access since the last access review, drift, stale rulings, overdue access reviews, app credentials expiring within 30 days;
+  - each alert is sent once per channel, in one digest;
+  - failed deliveries are retried on the next run;
+  - "Current alerts" is a dry run, and "Send test" marks nothing;
+  - webhook URLs are never shown again, logged or ledgered;
+  - payloads carry redacted data only;
+  - `adj alerts run [--dry-run]` to schedule.
+- **Dependencies:** `argon2-cffi==25.1.0` (Argon2id hashing for the owner password and ingest tokens). Dev only: Pester 5.7.1, downloaded once by `collectors/tests/Run-Tests.ps1` and checked against a pinned SHA-256.
+
 ### Phase 11: Remediation ("excommunication")
 - **Excommunication (approved revocations).** Completing an access review plans one revocation per revoke decision, against the latest identity snapshot. A completed review shows each one as "Revoked (pending verification)", "Revoked (verified)", "Revocation not observed", "Blocked" (with the reason) or "Failed".
 - **Generate, don't execute (default).** Download a reviewed PowerShell script (Microsoft Graph PowerShell SDK, Windows PowerShell 5.1 and PowerShell 7).

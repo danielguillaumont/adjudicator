@@ -1,4 +1,4 @@
-import { CLIENT_HEADER, apiJson } from "@/lib/api";
+import { apiJson, writeHeaders } from "@/lib/api";
 import type { ChangeKind } from "@/lib/overview-format";
 import type { Outcome, Tool } from "@/lib/runs-format";
 
@@ -48,7 +48,7 @@ export function uploadRun(tool: Tool, file: File, tenantId: string | null): Prom
   // Large files take a while to hash and parse; allow two minutes.
   return apiJson<ImportResponse>(
     "/runs",
-    { method: "POST", body: form, headers: { [CLIENT_HEADER]: "web" } },
+    { method: "POST", body: form, headers: writeHeaders() },
     120_000,
   );
 }

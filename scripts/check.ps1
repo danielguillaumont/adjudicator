@@ -41,6 +41,12 @@ if (-not $WebOnly) {
     finally { Pop-Location }
 }
 
+if (-not $WebOnly) {
+    # The collector's Pester tests (Pester 5.7.1 is downloaded once into .tools, hash-checked).
+    $shell = if (Get-Command pwsh -ErrorAction SilentlyContinue) { 'pwsh' } else { 'powershell' }
+    Invoke-Step 'collector (Pester)' { & $shell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Root 'collectors/tests/Run-Tests.ps1') -Install }
+}
+
 if (-not $ApiOnly) {
     Push-Location (Join-Path $Root 'apps\web')
     try {

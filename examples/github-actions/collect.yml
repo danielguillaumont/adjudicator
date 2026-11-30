@@ -1,0 +1,67 @@
+# EXAMPLE ONLY. Not used by this repository's CI.
+#
+# Runs Maester in GitHub Actions with workload identity federation (OIDC, so
+# no client secret exists anywhere) and posts the results to an Adjudicator
+# instance that GitHub's runners can reach. Copy it into the repository that
+# holds your Maester setup as .github/workflows/collect.yml.
+#
+# Before it works (see docs/collection.md, "GitHub Actions"):
+#   1. Adjudicator is reachable over HTTPS, with owner sign-in on
+#      (ADJ_REQUIRE_LOGIN=1). Never expose it without sign-in.
+#   2. An app registration with Maester's read-only Graph permissions, and a
+#      federated credential for this repository's main branch
+#      (Entra admin center: Certificates & secrets > Federated credentials >
+#      "GitHub Actions deploying Azure resources").
+#   3. Repository secrets: AZURE_TENANT_ID, AZURE_CLIENT_ID (IDs, not secrets)
+#      and ADJ_INGEST_TOKEN (from Adjudicator: Setup > Collection).
+#   4. Repository variable: ADJ_URL, e.g. https://adjudicator.example
+#
+# Pin the action versions to commit SHAs you have reviewed, and the module
+# versions to ones you have tested, before relying on this.
+
+name: Collect Maester results for Adjudicator
+
+on:
+  schedule:
+    - cron: '17 5 * * *' # daily, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  id-token: write # OIDC token for the federated credential
+  contents: read
+
+jobs:
+  maester:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MAESTER_VERSION: '3.0.0'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sign in to Microsoft Entra (OIDC, no secret)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Run Maester (read-only)
+        shell: pwsh
+        run: |
+          Install-Module Maester -RequiredVersion $env:MAESTER_VERSION -Scope CurrentUser -Force
+          Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-MaesterTests -Path ./maester-tests
+          $token = az account get-access-token --resource-type ms-graph --query accessToken -o tsv
+          Connect-MgGraph -AccessToken (ConvertTo-SecureString $token -AsPlainText -Force) -NoWelcome
+          New-Item -ItemType Directory -Force -Path ./test-results | Out-Null
+          Invoke-Maester -Path ./maester-tests -OutputJsonFile ./test-results/TestResults.json -NonInteractive
+
+      - name: Upload to Adjudicator
+        shell: pwsh
+        env:
+          ADJ_INGEST_TOKEN: ${{ secrets.ADJ_INGEST_TOKEN }}
+        run: |
+          # The collector script from the Adjudicator repository (copy it in, or
+          # check that repository out alongside). It uploads only; the token can't read.
+          ./collectors/Invoke-AdjudicatorCollection.ps1 -AdjudicatorUrl '${{ vars.ADJ_URL }}' -Tool Maester -ResultFile ./test-results/TestResults.json

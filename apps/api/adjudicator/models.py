@@ -52,6 +52,9 @@ REVIEW_DECISIONS: Final = ("keep", "revoke", "needs_info")
 ITEM_GROUPS: Final = ("privileged_roles", "other_roles", "guests", "app_permissions", "groups")
 REMEDIATION_STATES: Final = ("planned", "executed", "verified", "not_observed", "failed", "blocked")
 REMEDIATION_MODES: Final = ("script", "direct")
+INGEST_SCOPES: Final = ("runs:write",)
+ALERT_CHANNEL_KINDS: Final = ("generic", "teams")
+ALERT_DELIVERY_STATUSES: Final = ("sent", "failed", "test")
 
 DEFAULT_CONTROL_FRESHNESS_DAYS: Final = 7
 DEFAULT_RULING_FRESHNESS_DAYS: Final = 90
@@ -555,6 +558,116 @@ class Remediation(Base):
         _one_of("state", REMEDIATION_STATES, "ck_remediation_state"),
         _one_of("mode", REMEDIATION_MODES, "ck_remediation_mode"),
     )
+
+
+class OwnerAccount(Base):
+    """The single local owner (only used when ADJ_REQUIRE_LOGIN=1). Argon2 hash only."""
+
+    __tablename__ = "owner_accounts"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    username: Mapped[str] = mapped_column(String(100), unique=True)
+    password_hash: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    password_changed_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class OwnerSession(Base):
+    """A signed-in browser. The cookie value is stored only as its SHA-256."""
+
+    __tablename__ = "owner_sessions"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("owner_accounts.id", ondelete="CASCADE"), index=True
+    )
+    token_sha256: Mapped[str] = mapped_column(String(64), unique=True)
+    csrf_token: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    last_seen_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    revoked_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    owner: Mapped[OwnerAccount] = relationship()
+
+
+class IngestToken(Base):
+    """A collector's upload token: one tenant, ``runs:write`` only. Argon2 hash only."""
+
+    __tablename__ = "ingest_tokens"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    name: Mapped[str] = mapped_column(String(80))
+    # The public part of the token, used to find the row before verifying the secret.
+    lookup: Mapped[str] = mapped_column(String(16), unique=True)
+    secret_hash: Mapped[str] = mapped_column(String(200))
+    scope: Mapped[str] = mapped_column(String(ENUM_LENGTH), default="runs:write")
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    last_used_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    revoked_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    __table_args__ = (_one_of("scope", INGEST_SCOPES, "ck_ingest_token_scope"),)
+
+
+class AlertChannel(Base):
+    """Where alerts go: a generic webhook or a Microsoft Teams Workflows webhook.
+
+    The URL is a secret (Teams URLs carry a signature): it is never returned in
+    full by the API, never logged and never ledgered.
+    """
+
+    __tablename__ = "alert_channels"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    name: Mapped[str] = mapped_column(String(80))
+    kind: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    url: Mapped[str] = mapped_column(Text)
+    # Alert kinds this channel receives (alerts.ALERT_KINDS).
+    kinds: Mapped[list[str]] = mapped_column(JSON, default=list)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    __table_args__ = (_one_of("kind", ALERT_CHANNEL_KINDS, "ck_alert_channel_kind"),)
+
+
+class AlertSent(Base):
+    """An alert already delivered to a channel, so it is sent once."""
+
+    __tablename__ = "alert_sent"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    channel_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("alert_channels.id", ondelete="CASCADE"), index=True
+    )
+    alert_key: Mapped[str] = mapped_column(String(300))
+    sent_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    __table_args__ = (UniqueConstraint("channel_id", "alert_key", name="uq_alert_sent"),)
+
+
+class AlertDelivery(Base):
+    """One attempt to post to a channel (a digest of alerts, or a test)."""
+
+    __tablename__ = "alert_deliveries"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    channel_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("alert_channels.id", ondelete="CASCADE"), index=True
+    )
+    attempted_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    status: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    alert_count: Mapped[int] = mapped_column(Integer, default=0)
+    http_status: Mapped[int | None] = mapped_column(Integer)
+    error: Mapped[str | None] = mapped_column(String(300))
+
+    __table_args__ = (_one_of("status", ALERT_DELIVERY_STATUSES, "ck_alert_delivery_status"),)
 
 
 class LedgerEntry(Base):

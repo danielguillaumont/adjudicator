@@ -9,8 +9,11 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 11 (remediation), branch `phase-11-remediation`.
-- **Next step:** Phase 12 (continuous collection and alerts), then the v1.1.0 release.
+- **Current phase:** Phase 12 (continuous collection and alerts), branch `phase-12-collection-alerts`. Phase 11 merged as PR #46.
+- **Phase 12 status:** all work committed, the full local check is green, and the PR is open. Once CI is green, squash-merge it.
+- **Next step:** the v1.1.0 release.
+  - CHANGELOG, version bump, a README Excommunicado section, the demo GIF from the new-Global-Admin alert to a verified revocation, the tag and the GitHub release.
+  - Phase 13 is v1.2 and out of scope for this run.
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -389,3 +392,50 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 - The PowerShell tests skip when neither `pwsh` nor Windows PowerShell is installed. GitHub's Ubuntu runners have `pwsh`, and Daniel's machine has Windows PowerShell 5.1.
 - Nothing has been run against a real tenant. Direct execution and the script are exercised only against mocks and stubs; Phase 14 runs the script against the lab.
 - The script's live Global Administrator check counts direct assignments. The plan's check, made before the script is written, also covers Global Administrators through a group and disabled accounts.
+
+### Phase 12: Continuous collection and alerts (2026-11-30)
+
+**Delivered**
+- **Collector** `collectors/Invoke-AdjudicatorCollection.ps1` (Windows PowerShell 5.1 and PowerShell 7):
+  - `Invoke-Maester -OutputJsonFile … -NonInteractive` and/or `Invoke-SCuBA -OutPath … -Quiet` (the newest `ScubaResults*.json`), or `-ResultFile` for an existing file;
+  - multipart upload with `System.Net.Http`, no redirects;
+  - the token comes from a DPAPI `Export-Clixml` file or `ADJ_INGEST_TOKEN` and is never printed;
+  - HTTPS is required except to loopback; it stops at the first failure.
+- **Ingest tokens:**
+  - migration 0007; `adj_ingest_<lookup>_<secret>` stored as an Argon2 hash; `runs:write` for one tenant;
+  - shown once, revocable, and creation and revocation are ledgered;
+  - `POST /api/ingest/runs`; any other path with an ingest token gets 403.
+- **Owner sign-in** (`ADJ_REQUIRE_LOGIN`, off by default):
+  - `adj owner set-password` (ledgered; it signs everyone out);
+  - Argon2id; server-side sessions (only the hash is stored; 12 h, 2 h idle);
+  - strict cookies and a CSRF token on writes;
+  - a new session on every sign-in;
+  - a throttle of 5 per client and 50 overall per 15 minutes;
+  - `adj serve` refuses a non-loopback host without sign-in (the container passes `--published-on-loopback`).
+- **Alerts:**
+  - generic JSON and Teams (Workflows, Adaptive Card 1.2);
+  - kinds: privileged grants since the last covering review, drift (7 days), stale rulings, overdue reviews, credentials expiring within 30 days;
+  - sent once per channel, as one digest; a failure marks nothing;
+  - "Send test", plus a dry-run "Current alerts" list;
+  - the URL is never returned, logged or ledgered;
+  - dispatch runs after imports (web and ingest), identity collect or import, `adj alerts run`, and `POST /api/alerts/dispatch`.
+- **Web:**
+  - sign-in page, 401 redirect, CSRF header on writes, Sign out;
+  - Setup → Collection (token shown once, revoke, collector command) and Setup → Alerts (current alerts, channels, test, add/remove);
+  - ledger summaries for the new entry types.
+- **Docs:** ADR 0015, `docs/collection.md` (Scheduled Task, cron, GitHub Actions, exposing safely), `docs/alerts.md` (payload schema, Teams setup), threat model (3 assets, 1 trust boundary, 9 STRIDE rows), `.env.example`, CHANGELOG.
+- **Example:** `examples/github-actions/collect.yml` (OIDC, no client secret).
+
+**Tests**
+- `test_auth.py` (19): CSRF, session fixation, re-sign-in, rate limit, wrong username, idle expiry, cookie flags, serve guard, off by default.
+- `test_ingest.py` (12): shown once, hashed, tenant scope, cross-tenant file, revoked, **an ingest token can't read anything** (with and without sign-in), the real collector script against a live local API, and the GitHub Actions example uses OIDC.
+- `test_alerts.py` (15), against a mock webhook server on 127.0.0.1: delivered once, retried after failure, no redirects, an unreachable URL never leaks, test send, dry run, no raw identities, the day-70 Global Admin alert.
+- Pester 5.7.1 (17 tests) with mocked `Invoke-Maester` / `Invoke-SCuBA`. They run in a new CI job on Windows PowerShell 5.1 and PowerShell 7 (`windows-latest`) and in `check.ps1` / `check.sh`. Pester is downloaded once into `.tools/` and checked against a pinned SHA-256.
+- Playwright: Collection and Alerts screens (axe, both viewports) and `collection.spec.ts` (token shown once and revoked; a bad webhook URL refused; a failed test explained; the URL never shown again).
+
+**Dependencies:** `argon2-cffi==25.1.0` (Argon2id hashing).
+
+**Known gaps**
+- The sign-in throttle is in memory, for one process: a restart clears it.
+- Teams delivery is tested against a local mock that accepts the documented envelope, not against a real Workflows webhook.
+- The collector has not run real Maester or ScubaGear (that's Phase 14); its upload has been exercised for real against a local API.

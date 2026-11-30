@@ -58,6 +58,11 @@ ENTRY_TYPES: Final = {
     "remediation.failed": "Revocation failed",
     "remediation.verified": "Revocation verified",
     "remediation.not_observed": "Revocation not observed",
+    "owner.password_set": "Owner password set",
+    "ingest_token.created": "Ingest token created",
+    "ingest_token.revoked": "Ingest token revoked",
+    "alert_channel.created": "Alert channel added",
+    "alert_channel.removed": "Alert channel removed",
 }
 
 

@@ -1,4 +1,4 @@
-import { API_PREFIX, CLIENT_HEADER, apiJson } from "@/lib/api";
+import { API_PREFIX, apiJson, writeHeaders } from "@/lib/api";
 import { ApiError, errorMessage, withTimeout } from "@/lib/request";
 import type { Tenant } from "@/lib/runs";
 import { attachmentName } from "@/lib/writs-format";
@@ -37,7 +37,7 @@ export async function exportWrit(body: WritRequest): Promise<{ blob: Blob; fileN
   return withTimeout(async (signal) => {
     const response = await fetch(`${API_PREFIX}/writs`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", [CLIENT_HEADER]: "web" },
+      headers: writeHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify(body),
       cache: "no-store",
       signal,
