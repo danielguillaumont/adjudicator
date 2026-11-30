@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 from collections import Counter
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, UploadFile, status
@@ -31,6 +31,7 @@ from adjudicator.dockets import (
     record_ruling,
     resolve_tenant,
 )
+from adjudicator.history import control_timelines
 from adjudicator.models import (
     Artifact,
     Control,
@@ -40,8 +41,10 @@ from adjudicator.models import (
     Tenant,
     utcnow,
 )
+from adjudicator.period import PeriodProblem, parse_period
 from adjudicator.schemas import (
     ControlDocketDetail,
+    ControlTimelineResponse,
     DocketCheck,
     DocketControlRow,
     DocketSummary,
@@ -55,9 +58,13 @@ from adjudicator.schemas import (
     RulingRequest,
     RulingRow,
     StatusInfo,
+    TimelineChange,
+    TimelineCoverage,
+    TimelineDay,
 )
 from adjudicator.security import CLIENT_HEADER, actor_for
 from adjudicator.status import STATUS_ORDER
+from adjudicator.timeline import check_tool
 
 router = APIRouter(prefix="/api", tags=["Dockets"])
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -286,6 +293,69 @@ def docket_detail(
     tenant, framework, control = _load(session, framework_key, ref, tenant_id)
     (docket,) = build_dockets(session, tenant, [control], when)
     return _detail(session, tenant, framework, docket, when)
+
+
+DEFAULT_TIMELINE_DAYS = 90
+
+
+@router.get(
+    "/dockets/{framework_key}/controls/{ref}/timeline", response_model=ControlTimelineResponse
+)
+def docket_timeline(
+    framework_key: str,
+    ref: str,
+    session: SessionDep,
+    tenant_id: TenantQuery = None,
+    period_from: Annotated[str | None, Query(alias="from")] = None,
+    period_to: Annotated[str | None, Query(alias="to")] = None,
+) -> ControlTimelineResponse:
+    """Daily status, measured coverage and check changes over a period (default: 90 days)."""
+    now = utcnow()
+    tenant, framework, control = _load(session, framework_key, ref, tenant_id)
+    try:
+        end = date.fromisoformat(period_to) if period_to else now.date()
+    except ValueError:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            f"The end date must look like 2026-09-01, not {period_to!r}.",
+        ) from None
+    start = period_from or (end - timedelta(days=DEFAULT_TIMELINE_DAYS - 1)).isoformat()
+    try:
+        period = parse_period(start, end, today=now.date())
+    except PeriodProblem as problem:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(problem)) from None
+    timeline = control_timelines(session, tenant, [control], period, now=now)[control.id]
+    titles = check_titles(session, timeline.check_refs)
+    return ControlTimelineResponse(
+        tenant_id=tenant.id,
+        framework=framework.key,
+        ref=control.ref,
+        period_from=period.start,
+        period_to=period.end,
+        mapped_checks=len(timeline.check_refs),
+        days=[
+            TimelineDay(day=d.day, status=d.status, reasons=list(d.reasons)) for d in timeline.days
+        ],
+        coverage=TimelineCoverage(
+            days=timeline.coverage.days,
+            counts=dict(timeline.coverage.counts),
+            line=timeline.coverage.line,
+        ),
+        changes=[
+            TimelineChange(
+                check_ref=e.check_ref,
+                title=titles[e.check_ref].title if e.check_ref in titles else None,
+                tool=check_tool(e.check_ref),
+                before=e.before,
+                after=e.after,
+                at=e.executed_at,
+                run_id=uuid.UUID(e.run_id),
+                previous_at=e.previous_executed_at,
+                previous_run_id=uuid.UUID(e.previous_run_id),
+            )
+            for e in timeline.events
+        ],
+    )
 
 
 @router.post(
