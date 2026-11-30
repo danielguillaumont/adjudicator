@@ -419,3 +419,74 @@ class ExceptionsOverview(ApiModel):
     active: list[ExceptionRow]
     expired: list[ExceptionRow]
     scheduled: list[ExceptionRow]
+
+
+# ------------------------------------------------------------------ overview and run diffs
+
+
+class FrameworkPostureRow(ApiModel):
+    key: str
+    name: str
+    text_included: bool
+    control_count: int
+    counts: dict[str, int]
+
+
+class ToolPostureRow(ApiModel):
+    tool: Literal["scubagear", "maester"]
+    latest_run_id: uuid.UUID | None
+    latest_executed_at: datetime | None
+    tool_version: str | None
+    outcome_counts: dict[str, int]
+    window_days: int
+    days_collected: int
+    days_unknown: int
+
+
+class DriftRow(ApiModel):
+    check_ref: str
+    title: str
+    tool: Literal["scubagear", "maester"]
+    before: Outcome
+    after: Outcome
+    regression: bool
+    run_id: uuid.UUID
+    executed_at: datetime
+    previous_executed_at: datetime
+
+
+class StaleRulingRow(ApiModel):
+    framework: str
+    framework_name: str
+    control_ref: str
+    control_title: str
+    decision: RulingDecision
+    reasons: list[str]
+
+
+class OverviewResponse(ApiModel):
+    tenant: TenantRead | None
+    tenants: list[TenantRead]
+    at: datetime
+    window_days: int
+    frameworks: list[FrameworkPostureRow]
+    tools: list[ToolPostureRow]
+    drift: list[DriftRow]
+    stale_rulings: list[StaleRulingRow]
+    exceptions: list[ExceptionRow]
+
+
+class RunChangeRow(ApiModel):
+    check_ref: str
+    title: str
+    kind: Literal["new_fail", "new_pass", "changed", "new_check", "removed_check"]
+    before: Outcome | None
+    after: Outcome | None
+
+
+class RunDiffResponse(ApiModel):
+    before: RunSummary
+    after: RunSummary
+    changes: list[RunChangeRow]
+    unchanged: int
+    counts: dict[str, int]
