@@ -485,3 +485,21 @@ def test_cli_export_and_verify(
 
 def test_seeding_the_ruling_is_idempotent(story: Session, data_dir: Path) -> None:
     assert demo.seed_rulings(story, data_dir, demo.FIXTURE_DIR) == 0
+
+
+def test_writ_has_a_coverage_table(story: Session, data_dir: Path) -> None:
+    exported = _export(story, data_dir)
+    with zipfile.ZipFile(io.BytesIO(exported.data)) as z:
+        controls = {c["ref"]: c for c in json.loads(z.read("controls.json"))}
+        summary = z.read("summary.html").decode()
+    mfa = controls["PR.AA-03"]
+    assert mfa["coverage"]["summary"] == (
+        "Satisfied on 0 of 90 days · Partial 42 · Failing 43 · Unknown 5"
+    )
+    assert len(mfa["dailyStatus"]) == 90
+    assert mfa["dailyStatus"][59] == {"day": "2026-10-30", "status": "unknown"}
+    # A control with no mapped checks has no measured coverage.
+    assert controls["GV.OC-01"]["coverage"] is None
+    assert controls["GV.OC-01"]["dailyStatus"] == []
+    assert 'id="coverage"' in summary
+    assert "Satisfied on 85 of 90 days · Unknown 5" in summary

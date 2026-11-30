@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Final
 
 from adjudicator.branding import PRODUCT_NAME
 from adjudicator.status import STATUS_LABELS, STATUS_ORDER
+from adjudicator.timeline import COVERAGE_ORDER, DAY_LABELS
 
 if TYPE_CHECKING:
     from adjudicator.writ import ControlView, StatusView, WritContent
@@ -75,6 +76,7 @@ background:var(--none-b)}
 background:var(--surface)}
 .counts{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:8px 0}
 .reasons{color:var(--muted);font-size:13px;margin:2px 0 0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .worse{color:var(--fail-t)}.better{color:var(--ok-t)}
 ul.plain{padding-left:18px}
 @media print{body{background:#fff}main{padding:0}.scroll{overflow:visible}h2{break-after:avoid}
@@ -133,6 +135,16 @@ def _control_row(c: ControlView) -> str:
         + (f'<p class="reasons">{escape(reasons)}</p>' if reasons else "")
         + f"</td><td>{_status(c.start)}</td><td>{_status(c.end)}</td>"
         f"<td>{escape(', '.join(evidence) or 'None')}</td><td>{ruling or '—'}</td></tr>"
+    )
+
+
+def _coverage_row(c: ControlView) -> str:
+    assert c.coverage is not None  # nosec B101 - only called for measured controls
+    cells = "".join(f'<td class="num">{c.coverage.of(s)}</td>' for s in COVERAGE_ORDER)
+    return (
+        f'<tr><th scope="row" class="mono">{escape(c.ref)}</th>'
+        f"<td>{escape(c.title)}"
+        f'<p class="reasons">{escape(c.coverage.line)}</p></td>{cells}</tr>'
     )
 
 
@@ -222,6 +234,26 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
             f"{cov.days} days, {cov.days - cov.collected} unknown.{rhythm}</li>"
         )
     add("</ul>")
+
+    measured = [c for c in content.controls if c.coverage is not None]
+    add('<h2 id="coverage">Coverage over the period</h2>')
+    add(
+        "<p>Days per status for each control with mapped checks, measured from runs. A day "
+        "counts only if a tool with checks mapped to the control ran that day (UTC); every "
+        "other day is unknown, never assumed satisfied. A satisfied day on evidence older than "
+        "the control's freshness window counts as stale. The daily statuses are in "
+        "<code>controls.json</code>.</p>"
+    )
+    if measured:
+        add(
+            _table(
+                f"Days per status, {p.days} days",
+                ["Ref", "Control", *[DAY_LABELS[s] for s in COVERAGE_ORDER]],
+                [_coverage_row(c) for c in measured],
+            )
+        )
+    else:
+        add("<p>No control in this framework has approved check mappings yet.</p>")
 
     shown = [c for c in content.controls if _has_activity(c)]
     hidden = len(content.controls) - len(shown)
