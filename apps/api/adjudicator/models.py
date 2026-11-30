@@ -35,6 +35,17 @@ EVIDENCE_KINDS: Final = ("check_result", "document", "screenshot", "note")
 MAPPING_ORIGINS: Final = ("curated", "ai_suggested", "owner")
 MAPPING_STATUSES: Final = ("pending", "approved", "rejected")
 RULING_DECISIONS: Final = ("effective", "ineffective", "not_applicable")
+SNAPSHOT_COMPLETENESS: Final = ("complete", "partial")
+PRINCIPAL_KINDS: Final = ("member", "guest", "service_principal", "group")
+RESOURCE_KINDS: Final = ("directory_role", "group", "app_role", "oauth_scope")
+ASSIGNMENT_TYPES: Final = (
+    "active",
+    "eligible",
+    "member",
+    "owner",
+    "app_permission",
+    "delegated_grant",
+)
 
 DEFAULT_CONTROL_FRESHNESS_DAYS: Final = 7
 DEFAULT_RULING_FRESHNESS_DAYS: Final = 90
@@ -294,6 +305,116 @@ class ControlException(Base):
     starts_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class IdentitySnapshot(Base):
+    """One collection of identities and access from Microsoft Graph (tool ``graph_identity``).
+
+    Like a CollectionRun: the raw collection is a content-addressed artifact,
+    and the same artifact for the same tenant is never stored twice.
+    """
+
+    __tablename__ = "identity_snapshots"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"))
+    taken_at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
+    imported_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    completeness: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    # [{section, permission, reason}] for what couldn't be collected.
+    missing_scopes: Mapped[list[Any]] = mapped_column(JSON, default=list)
+    # {"signInActivity": reason, "pim": reason}: data the licence doesn't provide.
+    unknowns: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    counts: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    artifact_sha256: Mapped[str] = mapped_column(ForeignKey("artifacts.sha256"))
+    collector_version: Mapped[str] = mapped_column(String(50))
+
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "artifact_sha256", name="uq_snapshot_tenant_artifact"),
+        _one_of("completeness", SNAPSHOT_COMPLETENESS, "ck_snapshot_completeness"),
+    )
+
+
+class Principal(Base):
+    """A user, guest, group or service principal as it was in one snapshot.
+
+    ``object_id`` is Graph's raw ID, kept for diffs and later remediation; it
+    is never returned by the API. Names are stored redacted.
+    """
+
+    __tablename__ = "identity_principals"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    snapshot_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("identity_snapshots.id", ondelete="CASCADE"), index=True
+    )
+    object_id: Mapped[str] = mapped_column(String(64))
+    kind: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    display_name_redacted: Mapped[str] = mapped_column(String(300))
+    upn_redacted: Mapped[str | None] = mapped_column(String(64))
+    enabled: Mapped[bool | None] = mapped_column(Boolean)
+    created_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    last_sign_in: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    # Why last_sign_in is empty: no licence, no permission, or none recorded.
+    sign_in_unknown_reason: Mapped[str | None] = mapped_column(String(300))
+    home_domain: Mapped[str | None] = mapped_column(String(253))
+    attributes: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+    __table_args__ = (
+        UniqueConstraint("snapshot_id", "object_id", name="uq_principal_snapshot_object"),
+        _one_of("kind", PRINCIPAL_KINDS, "ck_principal_kind"),
+    )
+
+
+class Resource(Base):
+    """Something access is granted to: a directory role, group, app role or delegated scope."""
+
+    __tablename__ = "identity_resources"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    snapshot_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("identity_snapshots.id", ondelete="CASCADE"), index=True
+    )
+    resource_key: Mapped[str] = mapped_column(String(200))
+    kind: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    display_name: Mapped[str] = mapped_column(String(300))
+    privileged: Mapped[bool] = mapped_column(Boolean, default=False)
+    attributes: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+    __table_args__ = (
+        UniqueConstraint("snapshot_id", "resource_key", name="uq_resource_snapshot_key"),
+        _one_of("kind", RESOURCE_KINDS, "ck_resource_kind"),
+    )
+
+
+class AccessGrant(Base):
+    """One principal's access to one resource in one snapshot."""
+
+    __tablename__ = "identity_grants"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    snapshot_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("identity_snapshots.id", ondelete="CASCADE"), index=True
+    )
+    principal_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("identity_principals.id", ondelete="CASCADE")
+    )
+    resource_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("identity_resources.id", ondelete="CASCADE")
+    )
+    assignment_type: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    scope: Mapped[str] = mapped_column(String(300))
+    # sha256 of (principal, resource, assignment type, scope): stable across snapshots.
+    grant_fingerprint: Mapped[str] = mapped_column(String(64), index=True)
+    attributes: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+    principal: Mapped[Principal] = relationship()
+    resource: Mapped[Resource] = relationship()
+
+    __table_args__ = (
+        UniqueConstraint("snapshot_id", "grant_fingerprint", name="uq_grant_snapshot_fingerprint"),
+        _one_of("assignment_type", ASSIGNMENT_TYPES, "ck_grant_assignment_type"),
+    )
 
 
 class LedgerEntry(Base):
