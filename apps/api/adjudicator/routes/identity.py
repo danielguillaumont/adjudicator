@@ -1,0 +1,142 @@
+"""Identity snapshots (Excommunicado, access reviews): list, detail, grants, diff.
+
+Read-only. Every response is redacted: users appear as UPN tokens and objects
+as ``id-`` tokens; raw names, UPNs and object IDs never leave the API.
+"""
+
+from __future__ import annotations
+
+import uuid
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy.orm import Session
+
+from adjudicator.database import get_session
+from adjudicator.dockets import DocketProblem, NotFound, resolve_tenant
+from adjudicator.identity_store import (
+    get_snapshot,
+    list_snapshots,
+    snapshot_detail,
+    snapshot_diff,
+    snapshot_grants,
+    snapshot_summary,
+)
+from adjudicator.models import IdentitySnapshot, Tenant
+from adjudicator.schemas import (
+    SnapshotDetail,
+    SnapshotDiff,
+    SnapshotGrants,
+    SnapshotList,
+    SnapshotSummary,
+    TenantRead,
+)
+
+router = APIRouter(prefix="/api/identity", tags=["Identity"])
+SessionDep = Annotated[Session, Depends(get_session)]
+PrincipalKindName = Literal["member", "guest", "service_principal", "group"]
+
+
+def _snapshot(session: Session, snapshot_id: uuid.UUID) -> tuple[IdentitySnapshot, Tenant]:
+    snapshot = get_snapshot(session, snapshot_id)
+    if snapshot is None:
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND, "That snapshot doesn't exist. Pick one from the list."
+        )
+    tenant = session.get(Tenant, snapshot.tenant_id)
+    if tenant is None:  # pragma: no cover - guarded by the foreign key
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "That snapshot's tenant doesn't exist.")
+    return snapshot, tenant
+
+
+def _tenant_problem(error: DocketProblem) -> HTTPException:
+    code = (
+        status.HTTP_404_NOT_FOUND
+        if isinstance(error, NotFound)
+        else status.HTTP_422_UNPROCESSABLE_CONTENT
+    )
+    return HTTPException(code, str(error))
+
+
+@router.get("/snapshots", response_model=SnapshotList)
+def snapshots(
+    session: SessionDep,
+    tenant_id: Annotated[uuid.UUID | None, Query(alias="tenantId")] = None,
+) -> SnapshotList:
+    """Identity snapshots for the tenant, newest first."""
+    try:
+        tenant = resolve_tenant(session, tenant_id)
+    except NotFound:
+        return SnapshotList(tenant=None, snapshots=[])
+    except DocketProblem as error:
+        raise _tenant_problem(error) from None
+    return SnapshotList(
+        tenant=TenantRead.model_validate(tenant),
+        snapshots=[
+            SnapshotSummary.model_validate(snapshot_summary(s))
+            for s in list_snapshots(session, tenant.id)
+        ],
+    )
+
+
+@router.get("/snapshots/{snapshot_id}", response_model=SnapshotDetail)
+def snapshot(session: SessionDep, snapshot_id: uuid.UUID) -> SnapshotDetail:
+    """One snapshot: counts, gaps, privileged role holders, apps and guest domains."""
+    found, tenant = _snapshot(session, snapshot_id)
+    return SnapshotDetail.model_validate(snapshot_detail(session, found, tenant.redaction_salt))
+
+
+@router.get("/snapshots/{snapshot_id}/grants", response_model=SnapshotGrants)
+def grants(
+    session: SessionDep,
+    snapshot_id: uuid.UUID,
+    privileged: bool = False,
+    kind: PrincipalKindName | None = None,
+) -> SnapshotGrants:
+    """Every grant in a snapshot, optionally only privileged ones or one principal kind."""
+    found, tenant = _snapshot(session, snapshot_id)
+    return SnapshotGrants.model_validate(
+        {
+            "snapshot": snapshot_summary(found),
+            "grants": snapshot_grants(
+                session,
+                found,
+                tenant.redaction_salt,
+                privileged_only=privileged,
+                principal_kind=kind,
+            ),
+        }
+    )
+
+
+@router.get("/diff", response_model=SnapshotDiff)
+def diff(
+    session: SessionDep,
+    from_id: Annotated[uuid.UUID | None, Query(alias="from")] = None,
+    to_id: Annotated[uuid.UUID | None, Query(alias="to")] = None,
+    tenant_id: Annotated[uuid.UUID | None, Query(alias="tenantId")] = None,
+) -> SnapshotDiff:
+    """Grants added and removed between two snapshots (default: the newest two)."""
+    if from_id is None or to_id is None:
+        try:
+            tenant = resolve_tenant(session, tenant_id)
+        except DocketProblem as error:
+            raise _tenant_problem(error) from None
+        newest = list_snapshots(session, tenant.id)
+        if len(newest) < 2:
+            raise HTTPException(
+                status.HTTP_422_UNPROCESSABLE_CONTENT,
+                "A comparison needs two snapshots. Take another snapshot first.",
+            )
+        to_id = to_id or newest[0].id
+        from_id = from_id or next(s.id for s in newest if s.id != to_id)
+    before, tenant = _snapshot(session, from_id)
+    after, other = _snapshot(session, to_id)
+    if tenant.id != other.id:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            "Those snapshots are from different tenants. Compare snapshots of one tenant.",
+        )
+    if before.taken_at > after.taken_at:
+        before, after = after, before
+    return SnapshotDiff.model_validate(snapshot_diff(session, before, after, tenant.redaction_salt))

@@ -10,12 +10,14 @@ export const destinations = {
   writs: { href: "/writs", label: "Writs", description: "Evidence packs, signed for auditors" },
   ledger: { href: "/ledger", label: "Ledger", description: "Evidence history, signed and hash-linked" },
   frameworks: { href: "/frameworks", label: "Frameworks", description: "Controls and check mappings" },
+  snapshots: { href: "/access/snapshots", label: "Snapshots", description: "Who has access, from Microsoft Graph" },
 } as const;
 
 export type Destination = keyof typeof destinations;
 
 export const navigationGroups: { label: string; items: Destination[] }[] = [
   { label: "Evidence", items: ["overview", "import", "runs", "dockets", "ledger", "writs"] },
+  { label: "Excommunicado · Access reviews", items: ["snapshots"] },
   { label: "Setup", items: ["frameworks"] },
 ];
 

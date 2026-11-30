@@ -11,6 +11,8 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 | **Tenant data in check details** | User names, emails, object IDs and IP addresses from a real tenant. |
 | **Raw tool output** (`data/artifacts/`) | The original files, unredacted. |
 | **Licensed framework text** | CIS, ISO and SOC 2 text that an owner attached locally. Their licences don't allow redistribution. |
+| **Graph credentials** (v1.1) | The reader app's certificate, or a device-code token. Both are read-only, but they can read the whole directory. |
+| **Identity snapshots** (v1.1) | Every user, guest, role, group and app permission in a tenant. The raw snapshot holds real names. |
 
 ## Trust boundaries
 
@@ -18,6 +20,7 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 2. **Uploaded files.** ScubaGear and Maester output, and PDF or PNG evidence. These are untrusted input.
 3. **The data folder and the database.** Anyone with file-system or database access is outside what the app can stop. The ledger is designed so that their changes are **detected**, not prevented.
 4. **The writ, once it leaves.** An auditor receives a zip and has to be able to trust it without trusting us.
+5. **Microsoft Graph** (v1.1). Responses are untrusted input, and the client must never act on the tenant.
 
 ## STRIDE
 
@@ -36,6 +39,11 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 | **Denial of service:** huge or deeply nested uploads | Imports | 50 MB size cap, JSON depth limit of 64, HTML parsed with a real parser (no regex), and files that don't match the claimed tool are refused. | `test_parsers.py` |
 | **Denial of service:** a zip bomb or path tricks in a writ | Verifier | Member count and size limits. Absolute, `..` and duplicate paths are refused. | `test_writ.py::test_unsafe_zip_paths_are_refused` |
 | **Elevation of privilege:** the summary page runs script | Writ preview | The summary has no script, links or images, and is served with `Content-Security-Policy: default-src 'none'`. | `test_writ.py::test_summary_is_self_contained_and_has_no_score` |
+| **Tampering:** Graph collection changes the tenant | Graph client | The reader has only `.Read.` permissions, and the client sends `GET` only (anything else fails in replay). Remediation (Phase 11) uses a separate app. | `test_graph_client.py::test_the_collector_only_ever_sends_get` |
+| **Information disclosure:** the Graph token leaks | Graph client | The token stays in memory for one command and is never in a `repr`, error, log, database row or export. A `nextLink` to another host is refused, so the token isn't sent there. | `test_graph_client.py::test_errors_and_repr_never_contain_the_token`, `::test_next_link_to_another_host_is_refused` |
+| **Information disclosure:** a client secret is committed or stored | Sign-in | There is no secret code path: certificate (key outside the repo) or device code only. | `test_graph_auth.py::test_no_secret_based_sign_in_exists` |
+| **Information disclosure:** names, UPNs or object IDs from a snapshot in the UI | Identity API | Only salted tokens leave the API. Group and app names pass through `redact()`. `adj identity whois` resolves tokens locally, in the CLI only. | `test_identity.py::test_nothing_identifying_leaves_the_api` |
+| **Repudiation:** "that access wasn't there" | Identity snapshots | Each raw snapshot is content-addressed and ledgered with its hash and counts. | `test_identity.py::test_storing_is_idempotent_and_ledgered` |
 
 ## Out of scope for v1.0
 

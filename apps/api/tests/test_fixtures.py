@@ -210,7 +210,10 @@ def test_fixtures_contain_only_fictional_identifiers() -> None:
         assert SAMPLE_TENANT not in text, name
         assert "tqhjy" not in text.lower(), name
         for domain in EMAIL.findall(text):
-            assert domain.lower() in ALLOWED_EMAIL_DOMAINS, f"{name}: {domain}"
+            # .example is reserved for documentation (RFC 2606): the fictional partners use it.
+            assert domain.lower() in ALLOWED_EMAIL_DOMAINS or domain.lower().endswith(".example"), (
+                f"{name}: {domain}"
+            )
         for match in IPV4.findall(text):
             if all(0 <= int(part) <= 255 for part in match.split(".")):
                 address = ipaddress.ip_address(match)

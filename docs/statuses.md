@@ -60,4 +60,12 @@ Each docket's **Over the period** section and every writ show a status for each 
 
 ## Unknown data from Microsoft Graph
 
-Some data needs a premium licence (sign-in activity, PIM). When it is not available, Adjudicator shows **Unknown** with the reason. It never infers "never signed in" from missing data.
+An identity snapshot says what it couldn't see. There are three cases:
+
+| Shown as | Meaning |
+| --- | --- |
+| **Partial snapshot** | A section couldn't be read, usually because a permission wasn't granted. The snapshot names the permission (for example `Directory.Read.All` for delegated grants). |
+| **Unknown** | The tenant's licence doesn't provide the data. Sign-in activity needs Microsoft Entra ID P1 or P2, and PIM eligibility needs P2. The reason is shown. |
+| **No sign-in recorded** | The licence is there, but Microsoft Entra has no sign-in for that person. This is not "never signed in": Entra keeps a limited history. |
+
+Adjudicator never infers "never signed in" from missing data. A guest with unknown sign-in is never treated as stale. See [graph-permissions.md](graph-permissions.md) and [identity.md](identity.md).

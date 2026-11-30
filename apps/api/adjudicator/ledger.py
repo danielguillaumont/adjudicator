@@ -44,6 +44,7 @@ ENTRY_TYPES: Final = {
     "exception.created": "Exception created",
     "catalog.synced": "Catalogs loaded",
     "writ.exported": "Writ exported",
+    "identity.snapshot": "Identity snapshot stored",
 }
 
 

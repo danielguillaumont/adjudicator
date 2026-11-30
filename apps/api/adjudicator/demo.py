@@ -23,6 +23,7 @@ from adjudicator.importer import import_run, record_tenant_created
 from adjudicator.models import ControlException, Ruling, Tenant
 
 FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline"
+IDENTITY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-identity"
 ACTOR = "demo seed"
 # Maester checks that get example suggestions against CISA SCuBA, so the mapping
 # review queue isn't empty in the demo. They come from the offline keyword
@@ -206,6 +207,35 @@ def seed_rulings(session: Session, data_dir: Path, fixture_dir: Path = FIXTURE_D
     return created
 
 
+def seed_identity(
+    session: Session,
+    data_dir: Path,
+    fixture_dir: Path = FIXTURE_DIR,
+    identity_dir: Path = IDENTITY_FIXTURE_DIR,
+) -> int:
+    """Replay the recorded (fictional) Graph responses through the real collector."""
+    from adjudicator.graph_client import GraphClient
+    from adjudicator.graph_replay import load_recording, replay_transport
+    from adjudicator.identity_collect import collect, fixed_clock
+    from adjudicator.identity_store import store_snapshot
+
+    story_path = identity_dir / "story.json"
+    if not story_path.is_file():
+        return 0
+    identity_story = json.loads(story_path.read_text(encoding="utf-8"))
+    tenant = ensure_demo_tenant(session, load_story(fixture_dir), data_dir)
+    created = 0
+    for entry in identity_story["snapshots"]:
+        recording = load_recording(identity_dir / entry["path"])
+        taken_at = datetime.fromisoformat(recording["takenAt"].replace("Z", "+00:00"))
+        transport = replay_transport(recording)
+        with GraphClient(lambda: "demo", transport=transport, sleep=lambda _s: None) as client:
+            raw = collect(client, tenant_guid=str(tenant.tenant_guid), clock=fixed_clock(taken_at))
+        outcome = store_snapshot(session, tenant=tenant, raw=raw, data_dir=data_dir, actor=ACTOR)
+        created += int(outcome.created)
+    return created
+
+
 def seed_demo(*, apply: bool) -> int:
     story = load_story()
     files = story["files"]
@@ -213,7 +243,7 @@ def seed_demo(*, apply: bool) -> int:
     plan = (
         f"{story['tenant']['display_name']}: {tools['maester']} Maester and "
         f"{tools['scubagear']} ScubaGear runs, "
-        f"{story['period']['start']} to {story['period']['end']}."
+        f"{story['period']['start']} to {story['period']['end']}, plus 3 identity snapshots."
     )
     if not apply:
         print(f"Demo seed (dry run). Would import {plan}")
@@ -231,11 +261,13 @@ def seed_demo(*, apply: bool) -> int:
         suggested = seed_suggestions(session)
         ruled = seed_rulings(session, settings.data_dir)
         excepted = seed_exceptions(session, settings.data_dir)
+        snapshots = seed_identity(session, settings.data_dir)
     print(synced.message())
     print(
         f"Demo seed applied for {report.tenant}: {report.imported} runs imported, "
         f"{report.already_present} already present; {suggested} example mapping "
         f"suggestions added for review; {ruled} ruling{'' if ruled == 1 else 's'} and "
-        f"{excepted} exception{'' if excepted == 1 else 's'} recorded."
+        f"{excepted} exception{'' if excepted == 1 else 's'} recorded; "
+        f"{snapshots} identity snapshot{'' if snapshots == 1 else 's'} stored."
     )
     return 0

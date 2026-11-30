@@ -1,0 +1,65 @@
+{
+ "breakGlass": [
+  "breakglass-01@harbourline.example",
+  "breakglass-02@harbourline.example"
+ ],
+ "events": [
+  {
+   "day": 20,
+   "description": "A clinician joins (Ines Halloran)."
+  },
+  {
+   "day": 30,
+   "description": "A hygienist leaves; the account is disabled, memberships stay."
+  },
+  {
+   "day": 40,
+   "description": "A dental-lab guest is invited; Mail automation gains Mail.Send."
+  },
+  {
+   "day": 66,
+   "description": "A clinician joins (Theo Amberly)."
+  },
+  {
+   "day": 70,
+   "description": "The reception lead (Jordan Vale) is made a Global Administrator."
+  },
+  {
+   "day": 75,
+   "description": "An orthodontics guest leaves the referrals group."
+  },
+  {
+   "day": 80,
+   "description": "A receptionist leaves; the account is disabled."
+  }
+ ],
+ "formerPartnerDomains": [
+  "oldvendor-imaging.example"
+ ],
+ "licence": "Microsoft 365 Business Premium (Entra ID P1): sign-in activity yes, PIM no",
+ "partnerDomains": [
+  "brightsmile-lab.example",
+  "harbour-accounting.example",
+  "pixelcare-it.example",
+  "ortho-referrals.example"
+ ],
+ "schema": "adjudicator.identity-story.v1",
+ "snapshots": [
+  {
+   "day": 1,
+   "path": "snapshot-day-001.json",
+   "takenAt": "2026-09-01T05:30:00Z"
+  },
+  {
+   "day": 45,
+   "path": "snapshot-day-045.json",
+   "takenAt": "2026-10-15T05:30:00Z"
+  },
+  {
+   "day": 88,
+   "path": "snapshot-day-088.json",
+   "takenAt": "2026-11-27T05:30:00Z"
+  }
+ ],
+ "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+}

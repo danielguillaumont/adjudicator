@@ -562,3 +562,128 @@ class ControlTimelineResponse(ApiModel):
     days: list[TimelineDay]
     coverage: TimelineCoverage
     changes: list[TimelineChange]
+
+
+# ---------------------------------------------------------------- identity
+# Everything here is redacted: users are UPN tokens, objects are id- tokens.
+
+
+class SnapshotGap(ApiModel):
+    section: str
+    permission: str
+    reason: str
+
+
+class SnapshotCounts(ApiModel):
+    members: int = 0
+    guests: int = 0
+    service_principals: int = 0
+    groups: int = 0
+    grants: int = 0
+    privileged_grants: int = 0
+    global_admins: int = 0
+    unresolved: int = 0
+
+
+class SnapshotSummary(ApiModel):
+    id: uuid.UUID
+    tenant_id: uuid.UUID
+    taken_at: datetime
+    completeness: Literal["complete", "partial"]
+    missing: list[SnapshotGap]
+    unknowns: dict[str, str]
+    counts: SnapshotCounts
+
+
+class SnapshotList(ApiModel):
+    tenant: TenantRead | None
+    snapshots: list[SnapshotSummary]
+
+
+class CredentialInfo(ApiModel):
+    type: Literal["secret", "certificate"]
+    end_date_time: str | None
+
+
+class IdentityPrincipal(ApiModel):
+    key: str
+    kind: Literal["member", "guest", "service_principal", "group"]
+    label: str
+    enabled: bool | None
+    created_at: datetime | None
+    last_sign_in: datetime | None
+    sign_in_unknown_reason: str | None
+    home_domain: str | None
+    owners: list[str] | None = None
+    credentials: list[CredentialInfo] | None = None
+
+
+class IdentityResource(ApiModel):
+    key: str
+    kind: Literal["directory_role", "group", "app_role", "oauth_scope"]
+    name: str
+    privileged: bool
+
+
+AssignmentTypeName = Literal[
+    "active", "eligible", "member", "owner", "app_permission", "delegated_grant"
+]
+
+
+class IdentityGrant(ApiModel):
+    fingerprint: str
+    assignment_type: AssignmentTypeName
+    scope: str
+    principal: IdentityPrincipal
+    resource: IdentityResource
+    attributes: dict[str, str | None]
+
+
+class RoleHolder(ApiModel):
+    assignment_type: AssignmentTypeName
+    scope: str
+    principal: IdentityPrincipal
+
+
+class PrivilegedRole(ApiModel):
+    role: IdentityResource
+    holders: list[RoleHolder]
+
+
+class AppPermission(ApiModel):
+    name: str
+    type: Literal["app_permission", "delegated_grant"]
+    privileged: bool
+    scope: str
+
+
+class AppSummary(IdentityPrincipal):
+    registered_here: bool
+    owner_count: int
+    permissions: list[AppPermission]
+    credential_expiring_soon: datetime | None
+    credential_expired: bool
+
+
+class GuestDomain(ApiModel):
+    domain: str
+    guests: int
+    disabled: int
+
+
+class SnapshotDetail(SnapshotSummary):
+    privileged_roles: list[PrivilegedRole]
+    apps: list[AppSummary]
+    guest_domains: list[GuestDomain]
+
+
+class SnapshotGrants(ApiModel):
+    snapshot: SnapshotSummary
+    grants: list[IdentityGrant]
+
+
+class SnapshotDiff(ApiModel):
+    from_: SnapshotSummary = Field(alias="from")
+    to: SnapshotSummary
+    added: list[IdentityGrant]
+    removed: list[IdentityGrant]

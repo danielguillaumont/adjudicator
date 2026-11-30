@@ -1,0 +1,3513 @@
+{
+ "day": 88,
+ "responses": {
+  "/v1.0/applications/28d203f2-ae39-59cb-b200-d7a252e0e057/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/28fdb111-c584-58fb-aa5a-c84e80a9d161/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/4cf62af8-06e1-5586-a9e4-08cfa8fb7bfb/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/5a29cc9c-7a7a-57c1-8419-f43906c838c8/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/762bae25-7324-506f-b45a-5fd226459a98/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/76d787e7-6880-5415-89e1-9a4377951714/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/8f50a7b6-f0f6-5495-9fcb-753954ebc9c2/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/8ff8060c-b683-5a14-8caf-4fc9bdda0218/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "11a8786f-06b3-5fb2-bceb-ca5c97104ed5"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/be595971-b63e-5dd6-ac2d-15df9616f262/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5a6ee973-31eb-5d3a-ae43-8967b89cd720"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/c7ceb59d-df67-5e4e-a5ed-fc83fb36a925/owners?$select=id": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/applications/d54a2326-3273-5f7b-883b-26426f903c2a/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications/e4736f94-ea23-5b08-9a7c-05c3adc77203/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/applications?$select=id,appId,displayName,createdDateTime,passwordCredentials,keyCredentials&$top=999": {
+   "body": {
+    "value": [
+     {
+      "appId": "232345bd-780f-5454-b772-02134225e443",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Practice management sync",
+      "id": "4cf62af8-06e1-5586-a9e4-08cfa8fb7bfb",
+      "keyCredentials": [],
+      "passwordCredentials": [
+       {
+        "displayName": "collector secret",
+        "endDateTime": "2027-03-01T00:00:00Z",
+        "keyId": "50faf8f4-4f7c-5f84-8481-b4a140d39df1"
+       }
+      ]
+     },
+     {
+      "appId": "6d810a2e-6d93-54bd-b8ec-07d8878d949e",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Imaging archive connector",
+      "id": "28d203f2-ae39-59cb-b200-d7a252e0e057",
+      "keyCredentials": [
+       {
+        "endDateTime": "2027-06-30T00:00:00Z",
+        "keyId": "02f69059-045c-57ac-93b8-3b95036571b0",
+        "type": "AsymmetricX509Cert",
+        "usage": "Verify"
+       }
+      ],
+      "passwordCredentials": []
+     },
+     {
+      "appId": "86db7bdd-6119-501b-a713-c16e31cb889c",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Payroll export (fictional)",
+      "id": "76d787e7-6880-5415-89e1-9a4377951714",
+      "keyCredentials": [],
+      "passwordCredentials": [
+       {
+        "displayName": "collector secret",
+        "endDateTime": "2026-12-06T05:30:00Z",
+        "keyId": "142a5478-b0f8-518c-b1c3-28afb6880350"
+       }
+      ]
+     },
+     {
+      "appId": "be992233-2bee-5b8c-a715-c5003806e35b",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Legacy backup agent",
+      "id": "c7ceb59d-df67-5e4e-a5ed-fc83fb36a925",
+      "keyCredentials": [],
+      "passwordCredentials": [
+       {
+        "displayName": "collector secret",
+        "endDateTime": "2027-01-15T00:00:00Z",
+        "keyId": "c3fe068c-6a75-5ce0-a843-8a0259ebf740"
+       }
+      ]
+     },
+     {
+      "appId": "8a441912-f61b-5b39-b580-8564b2ab4f05",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Mail automation",
+      "id": "5a29cc9c-7a7a-57c1-8419-f43906c838c8",
+      "keyCredentials": [
+       {
+        "endDateTime": "2027-09-01T00:00:00Z",
+        "keyId": "df4a0aa0-36f1-5bbc-95b1-dc03d60e5d9e",
+        "type": "AsymmetricX509Cert",
+        "usage": "Verify"
+       }
+      ],
+      "passwordCredentials": []
+     },
+     {
+      "appId": "ed69269f-c25b-5191-aa00-34a1e5e1a541",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Patient reminders",
+      "id": "8ff8060c-b683-5a14-8caf-4fc9bdda0218",
+      "keyCredentials": [],
+      "passwordCredentials": [
+       {
+        "displayName": "collector secret",
+        "endDateTime": "2027-02-20T00:00:00Z",
+        "keyId": "cc96b885-09d6-5ea9-a8d3-2ba920ba9449"
+       }
+      ]
+     },
+     {
+      "appId": "3590d5df-ff69-5336-9e81-3e2aa09c1d60",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Referral portal",
+      "id": "d54a2326-3273-5f7b-883b-26426f903c2a",
+      "keyCredentials": [],
+      "passwordCredentials": []
+     },
+     {
+      "appId": "63404bf4-46d3-53ac-82f4-0ab99b1cd978",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Scheduling widget",
+      "id": "28fdb111-c584-58fb-aa5a-c84e80a9d161",
+      "keyCredentials": [],
+      "passwordCredentials": [
+       {
+        "displayName": "collector secret",
+        "endDateTime": "2026-08-01T00:00:00Z",
+        "keyId": "f521aaab-49ad-5570-be88-540e1f0a6f4b"
+       }
+      ]
+     },
+     {
+      "appId": "4c596641-4a43-55da-823b-d9c3c2e5b2f8",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Expense reports",
+      "id": "e4736f94-ea23-5b08-9a7c-05c3adc77203",
+      "keyCredentials": [],
+      "passwordCredentials": []
+     },
+     {
+      "appId": "13ec8d34-d43d-5437-a066-e1303d25a562",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Website forms",
+      "id": "762bae25-7324-506f-b45a-5fd226459a98",
+      "keyCredentials": [],
+      "passwordCredentials": []
+     },
+     {
+      "appId": "ee56f725-3f4b-5acf-ba2c-6440bd87bbf5",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "HR onboarding",
+      "id": "be595971-b63e-5dd6-ac2d-15df9616f262",
+      "keyCredentials": [],
+      "passwordCredentials": [
+       {
+        "displayName": "collector secret",
+        "endDateTime": "2027-04-30T00:00:00Z",
+        "keyId": "e1c3340e-b53a-5b01-b857-15d476f47fc2"
+       }
+      ]
+     },
+     {
+      "appId": "4f7cf58d-bba8-54c7-9d32-2fcba0c583a4",
+      "createdDateTime": "2023-02-14T10:00:00Z",
+      "displayName": "Document signing",
+      "id": "8f50a7b6-f0f6-5495-9fcb-753954ebc9c2",
+      "keyCredentials": [
+       {
+        "endDateTime": "2027-01-31T00:00:00Z",
+        "keyId": "3f390fb9-5621-5e4a-a589-0c40c6b0ea41",
+        "type": "AsymmetricX509Cert",
+        "usage": "Verify"
+       }
+      ],
+      "passwordCredentials": []
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/08a73140-eb33-531f-997d-a92591b296d5/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "199dfb6a-e16f-5b5d-9bda-d2334050fe0a"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "d5ceabe5-8f72-5150-91f8-17ed71a479e1"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "71bd64fb-bf99-551b-b72f-563f4057eac2"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "fb1bf0b3-7e44-5275-847a-f65bddc7ef6b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9b69dc11-2928-5bff-b382-61b23696f881"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "32b40761-d4b3-5fb3-b23b-b4a67c750457"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "07e46f61-9b4b-5634-9e9b-bd3e52b2e4b6"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "7864f0d2-ff61-5b64-a846-0fe2b2bf8358"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "1cecfc7e-ba33-5226-8db4-8300214df6d9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3b110e79-f34d-5cdb-90ea-d8836e14b025"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "dd6ddf7e-e0fa-5b03-ad73-dd5aceae27d0"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "8ae67d19-61aa-5d42-a1e3-91d263b3a9c2"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/08a73140-eb33-531f-997d-a92591b296d5/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/1f8e3611-4d81-5b9f-a95d-3d483c4e27e1/members?$select=id&$top=999": {
+   "body": {
+    "@odata.nextLink": "https://graph.microsoft.com/v1.0/groups/1f8e3611-4d81-5b9f-a95d-3d483c4e27e1/members?$select=id&$top=999&$skiptoken=40",
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9e4d3acc-6194-46ac-9d1c-457c6fc9de06"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "928d0809-5841-5541-a7f7-03ccd35c5ee6"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "11a8786f-06b3-5fb2-bceb-ca5c97104ed5"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "87ba6946-f37c-58fe-8e2b-8ba7e3e09ee8"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5a6ee973-31eb-5d3a-ae43-8967b89cd720"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "199dfb6a-e16f-5b5d-9bda-d2334050fe0a"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "d5ceabe5-8f72-5150-91f8-17ed71a479e1"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "71bd64fb-bf99-551b-b72f-563f4057eac2"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "fb1bf0b3-7e44-5275-847a-f65bddc7ef6b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9b69dc11-2928-5bff-b382-61b23696f881"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "32b40761-d4b3-5fb3-b23b-b4a67c750457"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "07e46f61-9b4b-5634-9e9b-bd3e52b2e4b6"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "7864f0d2-ff61-5b64-a846-0fe2b2bf8358"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "1cecfc7e-ba33-5226-8db4-8300214df6d9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3b110e79-f34d-5cdb-90ea-d8836e14b025"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "dd6ddf7e-e0fa-5b03-ad73-dd5aceae27d0"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "8ae67d19-61aa-5d42-a1e3-91d263b3a9c2"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "96152524-a8f8-5233-8c1e-00d25d11c8c8"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a05ca28b-789c-5b4d-9458-470fc1fb6104"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b89e0b5d-cb03-5a8f-ae04-a3cbc978ce52"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b8fe502c-3ac2-530d-a3e9-86ca4fd520be"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a68733f2-072a-554d-a252-2399ee355fd7"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "59d6929d-ad7e-5d68-9e98-3f7269e7925e"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "168b3e2b-9ca1-5e7a-a813-ad73ffdf5ad9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "94b9ee4b-98a1-5fec-a426-8fa5594426ef"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "e5f83cf0-ac3d-553b-86c6-90894199fdf7"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "da79702a-b53c-52e9-932e-1e223f492f0c"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "15e7c41e-cebf-57c9-bc30-8efee9eb1719"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "f7ebb5fe-4315-5407-ae17-8af7cd747473"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "ca5fadbd-c6ae-5e49-9ee3-ad2d6a964aa3"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "052f2371-1ed6-5bd4-afac-4de8bb601849"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5e5cb12f-5aa2-57bb-ab31-657e7adfbf24"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9c719844-293a-5d2c-897a-dfbcd0f27ee1"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "aede4c9c-ba11-574a-bd20-9d320b4a7f6c"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "87fc2135-43a7-5920-af6c-a6dd91fbdd15"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a326be50-1caa-524d-a9b0-eb5bdcb9cf45"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/1f8e3611-4d81-5b9f-a95d-3d483c4e27e1/members?$select=id&$top=999&$skiptoken=40": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "57899ac9-02f1-5e84-ba4d-08d1316f202d"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "7204c2b3-55ec-50fd-b4fd-fdedf215c5c0"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "0aa52934-e74b-5f2b-9f72-97dd651e4294"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "66165ada-d9a6-5480-8f02-4c4ddc73d1e9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "86a7f742-6e5e-52c0-8f59-c43a45c04232"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3399371c-be54-58ce-851d-59f9fd3ca393"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5e9474ae-03a8-5f2b-b3f1-505d60eb55eb"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3933b03f-a1a3-5f40-b3a2-c94dc1c17c3b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "e8f33223-ad11-52ba-8c2c-2925bf25b54c"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "54ebdc3e-80a0-55f5-84bf-d63b7b5a4b07"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a6df98cf-346f-55d5-8923-0405dfcf4dbf"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4c45dcb2-a773-5abd-ac26-bb53e46c4878"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "241e43a2-0b57-5429-b985-20c903321b11"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "304d2d49-1de0-5deb-8679-b2b88f4ae1f2"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/1f8e3611-4d81-5b9f-a95d-3d483c4e27e1/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/22d084f1-02b7-5be9-ba36-9e18d975a413/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/22d084f1-02b7-5be9-ba36-9e18d975a413/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/344ad655-fcaa-537e-b65f-c6e7c53a4d93/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "d5ceabe5-8f72-5150-91f8-17ed71a479e1"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9b69dc11-2928-5bff-b382-61b23696f881"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "7864f0d2-ff61-5b64-a846-0fe2b2bf8358"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "dd6ddf7e-e0fa-5b03-ad73-dd5aceae27d0"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a05ca28b-789c-5b4d-9458-470fc1fb6104"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a68733f2-072a-554d-a252-2399ee355fd7"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "94b9ee4b-98a1-5fec-a426-8fa5594426ef"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "15e7c41e-cebf-57c9-bc30-8efee9eb1719"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "052f2371-1ed6-5bd4-afac-4de8bb601849"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "aede4c9c-ba11-574a-bd20-9d320b4a7f6c"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "57899ac9-02f1-5e84-ba4d-08d1316f202d"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "66165ada-d9a6-5480-8f02-4c4ddc73d1e9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5e9474ae-03a8-5f2b-b3f1-505d60eb55eb"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "54ebdc3e-80a0-55f5-84bf-d63b7b5a4b07"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "241e43a2-0b57-5429-b985-20c903321b11"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/344ad655-fcaa-537e-b65f-c6e7c53a4d93/owners?$select=id": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/groups/44b396db-b00e-5b00-8b08-452cc77308ae/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5a6ee973-31eb-5d3a-ae43-8967b89cd720"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "54ebdc3e-80a0-55f5-84bf-d63b7b5a4b07"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a6df98cf-346f-55d5-8923-0405dfcf4dbf"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4c45dcb2-a773-5abd-ac26-bb53e46c4878"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/44b396db-b00e-5b00-8b08-452cc77308ae/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5a6ee973-31eb-5d3a-ae43-8967b89cd720"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/450c5ae5-cb21-5fac-ae66-fbc0ed12bf67/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "17bbb97c-4e6e-59c7-970b-96ac51cefe40"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "c39e2c08-4736-5b6d-8ff5-905f4d3b5089"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a3953756-4f32-5444-ba54-3b7ff2c534f3"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "d9bbffec-8f38-59db-97b8-86aacf2ef603"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "aa99739e-5967-52aa-ba16-133d115eb8e5"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/450c5ae5-cb21-5fac-ae66-fbc0ed12bf67/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/4c67da06-2549-5b74-9ba7-56f8942a7194/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9e4d3acc-6194-46ac-9d1c-457c6fc9de06"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "928d0809-5841-5541-a7f7-03ccd35c5ee6"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "43508b06-ba45-5c8a-9c97-5a5ff121d3f6"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/4c67da06-2549-5b74-9ba7-56f8942a7194/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/5610b41c-506d-5738-b610-fd1e557d3b3f/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "43508b06-ba45-5c8a-9c97-5a5ff121d3f6"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9cbc0a66-302b-5570-b075-e71629965f21"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "2373e015-341c-59b1-a375-06347a50fd68"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "8365dc9b-b9c4-5d17-b70c-61d479e07510"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/5610b41c-506d-5738-b610-fd1e557d3b3f/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/5fb6c269-24b9-59d8-a69b-7762ffc53f5c/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/5fb6c269-24b9-59d8-a69b-7762ffc53f5c/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/65e471e0-d6c9-4003-ac43-16dfc8663eb4/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "895a456c-ad7f-4846-b9ed-461e8184ca63"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "518f47a5-985c-4482-8a85-21704f0d50d2"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/65e471e0-d6c9-4003-ac43-16dfc8663eb4/owners?$select=id": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/groups/6afb8980-519f-5147-b44c-7f0ca225e537/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "11a8786f-06b3-5fb2-bceb-ca5c97104ed5"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5e5cb12f-5aa2-57bb-ab31-657e7adfbf24"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9c719844-293a-5d2c-897a-dfbcd0f27ee1"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "aede4c9c-ba11-574a-bd20-9d320b4a7f6c"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "87fc2135-43a7-5920-af6c-a6dd91fbdd15"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a326be50-1caa-524d-a9b0-eb5bdcb9cf45"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "57899ac9-02f1-5e84-ba4d-08d1316f202d"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "7204c2b3-55ec-50fd-b4fd-fdedf215c5c0"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "0aa52934-e74b-5f2b-9f72-97dd651e4294"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "66165ada-d9a6-5480-8f02-4c4ddc73d1e9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "86a7f742-6e5e-52c0-8f59-c43a45c04232"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/6afb8980-519f-5147-b44c-7f0ca225e537/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "11a8786f-06b3-5fb2-bceb-ca5c97104ed5"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/6dd57cdc-d50c-50a1-91fb-a1d1465d414c/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/6dd57cdc-d50c-50a1-91fb-a1d1465d414c/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/6e8074b9-6541-53f4-86ec-d3ef21271ed7/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "199dfb6a-e16f-5b5d-9bda-d2334050fe0a"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "71bd64fb-bf99-551b-b72f-563f4057eac2"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "fb1bf0b3-7e44-5275-847a-f65bddc7ef6b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9b69dc11-2928-5bff-b382-61b23696f881"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "07e46f61-9b4b-5634-9e9b-bd3e52b2e4b6"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "1cecfc7e-ba33-5226-8db4-8300214df6d9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "dd6ddf7e-e0fa-5b03-ad73-dd5aceae27d0"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "96152524-a8f8-5233-8c1e-00d25d11c8c8"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b89e0b5d-cb03-5a8f-ae04-a3cbc978ce52"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "304d2d49-1de0-5deb-8679-b2b88f4ae1f2"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/6e8074b9-6541-53f4-86ec-d3ef21271ed7/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/71afe5e3-3255-51c4-a2b3-1d4eb68ca0f9/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "c4c851e4-b4bf-5db1-b354-0a2dac91cb64"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "74254959-51bf-5043-a674-6173b10a6cc6"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "0b4a851b-3dd9-57af-8890-7947f5f302a5"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "0f1dbb09-7ead-5181-b617-24fbdf7b2839"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/71afe5e3-3255-51c4-a2b3-1d4eb68ca0f9/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/80c873f2-fd8c-5953-ad72-d00539147c0f/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a68733f2-072a-554d-a252-2399ee355fd7"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "59d6929d-ad7e-5d68-9e98-3f7269e7925e"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "168b3e2b-9ca1-5e7a-a813-ad73ffdf5ad9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "94b9ee4b-98a1-5fec-a426-8fa5594426ef"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "e5f83cf0-ac3d-553b-86c6-90894199fdf7"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "da79702a-b53c-52e9-932e-1e223f492f0c"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "15e7c41e-cebf-57c9-bc30-8efee9eb1719"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "f7ebb5fe-4315-5407-ae17-8af7cd747473"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "ca5fadbd-c6ae-5e49-9ee3-ad2d6a964aa3"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "052f2371-1ed6-5bd4-afac-4de8bb601849"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/80c873f2-fd8c-5953-ad72-d00539147c0f/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/8e73b939-0ef1-509e-aec3-496f0052f0e5/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "71bd64fb-bf99-551b-b72f-563f4057eac2"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "32b40761-d4b3-5fb3-b23b-b4a67c750457"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "1cecfc7e-ba33-5226-8db4-8300214df6d9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "8ae67d19-61aa-5d42-a1e3-91d263b3a9c2"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b89e0b5d-cb03-5a8f-ae04-a3cbc978ce52"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "59d6929d-ad7e-5d68-9e98-3f7269e7925e"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "e5f83cf0-ac3d-553b-86c6-90894199fdf7"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "f7ebb5fe-4315-5407-ae17-8af7cd747473"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5e5cb12f-5aa2-57bb-ab31-657e7adfbf24"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "87fc2135-43a7-5920-af6c-a6dd91fbdd15"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "7204c2b3-55ec-50fd-b4fd-fdedf215c5c0"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "86a7f742-6e5e-52c0-8f59-c43a45c04232"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3933b03f-a1a3-5f40-b3a2-c94dc1c17c3b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a6df98cf-346f-55d5-8923-0405dfcf4dbf"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "304d2d49-1de0-5deb-8679-b2b88f4ae1f2"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/8e73b939-0ef1-509e-aec3-496f0052f0e5/owners?$select=id": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/groups/8f68c851-5bae-5072-844d-527c69401fc7/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "199dfb6a-e16f-5b5d-9bda-d2334050fe0a"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "fb1bf0b3-7e44-5275-847a-f65bddc7ef6b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "07e46f61-9b4b-5634-9e9b-bd3e52b2e4b6"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3b110e79-f34d-5cdb-90ea-d8836e14b025"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "96152524-a8f8-5233-8c1e-00d25d11c8c8"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b8fe502c-3ac2-530d-a3e9-86ca4fd520be"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "168b3e2b-9ca1-5e7a-a813-ad73ffdf5ad9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "da79702a-b53c-52e9-932e-1e223f492f0c"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "ca5fadbd-c6ae-5e49-9ee3-ad2d6a964aa3"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9c719844-293a-5d2c-897a-dfbcd0f27ee1"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a326be50-1caa-524d-a9b0-eb5bdcb9cf45"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "0aa52934-e74b-5f2b-9f72-97dd651e4294"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3399371c-be54-58ce-851d-59f9fd3ca393"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "e8f33223-ad11-52ba-8c2c-2925bf25b54c"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4c45dcb2-a773-5abd-ac26-bb53e46c4878"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "241e43a2-0b57-5429-b985-20c903321b11"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "304d2d49-1de0-5deb-8679-b2b88f4ae1f2"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/8f68c851-5bae-5072-844d-527c69401fc7/owners?$select=id": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/groups/a2ff2c5d-82d9-5661-937b-698c13a8eb52/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b14ff480-a008-586b-9bf3-eb54ee200c26"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "14ecb112-3be0-5b1a-ac19-1c6b3c864cac"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "ec2187fe-9be9-5c19-9f12-d7bb70d2e5b2"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "61ba63e8-04b7-5e6b-a2ac-02c055491b29"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "0d96314f-364c-5d49-939a-78f0924a0977"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "dee49fd7-9c4a-5079-b89a-3ff28e786aa2"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/a2ff2c5d-82d9-5661-937b-698c13a8eb52/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/c1c69ee5-87c8-5d6d-8a09-ab4fba17b0a5/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/c1c69ee5-87c8-5d6d-8a09-ab4fba17b0a5/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/ca72fa7a-62df-5850-bdb3-fb931d516875/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5a6ee973-31eb-5d3a-ae43-8967b89cd720"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/ca72fa7a-62df-5850-bdb3-fb931d516875/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/ce5c962a-86d4-5f3b-8d6e-ebcd98886f92/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3399371c-be54-58ce-851d-59f9fd3ca393"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5e9474ae-03a8-5f2b-b3f1-505d60eb55eb"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3933b03f-a1a3-5f40-b3a2-c94dc1c17c3b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "e8f33223-ad11-52ba-8c2c-2925bf25b54c"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/ce5c962a-86d4-5f3b-8d6e-ebcd98886f92/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/d1e6dc6f-c0e3-5777-9956-7231a244b7b4/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "199dfb6a-e16f-5b5d-9bda-d2334050fe0a"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "d5ceabe5-8f72-5150-91f8-17ed71a479e1"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "71bd64fb-bf99-551b-b72f-563f4057eac2"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "fb1bf0b3-7e44-5275-847a-f65bddc7ef6b"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "9b69dc11-2928-5bff-b382-61b23696f881"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "32b40761-d4b3-5fb3-b23b-b4a67c750457"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "07e46f61-9b4b-5634-9e9b-bd3e52b2e4b6"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "7864f0d2-ff61-5b64-a846-0fe2b2bf8358"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "1cecfc7e-ba33-5226-8db4-8300214df6d9"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "3b110e79-f34d-5cdb-90ea-d8836e14b025"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "dd6ddf7e-e0fa-5b03-ad73-dd5aceae27d0"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "8ae67d19-61aa-5d42-a1e3-91d263b3a9c2"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "96152524-a8f8-5233-8c1e-00d25d11c8c8"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "a05ca28b-789c-5b4d-9458-470fc1fb6104"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b89e0b5d-cb03-5a8f-ae04-a3cbc978ce52"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b8fe502c-3ac2-530d-a3e9-86ca4fd520be"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "241e43a2-0b57-5429-b985-20c903321b11"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "304d2d49-1de0-5deb-8679-b2b88f4ae1f2"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/d1e6dc6f-c0e3-5777-9956-7231a244b7b4/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/dd44efe8-6ff5-562e-95fe-914bde6c6ca3/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "5a6ee973-31eb-5d3a-ae43-8967b89cd720"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/dd44efe8-6ff5-562e-95fe-914bde6c6ca3/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/e8f2d5dd-4912-55e9-a852-4dc8bab9a7fa/members?$select=id&$top=999": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801"
+     },
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/e8f2d5dd-4912-55e9-a852-4dc8bab9a7fa/owners?$select=id": {
+   "body": {
+    "value": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/groups/f3c01073-9a1d-5976-a8c1-1b921cd21305/members?$select=id&$top=999": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/groups/f3c01073-9a1d-5976-a8c1-1b921cd21305/owners?$select=id": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/groups?$select=id,displayName,createdDateTime,securityEnabled,mailEnabled,groupTypes,isAssignableToRole&$top=999": {
+   "body": {
+    "value": [
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "All staff",
+      "groupTypes": [],
+      "id": "1f8e3611-4d81-5b9f-a95d-3d483c4e27e1",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Clinicians",
+      "groupTypes": [],
+      "id": "d1e6dc6f-c0e3-5777-9956-7231a244b7b4",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Hygienists",
+      "groupTypes": [],
+      "id": "80c873f2-fd8c-5953-ad72-d00539147c0f",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Reception",
+      "groupTypes": [],
+      "id": "6afb8980-519f-5147-b44c-7f0ca225e537",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Practice managers",
+      "groupTypes": [],
+      "id": "dd44efe8-6ff5-562e-95fe-914bde6c6ca3",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "IT admins",
+      "groupTypes": [],
+      "id": "4c67da06-2549-5b74-9ba7-56f8942a7194",
+      "isAssignableToRole": true,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Break-glass accounts",
+      "groupTypes": [],
+      "id": "65e471e0-d6c9-4003-ac43-16dfc8663eb4",
+      "isAssignableToRole": true,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Finance",
+      "groupTypes": [],
+      "id": "ce5c962a-86d4-5f3b-8d6e-ebcd98886f92",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Imaging viewers",
+      "groupTypes": [],
+      "id": "6e8074b9-6541-53f4-86ec-d3ef21271ed7",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Imaging admins",
+      "groupTypes": [],
+      "id": "5fb6c269-24b9-59d8-a69b-7762ffc53f5c",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Partner - dental lab",
+      "groupTypes": [],
+      "id": "a2ff2c5d-82d9-5661-937b-698c13a8eb52",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Partner - accounting",
+      "groupTypes": [],
+      "id": "71afe5e3-3255-51c4-a2b3-1d4eb68ca0f9",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Partner - referrals",
+      "groupTypes": [],
+      "id": "450c5ae5-cb21-5fac-ae66-fbc0ed12bf67",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "MSP support",
+      "groupTypes": [],
+      "id": "5610b41c-506d-5738-b610-fd1e557d3b3f",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Harbour Street clinic",
+      "groupTypes": [],
+      "id": "8f68c851-5bae-5072-844d-527c69401fc7",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Quayside clinic",
+      "groupTypes": [],
+      "id": "344ad655-fcaa-537e-b65f-c6e7c53a4d93",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Northgate clinic",
+      "groupTypes": [],
+      "id": "8e73b939-0ef1-509e-aec3-496f0052f0e5",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Payroll approvers",
+      "groupTypes": [],
+      "id": "c1c69ee5-87c8-5d6d-8a09-ab4fba17b0a5",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "HR",
+      "groupTypes": [],
+      "id": "44b396db-b00e-5b00-8b08-452cc77308ae",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Compliance",
+      "groupTypes": [],
+      "id": "e8f2d5dd-4912-55e9-a852-4dc8bab9a7fa",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Device enrolment",
+      "groupTypes": [],
+      "id": "22d084f1-02b7-5be9-ba36-9e18d975a413",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "SharePoint - Clinical policies",
+      "groupTypes": [],
+      "id": "08a73140-eb33-531f-997d-a92591b296d5",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "SharePoint - Finance docs",
+      "groupTypes": [],
+      "id": "6dd57cdc-d50c-50a1-91fb-a1d1465d414c",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Teams - Practice leadership",
+      "groupTypes": [
+       "Unified"
+      ],
+      "id": "ca72fa7a-62df-5850-bdb3-fb931d516875",
+      "isAssignableToRole": false,
+      "mailEnabled": true,
+      "securityEnabled": true
+     },
+     {
+      "createdDateTime": "2021-03-01T09:00:00Z",
+      "displayName": "Legacy - old imaging",
+      "groupTypes": [],
+      "id": "f3c01073-9a1d-5976-a8c1-1b921cd21305",
+      "isAssignableToRole": false,
+      "mailEnabled": false,
+      "securityEnabled": true
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/oauth2PermissionGrants": {
+   "body": {
+    "value": [
+     {
+      "clientId": "9836881d-9e3d-5635-ae97-6f27778d8703",
+      "consentType": "AllPrincipals",
+      "id": "b41458fb46d35d6c907e0f985e285b0e",
+      "principalId": null,
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0",
+      "scope": "User.Read Calendars.ReadWrite"
+     },
+     {
+      "clientId": "994d88cd-48c0-5477-9b21-77c42da97b83",
+      "consentType": "Principal",
+      "id": "52d43a87b117517f8af41acd6dca58a5",
+      "principalId": "b0312cee-e201-5ca8-877b-dc257d9f2d42",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0",
+      "scope": "User.Read"
+     },
+     {
+      "clientId": "b1bedbae-d1db-5339-8805-95b915d0c837",
+      "consentType": "AllPrincipals",
+      "id": "6972b021e033540db6afd1de3909bb74",
+      "principalId": null,
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0",
+      "scope": "User.Read Files.Read"
+     },
+     {
+      "clientId": "930e5d46-df0a-540f-9943-c77bb06b23b2",
+      "consentType": "AllPrincipals",
+      "id": "c314ef0ba89d56968b03506a6a5e576d",
+      "principalId": null,
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0",
+      "scope": "User.Read"
+     },
+     {
+      "clientId": "a590017c-f3fa-5218-8d17-fcde62d4169c",
+      "consentType": "AllPrincipals",
+      "id": "7613550c60a35301950062d04a1c72b1",
+      "principalId": null,
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0",
+      "scope": "User.Read Files.Read"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/roleManagement/directory/roleAssignments?$select=id,principalId,roleDefinitionId,directoryScopeId": {
+   "body": {
+    "value": [
+     {
+      "directoryScopeId": "/",
+      "id": "a236125b621d5fb8846b966a8fa9ed52",
+      "principalId": "895a456c-ad7f-4846-b9ed-461e8184ca63",
+      "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "cb39c6d3299a5a6a9ff41002169c82e4",
+      "principalId": "9e4d3acc-6194-46ac-9d1c-457c6fc9de06",
+      "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "a2b41e901d8459f5933117935f209706",
+      "principalId": "132000b4-4355-5378-8a21-16a17b3d1801",
+      "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "3c07c5da65205333bbc95a136fc21aaa",
+      "principalId": "b0312cee-e201-5ca8-877b-dc257d9f2d42",
+      "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "3b0f944f9dfa51fa9c1857b0933d508d",
+      "principalId": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b",
+      "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "37f8cb866db659e2870867aa045909a2",
+      "principalId": "928d0809-5841-5541-a7f7-03ccd35c5ee6",
+      "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "8971b5d0a28251d4bdf046f2c72bdc85",
+      "principalId": "132000b4-4355-5378-8a21-16a17b3d1801",
+      "roleDefinitionId": "194ae4cb-b126-40b2-bd5b-6091b380977d"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "d4588cc74e795ed8b5d7a724f74135eb",
+      "principalId": "132000b4-4355-5378-8a21-16a17b3d1801",
+      "roleDefinitionId": "29232cdf-9323-42fd-ade2-1d097af3e4de"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "6dd7d1de532b5521bc0ecd8982b0fa4d",
+      "principalId": "87ba6946-f37c-58fe-8e2b-8ba7e3e09ee8",
+      "roleDefinitionId": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "dd6ed4e44cc3541a94944e4c84a39410",
+      "principalId": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b",
+      "roleDefinitionId": "fe930be7-5e62-47db-91af-98c3a49a38b1"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "3fdeda6cfdf554e0b4c218e9ae54e602",
+      "principalId": "917615af-019b-5e07-9c06-03415f1838e8",
+      "roleDefinitionId": "f2ef992c-3afb-46b9-b7cf-a126ee74c451"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "e5a8a770ffd85a258b2ec6dea66e7fc0",
+      "principalId": "c4c851e4-b4bf-5db1-b354-0a2dac91cb64",
+      "roleDefinitionId": "f2ef992c-3afb-46b9-b7cf-a126ee74c451"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "4ec1fc3a4aff5077b49fc4b43b3c7a0b",
+      "principalId": "4c67da06-2549-5b74-9ba7-56f8942a7194",
+      "roleDefinitionId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
+     },
+     {
+      "directoryScopeId": "/",
+      "id": "3c02b1f393825109badc880da25c6072",
+      "principalId": "11a8786f-06b3-5fb2-bceb-ca5c97104ed5",
+      "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/roleManagement/directory/roleDefinitions": {
+   "body": {
+    "value": [
+     {
+      "displayName": "Exchange Administrator",
+      "id": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+      "isBuiltIn": true,
+      "templateId": "29232cdf-9323-42fd-ade2-1d097af3e4de"
+     },
+     {
+      "displayName": "Global Administrator",
+      "id": "62e90394-69f5-4237-9190-012177145e10",
+      "isBuiltIn": true,
+      "templateId": "62e90394-69f5-4237-9190-012177145e10"
+     },
+     {
+      "displayName": "Global Reader",
+      "id": "f2ef992c-3afb-46b9-b7cf-a126ee74c451",
+      "isBuiltIn": true,
+      "templateId": "f2ef992c-3afb-46b9-b7cf-a126ee74c451"
+     },
+     {
+      "displayName": "Helpdesk Administrator",
+      "id": "729827e3-9c14-49f7-bb1b-9608f156bbb8",
+      "isBuiltIn": true,
+      "templateId": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+     },
+     {
+      "displayName": "Intune Administrator",
+      "id": "3a2c62db-5318-420d-8d74-23affee5d9d5",
+      "isBuiltIn": true,
+      "templateId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
+     },
+     {
+      "displayName": "Security Administrator",
+      "id": "194ae4cb-b126-40b2-bd5b-6091b380977d",
+      "isBuiltIn": true,
+      "templateId": "194ae4cb-b126-40b2-bd5b-6091b380977d"
+     },
+     {
+      "displayName": "User Administrator",
+      "id": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+      "isBuiltIn": true,
+      "templateId": "fe930be7-5e62-47db-91af-98c3a49a38b1"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/3963882e-2ecb-5bc3-83b5-9f59f820ec8e/appRoleAssignments": {
+   "body": {
+    "value": [
+     {
+      "appRoleId": "20a6072e-7324-51bc-929f-dbac544cb688",
+      "createdDateTime": "2024-03-04T00:00:00Z",
+      "id": "65813ae6d77850a28a302015511a51a6",
+      "principalDisplayName": "Imaging archive connector",
+      "principalId": "3963882e-2ecb-5bc3-83b5-9f59f820ec8e",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/5dfd1787-b0b5-5a72-8568-150b75111003/appRoleAssignments": {
+   "body": {
+    "value": [
+     {
+      "appRoleId": "02df8c61-c53e-5f15-8c94-165f8e27917c",
+      "createdDateTime": "2024-03-04T00:00:00Z",
+      "id": "b79079d044fc560c9b09be8bfe429c0d",
+      "principalDisplayName": "Legacy backup agent",
+      "principalId": "5dfd1787-b0b5-5a72-8568-150b75111003",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0"
+     },
+     {
+      "appRoleId": "36d68895-23a2-5b8a-978f-8d6c34846b30",
+      "createdDateTime": "2024-03-04T00:00:00Z",
+      "id": "1225ac62ac7659c3b56fa1a485c434bf",
+      "principalDisplayName": "Legacy backup agent",
+      "principalId": "5dfd1787-b0b5-5a72-8568-150b75111003",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/892f28eb-1b07-5df2-a734-20fe0d9cbb61/appRoleAssignments": {
+   "body": {
+    "value": [
+     {
+      "appRoleId": "4e027f57-05cb-5cb4-9554-17acf129c185",
+      "createdDateTime": "2024-03-04T00:00:00Z",
+      "id": "578acf856555519ab94cc1a9e0e449f4",
+      "principalDisplayName": "Practice management sync",
+      "principalId": "892f28eb-1b07-5df2-a734-20fe0d9cbb61",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0"
+     },
+     {
+      "appRoleId": "b5c94ac1-4ad3-5c12-85f4-9e9991032a57",
+      "createdDateTime": "2024-03-04T00:00:00Z",
+      "id": "c1435ebe1f2f5ce0afd96e8921a09f13",
+      "principalDisplayName": "Practice management sync",
+      "principalId": "892f28eb-1b07-5df2-a734-20fe0d9cbb61",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/930e5d46-df0a-540f-9943-c77bb06b23b2/appRoleAssignments": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/9836881d-9e3d-5635-ae97-6f27778d8703/appRoleAssignments": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/98b61dc2-9a47-588b-9391-df5760ccd409/appRoleAssignments": {
+   "body": {
+    "value": [
+     {
+      "appRoleId": "06d613f3-af09-553c-9f45-a2860195d714",
+      "createdDateTime": "2024-03-04T00:00:00Z",
+      "id": "ce1b056d20f95fffa4d09291bbc78f8c",
+      "principalDisplayName": "Mail automation",
+      "principalId": "98b61dc2-9a47-588b-9391-df5760ccd409",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0"
+     },
+     {
+      "appRoleId": "65169a6f-0a6f-55cb-9689-8980ac82ccd1",
+      "createdDateTime": "2026-10-10T10:00:00Z",
+      "id": "94a1d4fee33d5ca4a7b450e8a0de5431",
+      "principalDisplayName": "Mail automation",
+      "principalId": "98b61dc2-9a47-588b-9391-df5760ccd409",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/994d88cd-48c0-5477-9b21-77c42da97b83/appRoleAssignments": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/a590017c-f3fa-5218-8d17-fcde62d4169c/appRoleAssignments": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/b1bedbae-d1db-5339-8805-95b915d0c837/appRoleAssignments": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0/appRoleAssignments": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/cb5ed804-cfa3-546b-8a76-2fd597d9e440/appRoleAssignments": {
+   "body": {
+    "value": [
+     {
+      "appRoleId": "4e027f57-05cb-5cb4-9554-17acf129c185",
+      "createdDateTime": "2024-03-04T00:00:00Z",
+      "id": "801836686d1b52ac89f5fb89a9691882",
+      "principalDisplayName": "HR onboarding",
+      "principalId": "cb5ed804-cfa3-546b-8a76-2fd597d9e440",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/d4223392-44d9-5bb9-b0df-89ba7e6adffa/appRoleAssignments": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/e35bf8db-ea7e-50ea-95e7-21dec75f2c43/appRoleAssignments": {
+   "body": {
+    "value": []
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals/e50e0c67-ec32-5e07-b9bf-8548e65ccfb6/appRoleAssignments": {
+   "body": {
+    "value": [
+     {
+      "appRoleId": "4e027f57-05cb-5cb4-9554-17acf129c185",
+      "createdDateTime": "2024-03-04T00:00:00Z",
+      "id": "a52447b975c95845b8d3d84801f8a47c",
+      "principalDisplayName": "Payroll export (fictional)",
+      "principalId": "e50e0c67-ec32-5e07-b9bf-8548e65ccfb6",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/servicePrincipals?$select=id,appId,displayName,accountEnabled,servicePrincipalType,appOwnerOrganizationId,appRoles,passwordCredentials,keyCredentials&$top=999": {
+   "body": {
+    "value": [
+     {
+      "accountEnabled": true,
+      "appId": "00000003-0000-0000-c000-000000000000",
+      "appOwnerOrganizationId": "b73e4380-5fdc-58e1-be3f-7b38d9c2f47b",
+      "appRoles": [
+       {
+        "allowedMemberTypes": [
+         "Application"
+        ],
+        "id": "4e027f57-05cb-5cb4-9554-17acf129c185",
+        "value": "User.Read.All"
+       },
+       {
+        "allowedMemberTypes": [
+         "Application"
+        ],
+        "id": "b5c94ac1-4ad3-5c12-85f4-9e9991032a57",
+        "value": "Group.Read.All"
+       },
+       {
+        "allowedMemberTypes": [
+         "Application"
+        ],
+        "id": "20a6072e-7324-51bc-929f-dbac544cb688",
+        "value": "Sites.Read.All"
+       },
+       {
+        "allowedMemberTypes": [
+         "Application"
+        ],
+        "id": "36d68895-23a2-5b8a-978f-8d6c34846b30",
+        "value": "Sites.FullControl.All"
+       },
+       {
+        "allowedMemberTypes": [
+         "Application"
+        ],
+        "id": "02df8c61-c53e-5f15-8c94-165f8e27917c",
+        "value": "Directory.ReadWrite.All"
+       },
+       {
+        "allowedMemberTypes": [
+         "Application"
+        ],
+        "id": "06d613f3-af09-553c-9f45-a2860195d714",
+        "value": "Mail.ReadWrite"
+       },
+       {
+        "allowedMemberTypes": [
+         "Application"
+        ],
+        "id": "65169a6f-0a6f-55cb-9689-8980ac82ccd1",
+        "value": "Mail.Send"
+       }
+      ],
+      "displayName": "Microsoft Graph",
+      "id": "bd4e146a-48b5-5ee6-b4b6-1cdb05c003a0",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "d4725983-4e2a-5e73-9324-98a50694be29",
+      "appOwnerOrganizationId": "b73e4380-5fdc-58e1-be3f-7b38d9c2f47b",
+      "appRoles": [],
+      "displayName": "Office 365 Exchange Online",
+      "id": "e35bf8db-ea7e-50ea-95e7-21dec75f2c43",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "232345bd-780f-5454-b772-02134225e443",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Practice management sync",
+      "id": "892f28eb-1b07-5df2-a734-20fe0d9cbb61",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "6d810a2e-6d93-54bd-b8ec-07d8878d949e",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Imaging archive connector",
+      "id": "3963882e-2ecb-5bc3-83b5-9f59f820ec8e",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "86db7bdd-6119-501b-a713-c16e31cb889c",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Payroll export (fictional)",
+      "id": "e50e0c67-ec32-5e07-b9bf-8548e65ccfb6",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "be992233-2bee-5b8c-a715-c5003806e35b",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Legacy backup agent",
+      "id": "5dfd1787-b0b5-5a72-8568-150b75111003",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "8a441912-f61b-5b39-b580-8564b2ab4f05",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Mail automation",
+      "id": "98b61dc2-9a47-588b-9391-df5760ccd409",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "ed69269f-c25b-5191-aa00-34a1e5e1a541",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Patient reminders",
+      "id": "9836881d-9e3d-5635-ae97-6f27778d8703",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "3590d5df-ff69-5336-9e81-3e2aa09c1d60",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Referral portal",
+      "id": "994d88cd-48c0-5477-9b21-77c42da97b83",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "63404bf4-46d3-53ac-82f4-0ab99b1cd978",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Scheduling widget",
+      "id": "d4223392-44d9-5bb9-b0df-89ba7e6adffa",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "4c596641-4a43-55da-823b-d9c3c2e5b2f8",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Expense reports",
+      "id": "b1bedbae-d1db-5339-8805-95b915d0c837",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "13ec8d34-d43d-5437-a066-e1303d25a562",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Website forms",
+      "id": "930e5d46-df0a-540f-9943-c77bb06b23b2",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "ee56f725-3f4b-5acf-ba2c-6440bd87bbf5",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "HR onboarding",
+      "id": "cb5ed804-cfa3-546b-8a76-2fd597d9e440",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     },
+     {
+      "accountEnabled": true,
+      "appId": "4f7cf58d-bba8-54c7-9d32-2fcba0c583a4",
+      "appOwnerOrganizationId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "appRoles": [],
+      "displayName": "Document signing",
+      "id": "a590017c-f3fa-5218-8d17-fcde62d4169c",
+      "keyCredentials": [],
+      "passwordCredentials": [],
+      "servicePrincipalType": "Application"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/subscribedSkus?$select=skuPartNumber,servicePlans,capabilityStatus": {
+   "body": {
+    "value": [
+     {
+      "capabilityStatus": "Enabled",
+      "servicePlans": [
+       {
+        "provisioningStatus": "Success",
+        "servicePlanName": "AAD_PREMIUM"
+       },
+       {
+        "provisioningStatus": "Success",
+        "servicePlanName": "INTUNE_A"
+       },
+       {
+        "provisioningStatus": "Success",
+        "servicePlanName": "EXCHANGE_S_STANDARD"
+       }
+      ],
+      "skuPartNumber": "SPB"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/users?$select=id,displayName,userPrincipalName,userType,accountEnabled,createdDateTime,mail,signInActivity&$top=500": {
+   "body": {
+    "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$select=id,displayName,userPrincipalName,userType,accountEnabled,createdDateTime,mail,signInActivity&$top=500&$skiptoken=40",
+    "value": [
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-03-01T00:00:00Z",
+      "displayName": "Break-glass 01",
+      "id": "895a456c-ad7f-4846-b9ed-461e8184ca63",
+      "mail": null,
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-07-14T20:56:00Z",
+       "lastSignInDateTime": "2026-07-14T21:03:00Z",
+       "lastSuccessfulSignInDateTime": "2026-07-14T21:03:00Z"
+      },
+      "userPrincipalName": "breakglass-01@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-03-01T00:00:00Z",
+      "displayName": "Break-glass 02",
+      "id": "518f47a5-985c-4482-8a85-21704f0d50d2",
+      "mail": null,
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-07-14T21:02:00Z",
+       "lastSignInDateTime": "2026-07-14T21:09:00Z",
+       "lastSuccessfulSignInDateTime": "2026-07-14T21:09:00Z"
+      },
+      "userPrincipalName": "breakglass-02@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-05-20T00:00:00Z",
+      "displayName": "IT contractor",
+      "id": "9e4d3acc-6194-46ac-9d1c-457c6fc9de06",
+      "mail": "it-contractor@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-27T01:24:00Z",
+       "lastSignInDateTime": "2026-11-27T01:31:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-27T01:31:00Z"
+      },
+      "userPrincipalName": "it-contractor@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2026-08-20T00:00:00Z",
+      "displayName": "Evidence collector (service account)",
+      "id": "917615af-019b-5e07-9c06-03415f1838e8",
+      "mail": null,
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T03:24:00Z",
+       "lastSignInDateTime": "2026-11-26T03:31:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T03:31:00Z"
+      },
+      "userPrincipalName": "collector@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2019-06-03T00:00:00Z",
+      "displayName": "Morgan Reyes",
+      "id": "132000b4-4355-5378-8a21-16a17b3d1801",
+      "mail": "morgan.reyes@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T19:55:00Z",
+       "lastSignInDateTime": "2026-11-25T20:02:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T20:02:00Z"
+      },
+      "userPrincipalName": "morgan.reyes@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2019-06-03T00:00:00Z",
+      "displayName": "Amara Osei",
+      "id": "b0312cee-e201-5ca8-877b-dc257d9f2d42",
+      "mail": "amara.osei@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T12:51:00Z",
+       "lastSignInDateTime": "2026-11-25T12:58:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T12:58:00Z"
+      },
+      "userPrincipalName": "amara.osei@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-01-10T00:00:00Z",
+      "displayName": "Riley Chen",
+      "id": "42dc1fc4-78e2-584f-9d9f-772ebfa4c71b",
+      "mail": "riley.chen@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T20:35:00Z",
+       "lastSignInDateTime": "2026-11-25T20:42:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T20:42:00Z"
+      },
+      "userPrincipalName": "riley.chen@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": false,
+      "createdDateTime": "2020-02-17T00:00:00Z",
+      "displayName": "Pat Lindqvist",
+      "id": "928d0809-5841-5541-a7f7-03ccd35c5ee6",
+      "mail": "pat.lindqvist@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-06-20T16:33:00Z",
+       "lastSignInDateTime": "2026-06-20T16:40:00Z",
+       "lastSuccessfulSignInDateTime": "2026-06-20T16:40:00Z"
+      },
+      "userPrincipalName": "pat.lindqvist@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2023-04-02T00:00:00Z",
+      "displayName": "Jordan Vale",
+      "id": "11a8786f-06b3-5fb2-bceb-ca5c97104ed5",
+      "mail": "jordan.vale@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T22:13:00Z",
+       "lastSignInDateTime": "2026-11-26T22:20:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T22:20:00Z"
+      },
+      "userPrincipalName": "jordan.vale@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-09-09T00:00:00Z",
+      "displayName": "Sam Hughes",
+      "id": "87ba6946-f37c-58fe-8e2b-8ba7e3e09ee8",
+      "mail": "sam.hughes@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T13:51:00Z",
+       "lastSignInDateTime": "2026-11-25T13:58:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T13:58:00Z"
+      },
+      "userPrincipalName": "sam.hughes@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-11-01T00:00:00Z",
+      "displayName": "Noor Haddad",
+      "id": "4f10c7a4-7f5b-5bb1-a872-9788f2ed13d3",
+      "mail": "noor.haddad@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T17:52:00Z",
+       "lastSignInDateTime": "2026-11-26T17:59:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T17:59:00Z"
+      },
+      "userPrincipalName": "noor.haddad@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-07-18T00:00:00Z",
+      "displayName": "Teo Marsh",
+      "id": "5a6ee973-31eb-5d3a-ae43-8967b89cd720",
+      "mail": "teo.marsh@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T16:39:00Z",
+       "lastSignInDateTime": "2026-11-24T16:46:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T16:46:00Z"
+      },
+      "userPrincipalName": "teo.marsh@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-05-31T00:00:00Z",
+      "displayName": "Lena Wexley",
+      "id": "199dfb6a-e16f-5b5d-9bda-d2334050fe0a",
+      "mail": "lena.wexley@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T23:45:00Z",
+       "lastSignInDateTime": "2026-11-25T23:52:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T23:52:00Z"
+      },
+      "userPrincipalName": "lena.wexley@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2023-07-03T00:00:00Z",
+      "displayName": "Pia Nesbit",
+      "id": "d5ceabe5-8f72-5150-91f8-17ed71a479e1",
+      "mail": "pia.nesbit@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T18:40:00Z",
+       "lastSignInDateTime": "2026-11-25T18:47:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T18:47:00Z"
+      },
+      "userPrincipalName": "pia.nesbit@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2020-12-17T00:00:00Z",
+      "displayName": "Vik Halden",
+      "id": "71bd64fb-bf99-551b-b72f-563f4057eac2",
+      "mail": "vik.halden@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T06:45:00Z",
+       "lastSignInDateTime": "2026-11-25T06:52:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T06:52:00Z"
+      },
+      "userPrincipalName": "vik.halden@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": false,
+      "createdDateTime": "2024-03-30T00:00:00Z",
+      "displayName": "Seb Fairlie",
+      "id": "fb1bf0b3-7e44-5275-847a-f65bddc7ef6b",
+      "mail": "seb.fairlie@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-05-29T14:55:00Z",
+       "lastSignInDateTime": "2026-05-29T15:02:00Z",
+       "lastSuccessfulSignInDateTime": "2026-05-29T15:02:00Z"
+      },
+      "userPrincipalName": "seb.fairlie@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-09-02T00:00:00Z",
+      "displayName": "Iris Vance",
+      "id": "9b69dc11-2928-5bff-b382-61b23696f881",
+      "mail": "iris.vance@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T10:22:00Z",
+       "lastSignInDateTime": "2026-11-26T10:29:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T10:29:00Z"
+      },
+      "userPrincipalName": "iris.vance@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2023-05-09T00:00:00Z",
+      "displayName": "Yara Tarrant",
+      "id": "32b40761-d4b3-5fb3-b23b-b4a67c750457",
+      "mail": "yara.tarrant@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T11:53:00Z",
+       "lastSignInDateTime": "2026-11-24T12:00:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T12:00:00Z"
+      },
+      "userPrincipalName": "yara.tarrant@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-09-15T00:00:00Z",
+      "displayName": "Zeb Ellery",
+      "id": "07e46f61-9b4b-5634-9e9b-bd3e52b2e4b6",
+      "mail": "zeb.ellery@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-27T00:48:00Z",
+       "lastSignInDateTime": "2026-11-27T00:55:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-27T00:55:00Z"
+      },
+      "userPrincipalName": "zeb.ellery@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2026-05-27T00:00:00Z",
+      "displayName": "Dara Wexley",
+      "id": "7864f0d2-ff61-5b64-a846-0fe2b2bf8358",
+      "mail": "dara.wexley@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-27T00:25:00Z",
+       "lastSignInDateTime": "2026-11-27T00:32:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-27T00:32:00Z"
+      },
+      "userPrincipalName": "dara.wexley@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-07-17T00:00:00Z",
+      "displayName": "Vera Ellery",
+      "id": "1cecfc7e-ba33-5226-8db4-8300214df6d9",
+      "mail": "vera.ellery@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T20:47:00Z",
+       "lastSignInDateTime": "2026-11-25T20:54:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T20:54:00Z"
+      },
+      "userPrincipalName": "vera.ellery@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-04-24T00:00:00Z",
+      "displayName": "Gita Ellery",
+      "id": "3b110e79-f34d-5cdb-90ea-d8836e14b025",
+      "mail": "gita.ellery@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T11:26:00Z",
+       "lastSignInDateTime": "2026-11-26T11:33:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T11:33:00Z"
+      },
+      "userPrincipalName": "gita.ellery@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2023-10-12T00:00:00Z",
+      "displayName": "Dara Nesbit",
+      "id": "dd6ddf7e-e0fa-5b03-ad73-dd5aceae27d0",
+      "mail": "dara.nesbit@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T18:24:00Z",
+       "lastSignInDateTime": "2026-11-26T18:31:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T18:31:00Z"
+      },
+      "userPrincipalName": "dara.nesbit@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-12-11T00:00:00Z",
+      "displayName": "Jade Selwood",
+      "id": "8ae67d19-61aa-5d42-a1e3-91d263b3a9c2",
+      "mail": "jade.selwood@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T00:16:00Z",
+       "lastSignInDateTime": "2026-11-25T00:23:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T00:23:00Z"
+      },
+      "userPrincipalName": "jade.selwood@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-08-11T00:00:00Z",
+      "displayName": "Wren Kestle",
+      "id": "96152524-a8f8-5233-8c1e-00d25d11c8c8",
+      "mail": "wren.kestle@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T13:06:00Z",
+       "lastSignInDateTime": "2026-11-25T13:13:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T13:13:00Z"
+      },
+      "userPrincipalName": "wren.kestle@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-09-25T00:00:00Z",
+      "displayName": "Asha Yarrow",
+      "id": "a05ca28b-789c-5b4d-9458-470fc1fb6104",
+      "mail": "asha.yarrow@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T14:13:00Z",
+       "lastSignInDateTime": "2026-11-25T14:20:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T14:20:00Z"
+      },
+      "userPrincipalName": "asha.yarrow@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2019-10-01T00:00:00Z",
+      "displayName": "Ugo Rendle",
+      "id": "b89e0b5d-cb03-5a8f-ae04-a3cbc978ce52",
+      "mail": "ugo.rendle@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T13:16:00Z",
+       "lastSignInDateTime": "2026-11-24T13:23:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T13:23:00Z"
+      },
+      "userPrincipalName": "ugo.rendle@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2019-06-20T00:00:00Z",
+      "displayName": "Nia Nesbit",
+      "id": "b8fe502c-3ac2-530d-a3e9-86ca4fd520be",
+      "mail": "nia.nesbit@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T17:41:00Z",
+       "lastSignInDateTime": "2026-11-26T17:48:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T17:48:00Z"
+      },
+      "userPrincipalName": "nia.nesbit@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2019-08-01T00:00:00Z",
+      "displayName": "Cyrus Orrin",
+      "id": "a68733f2-072a-554d-a252-2399ee355fd7",
+      "mail": "cyrus.orrin@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T10:24:00Z",
+       "lastSignInDateTime": "2026-11-26T10:31:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T10:31:00Z"
+      },
+      "userPrincipalName": "cyrus.orrin@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-12-29T00:00:00Z",
+      "displayName": "Rhea Inglis",
+      "id": "59d6929d-ad7e-5d68-9e98-3f7269e7925e",
+      "mail": "rhea.inglis@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T06:53:00Z",
+       "lastSignInDateTime": "2026-11-26T07:00:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T07:00:00Z"
+      },
+      "userPrincipalName": "rhea.inglis@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": false,
+      "createdDateTime": "2023-10-08T00:00:00Z",
+      "displayName": "Zara Rendle",
+      "id": "168b3e2b-9ca1-5e7a-a813-ad73ffdf5ad9",
+      "mail": "zara.rendle@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-09-29T17:38:00Z",
+       "lastSignInDateTime": "2026-09-29T17:45:00Z",
+       "lastSuccessfulSignInDateTime": "2026-09-29T17:45:00Z"
+      },
+      "userPrincipalName": "zara.rendle@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-04-26T00:00:00Z",
+      "displayName": "Uma Pellow",
+      "id": "94b9ee4b-98a1-5fec-a426-8fa5594426ef",
+      "mail": "uma.pellow@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T07:10:00Z",
+       "lastSignInDateTime": "2026-11-26T07:17:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T07:17:00Z"
+      },
+      "userPrincipalName": "uma.pellow@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-02-10T00:00:00Z",
+      "displayName": "Uma Wexley",
+      "id": "e5f83cf0-ac3d-553b-86c6-90894199fdf7",
+      "mail": "uma.wexley@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T17:56:00Z",
+       "lastSignInDateTime": "2026-11-26T18:03:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T18:03:00Z"
+      },
+      "userPrincipalName": "uma.wexley@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-11-19T00:00:00Z",
+      "displayName": "Fern Calder",
+      "id": "da79702a-b53c-52e9-932e-1e223f492f0c",
+      "mail": "fern.calder@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T17:59:00Z",
+       "lastSignInDateTime": "2026-11-25T18:06:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T18:06:00Z"
+      },
+      "userPrincipalName": "fern.calder@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-01-29T00:00:00Z",
+      "displayName": "Wren Fairlie",
+      "id": "15e7c41e-cebf-57c9-bc30-8efee9eb1719",
+      "mail": "wren.fairlie@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T12:32:00Z",
+       "lastSignInDateTime": "2026-11-26T12:39:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T12:39:00Z"
+      },
+      "userPrincipalName": "wren.fairlie@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2023-11-02T00:00:00Z",
+      "displayName": "Asha Vance",
+      "id": "f7ebb5fe-4315-5407-ae17-8af7cd747473",
+      "mail": "asha.vance@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T10:11:00Z",
+       "lastSignInDateTime": "2026-11-24T10:18:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T10:18:00Z"
+      },
+      "userPrincipalName": "asha.vance@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-10-20T00:00:00Z",
+      "displayName": "Maya Ashby",
+      "id": "ca5fadbd-c6ae-5e49-9ee3-ad2d6a964aa3",
+      "mail": "maya.ashby@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T15:21:00Z",
+       "lastSignInDateTime": "2026-11-25T15:28:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T15:28:00Z"
+      },
+      "userPrincipalName": "maya.ashby@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2026-02-14T00:00:00Z",
+      "displayName": "Seb Inglis",
+      "id": "052f2371-1ed6-5bd4-afac-4de8bb601849",
+      "mail": "seb.inglis@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-27T02:00:00Z",
+       "lastSignInDateTime": "2026-11-27T02:07:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-27T02:07:00Z"
+      },
+      "userPrincipalName": "seb.inglis@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2023-09-21T00:00:00Z",
+      "displayName": "Opal Brook",
+      "id": "5e5cb12f-5aa2-57bb-ab31-657e7adfbf24",
+      "mail": "opal.brook@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T07:21:00Z",
+       "lastSignInDateTime": "2026-11-26T07:28:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T07:28:00Z"
+      },
+      "userPrincipalName": "opal.brook@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-10-28T00:00:00Z",
+      "displayName": "Yara Quarry",
+      "id": "9c719844-293a-5d2c-897a-dfbcd0f27ee1",
+      "mail": "yara.quarry@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T16:58:00Z",
+       "lastSignInDateTime": "2026-11-24T17:05:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T17:05:00Z"
+      },
+      "userPrincipalName": "yara.quarry@harbourline.example",
+      "userType": "Member"
+     }
+    ]
+   },
+   "status": 200
+  },
+  "/v1.0/users?$select=id,displayName,userPrincipalName,userType,accountEnabled,createdDateTime,mail,signInActivity&$top=500&$skiptoken=40": {
+   "body": {
+    "value": [
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-12-24T00:00:00Z",
+      "displayName": "Uma Calder",
+      "id": "aede4c9c-ba11-574a-bd20-9d320b4a7f6c",
+      "mail": "uma.calder@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T11:31:00Z",
+       "lastSignInDateTime": "2026-11-24T11:38:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T11:38:00Z"
+      },
+      "userPrincipalName": "uma.calder@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-06-19T00:00:00Z",
+      "displayName": "Wren Calder",
+      "id": "87fc2135-43a7-5920-af6c-a6dd91fbdd15",
+      "mail": "wren.calder@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T20:43:00Z",
+       "lastSignInDateTime": "2026-11-24T20:50:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T20:50:00Z"
+      },
+      "userPrincipalName": "wren.calder@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-07-12T00:00:00Z",
+      "displayName": "Gus Ashby",
+      "id": "a326be50-1caa-524d-a9b0-eb5bdcb9cf45",
+      "mail": "gus.ashby@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T15:00:00Z",
+       "lastSignInDateTime": "2026-11-25T15:07:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T15:07:00Z"
+      },
+      "userPrincipalName": "gus.ashby@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": false,
+      "createdDateTime": "2024-01-11T00:00:00Z",
+      "displayName": "Gita Brook",
+      "id": "57899ac9-02f1-5e84-ba4d-08d1316f202d",
+      "mail": "gita.brook@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-18T12:04:00Z",
+       "lastSignInDateTime": "2026-11-18T12:11:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-18T12:11:00Z"
+      },
+      "userPrincipalName": "gita.brook@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2020-02-22T00:00:00Z",
+      "displayName": "Uma Rendle",
+      "id": "7204c2b3-55ec-50fd-b4fd-fdedf215c5c0",
+      "mail": "uma.rendle@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T16:32:00Z",
+       "lastSignInDateTime": "2026-11-26T16:39:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T16:39:00Z"
+      },
+      "userPrincipalName": "uma.rendle@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-01-09T00:00:00Z",
+      "displayName": "Milo Halden",
+      "id": "0aa52934-e74b-5f2b-9f72-97dd651e4294",
+      "mail": "milo.halden@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T10:18:00Z",
+       "lastSignInDateTime": "2026-11-24T10:25:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T10:25:00Z"
+      },
+      "userPrincipalName": "milo.halden@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-07-31T00:00:00Z",
+      "displayName": "Evie Rendle",
+      "id": "66165ada-d9a6-5480-8f02-4c4ddc73d1e9",
+      "mail": "evie.rendle@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T14:36:00Z",
+       "lastSignInDateTime": "2026-11-25T14:43:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T14:43:00Z"
+      },
+      "userPrincipalName": "evie.rendle@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-03-18T00:00:00Z",
+      "displayName": "Sol Zennor",
+      "id": "86a7f742-6e5e-52c0-8f59-c43a45c04232",
+      "mail": "sol.zennor@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T21:10:00Z",
+       "lastSignInDateTime": "2026-11-24T21:17:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T21:17:00Z"
+      },
+      "userPrincipalName": "sol.zennor@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2023-11-25T00:00:00Z",
+      "displayName": "Pia Garrow",
+      "id": "3399371c-be54-58ce-851d-59f9fd3ca393",
+      "mail": "pia.garrow@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T20:39:00Z",
+       "lastSignInDateTime": "2026-11-26T20:46:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T20:46:00Z"
+      },
+      "userPrincipalName": "pia.garrow@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-05-15T00:00:00Z",
+      "displayName": "Luca Yarrow",
+      "id": "5e9474ae-03a8-5f2b-b3f1-505d60eb55eb",
+      "mail": "luca.yarrow@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T21:15:00Z",
+       "lastSignInDateTime": "2026-11-26T21:22:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T21:22:00Z"
+      },
+      "userPrincipalName": "luca.yarrow@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2021-02-07T00:00:00Z",
+      "displayName": "Cleo Brook",
+      "id": "3933b03f-a1a3-5f40-b3a2-c94dc1c17c3b",
+      "mail": "cleo.brook@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T19:26:00Z",
+       "lastSignInDateTime": "2026-11-26T19:33:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T19:33:00Z"
+      },
+      "userPrincipalName": "cleo.brook@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-03-09T00:00:00Z",
+      "displayName": "Wren Pellow",
+      "id": "e8f33223-ad11-52ba-8c2c-2925bf25b54c",
+      "mail": "wren.pellow@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T05:07:00Z",
+       "lastSignInDateTime": "2026-11-25T05:14:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T05:14:00Z"
+      },
+      "userPrincipalName": "wren.pellow@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-01-25T00:00:00Z",
+      "displayName": "Yuki Quarry",
+      "id": "54ebdc3e-80a0-55f5-84bf-d63b7b5a4b07",
+      "mail": "yuki.quarry@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T21:31:00Z",
+       "lastSignInDateTime": "2026-11-26T21:38:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T21:38:00Z"
+      },
+      "userPrincipalName": "yuki.quarry@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2022-01-04T00:00:00Z",
+      "displayName": "Pia Quarry",
+      "id": "a6df98cf-346f-55d5-8923-0405dfcf4dbf",
+      "mail": "pia.quarry@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T15:45:00Z",
+       "lastSignInDateTime": "2026-11-26T15:52:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T15:52:00Z"
+      },
+      "userPrincipalName": "pia.quarry@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2023-05-26T00:00:00Z",
+      "displayName": "Seb Garrow",
+      "id": "4c45dcb2-a773-5abd-ac26-bb53e46c4878",
+      "mail": "seb.garrow@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T04:15:00Z",
+       "lastSignInDateTime": "2026-11-26T04:22:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T04:22:00Z"
+      },
+      "userPrincipalName": "seb.garrow@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2026-09-20T09:00:00Z",
+      "displayName": "Ines Halloran",
+      "id": "241e43a2-0b57-5429-b985-20c903321b11",
+      "mail": "ines.halloran@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T00:09:00Z",
+       "lastSignInDateTime": "2026-11-26T00:16:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T00:16:00Z"
+      },
+      "userPrincipalName": "ines.halloran@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2026-11-05T09:00:00Z",
+      "displayName": "Theo Amberly",
+      "id": "304d2d49-1de0-5deb-8679-b2b88f4ae1f2",
+      "mail": "theo.amberly@harbourline.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T06:48:00Z",
+       "lastSignInDateTime": "2026-11-25T06:55:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T06:55:00Z"
+      },
+      "userPrincipalName": "theo.amberly@harbourline.example",
+      "userType": "Member"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-07-16T00:00:00Z",
+      "displayName": "Lior Tamsin (brightsmile-lab)",
+      "id": "b14ff480-a008-586b-9bf3-eb54ee200c26",
+      "mail": "lior.tamsin@brightsmile-lab.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T02:28:00Z",
+       "lastSignInDateTime": "2026-11-25T02:35:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T02:35:00Z"
+      },
+      "userPrincipalName": "lior.tamsin_brightsmile-lab.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-03-01T00:00:00Z",
+      "displayName": "Mira Okon (brightsmile-lab)",
+      "id": "14ecb112-3be0-5b1a-ac19-1c6b3c864cac",
+      "mail": "mira.okon@brightsmile-lab.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T20:47:00Z",
+       "lastSignInDateTime": "2026-11-25T20:54:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T20:54:00Z"
+      },
+      "userPrincipalName": "mira.okon_brightsmile-lab.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-05-08T00:00:00Z",
+      "displayName": "Ravi Doyle (brightsmile-lab)",
+      "id": "ec2187fe-9be9-5c19-9f12-d7bb70d2e5b2",
+      "mail": "ravi.doyle@brightsmile-lab.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-03-02T09:53:00Z",
+       "lastSignInDateTime": "2026-03-02T10:00:00Z",
+       "lastSuccessfulSignInDateTime": "2026-03-02T10:00:00Z"
+      },
+      "userPrincipalName": "ravi.doyle_brightsmile-lab.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-12-09T00:00:00Z",
+      "displayName": "Elin Sato (brightsmile-lab)",
+      "id": "61ba63e8-04b7-5e6b-a2ac-02c055491b29",
+      "mail": "elin.sato@brightsmile-lab.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T09:36:00Z",
+       "lastSignInDateTime": "2026-11-25T09:43:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T09:43:00Z"
+      },
+      "userPrincipalName": "elin.sato_brightsmile-lab.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-08-25T00:00:00Z",
+      "displayName": "Femi Lark (brightsmile-lab)",
+      "id": "0d96314f-364c-5d49-939a-78f0924a0977",
+      "mail": "femi.lark@brightsmile-lab.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T04:14:00Z",
+       "lastSignInDateTime": "2026-11-26T04:21:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T04:21:00Z"
+      },
+      "userPrincipalName": "femi.lark_brightsmile-lab.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2026-10-10T11:00:00Z",
+      "displayName": "Juno Pike (brightsmile-lab)",
+      "id": "dee49fd7-9c4a-5079-b89a-3ff28e786aa2",
+      "mail": "juno.pike@brightsmile-lab.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T03:16:00Z",
+       "lastSignInDateTime": "2026-11-26T03:23:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T03:23:00Z"
+      },
+      "userPrincipalName": "juno.pike_brightsmile-lab.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-07-18T00:00:00Z",
+      "displayName": "Hal Wynne (harbour-accounting)",
+      "id": "c4c851e4-b4bf-5db1-b354-0a2dac91cb64",
+      "mail": "hal.wynne@harbour-accounting.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T14:52:00Z",
+       "lastSignInDateTime": "2026-11-25T14:59:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T14:59:00Z"
+      },
+      "userPrincipalName": "hal.wynne_harbour-accounting.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-06-11T00:00:00Z",
+      "displayName": "Ola Brandt (harbour-accounting)",
+      "id": "74254959-51bf-5043-a674-6173b10a6cc6",
+      "mail": "ola.brandt@harbour-accounting.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T16:26:00Z",
+       "lastSignInDateTime": "2026-11-24T16:33:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T16:33:00Z"
+      },
+      "userPrincipalName": "ola.brandt_harbour-accounting.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-04-18T00:00:00Z",
+      "displayName": "Kit Morrow (harbour-accounting)",
+      "id": "0b4a851b-3dd9-57af-8890-7947f5f302a5",
+      "mail": "kit.morrow@harbour-accounting.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T03:06:00Z",
+       "lastSignInDateTime": "2026-11-26T03:13:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T03:13:00Z"
+      },
+      "userPrincipalName": "kit.morrow_harbour-accounting.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-06-07T00:00:00Z",
+      "displayName": "Dev Rasmus (harbour-accounting)",
+      "id": "0f1dbb09-7ead-5181-b617-24fbdf7b2839",
+      "mail": "dev.rasmus@harbour-accounting.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T04:05:00Z",
+       "lastSignInDateTime": "2026-11-26T04:12:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T04:12:00Z"
+      },
+      "userPrincipalName": "dev.rasmus_harbour-accounting.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-06-16T00:00:00Z",
+      "displayName": "Ari Feld (pixelcare-it)",
+      "id": "43508b06-ba45-5c8a-9c97-5a5ff121d3f6",
+      "mail": "ari.feld@pixelcare-it.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T01:41:00Z",
+       "lastSignInDateTime": "2026-11-25T01:48:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T01:48:00Z"
+      },
+      "userPrincipalName": "ari.feld_pixelcare-it.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-04-21T00:00:00Z",
+      "displayName": "Bea Ronan (pixelcare-it)",
+      "id": "9cbc0a66-302b-5570-b075-e71629965f21",
+      "mail": "bea.ronan@pixelcare-it.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T22:23:00Z",
+       "lastSignInDateTime": "2026-11-25T22:30:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T22:30:00Z"
+      },
+      "userPrincipalName": "bea.ronan_pixelcare-it.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-05-06T00:00:00Z",
+      "displayName": "Cal Imrie (pixelcare-it)",
+      "id": "2373e015-341c-59b1-a375-06347a50fd68",
+      "mail": "cal.imrie@pixelcare-it.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-04-18T08:23:00Z",
+       "lastSignInDateTime": "2026-04-18T08:30:00Z",
+       "lastSuccessfulSignInDateTime": "2026-04-18T08:30:00Z"
+      },
+      "userPrincipalName": "cal.imrie_pixelcare-it.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-08-23T00:00:00Z",
+      "displayName": "Dee Strand (pixelcare-it)",
+      "id": "8365dc9b-b9c4-5d17-b70c-61d479e07510",
+      "mail": "dee.strand@pixelcare-it.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T07:36:00Z",
+       "lastSignInDateTime": "2026-11-24T07:43:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T07:43:00Z"
+      },
+      "userPrincipalName": "dee.strand_pixelcare-it.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-04-26T00:00:00Z",
+      "displayName": "Ezra Coyle (ortho-referrals)",
+      "id": "17bbb97c-4e6e-59c7-970b-96ac51cefe40",
+      "mail": "ezra.coyle@ortho-referrals.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-25T05:44:00Z",
+       "lastSignInDateTime": "2026-11-25T05:51:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-25T05:51:00Z"
+      },
+      "userPrincipalName": "ezra.coyle_ortho-referrals.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-01-16T00:00:00Z",
+      "displayName": "Flo Quint (ortho-referrals)",
+      "id": "c39e2c08-4736-5b6d-8ff5-905f4d3b5089",
+      "mail": "flo.quint@ortho-referrals.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-02-11T14:13:00Z",
+       "lastSignInDateTime": "2026-02-11T14:20:00Z",
+       "lastSuccessfulSignInDateTime": "2026-02-11T14:20:00Z"
+      },
+      "userPrincipalName": "flo.quint_ortho-referrals.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-03-05T00:00:00Z",
+      "displayName": "Gil Novak (ortho-referrals)",
+      "id": "a3953756-4f32-5444-ba54-3b7ff2c534f3",
+      "mail": "gil.novak@ortho-referrals.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-26T09:32:00Z",
+       "lastSignInDateTime": "2026-11-26T09:39:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-26T09:39:00Z"
+      },
+      "userPrincipalName": "gil.novak_ortho-referrals.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-04-11T00:00:00Z",
+      "displayName": "Ida Brennan (ortho-referrals)",
+      "id": "45ce81f4-3076-5f46-a2ba-2d112355dd90",
+      "mail": "ida.brennan@ortho-referrals.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T17:18:00Z",
+       "lastSignInDateTime": "2026-11-24T17:25:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T17:25:00Z"
+      },
+      "userPrincipalName": "ida.brennan_ortho-referrals.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2024-06-23T00:00:00Z",
+      "displayName": "Jem Royce (ortho-referrals)",
+      "id": "d9bbffec-8f38-59db-97b8-86aacf2ef603",
+      "mail": "jem.royce@ortho-referrals.example",
+      "signInActivity": {
+       "lastNonInteractiveSignInDateTime": "2026-11-24T21:40:00Z",
+       "lastSignInDateTime": "2026-11-24T21:47:00Z",
+       "lastSuccessfulSignInDateTime": "2026-11-24T21:47:00Z"
+      },
+      "userPrincipalName": "jem.royce_ortho-referrals.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     },
+     {
+      "accountEnabled": true,
+      "createdDateTime": "2025-06-16T00:00:00Z",
+      "displayName": "Kai Lomax (oldvendor-imaging)",
+      "id": "aa99739e-5967-52aa-ba16-133d115eb8e5",
+      "mail": "kai.lomax@oldvendor-imaging.example",
+      "signInActivity": null,
+      "userPrincipalName": "kai.lomax_oldvendor-imaging.example#EXT#@harbourline.example",
+      "userType": "Guest"
+     }
+    ]
+   },
+   "status": 200
+  }
+ },
+ "schema": "adjudicator.graph-recording.v1",
+ "takenAt": "2026-11-27T05:30:00Z",
+ "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+}

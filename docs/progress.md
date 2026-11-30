@@ -4,12 +4,13 @@
 
 Items below are blocked on something only Daniel can do. Everything else continues.
 
-1. **Licence for the repository.** There is no `LICENSE` file (there wasn't one in The Continental either). Pick one (e.g. MIT or Apache-2.0) and add it; `pyproject.toml` deliberately has no `license` field until then.
+1. **Microsoft Graph app registration (Phase 14, when you're ready).** Everything for identity snapshots runs on recorded fictional responses. To collect from your tenant, follow `docs/graph-permissions.md`: create a certificate, register a read-only app, grant the listed permissions with admin consent, then run `adj collect identity`. Nothing has been run against any tenant.
+2. **Licence for the repository.** There is no `LICENSE` file (there wasn't one in The Continental either). Pick one (e.g. MIT or Apache-2.0) and add it; `pyproject.toml` deliberately has no `license` field until then.
 
 ## Where we are
 
-- **Current phase:** Phase 8 (timeline and period coverage), branch `phase-8-timeline`.
-- **Next step:** Phase 9 (identity snapshots from Microsoft Graph, on recorded fictional responses).
+- **Current phase:** Phase 9 (identity snapshots from Microsoft Graph), branch `phase-9-identity`.
+- **Next step:** Phase 10 (review campaigns).
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -241,3 +242,34 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 
 **Known gaps**
 - None for the acceptance criteria.
+
+### Phase 9: Identity snapshots from Microsoft Graph (2026-11-30)
+
+**Delivered**
+- **Pure modules:**
+  - `identity.py`: normalisation into principals, resources and grants; grant fingerprints; the privileged-role and high-privilege permission lists; diff.
+  - `graph_client.py`: GET-only paging client with `Retry-After` handling; refuses a nextLink to another host; keeps the token out of errors.
+  - `identity_collect.py`: licence-aware collector; `missing` (permission refused, so partial) versus `unknowns` (licence); `User.Read.All` is the one hard requirement.
+  - `graph_auth.py`: MSAL certificate and device-code sign-in only.
+  - `graph_replay.py`: recorded-response transport for tests and the demo.
+- **Storage:** `identity_store.py` and migration 0004 (`identity_snapshots`, `identity_principals`, `identity_resources`, `identity_grants`). The raw snapshot is a content-addressed artifact, stored idempotently, with an `identity.snapshot` ledger entry.
+- **API:** `/api/identity/snapshots`, `/snapshots/{id}`, `/snapshots/{id}/grants`, `/diff`. Everything personal is redacted to tokens.
+- **CLI:** `adj collect identity` (refuses the demo tenant), `adj import identity`, `adj identity whois` (local only).
+- **Web:** Excommunicado · Access reviews → **Snapshots**:
+  - privileged roles and holders;
+  - apps (owners, high-privilege permissions, expiring credentials);
+  - guests by domain;
+  - the diff between any two snapshots;
+  - partial and unknown banners;
+  - ledger rows link to their snapshot.
+- **Fixtures:** `fixtures/harbourline-identity/` (days 1, 45 and 88), from `scripts/fixtures/generate_identity.py`. The demo now has 104 ledger entries, and the CI compose check is updated.
+- **Docs:** `docs/graph-permissions.md` (each permission checked against Microsoft Learn, with the reason and licence notes, and certificate setup in PowerShell and bash), `docs/identity.md`, ADR 0012, `docs/statuses.md` (Unknown data from Microsoft Graph), `fixtures/README.md`.
+- **Tests:**
+  - `test_graph_client.py` (respx): paging, throttling and giving up, foreign nextLink, no token in errors, GET only, full replay of all three recordings, a 403 on users naming User.Read.All, a 403 on grants giving a partial snapshot naming Directory.Read.All, no licence or no AuditLog permission giving unknown sign-in, P2 PIM eligibility, an object vanishing mid-collection, a 500 in one section.
+  - `test_identity.py`: fixture determinism, story counts, normalisation, diff (day 45 → 88: the new Global Admin), storage idempotency and the ledger, tenant mismatch refused, API and its errors, **no raw name, UPN or object ID in any identity or ledger response**, CLI.
+  - `test_graph_auth.py`: fake MSAL with a throwaway certificate; no secret code path.
+  - Web: `tests/identity.test.mjs`; Playwright `e2e/identity-snapshots.spec.ts`; screen checks for `access-snapshots`.
+
+**Known gaps**
+- Group member lists in Graph v1.0 omit service principals (a documented Microsoft issue), so an app's group memberships may be incomplete.
+- PIM eligibility is tested only with a mocked P2 response; the fictional tenant has P1.
