@@ -474,6 +474,7 @@ class OverviewResponse(ApiModel):
     drift: list[DriftRow]
     stale_rulings: list[StaleRulingRow]
     exceptions: list[ExceptionRow]
+    access: AccessOverview | None = None
 
 
 class RunChangeRow(ApiModel):
@@ -875,3 +876,18 @@ class AccessCoverage(ApiModel):
     overdue_campaigns: int
     summary: str
     grants: list[CoverageGrant]
+
+
+class AccessOverview(ApiModel):
+    """Excommunicado (access reviews) on the overview: only for the present."""
+
+    summary: str
+    snapshot_taken_at: datetime | None
+    last_review: LastReview | None
+    privileged_unreviewed: int
+    stale: int
+    open_campaigns: int
+    overdue_campaigns: int
+
+
+OverviewResponse.model_rebuild()

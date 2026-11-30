@@ -10,11 +10,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from adjudicator.campaigns import coverage
 from adjudicator.database import get_session
 from adjudicator.models import Control, Tenant, utcnow
 from adjudicator.overview import WINDOW_DAYS, build_overview
 from adjudicator.routes.dockets import exception_row
 from adjudicator.schemas import (
+    AccessOverview,
     DriftRow,
     FrameworkPostureRow,
     OverviewResponse,
@@ -127,4 +129,24 @@ def overview(
         exceptions=[
             exception_row(a.exception, a.control, a.framework, a.state) for a in data.exceptions
         ],
+        access=None if at is not None else _access(session, tenant, when),
+    )
+
+
+def _access(session: Session, tenant: Tenant, now: datetime) -> AccessOverview | None:
+    """Access review coverage describes the latest snapshot, so it's shown for the present only."""
+    cov = coverage(session, tenant, now)
+    if cov["snapshot"] is None and cov["lastReview"] is None and not cov["openCampaigns"]:
+        return None
+    counts = cov["counts"] or {}
+    return AccessOverview.model_validate(
+        {
+            "summary": cov["summary"],
+            "snapshotTakenAt": cov["snapshot"]["takenAt"] if cov["snapshot"] else None,
+            "lastReview": cov["lastReview"],
+            "privilegedUnreviewed": counts.get("privilegedUnreviewed", 0),
+            "stale": counts.get("stale", 0),
+            "openCampaigns": cov["openCampaigns"],
+            "overdueCampaigns": cov["overdueCampaigns"],
+        }
     )
