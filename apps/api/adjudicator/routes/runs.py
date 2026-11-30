@@ -21,6 +21,7 @@ from fastapi import (
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
+from adjudicator.alerts_store import dispatch_quietly
 from adjudicator.config import get_settings
 from adjudicator.database import get_session
 from adjudicator.drift import CHANGE_ORDER, RunOutcomes, diff_runs
@@ -174,6 +175,8 @@ async def upload_run(
         raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
     if not outcome.created:
         response.status_code = status.HTTP_200_OK
+    else:
+        dispatch_quietly(session, outcome.run.tenant, get_settings().public_url)
     (summary,) = _summaries(session, [outcome.run])
     return ImportResponse(
         created=outcome.created,
