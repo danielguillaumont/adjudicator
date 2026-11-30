@@ -3,6 +3,9 @@ import { ApiError, errorMessage, withTimeout } from "@/lib/request";
 /** Same-origin API path; the web server proxies it to the Adjudicator API. */
 export const API_PREFIX = "/api";
 
+/** Writes carry this header; the API refuses writes without it (cross-site guard). */
+export const CLIENT_HEADER = "X-Adjudicator-Client";
+
 async function readBody(response: Response): Promise<unknown> {
   try {
     return await response.json();

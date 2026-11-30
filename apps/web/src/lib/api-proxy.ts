@@ -10,8 +10,19 @@ export const FORWARDED_REQUEST_HEADERS = [
   "authorization",
   "content-type",
   "cookie",
+  "x-adjudicator-client",
   "x-csrf-token",
 ] as const;
+
+/** Largest request body forwarded (the API's 50 MB upload cap plus form overhead). */
+export const MAX_FORWARDED_BODY_BYTES = 51 * 1024 * 1024;
+
+/** True when a declared Content-Length is over the forwarding cap. */
+export function bodyTooLarge(contentLength: string | null): boolean {
+  if (contentLength === null) return false;
+  const size = Number(contentLength);
+  return Number.isFinite(size) && size > MAX_FORWARDED_BODY_BYTES;
+}
 
 /** Response headers passed back to the browser. */
 export const FORWARDED_RESPONSE_HEADERS = [

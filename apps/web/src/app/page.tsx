@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { AppShell } from "@/components/shell/app-shell";
+import { LinkButton } from "@/components/ui/buttons";
 import { PageBody, PageHeader } from "@/components/ui/page";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/ui/states";
 import { getHealth } from "@/lib/api";
@@ -36,7 +37,14 @@ export default function OverviewPage() {
         {load.state === "loading" && <LoadingRows label="Checking the API" />}
         {load.state === "error" && <ErrorState title="Cannot load the Overview" message={load.message} />}
         {load.state === "ready" && (
-          <EmptyState title="No evidence yet">
+          <EmptyState
+            title="No evidence yet"
+            action={
+              <LinkButton href="/import" variant="primary">
+                Import results
+              </LinkButton>
+            }
+          >
             <p>
               {PRODUCT_NAME} builds a tamper-evident history from ScubaGear and Maester results. Nothing has been
               imported for any tenant yet.

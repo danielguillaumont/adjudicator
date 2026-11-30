@@ -4,12 +4,13 @@
  */
 export const destinations = {
   overview: { href: "/", label: "Overview", description: "Posture at a glance" },
+  import: { href: "/import", label: "Import results", description: "Add ScubaGear or Maester output" },
 } as const;
 
 export type Destination = keyof typeof destinations;
 
 export const navigationGroups: { label: string; items: Destination[] }[] = [
-  { label: "Evidence", items: ["overview"] },
+  { label: "Evidence", items: ["overview", "import"] },
 ];
 
 function under(pathname: string, href: string): boolean {
