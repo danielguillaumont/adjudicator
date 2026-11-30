@@ -1,5 +1,5 @@
 /**
- * Identity-verified capture readiness (ported from The Continental's v0.3
+ * Identity-verified capture readiness (ported from the v0.3.0 tag's v0.3
  * capture scripts). Pure: tests feed it page states; the capture spec feeds it
  * what the browser reports. A screen is captured only when it is the expected
  * page, shows the expected fictional tenant and content, has finished loading
