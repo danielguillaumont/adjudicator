@@ -9,11 +9,12 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 12 (continuous collection and alerts), branch `phase-12-collection-alerts`. Phase 11 merged as PR #46.
-- **Phase 12 status:** all work committed, the full local check is green, and the PR is open. Once CI is green, squash-merge it.
-- **Next step:** the v1.1.0 release.
-  - CHANGELOG, version bump, a README Excommunicado section, the demo GIF from the new-Global-Admin alert to a verified revocation, the tag and the GitHub release.
-  - Phase 13 is v1.2 and out of scope for this run.
+- **Current phase:** release v1.1.0 on branch `release-v1.1.0`. Phase 12 merged as PR #47.
+- **Release status:** the CHANGELOG, version bump (1.1.0), README Excommunicado section, `docs/excommunicado.gif`, regenerated sample writ and screenshots are done. Remaining steps:
+  - open the PR "Release v1.1.0: Excommunicado" and merge it once CI is green;
+  - tag `v1.1.0` on the merge commit;
+  - create the GitHub release (notes lead with Excommunicado, GIF attached).
+- **After v1.1.0:** Phase 13 (v1.2) is out of scope for this run. Stop and report.
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -439,3 +440,14 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 - The sign-in throttle is in memory, for one process: a restart clears it.
 - Teams delivery is tested against a local mock that accepts the documented envelope, not against a real Workflows webhook.
 - The collector has not run real Maester or ScubaGear (that's Phase 14); its upload has been exercised for real against a local API.
+
+### Release v1.1.0: "Excommunicado" (2026-11-30)
+
+**Delivered**
+- CHANGELOG `v1.1.0` section with highlights, and versions bumped to 1.1.0 (API, web, branding).
+- README: an Excommunicado section (the problem it solves, identity snapshots, access reviews, excommunication, collection and alerts, coverage), an updated security model and links to the new docs.
+- `docs/excommunicado.gif` (7 frames): the day-70 Global Admin alert → the coverage gap → a new privileged-roles review → revoke → completed with revocations pending → the day-95 snapshot verifies both → the ledger.
+  - The frames come from `npm run release-gif` (`e2e/release-gif.spec.ts`, its own Playwright project, not part of `test:e2e`).
+  - The day-95 snapshot is derived in code from the day-88 recording, minus two Global Administrator assignments (`scripts/demo/later_snapshot.py`; refuses any non-demo tenant; tested by `test_release_demo.py`). The demo itself is unchanged.
+- Sample writ regenerated: period coverage and the access review as PR.AA-05 evidence; key ID `225b6e0849af2b32`, ledger entries 1–185.
+- Screenshots regenerated at v1.1.0. `docs/development.md` documents the GIF steps.
