@@ -1,6 +1,7 @@
 """Fail if the old product name appears outside its allowed places.
 
-Allowed: docs/archive/, the README "Origins" section, CHANGELOG history, the
+Allowed: docs/archive/, the README "Origins" section, the website footer's
+"Origins:" line, CHANGELOG history, the
 build plan and operating rules, ADRs and the progress log (which explain the
 rename), and this script. Run from anywhere: ``python scripts/ci/check_names.py``.
 """
@@ -49,6 +50,9 @@ def main() -> int:
     for line in result.stdout.splitlines():
         path = line.split(":", 1)[0]
         if path in ALLOWED_FILES or path.startswith(ALLOWED_PREFIXES) or path == "README.md":
+            continue
+        # The website footer's origin story, on its "Origins:" line only.
+        if path == "site/index.html" and "Origins: The " in line:
             continue
         problems.append(line)
     readme = ROOT / "README.md"
