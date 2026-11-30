@@ -7,6 +7,7 @@ import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/buttons";
 import { PageBody, PageHeader, SectionTitle } from "@/components/ui/page";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/ui/states";
+import { TableScroll } from "@/components/ui/table-scroll";
 import { type ImportResponse, type RunSummary, type Tenant, listRuns, listTenants, uploadRun } from "@/lib/runs";
 import { TOOLS, type Tool, formatUtc, outcomeSummary, shortHash, uploadProblem } from "@/lib/runs-format";
 
@@ -57,7 +58,7 @@ function RecentRuns({ recent }: { recent: Recent }) {
     );
   }
   return (
-    <div className="overflow-x-auto rounded-[10px] border border-border-subtle">
+    <TableScroll label="Recent imports">
       <table className="w-full min-w-[720px] text-left text-[13px]">
         <thead>
           <tr className="h-9 border-b border-border-subtle text-[12px] text-text-muted">
@@ -85,7 +86,7 @@ function RecentRuns({ recent }: { recent: Recent }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   );
 }
 

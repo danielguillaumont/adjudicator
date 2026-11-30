@@ -108,7 +108,7 @@ def _ruling_row(ruling: Ruling, view: RulingView | None = None) -> RulingRow:
     )
 
 
-def _exception_row(
+def exception_row(
     exc: ControlException, control: Control, framework: Framework, state: str
 ) -> ExceptionRow:
     return ExceptionRow.model_validate(
@@ -203,7 +203,7 @@ def _detail(
             "ruling": _ruling_row(docket.ruling.ruling, docket.ruling) if docket.ruling else None,
             "earlier_rulings": [_ruling_row(r) for r in docket.rulings[1:]],
             "exceptions": [
-                _exception_row(e, control, framework, exception_state(e, at))
+                exception_row(e, control, framework, exception_state(e, at))
                 for e in docket.exceptions
             ],
         }
@@ -400,5 +400,5 @@ def list_exceptions(
         raise _problem(error) from None
     grouped: dict[str, list[ExceptionRow]] = {"active": [], "expired": [], "scheduled": []}
     for exc, control, framework, state in exceptions_overview(session, tenant, when):
-        grouped[state].append(_exception_row(exc, control, framework, state))
+        grouped[state].append(exception_row(exc, control, framework, state))
     return ExceptionsOverview(tenant_id=tenant.id, at=when, **grouped)

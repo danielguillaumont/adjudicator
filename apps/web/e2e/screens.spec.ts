@@ -1,0 +1,109 @@
+import path from "node:path";
+
+import AxeBuilder from "@axe-core/playwright";
+import { type Page, expect, test } from "@playwright/test";
+
+import { type ScreenExpectation, classifyReadiness, readScreenState } from "./readiness";
+
+const TENANT = "Harbourline Dental Group (fictional)";
+const SHOTS = path.resolve(__dirname, "../../../docs/screenshots");
+const VIEWPORTS = [
+  { suffix: "", width: 1440, height: 1000 },
+  { suffix: "-mobile", width: 390, height: 844 },
+] as const;
+
+type Screen = ScreenExpectation & { name: string; url: (page: Page) => Promise<string> };
+
+const fixed = (url: string) => async () => url;
+
+const SCREENS: Screen[] = [
+  {
+    name: "overview",
+    url: fixed("/"),
+    path: "/",
+    heading: "Security evidence for Microsoft 365",
+    markers: [TENANT, "Posture by framework", "Latest runs", "Recent drift"],
+  },
+  {
+    name: "import",
+    url: fixed("/import"),
+    path: "/import",
+    heading: "Import results",
+    markers: [TENANT, "ScubaGear", "Maester"],
+  },
+  {
+    name: "runs",
+    // The most recent run that changed something, so the diff has content.
+    url: async (page) => {
+      const response = await page.request.get("/api/overview");
+      const overview = (await response.json()) as { drift: { runId: string; tool: string }[] };
+      const run = overview.drift.find((d) => d.tool === "maester") ?? overview.drift[0];
+      expect(run, "the demo seed has drift to show").toBeTruthy();
+      return `/runs?run=${run.runId}`;
+    },
+    path: "/runs",
+    heading: "Runs",
+    markers: [TENANT, "Changes since", "Other changes", "Results"],
+  },
+  {
+    name: "dockets",
+    url: fixed("/dockets?framework=nist-csf-2&control=PR.AA-03"),
+    path: "/dockets",
+    heading: "Dockets",
+    markers: [TENANT, "Users, services, and hardware are authenticated", "Mapped checks", "Ruling"],
+  },
+  {
+    name: "ledger",
+    url: fixed("/ledger"),
+    path: "/ledger",
+    heading: "Ledger",
+    markers: ["Run imported", "verified"],
+  },
+  {
+    name: "frameworks",
+    url: fixed("/frameworks"),
+    path: "/frameworks",
+    heading: "Frameworks",
+    markers: ["Review suggestions", "NIST Cybersecurity Framework controls"],
+  },
+];
+
+async function waitUntilReady(page: Page, screen: Screen): Promise<void> {
+  let last = "";
+  await expect
+    .poll(
+      async () => {
+        const result = classifyReadiness(await page.evaluate(readScreenState), screen);
+        last = `${result.reason}: ${result.detail}`;
+        return result.ready;
+      },
+      { timeout: 30_000, message: `${screen.name} never became ready` },
+    )
+    .toBe(true)
+    .catch((error: Error) => {
+      throw new Error(`${error.message} (${last})`);
+    });
+}
+
+for (const viewport of VIEWPORTS) {
+  for (const screen of SCREENS) {
+    test(`${screen.name}${viewport.suffix}: identity-verified, accessible`, async ({ page }, info) => {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto(await screen.url(page));
+      await waitUntilReady(page, screen);
+
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scrollWidth, "no horizontal page scroll").toBeLessThanOrEqual(viewport.width);
+
+      const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(
+        serious.map((v) => `${v.id}: ${v.help} (${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("; ")})`),
+      ).toEqual([]);
+
+      if (info.project.name === "capture") {
+        await page.screenshot({ path: path.join(SHOTS, `${screen.name}${viewport.suffix}.png`), fullPage: false });
+      }
+    });
+  }
+}

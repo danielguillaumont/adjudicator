@@ -69,7 +69,7 @@ Do not place arbitrary hex values throughout feature code.
 | --- | --- | --- |
 | text-primary | `#F1EEE7` | Primary text |
 | text-secondary | `#B8B3AA` | Secondary text |
-| text-muted | `#88847D` | Metadata and quiet labels |
+| text-muted | `#948F87` | Metadata and quiet labels (at least 4.5:1 on every surface) |
 | text-disabled | `#625F5A` | Disabled states |
 | text-inverse | `#181714` | Text on light surfaces |
 

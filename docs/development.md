@@ -103,6 +103,23 @@ npm run build && npm run test:e2e
 
 `ADJ_E2E_PYTHON` overrides the Python used for the API (default: `apps/api/.venv`).
 
+`e2e/screens.spec.ts` opens every screen at desktop (1440 px) and phone (390 px) width. It waits until each screen passes an identity check: the right page, heading and fictional tenant, finished loading, and no error. It then checks for horizontal page scrolling and runs axe-core. Any serious or critical WCAG A/AA violation fails the test. To add a screen, add it to `SCREENS`.
+
+### Screenshots
+
+`npm run screenshots` runs the same screen checks and saves `docs/screenshots/*.png`. Only screens that passed every check are saved. Build first, exactly as for `test:e2e`:
+
+```powershell
+# PowerShell, from apps/web
+npm run build
+$env:PW_CHANNEL = "chrome"; npm run screenshots
+```
+
+```bash
+# bash, from apps/web
+npm run build && npm run screenshots
+```
+
 ## Conventions
 
 - Business logic lives in pure modules (no FastAPI imports) under `apps/api/adjudicator/`.

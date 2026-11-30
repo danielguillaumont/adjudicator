@@ -23,10 +23,19 @@ from sqlalchemy.orm import Session, selectinload
 
 from adjudicator.config import get_settings
 from adjudicator.database import get_session
+from adjudicator.drift import CHANGE_ORDER, RunOutcomes, diff_runs
 from adjudicator.importer import ImportRefused, import_run
-from adjudicator.models import CheckResult, CollectionRun, Tenant
+from adjudicator.models import Check, CheckResult, CollectionRun, Tenant
 from adjudicator.parsers.common import MAX_UPLOAD_BYTES, ParseError
-from adjudicator.schemas import ImportResponse, RunDetail, RunResultRow, RunSummary, TenantRead
+from adjudicator.schemas import (
+    ImportResponse,
+    RunChangeRow,
+    RunDetail,
+    RunDiffResponse,
+    RunResultRow,
+    RunSummary,
+    TenantRead,
+)
 from adjudicator.security import CLIENT_HEADER, actor_for
 
 router = APIRouter(prefix="/api", tags=["Runs"])
@@ -171,4 +180,92 @@ async def upload_run(
         tenant_created=outcome.tenant_created,
         message=outcome.message,
         run=summary,
+    )
+
+
+def _outcomes(session: Session, run: CollectionRun) -> RunOutcomes:
+    rows = session.execute(
+        select(CheckResult.check_ref, CheckResult.outcome).where(CheckResult.run_id == run.id)
+    )
+    return RunOutcomes(str(run.id), run.tool, run.executed_at, dict(rows.all()))
+
+
+@router.get("/runs/{run_id}/diff", response_model=RunDiffResponse)
+def diff_run(
+    run_id: uuid.UUID,
+    session: SessionDep,
+    against: Annotated[
+        uuid.UUID | None,
+        Query(
+            description="The run to compare with. Defaults to the previous run of the same tool."
+        ),
+    ] = None,
+) -> RunDiffResponse:
+    """What changed between two runs of the same tool and tenant (older run first)."""
+    run = session.get(CollectionRun, run_id)
+    if run is None:
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND, "That run doesn't exist. Go back to the run list."
+        )
+    if against is None:
+        other = session.scalar(
+            select(CollectionRun)
+            .where(
+                CollectionRun.tenant_id == run.tenant_id,
+                CollectionRun.tool == run.tool,
+                CollectionRun.executed_at < run.executed_at,
+            )
+            .order_by(CollectionRun.executed_at.desc())
+            .limit(1)
+        )
+        if other is None:
+            raise HTTPException(
+                status.HTTP_404_NOT_FOUND,
+                "This is the first run of this tool for the tenant, "
+                "so there is nothing to compare with.",
+            )
+    else:
+        other = session.get(CollectionRun, against)
+        if other is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "The run to compare with doesn't exist.")
+    if other.tool != run.tool or other.tenant_id != run.tenant_id:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            "Only runs of the same tool for the same tenant can be compared.",
+        )
+    if other.id == run.id:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "Pick a different run to compare with."
+        )
+    older, newer = sorted((run, other), key=lambda r: r.executed_at)
+    diff = diff_runs(_outcomes(session, older), _outcomes(session, newer))
+    refs = [c.check_ref for c in diff.changes]
+    titles = (
+        dict(
+            session.execute(
+                select(Check.check_ref, Check.title).where(Check.check_ref.in_(refs))
+            ).all()
+        )
+        if refs
+        else {}
+    )
+    before, after = _summaries(session, [older, newer])
+    changes = sorted(diff.changes, key=lambda c: (CHANGE_ORDER.index(c.kind), c.check_ref))
+    return RunDiffResponse(
+        before=before,
+        after=after,
+        changes=[
+            RunChangeRow.model_validate(
+                {
+                    "check_ref": c.check_ref,
+                    "title": titles.get(c.check_ref, c.check_ref),
+                    "kind": c.kind,
+                    "before": c.before,
+                    "after": c.after,
+                }
+            )
+            for c in changes
+        ],
+        unchanged=diff.unchanged,
+        counts={kind: len(diff.of(kind)) for kind in CHANGE_ORDER},
     )

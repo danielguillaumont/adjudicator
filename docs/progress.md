@@ -8,8 +8,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 5 (dockets, rulings and exceptions), branch `phase-5-dockets`.
-- **Next step:** Phase 6 (Overview and design pass): Overview with per-framework status counts, latest runs and age, recent drift, stale rulings and expiring exceptions; Runs list/detail/diff; design consistency, keyboard and focus, WCAG AA; screenshot capture scripts (the old `scripts/v03/` ones are in git history at tag `v0.3.0`) and axe-core checks.
+- **Current phase:** Phase 6 (Overview and design pass), branch `phase-6-overview`.
+- **Next step:** Phase 7 (Writ, the evidence pack): `adj export writ` and a UI button produce a signed zip (manifest, self-contained summary.html, redacted results, verify.py). Then `adj verify`, tamper tests, `docs/sample-writ/`, and the v1.0.0 release (README §7, demo GIF, notes, screenshots from `npm run screenshots`).
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -136,3 +136,34 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 **Known gaps**
 - Manual evidence files are not viewable or downloadable in the UI (by design for now; exports in Phase 7 include them).
 - Exceptions can't be revoked early; a short new expiry is the workaround. Revocation would be a new ledgered entry type (later phase if needed).
+
+### Phase 6: Overview and design pass (2026-11-30)
+
+**Delivered**
+- `adjudicator/drift.py` (pure):
+  - diffs between two runs (new failure, now passing, other change, new check, removed check);
+  - drift events between consecutive runs of each tool (skips ignored);
+  - UTC day coverage, with unknown days counted.
+- `adjudicator/overview.py` and `GET /api/overview`:
+  - per-framework status counts;
+  - per-tool latest run, outcome counts and day coverage over 30 days;
+  - drift; stale rulings; exceptions expiring in the next 30 days or expired in the last 30.
+- `GET /api/runs/{id}/diff?against=`: defaults to the previous run of the same tool and tenant; refuses runs of a different tool or tenant.
+- **Web:**
+  - Overview rewrite.
+  - New **Runs** screen (Evidence group): list with a tool filter, detail with redacted results, and diff against any run.
+  - Ledger rows link to their subject.
+- **Design pass:**
+  - element resets moved into `@layer base`, which fixed light-on-gold primary buttons;
+  - `text-muted` raised to `#948F87` (AA on every surface);
+  - `TableScroll` keyboard-scrollable regions;
+  - underlined inline links.
+- **Screen checks:**
+  - `e2e/readiness.ts` is the v0.3 readiness classifier ported to Playwright, with unit tests.
+  - `e2e/screens.spec.ts` checks 6 screens × 2 widths for identity, overflow and axe (no serious or critical violations) in CI.
+  - `npm run screenshots` writes `docs/screenshots/`. ADR 0009.
+
+**Known gaps**
+- The run list loads at most 500 runs (no paging yet; the demo has 97).
+- Drift shows at most 12 events from the last 30 days; older drift is visible through the Runs diff.
+- Collection coverage uses a fixed 30-day window; selectable periods arrive with the Phase 8 timeline.
