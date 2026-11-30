@@ -117,3 +117,14 @@ v0.1.0 was tagged and released after backend/frontend CI checks passed.
 - Attach PDF or PNG evidence to a control (up to 20 MB, identified by its bytes). Rulings, exceptions and files are all recorded in the ledger.
 - End-to-end tests (Playwright) in CI: open a failing control, add an exception, see the status change and the ledger entry.
 - Fixes: CI steps now fail when a piped command fails, and the Import, Frameworks and Dockets screens no longer scroll sideways on phones.
+
+### Phase 6: Overview and design pass
+- New **Overview**. For each framework it shows how many controls are in each status, and each count links to those controls. It also shows each tool's latest run and its age, how many of the last 30 days had a run (the rest are unknown), recent drift, stale rulings (attestations), and exceptions that are expiring or recently expired. There is no score.
+- New **Runs** screen: every imported run, its redacted results, and what changed against the previous run or any other run of the same tool. Also available as `GET /api/runs/{id}/diff` and `GET /api/overview`.
+- Ledger rows link to the run, control or framework they are about.
+- Accessibility:
+  - Every screen is checked with axe-core in CI, at desktop and phone width.
+  - Primary buttons now meet contrast (dark text on gold).
+  - Quiet text is a little lighter and meets WCAG AA on every surface.
+  - Wide tables can be scrolled from the keyboard.
+- `npm run screenshots` captures identity-verified screenshots of every screen from the demo into `docs/screenshots/`.
