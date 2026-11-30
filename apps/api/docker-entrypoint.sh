@@ -7,4 +7,4 @@ adj db upgrade
 if [ "${ADJ_DEMO:-0}" = "1" ]; then
   adj demo seed --apply
 fi
-exec adj serve --host 0.0.0.0 --port 8000
+exec adj serve --host 0.0.0.0 --port 8000 --published-on-loopback

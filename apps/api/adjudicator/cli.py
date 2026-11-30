@@ -23,11 +23,110 @@ def _cmd_version(_args: argparse.Namespace) -> int:
     return 0
 
 
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1", "localhost"})
+
+
+def serve_problem(host: str, *, require_login: bool, published_on_loopback: bool) -> str | None:
+    """Why serving on ``host`` is refused, or None. Off loopback, login is required."""
+    if host in LOOPBACK_HOSTS or require_login or published_on_loopback:
+        return None
+    return (
+        f"Refusing to listen on {host} without owner login: anyone who can reach it could "
+        "use Adjudicator. Set ADJ_REQUIRE_LOGIN=1 and run `adj owner set-password` first, "
+        "or listen on 127.0.0.1."
+    )
+
+
 def _cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
 
+    problem = serve_problem(
+        args.host,
+        require_login=get_settings().require_login,
+        published_on_loopback=args.published_on_loopback,
+    )
+    if problem:
+        print(f"error: {problem}", file=sys.stderr)
+        return 2
     uvicorn.run("adjudicator.main:app", host=args.host, port=args.port, log_level="info")
     return 0
+
+
+def _read_new_password(args: argparse.Namespace) -> str | None:
+    import getpass
+
+    if args.password_stdin:
+        return sys.stdin.readline().rstrip("\r\n")
+    first = getpass.getpass("New owner password: ")
+    second = getpass.getpass("Repeat it: ")
+    if first != second:
+        print("error: The passwords don't match. Nothing was changed.", file=sys.stderr)
+        return None
+    return first
+
+
+def _cmd_owner_set_password(args: argparse.Namespace) -> int:
+    from adjudicator.auth_store import AuthProblem, set_owner_password
+    from adjudicator.database import get_session_factory
+
+    password = _read_new_password(args)
+    if password is None:
+        return 1
+    with get_session_factory()() as session:
+        try:
+            account = set_owner_password(
+                session,
+                username=args.username,
+                password=password,
+                data_dir=get_settings().data_dir,
+                actor="owner via CLI",
+            )
+        except AuthProblem as error:
+            print(f"error: {error} Nothing was changed.", file=sys.stderr)
+            return 1
+        print(f"Owner password set for '{account.username}'. Every session is signed out.")
+        if not get_settings().require_login:
+            print("Sign-in is still off. Set ADJ_REQUIRE_LOGIN=1 to require it.")
+    return 0
+
+
+def _cmd_alerts_run(args: argparse.Namespace) -> int:
+    from adjudicator.alerts import KIND_LABELS
+    from adjudicator.alerts_store import channels, dispatch, preview
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+
+    settings = get_settings()
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        if args.dry_run:
+            alerts, pending = preview(session, tenant)
+            print(f"{len(alerts)} current alert(s) for {tenant.display_name}:")
+            for alert in alerts:
+                print(f"  [{KIND_LABELS.get(alert.kind, alert.kind)}] {alert.title}")
+            for channel in channels(session, tenant):
+                count = len(pending.get(channel.id, []))
+                state = "off" if not channel.enabled else f"{count} to send"
+                print(f"Channel '{channel.name}' ({channel.kind}): {state}")
+            print("Dry run: nothing was sent.")
+            return 0
+        results = dispatch(session, tenant, public_url=settings.public_url)
+        if not results:
+            print("No alert channels are on. Add one under Setup -> Alerts.")
+        failed = 0
+        for result in results:
+            if result.status == "failed":
+                failed += 1
+                print(f"Channel '{result.channel_name}': FAILED. {result.error}")
+            elif result.status == "sent":
+                print(f"Channel '{result.channel_name}': sent {result.alert_count} alert(s).")
+            else:
+                print(f"Channel '{result.channel_name}': nothing new.")
+    return 1 if failed else 0
 
 
 def _cmd_db_upgrade(args: argparse.Namespace) -> int:
@@ -387,6 +486,7 @@ def _cmd_collect_identity(args: argparse.Namespace) -> int:
             print(f"error: {error}", file=sys.stderr)
             return 1
         _print_snapshot(outcome)
+        _alert_after(session, tenant)
     return 0
 
 
@@ -413,7 +513,14 @@ def _cmd_import_identity(args: argparse.Namespace) -> int:
             print(f"error: {error}", file=sys.stderr)
             return 1
         _print_snapshot(outcome)
+        _alert_after(session, tenant)
     return 0
+
+
+def _alert_after(session: Any, tenant: Any) -> None:
+    from adjudicator.alerts_store import dispatch_quietly
+
+    dispatch_quietly(session, tenant, get_settings().public_url)
 
 
 def _cmd_identity_whois(args: argparse.Namespace) -> int:
@@ -644,7 +751,38 @@ def build_parser() -> argparse.ArgumentParser:
     serve = commands.add_parser("serve", help="Run the API server (loopback by default).")
     serve.add_argument("--host", default=settings.host)
     serve.add_argument("--port", type=int, default=settings.port)
+    serve.add_argument(
+        "--published-on-loopback",
+        action="store_true",
+        help="Listening on all interfaces inside a container whose port is published on "
+        "127.0.0.1 only (the Docker image uses this).",
+    )
     serve.set_defaults(handler=_cmd_serve)
+
+    owner = commands.add_parser("owner", help="The local owner account (for sign-in).")
+    owner_commands = owner.add_subparsers(dest="owner_command", required=True, metavar="ACTION")
+    set_password = owner_commands.add_parser(
+        "set-password",
+        help="Create the owner or change its password (signs out every session).",
+    )
+    set_password.add_argument("--username", default="owner")
+    set_password.add_argument(
+        "--password-stdin",
+        action="store_true",
+        help="Read the password from the first line of standard input instead of prompting.",
+    )
+    set_password.set_defaults(handler=_cmd_owner_set_password)
+
+    alerts = commands.add_parser("alerts", help="Alerts to webhooks and Microsoft Teams.")
+    alert_commands = alerts.add_subparsers(dest="alerts_command", required=True, metavar="ACTION")
+    alerts_run = alert_commands.add_parser(
+        "run", help="Send each channel the alerts it hasn't had yet (schedule it daily)."
+    )
+    alerts_run.add_argument("--tenant", help="Tenant name, domain or ID (if more than one).")
+    alerts_run.add_argument(
+        "--dry-run", action="store_true", help="Show what would be sent; send nothing."
+    )
+    alerts_run.set_defaults(handler=_cmd_alerts_run)
 
     db = commands.add_parser("db", help="Database maintenance.")
     db_commands = db.add_subparsers(dest="db_command", required=True, metavar="ACTION")

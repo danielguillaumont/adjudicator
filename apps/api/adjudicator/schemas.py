@@ -944,3 +944,122 @@ class AccessOverview(ApiModel):
 
 
 OverviewResponse.model_rebuild()
+
+
+# ------------------------------------------------------------------ sign-in (Phase 12)
+
+
+class LoginRequest(ApiModel):
+    username: str = Field(min_length=1, max_length=100)
+    password: str = Field(min_length=1, max_length=1024)
+
+
+class AuthSession(ApiModel):
+    login_required: bool
+    owner_configured: bool
+    signed_in: bool
+    username: str | None = None
+    csrf_token: str | None = None
+
+
+# ------------------------------------------------------------------ collection
+
+
+class IngestTokenCreate(ApiModel):
+    name: str = Field(min_length=1, max_length=80)
+
+
+class IngestTokenRead(ApiModel):
+    id: uuid.UUID
+    name: str
+    scope: str
+    created_at: datetime
+    last_used_at: datetime | None
+    revoked_at: datetime | None
+
+
+class IngestTokenCreated(ApiModel):
+    token: str  # shown once; only an Argon2 hash is stored
+    ingest_token: IngestTokenRead
+
+
+class IngestTokenList(ApiModel):
+    tenant: TenantRead
+    tokens: list[IngestTokenRead]
+
+
+class IngestResponse(ApiModel):
+    # Deliberately minimal: an ingest token can't read anything back.
+    created: bool
+    run_id: uuid.UUID
+    message: str
+
+
+# ------------------------------------------------------------------ alerts
+
+AlertKindName = Literal[
+    "privileged_grant", "drift", "stale_ruling", "overdue_campaign", "expiring_credential"
+]
+
+
+class AlertChannelCreate(ApiModel):
+    name: str = Field(min_length=1, max_length=80)
+    kind: Literal["generic", "teams"]
+    url: str = Field(min_length=1, max_length=2000)
+    kinds: list[AlertKindName] = Field(min_length=1)
+
+
+class AlertChannelUpdate(ApiModel):
+    kinds: list[AlertKindName] | None = None
+    enabled: bool | None = None
+
+
+class AlertDeliveryRead(ApiModel):
+    attempted_at: datetime
+    status: str
+    alert_count: int
+    http_status: int | None
+    error: str | None
+
+
+class AlertChannelRead(ApiModel):
+    id: uuid.UUID
+    name: str
+    kind: Literal["generic", "teams"]
+    url_hint: str
+    kinds: list[AlertKindName]
+    enabled: bool
+    created_at: datetime
+    last_delivery: AlertDeliveryRead | None
+
+
+class AlertRead(ApiModel):
+    key: str
+    kind: AlertKindName
+    kind_label: str
+    title: str
+    detail: str
+    link: str
+    occurred_at: datetime | None
+    pending_for: list[uuid.UUID]
+
+
+class AlertKindOption(ApiModel):
+    kind: AlertKindName
+    label: str
+
+
+class AlertsView(ApiModel):
+    tenant: TenantRead
+    kinds: list[AlertKindOption]
+    channels: list[AlertChannelRead]
+    alerts: list[AlertRead]
+
+
+class AlertDeliveryResult(ApiModel):
+    channel_id: uuid.UUID
+    channel_name: str
+    status: Literal["sent", "failed", "test", "nothing_new"]
+    alert_count: int
+    http_status: int | None
+    error: str | None
