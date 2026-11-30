@@ -9,6 +9,8 @@ import { PageBody, PageHeader, SectionTitle } from "@/components/ui/page";
 import { ErrorState, LoadingRows } from "@/components/ui/states";
 import { collectorCommand } from "@/lib/alerts-format";
 import { type IngestToken, type IngestTokenList, createToken, getTokens, revokeToken } from "@/lib/collection";
+import { WriteGate } from "@/components/ui/write-gate";
+import { STATIC_DEMO } from "@/lib/demo-mode";
 
 function when(iso: string | null): string {
   if (!iso) return "never";
@@ -43,7 +45,7 @@ function NewToken({ onCreated }: { onCreated: () => void }) {
       <SectionTitle>
         <span id="new-token">New ingest token</span>
       </SectionTitle>
-      <form onSubmit={submit} className="flex max-w-[560px] flex-wrap items-end gap-3" noValidate>
+      <WriteGate><form onSubmit={submit} className="flex max-w-[560px] flex-wrap items-end gap-3" noValidate>
         <div className="min-w-[220px] flex-1">
           <label htmlFor="token-name" className={labelClass}>Name (which collector uses it)</label>
           <input id="token-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} placeholder="Nightly Maester" className={fieldClass} />
@@ -51,7 +53,7 @@ function NewToken({ onCreated }: { onCreated: () => void }) {
         <Button type="submit" variant="primary" disabled={state.busy}>
           {state.busy ? "Creating…" : "Create token"}
         </Button>
-      </form>
+      </form></WriteGate>
       {state.error && <div className="mt-3 max-w-[560px]"><Notice tone="danger">{state.error}</Notice></div>}
       {created && (
         <div className="mt-4 max-w-[760px] space-y-2 rounded-[10px] border border-warning-border bg-warning-surface p-4" role="status">
@@ -130,6 +132,7 @@ function CollectionScreen() {
       {load.state === "ready" && (
         <div className="space-y-10">
           <NewToken onCreated={refresh} />
+          <WriteGate>
           <section aria-labelledby="tokens">
             <SectionTitle aside={`${load.data.tenant.displayName}`}>
               <span id="tokens">Ingest tokens</span>
@@ -144,6 +147,7 @@ function CollectionScreen() {
               </ul>
             )}
           </section>
+          </WriteGate>
           <section aria-labelledby="collector" className="max-w-[860px]">
             <SectionTitle>
               <span id="collector">Run the collector</span>
@@ -152,7 +156,7 @@ function CollectionScreen() {
               On the machine that runs Maester or ScubaGear (Windows PowerShell 5.1 or PowerShell 7). Schedule it as a Windows Scheduled Task to collect daily.
             </p>
             <pre tabIndex={0} aria-label="Collector commands" className="overflow-x-auto rounded-[10px] border border-border-subtle bg-surface p-4 font-technical text-[12px] leading-5 text-text-primary">
-              {collectorCommand(typeof window === "undefined" ? "http://127.0.0.1:3000" : window.location.origin)}
+              {collectorCommand(STATIC_DEMO || typeof window === "undefined" ? "http://127.0.0.1:3000" : window.location.origin)}
             </pre>
             <p className="mt-2 text-[12px] text-text-muted">
               Identity snapshots are scheduled the same way with <code className="font-technical">adj collect identity</code>.

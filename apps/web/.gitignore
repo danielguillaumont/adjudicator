@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# read-only demo build (ADJ_STATIC_DEMO=1) and its recorded data
+/.next-demo/
+/public/demo-data/

@@ -10,6 +10,7 @@ import { EmptyState, ErrorState, LoadingRows } from "@/components/ui/states";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { type ImportResponse, type RunSummary, type Tenant, listRuns, listTenants, uploadRun } from "@/lib/runs";
 import { TOOLS, type Tool, formatUtc, outcomeSummary, shortHash, uploadProblem } from "@/lib/runs-format";
+import { WriteGate } from "@/components/ui/write-gate";
 
 type Submit =
   | { state: "idle" }
@@ -138,7 +139,7 @@ export default function ImportPage() {
           description="Upload ScubaGear or Maester output. The file is kept unchanged and hashed; check details are redacted before they're stored."
         />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
-          <form onSubmit={onSubmit} noValidate className="space-y-5" aria-describedby="import-help">
+          <WriteGate><form onSubmit={onSubmit} noValidate className="space-y-5" aria-describedby="import-help">
             <fieldset className="min-w-0">
               <legend className={fieldLabel}>Tool</legend>
               <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -219,7 +220,7 @@ export default function ImportPage() {
             {submit.state === "error" && (
               <ErrorState title="Nothing was imported" message={submit.message} />
             )}
-          </form>
+          </form></WriteGate>
 
           <section aria-labelledby="recent-imports">
             <SectionTitle aside="Newest first">

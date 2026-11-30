@@ -44,6 +44,8 @@ import {
 import { listFrameworks } from "@/lib/frameworks";
 import type { FrameworkSummary } from "@/lib/frameworks-format";
 import { OUTCOME_LABELS, type Outcome, formatUtc, shortHash } from "@/lib/runs-format";
+import { now } from "@/lib/clock";
+import { WriteGate } from "@/components/ui/write-gate";
 
 type Load<T> = { state: "loading" } | { state: "ready"; data: T } | { state: "error"; message: string };
 
@@ -218,7 +220,7 @@ function RulingPanel({ docket, onDone, readOnly }: { docket: ControlDocket; onDo
         <p className="text-[13px] text-text-secondary">No ruling yet. A ruling records whether the control works, with a note.</p>
       )}
       {!readOnly && (
-      <form onSubmit={submit} className="mt-4 grid gap-3 rounded-[10px] border border-border-subtle p-4 md:grid-cols-[180px_1fr_120px]">
+      <WriteGate><form onSubmit={submit} className="mt-4 grid gap-3 rounded-[10px] border border-border-subtle p-4 md:grid-cols-[180px_1fr_120px]">
         <div>
           <label htmlFor="ruling-decision" className={labelClass}>Decision</label>
           <select
@@ -256,7 +258,7 @@ function RulingPanel({ docket, onDone, readOnly }: { docket: ControlDocket; onDo
           <span className="text-[12px] text-text-muted">It goes stale when the evidence changes or the window ends.</span>
         </div>
         {write.error && <p role="alert" className="text-[13px] text-danger-text md:col-span-3">{write.error}</p>}
-      </form>
+      </form></WriteGate>
       )}
     </section>
   );
@@ -272,7 +274,7 @@ function ExceptionPanel({ docket, onDone, readOnly }: { docket: ControlDocket; o
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const problem = exceptionProblem({ justification, ownerName, expiresOn }, new Date());
+    const problem = exceptionProblem({ justification, ownerName, expiresOn }, now());
     const expiresAt = expiryFromDate(expiresOn);
     if (problem || !expiresAt) return write.setError(problem ?? "Choose an expiry date.");
     const ok = await write.run(() =>
@@ -306,7 +308,7 @@ function ExceptionPanel({ docket, onDone, readOnly }: { docket: ControlDocket; o
         ))}
       </ul>
       {!readOnly && (
-      <form onSubmit={submit} className="mt-4 grid gap-3 rounded-[10px] border border-border-subtle p-4 md:grid-cols-[1fr_200px_170px]">
+      <WriteGate><form onSubmit={submit} className="mt-4 grid gap-3 rounded-[10px] border border-border-subtle p-4 md:grid-cols-[1fr_200px_170px]">
         <div>
           <label htmlFor="exception-justification" className={labelClass}>Justification</label>
           <input
@@ -333,7 +335,7 @@ function ExceptionPanel({ docket, onDone, readOnly }: { docket: ControlDocket; o
           <span className="text-[12px] text-text-muted">While active, the control shows as Excepted. It drops off on its own when it expires.</span>
         </div>
         {write.error && <p role="alert" className="text-[13px] text-danger-text md:col-span-3">{write.error}</p>}
-      </form>
+      </form></WriteGate>
       )}
     </section>
   );
@@ -378,7 +380,7 @@ function EvidencePanel({ docket, onDone, readOnly }: { docket: ControlDocket; on
         </ul>
       )}
       {!readOnly && (
-      <form onSubmit={submit} className="mt-4 grid gap-3 rounded-[10px] border border-border-subtle p-4 md:grid-cols-[1fr_1fr]">
+      <WriteGate><form onSubmit={submit} className="mt-4 grid gap-3 rounded-[10px] border border-border-subtle p-4 md:grid-cols-[1fr_1fr]">
         <div>
           <label htmlFor="evidence-title-input" className={labelClass}>Title</label>
           <input id="evidence-title-input" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} className={`${fieldClass} h-9`} />
@@ -402,7 +404,7 @@ function EvidencePanel({ docket, onDone, readOnly }: { docket: ControlDocket; on
           <span className="text-[12px] text-text-muted">Stored by its hash and recorded in the ledger. Files are not displayed here.</span>
         </div>
         {write.error && <p role="alert" className="text-[13px] text-danger-text md:col-span-2">{write.error}</p>}
-      </form>
+      </form></WriteGate>
       )}
     </section>
   );
@@ -564,7 +566,7 @@ function DocketsScreen() {
   const params = useSearchParams();
   const frameworkKey = params.get("framework") ?? "nist-csf-2";
   const selected = params.get("control");
-  const at = asOf(params.get("at"), new Date());
+  const at = asOf(params.get("at"), now());
   const filter = (FILTER_ORDER as string[]).includes(params.get("status") ?? "")
     ? (params.get("status") as StatusFilter)
     : "all";
@@ -651,7 +653,7 @@ function DocketsScreen() {
             id="docket-at"
             type="date"
             value={at ? at.slice(0, 10) : ""}
-            max={new Date().toISOString().slice(0, 10)}
+            max={now().toISOString().slice(0, 10)}
             onChange={(event) => {
               setSummary({ state: "loading" });
               if (selected) setDetail({ state: "loading" });
@@ -720,7 +722,7 @@ function DocketsScreen() {
                 notice={notice}
                 onDone={onDone}
                 readOnly={Boolean(at)}
-                endDay={(at ?? new Date().toISOString()).slice(0, 10)}
+                endDay={(at ?? now().toISOString()).slice(0, 10)}
               />
             )}
           </div>

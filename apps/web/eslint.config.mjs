@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The read-only demo's static export and its recorded data (build outputs).
+    ".next-demo/**",
+    "public/demo-data/**",
+    "playwright-report*/**",
+    "test-results/**",
   ]),
 ]);
 

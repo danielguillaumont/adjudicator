@@ -1,4 +1,4 @@
-import { API_PREFIX, apiJson, writeHeaders } from "@/lib/api";
+import { API_PREFIX, apiJson, refuseInDemo, writeHeaders } from "@/lib/api";
 import { ApiError, errorMessage, withTimeout } from "@/lib/request";
 import type { Tenant } from "@/lib/runs";
 import { attachmentName } from "@/lib/writs-format";
@@ -35,6 +35,7 @@ export function listWrits(): Promise<WritList> {
 /** Build and download a signed writ. Recorded in the ledger by the API. */
 export async function exportWrit(body: WritRequest): Promise<{ blob: Blob; fileName: string }> {
   return withTimeout(async (signal) => {
+    refuseInDemo();
     const response = await fetch(`${API_PREFIX}/writs`, {
       method: "POST",
       headers: writeHeaders({ "Content-Type": "application/json" }),

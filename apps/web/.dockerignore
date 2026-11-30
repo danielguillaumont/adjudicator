@@ -1,3 +1,8 @@
 node_modules
 .next
 tests
+.next-demo
+public/demo-data
+site-e2e
+test-results
+playwright-report*

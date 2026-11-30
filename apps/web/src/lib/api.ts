@@ -1,4 +1,6 @@
 import { CSRF_HEADER, csrfFromCookie, loginHref } from "@/lib/auth-format";
+import { demoJson } from "@/lib/demo-data";
+import { DEMO_READ_ONLY, STATIC_DEMO } from "@/lib/demo-mode";
 import { ApiError, errorMessage, withTimeout } from "@/lib/request";
 
 /** Same-origin API path; the web server proxies it to the Adjudicator API. */
@@ -18,6 +20,11 @@ export function writeHeaders(extra: Record<string, string> = {}): Record<string,
   return headers;
 }
 
+/** Direct fetches (downloads, uploads, sign-out) are writes or need the API: refuse them in the demo. */
+export function refuseInDemo(): void {
+  if (STATIC_DEMO) throw new ApiError(DEMO_READ_ONLY, 405);
+}
+
 /** A 401 means sign-in is on and the session ended: go to the sign-in page. */
 export function redirectToSignIn(): void {
   if (typeof window === "undefined" || window.location.pathname === "/login") return;
@@ -33,6 +40,8 @@ async function readBody(response: Response): Promise<unknown> {
 }
 
 export async function apiJson<T>(path: string, init: RequestInit = {}, timeoutMs?: number): Promise<T> {
+  // The static demo has no API: it replays recorded responses and refuses writes.
+  if (STATIC_DEMO) return withTimeout(() => demoJson<T>(path, init), timeoutMs);
   return withTimeout(async (signal) => {
     const response = await fetch(`${API_PREFIX}${path}`, { cache: "no-store", ...init, signal });
     const body = await readBody(response);

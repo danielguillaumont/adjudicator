@@ -32,17 +32,23 @@ export default defineConfig({
   },
   projects: [
     // Every end-to-end test, including axe checks and identity-verified screen loads.
-    { name: "e2e", testIgnore: /release-gif\.spec\.ts/ },
+    { name: "e2e", testIgnore: /(release-gif|record-demo)\.spec\.ts/ },
     // `npm run screenshots`: the same screen checks, also saving docs/screenshots/*.png.
     { name: "capture", testMatch: /screens\.spec\.ts/ },
     // `npm run release-gif`: frames for docs/excommunicado.gif (adds a fictional later snapshot).
     { name: "release-gif", testMatch: /release-gif\.spec\.ts/ },
+    // `npm run record-demo`: the read-only demo's data (public/demo-data/), from this seeded API.
+    { name: "record-demo", testMatch: /record-demo\.spec\.ts/ },
   ],
   webServer: [
     {
       command: `"${python}" ../../scripts/e2e/serve_api.py --port ${API_PORT}`,
       url: `http://127.0.0.1:${API_PORT}/api/health`,
-      env: { ADJ_E2E_STATE_FILE: E2E_STATE_FILE },
+      env: {
+        ADJ_E2E_STATE_FILE: E2E_STATE_FILE,
+        // CI records the demo against PostgreSQL; locally it's a throwaway SQLite file.
+        ...(process.env.ADJ_E2E_DATABASE_URL ? { ADJ_E2E_DATABASE_URL: process.env.ADJ_E2E_DATABASE_URL } : {}),
+      },
       timeout: 180_000,
       reuseExistingServer: false,
       stdout: "pipe",

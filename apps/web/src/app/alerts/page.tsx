@@ -19,6 +19,7 @@ import {
   updateChannel,
 } from "@/lib/alerts";
 import { type AlertKind, CHANNEL_KIND_LABELS, type ChannelKind, deliveryLine, pendingCount } from "@/lib/alerts-format";
+import { WriteGate } from "@/components/ui/write-gate";
 
 type Message = { tone: "success" | "danger"; text: string } | null;
 
@@ -86,7 +87,7 @@ function NewChannel({ view, onAdded }: { view: AlertsView; onAdded: () => void }
       <SectionTitle>
         <span id="new-channel">Add a channel</span>
       </SectionTitle>
-      <form onSubmit={submit} className="space-y-4" noValidate>
+      <WriteGate><form onSubmit={submit} className="space-y-4" noValidate>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="channel-name" className={labelClass}>Name</label>
@@ -117,7 +118,7 @@ function NewChannel({ view, onAdded }: { view: AlertsView; onAdded: () => void }
         <Button type="submit" variant="primary" disabled={state.busy}>
           {state.busy ? "Adding…" : "Add channel"}
         </Button>
-      </form>
+      </form></WriteGate>
     </section>
   );
 }
@@ -267,6 +268,7 @@ function AlertsScreen() {
               Alerts are sent after each import and identity snapshot, and by <code className="font-technical">adj alerts run</code>. Each one goes to a channel once.
             </p>
           </section>
+          <WriteGate>
           <section aria-labelledby="channels">
             <SectionTitle
               aside={
@@ -290,6 +292,7 @@ function AlertsScreen() {
               </ul>
             )}
           </section>
+          </WriteGate>
           <NewChannel view={load.data} onAdded={refresh} />
         </div>
       )}

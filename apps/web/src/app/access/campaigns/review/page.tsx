@@ -50,6 +50,9 @@ import {
   topSuggestion,
 } from "@/lib/campaigns-format";
 import { ASSIGNMENT_LABELS, KIND_LABELS } from "@/lib/identity-format";
+import { now } from "@/lib/clock";
+import { WriteGate } from "@/components/ui/write-gate";
+import { DEMO_READ_ONLY, STATIC_DEMO } from "@/lib/demo-mode";
 
 type Message = { tone: Tone; text: string } | null;
 
@@ -437,6 +440,7 @@ function Excommunication({ campaignId }: { campaignId: string }) {
         })}
       </ul>
       {view.open > 0 && (
+        <WriteGate>
         <div className="space-y-2 rounded-[10px] border border-border-subtle p-4">
           <p className="text-[13px] text-text-secondary">
             The script removes each open revocation with the Microsoft Graph PowerShell SDK, one commented block per item. It never deletes an account, never touches break-glass accounts or your own, and stops at the first unexpected error.
@@ -454,6 +458,7 @@ function Excommunication({ campaignId }: { campaignId: string }) {
             </p>
           )}
         </div>
+        </WriteGate>
       )}
       {message && <Notice tone={message.tone}>{message.text}</Notice>}
     </section>
@@ -507,6 +512,10 @@ function ReviewScreen() {
   const record = useCallback(
     async (decision: Decision) => {
       if (!campaign || !editable || targets.length === 0 || busy) return;
+      if (STATIC_DEMO) {
+        setMessage({ tone: "danger", text: DEMO_READ_ONLY });
+        return;
+      }
       const problem = justificationProblem(decision, anyPrivileged, justification);
       if (problem) {
         setMessage({ tone: "danger", text: problem });
@@ -591,7 +600,7 @@ function ReviewScreen() {
         description={`${progressLine(campaign.progress)}. Items frozen from the snapshot of ${day(campaign.snapshotTakenAt)}.`}
         actions={
           <span className="flex items-center gap-2 text-[13px] text-text-secondary">
-            {dueText(campaign.status, campaign.dueAt, campaign.completedAt)} <Tag tone={meta.tone}>{meta.label}</Tag>
+            {dueText(campaign.status, campaign.dueAt, campaign.completedAt, now())} <Tag tone={meta.tone}>{meta.label}</Tag>
           </span>
         }
       />
@@ -673,20 +682,22 @@ function ReviewScreen() {
               current && <ItemDetail campaign={campaign} item={current} />
             )}
             {editable && targets.length > 0 && (
-              <DecisionForm
-                targets={targets.length}
-                privileged={anyPrivileged}
-                justification={justification}
-                setJustification={setJustification}
-                busy={busy}
-                onDecide={(d) => void record(d)}
-                textRef={textRef}
-              />
+              <WriteGate>
+                <DecisionForm
+                  targets={targets.length}
+                  privileged={anyPrivileged}
+                  justification={justification}
+                  setJustification={setJustification}
+                  busy={busy}
+                  onDecide={(d) => void record(d)}
+                  textRef={textRef}
+                />
+              </WriteGate>
             )}
           </div>
         </div>
         {editable && (
-          <>
+          <WriteGate>
             <Sheets campaign={campaign} onImported={applied} />
             <Completion
               campaign={campaign}
@@ -695,7 +706,7 @@ function ReviewScreen() {
                 setMessage({ tone: "success", text: result.message });
               }}
             />
-          </>
+          </WriteGate>
         )}
         <p className="text-[12px] text-text-muted">
           People are shown as redacted tokens. To see who a token is, run <span className="font-technical">adj identity whois TOKEN</span> on this machine.{" "}
