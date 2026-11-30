@@ -11,6 +11,7 @@ Every identifier is invented; IPs come from the documentation ranges.
 The story (day 1 = 2026-09-01):
 
 * daily Maester at about 06:00 UTC, weekly ScubaGear at about 07:00 UTC;
+* day 25: the owner records a ruling that PR.AA-03 (authentication) is effective;
 * day 31: the "Require MFA for all users" Conditional Access policy is
   disabled; Maester fails for 3 days (31-33) and ScubaGear fails on day 33;
   the policy is restored on day 34;
@@ -60,6 +61,7 @@ LEGACY_FROM = 52
 EXCEPTION_DAYS = 30
 PRIV_FROM = 75
 EXCHANGE_ERROR_DAY = 20
+RULING_DAY = 25
 
 # Maester test metadata (IDs, titles, severities) from the Maester project
 # (https://github.com/maester365/maester, MIT licence).
@@ -596,6 +598,20 @@ def story(seed: int, ident: Identity) -> dict[str, Any]:
                     "maester:MT.1032": "manual from day 75",
                 },
             },
+        ],
+        "rulings": [
+            {
+                "framework": "nist-csf-2",
+                "control": "PR.AA-03",
+                "day": RULING_DAY,
+                "at": f"{day_date(RULING_DAY).isoformat()}T10:00:00",
+                "decision": "effective",
+                "freshness_days": 90,
+                "note": (
+                    "Reviewed the Conditional Access policies: MFA is required for all users "
+                    "and admins, and legacy authentication is blocked."
+                ),
+            }
         ],
         "exceptions": [
             {

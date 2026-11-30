@@ -167,7 +167,7 @@ jobs:
       - name: Ledger verifies inside the container (PostgreSQL, key in the data volume)
         run: |
           docker compose exec -T api adj ledger verify | tee verify.txt
-          grep -q 'Ledger verified: 100 entries' verify.txt
+          grep -q 'Ledger verified: 101 entries' verify.txt
           docker compose exec -T api sh -c 'stat -c %a /data/keys/ledger-ed25519.pem' | grep -qx 600
       - name: Ports are published on loopback only
         run: |
