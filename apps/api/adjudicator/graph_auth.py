@@ -61,7 +61,10 @@ def load_certificate(path: Path) -> tuple[str, str]:
         serialization.PrivateFormat.PKCS8,
         serialization.NoEncryption(),
     ).decode("ascii")
-    return pem, certificate.fingerprint(hashes.SHA1()).hex()  # noqa: S303 - MSAL's thumbprint
+    # MSAL identifies the certificate by its SHA-1 thumbprint, as Entra shows it.
+    # It is an identifier, not a security control.
+    thumbprint = certificate.fingerprint(hashes.SHA1()).hex()  # noqa: S303  # nosec B303
+    return pem, thumbprint
 
 
 def _token(result: dict[str, Any] | None) -> str:
