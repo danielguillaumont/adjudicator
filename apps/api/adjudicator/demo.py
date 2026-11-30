@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +20,7 @@ from sqlalchemy.orm import Session
 from adjudicator.config import ROOT_DIR, get_settings
 from adjudicator.database import get_session_factory
 from adjudicator.importer import import_run, record_tenant_created
-from adjudicator.models import Tenant
+from adjudicator.models import ControlException, Tenant
 
 FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline"
 ACTOR = "demo seed"
@@ -131,6 +132,44 @@ def seed_suggestions(session: Session) -> int:
     return created
 
 
+def seed_exceptions(session: Session, data_dir: Path, fixture_dir: Path = FIXTURE_DIR) -> int:
+    """Record the story's exceptions as they were made at the time (idempotent)."""
+    from adjudicator.dockets import create_exception, get_control, get_framework
+
+    story = load_story(fixture_dir)
+    tenant = ensure_demo_tenant(session, story, data_dir)
+    created = 0
+    for entry in story.get("exceptions", []):
+        framework = get_framework(session, entry["framework"])
+        control = get_control(session, framework, entry["control"])
+        starts = datetime.fromisoformat(entry["starts"]).replace(tzinfo=UTC)
+        expires = datetime.fromisoformat(entry["expires"]).replace(tzinfo=UTC)
+        exists = session.scalar(
+            select(ControlException).where(
+                ControlException.tenant_id == tenant.id,
+                ControlException.control_id == control.id,
+                ControlException.starts_at == starts,
+            )
+        )
+        if exists is not None:
+            continue
+        create_exception(
+            session,
+            tenant=tenant,
+            framework=framework,
+            control=control,
+            justification=entry["justification"],
+            owner_name=entry["owner_name"],
+            starts_at=starts,
+            expires_at=expires,
+            now=starts,
+            actor=ACTOR,
+            data_dir=data_dir,
+        )
+        created += 1
+    return created
+
+
 def seed_demo(*, apply: bool) -> int:
     story = load_story()
     files = story["files"]
@@ -154,10 +193,12 @@ def seed_demo(*, apply: bool) -> int:
         )
         report = seed(session, settings.data_dir)
         suggested = seed_suggestions(session)
+        excepted = seed_exceptions(session, settings.data_dir)
     print(synced.message())
     print(
         f"Demo seed applied for {report.tenant}: {report.imported} runs imported, "
         f"{report.already_present} already present; {suggested} example mapping "
-        "suggestions added for review."
+        f"suggestions added for review; {excepted} "
+        f"exception{'' if excepted == 1 else 's'} recorded."
     )
     return 0
