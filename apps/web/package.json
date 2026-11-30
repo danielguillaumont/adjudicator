@@ -1,20 +1,13 @@
 {
-  "name": "web",
-  "version": "0.3.0",
+  "name": "adjudicator-web",
+  "version": "1.0.0-dev.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 127.0.0.1 -p 3000",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1 -p 3000",
     "lint": "eslint",
-    "test:navigation": "node --experimental-strip-types --test tests/primary-navigation.test.mjs",
-    "test:projects": "node --experimental-strip-types --test tests/project-workspace.test.mjs",
-    "test:workflow": "node --experimental-strip-types --test tests/project-evidence-flow.test.mjs",
-    "test:skills": "node --experimental-strip-types --test tests/skill-workspace.test.mjs",
-    "test:experiences": "node --experimental-strip-types --test tests/experience-workspace.test.mjs",
-    "test:certifications": "node --experimental-strip-types --test tests/certification-workspace.test.mjs",
-    "test:profile": "node --experimental-strip-types --test tests/profile-workspace.test.mjs",
-    "test:dossier": "node --experimental-strip-types --test tests/dossier-workspace.test.mjs tests/dossier-extraction.test.mjs tests/dossier-approval.test.mjs tests/dossier-provenance.test.mjs tests/dossier-evidence-match.test.mjs tests/dossier-evidence-reviews.test.mjs"
+    "test": "node --experimental-strip-types --test tests/"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",
