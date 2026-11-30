@@ -1,0 +1,32 @@
+/** Pure helpers for ledger rows. No imports, so Node's test runner can load it. */
+
+export type LedgerPayload = Record<string, unknown>;
+
+const TOOL_LABELS: Record<string, string> = { scubagear: "ScubaGear", maester: "Maester", manual: "Manual" };
+
+function text(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value : null;
+}
+
+/** One line naming what an entry is about, built only from known payload fields. */
+export function linkedSummary(entryType: string, payload: LedgerPayload): string {
+  if (entryType === "run.imported") {
+    const tool = TOOL_LABELS[text(payload.tool) ?? ""] ?? "Tool";
+    const version = text(payload.toolVersion);
+    const count = typeof payload.resultCount === "number" ? payload.resultCount : null;
+    const executed = text(payload.executedAt);
+    const when = executed ? ` from ${executed.slice(0, 16).replace("T", " ")} UTC` : "";
+    const results = count === null ? "" : `, ${count} results`;
+    return `${tool}${version ? ` ${version}` : ""} run${when}${results}`;
+  }
+  if (entryType === "tenant.created") {
+    return text(payload.displayName) ?? "Tenant";
+  }
+  return "";
+}
+
+/** The artifact this entry commits to, if any (short form for display). */
+export function linkedArtifact(payload: LedgerPayload): string | null {
+  const sha = text(payload.artifactSha256);
+  return sha && /^[0-9a-f]{64}$/.test(sha) ? sha : null;
+}
