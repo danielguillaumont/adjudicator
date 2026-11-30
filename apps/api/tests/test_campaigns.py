@@ -118,6 +118,9 @@ def test_the_day_70_global_admin_is_unreviewed_and_the_leaver_is_stale(reviewed:
     assert cov["summary"] == "1 privileged grant unreviewed since the 20 Oct 2026 review."
     assert cov["counts"]["privilegedUnreviewed"] == 1
     assert cov["counts"]["stale"] == 1
+    # What appeared after the review comes first, then what changed since.
+    assert cov["grants"][0]["reason"].startswith("Appeared after")
+    assert cov["grants"][1]["status"] == "stale"
     unreviewed = [g for g in cov["grants"] if g["reason"].startswith("Appeared after")]
     assert len(unreviewed) == 1
     assert unreviewed[0]["resource"]["name"] == "Global Administrator"
@@ -445,11 +448,15 @@ def test_unknown_reviewer_has_no_sheet(client: TestClient, story: Session) -> No
 
 
 def test_settings_are_validated_and_ledgered(client: TestClient, story: Session) -> None:
-    assert client.get("/api/access/settings").json() == {
+    initial = client.get("/api/access/settings").json()
+    assert {k: v for k, v in initial.items() if k != "breakGlassChoices"} == {
         "partnerDomains": [],
         "breakGlass": [],
         "globalAdminLimit": 4,
     }
+    choices = initial["breakGlassChoices"]
+    assert len(choices) == 7 and all(c["key"].startswith("id-") for c in choices)
+    assert sum(1 for c in choices if c["enabled"] is False) == 1
     bad = client.put("/api/access/settings", json={"partnerDomains": ["not a domain"]})
     assert bad.status_code == 422 and "isn't a domain name" in bad.json()["detail"]
     unknown = client.put("/api/access/settings", json={"breakGlass": ["id-000000000000"]})
@@ -458,12 +465,11 @@ def test_settings_are_validated_and_ledgered(client: TestClient, story: Session)
         "/api/access/settings",
         json={"partnerDomains": ["@Partner.Example.", "partner.example"], "globalAdminLimit": 6},
     )
-    assert ok.json() == {
-        "partnerDomains": ["partner.example"],
-        "breakGlass": [],
-        "globalAdminLimit": 6,
-    }
+    saved = {k: v for k, v in ok.json().items() if k != "breakGlassChoices"}
+    assert saved == {"partnerDomains": ["partner.example"], "breakGlass": [], "globalAdminLimit": 6}
     assert _entries(story, "access.settings_changed")[-1].payload["globalAdminLimit"] == 6
+    chosen = client.put("/api/access/settings", json={"breakGlass": [choices[0]["key"]]})
+    assert chosen.json()["breakGlass"] == [choices[0]["key"]]
 
 
 def test_groups_for_scope_are_tokens(client: TestClient, story: Session) -> None:

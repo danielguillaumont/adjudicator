@@ -699,10 +699,18 @@ CampaignStatusName = Literal["open", "overdue", "completed"]
 SuggestionName = Literal["revoke", "review", "keep"]
 
 
+class BreakGlassChoice(ApiModel):
+    key: str
+    label: str
+    enabled: bool | None
+    assignment_type: AssignmentTypeName
+
+
 class AccessSettingsRead(ApiModel):
     partner_domains: list[str]
     break_glass: list[str]
     global_admin_limit: int
+    break_glass_choices: list[BreakGlassChoice]
 
 
 class AccessSettingsUpdate(ApiModel):

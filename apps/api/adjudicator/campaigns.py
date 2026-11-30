@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session, selectinload
 from adjudicator import ledger
 from adjudicator.access_review import (
     DEFAULT_REVIEWERS,
+    GLOBAL_ADMIN_KEY,
     GROUP_LABELS,
     ITEM_GROUPS,
     CompletedReview,
@@ -182,7 +183,25 @@ def settings_view(session: Session, tenant: Tenant) -> dict[str, Any]:
         "partnerDomains": list(row.partner_domains or []),
         "breakGlass": sorted(token("id", oid, salt) for oid in row.break_glass_object_ids or []),
         "globalAdminLimit": row.global_admin_limit or 4,
+        "breakGlassChoices": _break_glass_choices(session, tenant),
     }
+
+
+def _break_glass_choices(session: Session, tenant: Tenant) -> list[dict[str, Any]]:
+    """Accounts holding Global Administrator in the latest snapshot, as tokens."""
+    snapshot = latest_snapshot(session, tenant)
+    if snapshot is None:
+        return []
+    out: dict[str, dict[str, Any]] = {}
+    for g in snapshot_grant_facts(session, snapshot, tenant.redaction_salt):
+        if g.resource_key == GLOBAL_ADMIN_KEY and g.principal.kind == "member":
+            out[g.principal.key] = {
+                "key": g.principal.key,
+                "label": g.principal.label,
+                "enabled": g.principal.enabled,
+                "assignmentType": g.assignment_type,
+            }
+    return sorted(out.values(), key=lambda row: str(row["label"]))
 
 
 # --------------------------------------------------------------- snapshot
@@ -1000,7 +1019,14 @@ def coverage(session: Session, tenant: Tenant, now: datetime | None = None) -> d
     shown = [
         (g, r) for g, r in rows if r.status != "current" and (r.status == "stale" or g.privileged)
     ]
-    shown.sort(key=lambda pair: (pair[1].status != "unreviewed", pair[0].resource_name))
+
+    # New since a review first, then changed since a review, then never covered.
+    def _order(pair: tuple[GrantFacts, CoverageRow]) -> tuple[int, str, str]:
+        grant, row = pair
+        rank = 1 if row.status == "stale" else 0 if row.campaign_id is not None else 2
+        return (rank, grant.resource_name, grant.principal.label)
+
+    shown.sort(key=_order)
     return {
         "snapshot": {"id": str(snapshot.id), "takenAt": snapshot.taken_at},
         "lastReview": None

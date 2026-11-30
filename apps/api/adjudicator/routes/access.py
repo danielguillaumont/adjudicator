@@ -88,7 +88,8 @@ def _problem(error: CampaignProblem | SheetRefused) -> HTTPException:
 def _detail(session: Session, tenant: Tenant, found: ReviewCampaign) -> CampaignDetail:
     session.expire_all()
     fresh = session.get(ReviewCampaign, found.id)
-    assert fresh is not None
+    if fresh is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "That access review doesn't exist.")
     return CampaignDetail.model_validate(campaign_detail(session, tenant, fresh))
 
 

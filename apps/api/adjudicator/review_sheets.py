@@ -20,11 +20,13 @@ import re
 import zipfile
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Final, Literal
-from xml.etree.ElementTree import Element
+from typing import TYPE_CHECKING, Final, Literal
 
 from defusedxml import ElementTree as SafeET
 from defusedxml.common import DefusedXmlException
+
+if TYPE_CHECKING:  # type hints only; all parsing goes through defusedxml
+    from xml.etree.ElementTree import Element  # nosec B405  # type hints only, never parses
 
 SheetFormat = Literal["xlsx", "csv"]
 
