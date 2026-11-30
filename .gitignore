@@ -76,3 +76,6 @@ apps/web/blob-report/
 # Exported writs (evidence packs) contain tenant evidence; only the fictional sample is committed.
 writ-*.zip
 !docs/sample-writ/writ-*.zip
+
+# Local venv for scripts/demo/make_gif.py
+.gifenv/
