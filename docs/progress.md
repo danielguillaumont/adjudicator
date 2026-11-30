@@ -9,8 +9,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 12B (brand, live site and launch polish), inserted before Phase 13 at Daniel's request (ADR 0016). Branch `phase-12b-brand-site`; v1.1.1 "Brand and live demo" follows its merge.
-- **Live site:** https://danielguillaumont.github.io/adjudicator/ (GitHub Pages, build type "workflow", deployed by `.github/workflows/pages.yml`).
+- **Current phase:** none. **v1.1.1 "Brand and live demo" is released** (Phase 12B, PR #50, plus the CodeQL fix PR #51; tag `v1.1.1`).
+- **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`). It is deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Next:** Phase 13 (read-only MCP server), the start of v1.2 "Live". Phase 14 needs Daniel (a lab tenant); see "Waiting on Daniel".
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -493,3 +493,14 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 - The demo answers only recorded requests. Other "View as of" dates, other diff baselines and checks search show a plain "isn't recorded in the read-only demo" message.
 - The release GIF still shows the old sidebar initial; it is the v1.1.0 recording and stays as it was.
 - Locally, the recorder uses the real clock; only CI starts the API's clock at `ADJ_DEMO_NOW`.
+
+**Merged:**
+- PR #50, squashed as `5dfeaa8`. CI and the site build were green.
+- I merged before noticing that CodeQL's results check had flagged 2 new high alerts: a regex HTML filter in `build_site.py` and an unanchored URL regex in a test. PR #51 fixed both; there are no open high alerts on it.
+- The first Pages deploy succeeded. Every live URL returned 200, and a browser pass over the live landing page, sample writ and 7 demo screens (plus in-app navigation) showed no console errors and no requests leaving the origin.
+- The repository metadata (description, homepage, 20 topics) was set with `gh repo edit`.
+
+### Release v1.1.1: "Brand and live demo" (2026-11-30)
+- CHANGELOG `v1.1.1`, with versions bumped to 1.1.1 (API, web, branding) and the screenshots regenerated.
+- Tagged `v1.1.1` and published the GitHub release, with the social preview and the sample writ attached.
+- **Waiting on Daniel:** upload `docs/brand/social-preview.png` in Settings → General → Social preview. GitHub has no API for it.

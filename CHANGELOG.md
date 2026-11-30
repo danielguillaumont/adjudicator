@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: v1.1.1 "Brand and live demo"
+## v1.1.1 — "Brand and live demo" (released 2026-11-30)
 
 A brand, a public website with a live read-only demo, and a tighter README. No change to how Adjudicator handles evidence.
 
@@ -32,6 +32,13 @@ A brand, a public website with a live read-only demo, and a tighter README. No c
 - **Accessibility fix:** the overview's "Recent drift" table no longer shares its landmark name with its section.
 
 **Dev-only dependencies** (`scripts/brand/requirements.txt`): `fonttools==4.69.1` outlines the wordmark from the OFL font; `brotli==1.2.1` lets fontTools read WOFF2.
+
+### Release
+- Fixed two CodeQL alerts from Phase 12B:
+  - the site build now finds inline scripts with `html.parser` rather than a regex (the CSP hashes are unchanged);
+  - a test's URL pattern is anchored.
+- Repository metadata: the description, the homepage (the live site) and 20 topics.
+- Versions bumped to 1.1.1. Screenshots regenerated.
 
 ## v1.1.0 — "Excommunicado" (released 2026-11-30)
 
