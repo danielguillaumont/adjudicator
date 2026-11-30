@@ -1,0 +1,44 @@
+"""Start a throwaway, seeded Adjudicator API for the Playwright end-to-end tests.
+
+Everything lives in a fresh temporary folder (SQLite database, signing key,
+artifacts) that is deleted when the server stops. It never touches ./data or
+any other database. Playwright starts this for you; to run it by hand:
+
+    PowerShell:  apps\\api\\.venv\\Scripts\\python scripts\\e2e\\serve_api.py --port 8499
+    bash:        apps/api/.venv/bin/python scripts/e2e/serve_api.py --port 8499
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8499)
+    args = parser.parse_args()
+
+    workdir = Path(tempfile.mkdtemp(prefix="adjudicator-e2e-"))
+    data_dir = workdir / "data"
+    os.environ["ADJ_DATA_DIR"] = str(data_dir)
+    os.environ["ADJ_DATABASE_URL"] = f"sqlite+pysqlite:///{(data_dir / 'e2e.db').as_posix()}"
+    os.environ["ADJ_AI_PROVIDER"] = "disabled"
+    try:
+        from adjudicator.cli import main as adj
+
+        for command in (["db", "upgrade"], ["demo", "seed", "--apply"]):
+            if adj(command) != 0:
+                print(f"adj {' '.join(command)} failed", file=sys.stderr)
+                return 1
+        return adj(["serve", "--host", "127.0.0.1", "--port", str(args.port)])
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -274,3 +274,148 @@ class LedgerVerifyResult(ApiModel):
     broken_seq: int | None
     message: str
     public_key_id: str | None
+
+
+# ------------------------------------------------------------------ dockets
+
+ControlStatusName = Literal["excepted", "failing", "partial", "satisfied", "no_evidence"]
+ReviewStatusName = Literal["current", "stale"]
+ExceptionStateName = Literal["active", "expired", "scheduled"]
+
+
+class StatusInfo(ApiModel):
+    status: ControlStatusName
+    label: str
+    stale: bool
+    reasons: list[str]
+    stale_reasons: list[str]
+
+
+class RulingBrief(ApiModel):
+    decision: RulingDecision
+    review_status: ReviewStatusName
+
+
+class DocketControlRow(ApiModel):
+    ref: str
+    title: str
+    family: str | None
+    status: StatusInfo
+    mapped_checks: int
+    checks_with_results: int
+    manual_evidence: int
+    ruling: RulingBrief | None
+    exception_expires_at: datetime | None
+
+
+class DocketSummary(ApiModel):
+    tenant_id: uuid.UUID
+    tenant_name: str
+    framework: str
+    framework_name: str
+    at: datetime
+    counts: dict[str, int]
+    controls: list[DocketControlRow]
+
+
+class HistoryEntry(ApiModel):
+    outcome: Outcome
+    executed_at: datetime
+    run_id: uuid.UUID
+
+
+class DocketCheck(ApiModel):
+    check_ref: str
+    title: str
+    tool: Tool
+    outcome: Outcome | None
+    executed_at: datetime | None
+    run_id: uuid.UUID | None
+    severity: str | None
+    details_redacted: str | None
+    original_outcome: Outcome | None
+    override: str | None
+    history: list[HistoryEntry]
+
+
+class ManualEvidenceRow(ApiModel):
+    id: uuid.UUID
+    title: str
+    kind: Literal["document", "screenshot"]
+    media_type: str
+    size: int
+    sha256: str
+    collected_at: datetime
+
+
+class RulingRow(ApiModel):
+    id: uuid.UUID
+    decision: RulingDecision
+    note: str
+    author: str
+    created_at: datetime
+    freshness_days: int
+    review_status: ReviewStatusName | None = None
+    review_reasons: list[str] = Field(default_factory=list)
+
+
+class ExceptionRow(ApiModel):
+    id: uuid.UUID
+    framework: str
+    framework_name: str
+    control_ref: str
+    control_title: str
+    justification: str
+    owner_name: str
+    starts_at: datetime
+    expires_at: datetime
+    created_at: datetime
+    state: ExceptionStateName
+
+
+class ControlDocketDetail(ApiModel):
+    tenant_id: uuid.UUID
+    tenant_name: str
+    framework: str
+    framework_name: str
+    text_included: bool
+    at: datetime
+    ref: str
+    title: str
+    family: str | None
+    text: str | None
+    text_source: Literal["catalog", "owner"] | None
+    freshness_days: int
+    status: StatusInfo
+    checks: list[DocketCheck]
+    manual_evidence: list[ManualEvidenceRow]
+    ruling: RulingRow | None
+    earlier_rulings: list[RulingRow]
+    exceptions: list[ExceptionRow]
+
+
+class RulingRequest(ApiModel):
+    tenant_id: uuid.UUID | None = None
+    decision: RulingDecision
+    note: str = Field(max_length=2000)
+    freshness_days: int = Field(default=90, ge=1, le=365)
+
+
+class ExceptionRequest(ApiModel):
+    tenant_id: uuid.UUID | None = None
+    justification: str = Field(max_length=2000)
+    owner_name: str = Field(max_length=200)
+    expires_at: datetime
+
+
+class DocketWriteResponse(ApiModel):
+    message: str
+    docket: ControlDocketDetail
+
+
+class ExceptionsOverview(ApiModel):
+    tenant_id: uuid.UUID
+    at: datetime
+    active: list[ExceptionRow]
+    expired: list[ExceptionRow]
+    scheduled: list[ExceptionRow]

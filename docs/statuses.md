@@ -21,9 +21,18 @@ Computed for one tenant, one control and one point in time, using **approved** m
 
 Check outcomes come from the tools as `pass`, `fail`, `warn`, `manual`, `skipped`, `error` or `not_applicable`. A `skipped` result counts as "no result" for that check.
 
+Details that follow from these rules:
+
+- **Latest** means the newest result in a run executed at or before the point in time. If the newest result is `skipped`, the check has no result; an older pass is never reused.
+- **Stale** applies when *any* mapped check's latest result is older than the window. The reason names the checks and the oldest date. A long gap in collection (the demo's outage on days 60 to 64) therefore shows as Stale, never as a fresh pass.
+- **Manual evidence only** (files attached, no check results) is **Partial**: there is evidence, but nothing was tested.
+- **No approved mapping and no files** is **No evidence**.
+- An **exception** applies from its start until its expiry (at most 365 days). After that the control returns to its computed status, and the exception moves to the Expired list.
+- Every status can be computed for any past moment (`?at=` on the API), so the history shows what was known then.
+
 ## Rulings (attestations)
 
-A ruling records a person's decision on a control (`effective`, `ineffective`, `not_applicable`) with a note. It stores a fingerprint of the evidence at the time.
+A ruling records a person's decision on a control (`effective`, `ineffective`, `not_applicable`) with a note. It stores a fingerprint of the evidence at the time: each mapped check's latest **outcome** plus the hashes of attached files (ADR 0008). A new run with the same outcome does not make a ruling stale; a changed outcome, a new or removed mapping, or a new file does.
 
 | Status | Rule |
 | --- | --- |

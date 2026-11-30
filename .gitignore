@@ -67,3 +67,8 @@ local-data/
 apps/web/test-results/
 apps/web/playwright-report/
 *.egg-info/
+
+# Playwright
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/

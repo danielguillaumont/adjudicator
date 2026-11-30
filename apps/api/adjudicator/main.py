@@ -10,7 +10,7 @@ from adjudicator import __version__
 from adjudicator.branding import PRODUCT_NAME, PRODUCT_TAGLINE
 from adjudicator.config import get_settings
 from adjudicator.database import database_ok
-from adjudicator.routes import frameworks, ledger, runs
+from adjudicator.routes import dockets, frameworks, ledger, runs
 from adjudicator.security import CLIENT_HEADER, RequireClientHeader
 
 system = APIRouter(prefix="/api", tags=["System"])
@@ -43,6 +43,7 @@ def create_app() -> FastAPI:
     app.include_router(runs.router)
     app.include_router(ledger.router)
     app.include_router(frameworks.router)
+    app.include_router(dockets.router)
     return app
 
 

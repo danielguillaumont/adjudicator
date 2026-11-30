@@ -85,6 +85,24 @@ Must pass before every push. It mirrors CI.
 
 It runs: the name check, `ruff check`, `ruff format --check`, `mypy adjudicator`, `pytest`, `bandit`, `pip-audit`, then `eslint`, `npm test`, `next build` and `npm audit --omit=dev`.
 
+## End-to-end tests (Playwright)
+
+They start a throwaway API seeded with the fictional demo in a temporary folder (`scripts/e2e/serve_api.py`) and the production web build. Your `data/` folder is never touched. CI runs them in the **End-to-end** job.
+
+```powershell
+# PowerShell, from apps/web (once: npx playwright install chromium, or use your installed Chrome)
+npm run build
+$env:PW_CHANNEL = "chrome"; npm run test:e2e
+```
+
+```bash
+# bash, from apps/web
+npx playwright install chromium
+npm run build && npm run test:e2e
+```
+
+`ADJ_E2E_PYTHON` overrides the Python used for the API (default: `apps/api/.venv`).
+
 ## Conventions
 
 - Business logic lives in pure modules (no FastAPI imports) under `apps/api/adjudicator/`.

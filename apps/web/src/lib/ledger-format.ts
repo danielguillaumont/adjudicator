@@ -29,6 +29,17 @@ export function linkedSummary(entryType: string, payload: LedgerPayload): string
     const verb = payload.decision === "approve" ? "Approved" : payload.decision === "reject" ? "Rejected" : "Decided";
     return `${verb} ${check} → ${framework ? `${framework} ` : ""}${control}`;
   }
+  if (entryType === "ruling.recorded") {
+    const decision = text(payload.decision)?.replace("_", " ") ?? "ruling";
+    return `Ruling on ${text(payload.controlRef) ?? "control"}: ${decision}`;
+  }
+  if (entryType === "exception.created") {
+    const until = text(payload.expiresAt)?.slice(0, 10);
+    return `Exception for ${text(payload.controlRef) ?? "control"}${until ? ` until ${until}` : ""}`;
+  }
+  if (entryType === "document.added") {
+    return `${text(payload.title) ?? "File"} attached to ${text(payload.controlRef) ?? "control"}`;
+  }
   if (entryType === "catalog.synced") {
     const catalogs = Array.isArray(payload.catalogs) ? payload.catalogs.length : 0;
     const changes = (payload.changes ?? {}) as Record<string, unknown>;
