@@ -18,10 +18,11 @@ from sqlalchemy.orm import Session
 
 from adjudicator.config import ROOT_DIR, get_settings
 from adjudicator.database import get_session_factory
-from adjudicator.importer import import_run
+from adjudicator.importer import import_run, record_tenant_created
 from adjudicator.models import Tenant
 
 FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline"
+ACTOR = "demo seed"
 
 
 @dataclass(frozen=True)
@@ -40,7 +41,7 @@ def load_story(fixture_dir: Path = FIXTURE_DIR) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))  # type: ignore[no-any-return]
 
 
-def ensure_demo_tenant(session: Session, story: dict[str, Any]) -> Tenant:
+def ensure_demo_tenant(session: Session, story: dict[str, Any], data_dir: Path) -> Tenant:
     info = story["tenant"]
     tenant = session.scalar(select(Tenant).where(Tenant.tenant_guid == info["tenant_guid"]))
     if tenant is None:
@@ -51,13 +52,15 @@ def ensure_demo_tenant(session: Session, story: dict[str, Any]) -> Tenant:
             is_demo=True,
         )
         session.add(tenant)
+        session.flush()
+        record_tenant_created(session, tenant, actor=ACTOR, data_dir=data_dir)
         session.commit()
     return tenant
 
 
 def seed(session: Session, data_dir: Path, fixture_dir: Path = FIXTURE_DIR) -> SeedReport:
     story = load_story(fixture_dir)
-    tenant = ensure_demo_tenant(session, story)
+    tenant = ensure_demo_tenant(session, story, data_dir)
     imported = present = 0
     for entry in story["files"]:
         data = (fixture_dir / entry["path"]).read_bytes()
@@ -68,6 +71,7 @@ def seed(session: Session, data_dir: Path, fixture_dir: Path = FIXTURE_DIR) -> S
             data_dir=data_dir,
             tenant_id=tenant.id,
             demo=True,
+            actor=ACTOR,
         )
         if outcome.created:
             imported += 1

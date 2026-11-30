@@ -15,6 +15,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from adjudicator import ledger
 from adjudicator.artifacts import sha256_hex, store_artifact
 from adjudicator.models import Check, CheckResult, CollectionRun, Tenant
 from adjudicator.parsers import LABELS, ParsedRun, ToolName, parse_for_tool
@@ -22,6 +23,7 @@ from adjudicator.parsers.common import MAX_UPLOAD_BYTES, ParseError
 from adjudicator.redaction import redact, redact_value
 
 UNKNOWN_DOMAIN = "unknown.invalid"
+DEFAULT_ACTOR = "owner"
 
 
 class ImportRefused(ValueError):
@@ -88,6 +90,23 @@ def resolve_tenant(
     return tenant, True
 
 
+def record_tenant_created(session: Session, tenant: Tenant, *, actor: str, data_dir: Path) -> None:
+    ledger.append(
+        session,
+        entry_type="tenant.created",
+        tenant_id=tenant.id,
+        actor=actor,
+        data_dir=data_dir,
+        payload={
+            "tenantId": str(tenant.id),
+            "displayName": tenant.display_name,
+            "tenantGuid": tenant.tenant_guid,
+            "primaryDomain": tenant.primary_domain,
+            "isDemo": tenant.is_demo,
+        },
+    )
+
+
 def _upsert_checks(session: Session, parsed: ParsedRun) -> None:
     refs = [r.check_ref for r in parsed.results]
     known = {
@@ -117,6 +136,7 @@ def import_run(
     data_dir: Path,
     tenant_id: uuid.UUID | None = None,
     demo: bool = False,
+    actor: str = DEFAULT_ACTOR,
 ) -> ImportOutcome:
     """Import one file. Commits on success; importing the same file twice is a no-op."""
     if len(data) > MAX_UPLOAD_BYTES:
@@ -124,6 +144,8 @@ def import_run(
     parsed = parse_for_tool(tool, data)
     digest = sha256_hex(data)
     tenant, tenant_created = resolve_tenant(session, parsed, tenant_id, demo=demo)
+    if tenant_created:
+        record_tenant_created(session, tenant, actor=actor, data_dir=data_dir)
 
     existing = session.scalar(
         select(CollectionRun).where(
@@ -166,6 +188,26 @@ def import_run(
             attributes=redact_value(r.attributes, salt),
         )
         for r in parsed.results
+    )
+    counts: dict[str, int] = {}
+    for r in parsed.results:
+        counts[r.outcome] = counts.get(r.outcome, 0) + 1
+    ledger.append(
+        session,
+        entry_type="run.imported",
+        tenant_id=tenant.id,
+        actor=actor,
+        data_dir=data_dir,
+        payload={
+            "runId": str(run.id),
+            "tool": run.tool,
+            "toolVersion": run.tool_version,
+            "parserVersion": run.parser_version,
+            "executedAt": run.executed_at.isoformat(),
+            "artifactSha256": digest,
+            "resultCount": len(parsed.results),
+            "outcomeCounts": dict(sorted(counts.items())),
+        },
     )
     try:
         session.commit()
