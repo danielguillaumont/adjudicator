@@ -45,6 +45,12 @@ ENTRY_TYPES: Final = {
     "catalog.synced": "Catalogs loaded",
     "writ.exported": "Writ exported",
     "identity.snapshot": "Identity snapshot stored",
+    "access.settings_changed": "Access review settings changed",
+    "campaign.created": "Access review started",
+    "review.decided": "Access decision recorded",
+    "campaign.sheet_exported": "Reviewer sheet exported",
+    "campaign.sheet_imported": "Reviewer sheet imported",
+    "campaign.completed": "Access review completed",
 }
 
 

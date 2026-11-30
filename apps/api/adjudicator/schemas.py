@@ -341,7 +341,7 @@ class DocketCheck(ApiModel):
 class ManualEvidenceRow(ApiModel):
     id: uuid.UUID
     title: str
-    kind: Literal["document", "screenshot"]
+    kind: Literal["document", "screenshot", "access_review"]
     media_type: str
     size: int
     sha256: str
@@ -687,3 +687,191 @@ class SnapshotDiff(ApiModel):
     to: SnapshotSummary
     added: list[IdentityGrant]
     removed: list[IdentityGrant]
+
+
+# ------------------------------------------------- access reviews (campaigns)
+
+ItemGroupName = Literal["privileged_roles", "other_roles", "guests", "app_permissions", "groups"]
+PrincipalKindName = Literal["member", "guest", "service_principal", "group"]
+ReviewDecisionName = Literal["keep", "revoke", "needs_info"]
+CampaignStatusName = Literal["open", "overdue", "completed"]
+SuggestionName = Literal["revoke", "review", "keep"]
+
+
+class AccessSettingsRead(ApiModel):
+    partner_domains: list[str]
+    break_glass: list[str]
+    global_admin_limit: int
+
+
+class AccessSettingsUpdate(ApiModel):
+    tenant_id: uuid.UUID | None = None
+    partner_domains: list[str] = Field(default_factory=list, max_length=100)
+    break_glass: list[str] = Field(default_factory=list, max_length=20)
+    global_admin_limit: int = Field(default=4, ge=1, le=50)
+
+
+class GroupChoice(ApiModel):
+    key: str
+    name: str
+    members: int
+
+
+class GroupChoices(ApiModel):
+    groups: list[GroupChoice]
+
+
+class CampaignScope(ApiModel):
+    groups: list[ItemGroupName] = Field(min_length=1, max_length=5)
+    group_keys: list[str] | None = Field(default=None, max_length=200)
+
+
+class CampaignPreviewRequest(ApiModel):
+    tenant_id: uuid.UUID | None = None
+    scope: CampaignScope
+
+
+class CampaignPreview(ApiModel):
+    snapshot_id: uuid.UUID
+    taken_at: datetime
+    items: int
+    by_group: dict[str, int]
+    with_recommendations: int
+
+
+class CampaignCreate(ApiModel):
+    tenant_id: uuid.UUID | None = None
+    name: str = Field(max_length=200)
+    scope: CampaignScope
+    reviewers: dict[ItemGroupName, str] = Field(default_factory=dict)
+    due_at: datetime
+
+
+class CampaignProgress(ApiModel):
+    keep: int
+    revoke: int
+    needs_info: int
+    undecided: int
+
+
+class CampaignSummary(ApiModel):
+    id: uuid.UUID
+    name: str
+    snapshot_id: uuid.UUID
+    scope: CampaignScope
+    reviewers: dict[str, str]
+    due_at: datetime
+    created_at: datetime
+    created_by: str
+    completed_at: datetime | None
+    status: CampaignStatusName
+    items: int
+    progress: CampaignProgress
+    privileged_items: int
+
+
+class CampaignList(ApiModel):
+    tenant: TenantRead | None
+    campaigns: list[CampaignSummary]
+
+
+class ItemPrincipal(ApiModel):
+    key: str
+    label: str
+    kind: PrincipalKindName
+
+
+class ItemResource(ApiModel):
+    name: str
+    privileged: bool
+
+
+class RecommendationRow(ApiModel):
+    code: str
+    message: str
+    suggestion: SuggestionName
+
+
+class ReviewItemRow(ApiModel):
+    id: uuid.UUID
+    group: ItemGroupName
+    reviewer: str
+    fingerprint: str
+    principal: ItemPrincipal
+    resource: ItemResource
+    assignment_type: AssignmentTypeName
+    facts: dict[str, Any]
+    recommendations: list[RecommendationRow]
+    decision: ReviewDecisionName | None
+    justification: str | None
+    decided_by: str | None
+    decided_at: datetime | None
+    review_status: Literal["current", "stale", "removed"] | None
+
+
+class EvidenceLink(ApiModel):
+    framework: str
+    framework_name: str
+    control_ref: str
+
+
+class CampaignDetail(CampaignSummary):
+    snapshot_taken_at: datetime | None
+    group_labels: dict[str, str]
+    item_list: list[ReviewItemRow]
+    evidence: list[EvidenceLink]
+
+
+class DecisionRequest(ApiModel):
+    item_ids: list[uuid.UUID] = Field(min_length=1, max_length=5000)
+    decision: ReviewDecisionName
+    justification: str | None = Field(default=None, max_length=4000)
+
+
+class SheetRequest(ApiModel):
+    reviewer: str | None = Field(default=None, max_length=200)
+    format: Literal["xlsx", "csv"] = "xlsx"
+
+
+class CampaignWriteResponse(ApiModel):
+    message: str
+    campaign: CampaignDetail
+
+
+class CoverageCounts(ApiModel):
+    unreviewed: int
+    current: int
+    stale: int
+    privileged_unreviewed: int
+    not_covered: int
+    privileged_not_covered: int
+
+
+class CoverageGrant(ApiModel):
+    fingerprint: str
+    status: Literal["unreviewed", "current", "stale"]
+    reason: str
+    principal: ItemPrincipal
+    resource: ItemResource
+    assignment_type: AssignmentTypeName
+
+
+class SnapshotRef(ApiModel):
+    id: uuid.UUID
+    taken_at: datetime
+
+
+class LastReview(ApiModel):
+    id: uuid.UUID
+    name: str
+    completed_at: datetime
+
+
+class AccessCoverage(ApiModel):
+    snapshot: SnapshotRef | None
+    last_review: LastReview | None
+    counts: CoverageCounts | None
+    open_campaigns: int
+    overdue_campaigns: int
+    summary: str
+    grants: list[CoverageGrant]

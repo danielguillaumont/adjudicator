@@ -236,6 +236,179 @@ def seed_identity(
     return created
 
 
+# The demo access review: started on the day-45 snapshot, finished five days later.
+DEMO_CAMPAIGN = "Autumn access review"
+DEMO_CAMPAIGN_START = datetime(2026, 10, 15, 9, 0, tzinfo=UTC)
+DEMO_CAMPAIGN_DUE = datetime(2026, 10, 31, 17, 0, tzinfo=UTC)
+DEMO_CAMPAIGN_DONE = datetime(2026, 10, 20, 16, 0, tzinfo=UTC)
+DEMO_REVIEWERS = {
+    "privileged_roles": "IT lead",
+    "guests": "Practice manager",
+    "app_permissions": "IT lead",
+    "groups": "Reception lead",
+}
+DEMO_KEEP = {
+    "privileged_roles": "Needed for this person's IT duties; confirmed with the practice manager.",
+    "app_permissions": "Used by a live integration with a named owner.",
+}
+
+
+def _revoke_reason(item: Any) -> str | None:
+    """Why the demo reviewers revoke an item, from its recommendations."""
+    codes = {r["code"] for r in item.recommendations or []}
+    if "disabled_role_holder" in codes:
+        return "Left the IT team in June; the account is disabled and needs no role."
+    if "guest_unrecognised_domain" in codes:
+        return "The imaging vendor contract ended; this guest should go."
+    if "guest_inactive" in codes:
+        return "No sign-in for months and no current project."
+    if "app_privileged_no_owner" in codes:
+        return "Nobody owns the old backup agent; remove its write access."
+    return None
+
+
+def seed_access_review(
+    session: Session, data_dir: Path, identity_dir: Path = IDENTITY_FIXTURE_DIR
+) -> int:
+    """Settings and one completed access review on the day-45 snapshot. Idempotent."""
+    import csv
+    import io
+
+    from adjudicator.access_review import Scope
+    from adjudicator.campaigns import (
+        complete,
+        create_campaign,
+        decide,
+        export_sheet,
+        import_sheet,
+        update_settings,
+    )
+    from adjudicator.models import IdentitySnapshot, Principal, ReviewCampaign
+    from adjudicator.redaction import token
+
+    story_path = identity_dir / "story.json"
+    tenant = session.scalar(select(Tenant).where(Tenant.is_demo.is_(True)))
+    if tenant is None or not story_path.is_file():
+        return 0
+    if session.scalar(select(ReviewCampaign).where(ReviewCampaign.tenant_id == tenant.id)):
+        return 0
+    snapshots = list(
+        session.scalars(
+            select(IdentitySnapshot)
+            .where(IdentitySnapshot.tenant_id == tenant.id)
+            .order_by(IdentitySnapshot.taken_at)
+        )
+    )
+    day45 = next((s for s in snapshots if s.taken_at.date().isoformat() == "2026-10-15"), None)
+    if day45 is None:
+        return 0
+    story = json.loads(story_path.read_text(encoding="utf-8"))
+    salt = tenant.redaction_salt
+    principals = list(session.scalars(select(Principal).where(Principal.snapshot_id == day45.id)))
+    upn_tokens = {token("user", upn, salt) for upn in story["breakGlass"]}
+    break_glass = [
+        token("id", p.object_id, salt) for p in principals if p.upn_redacted in upn_tokens
+    ]
+    update_settings(
+        session,
+        tenant=tenant,
+        partner_domains=story["partnerDomains"],
+        break_glass_keys=break_glass,
+        global_admin_limit=4,
+        actor=ACTOR,
+        data_dir=data_dir,
+    )
+    reception = next(
+        (r for r in _resources(session, day45.id) if r.display_name == "Reception"), None
+    )
+    scope = Scope(
+        frozenset({"privileged_roles", "guests", "app_permissions", "groups"}),
+        frozenset({reception.resource_key}) if reception else frozenset(),
+    )
+    campaign = create_campaign(
+        session,
+        tenant=tenant,
+        name=DEMO_CAMPAIGN,
+        scope=scope,
+        reviewers=DEMO_REVIEWERS,
+        due_at=DEMO_CAMPAIGN_DUE,
+        actor=ACTOR,
+        data_dir=data_dir,
+        now=DEMO_CAMPAIGN_START,
+        snapshot=day45,
+    )
+
+    # The practice manager reviews guests offline: export, fill in, import.
+    data, _name, _media = export_sheet(
+        session,
+        tenant=tenant,
+        campaign=campaign,
+        reviewer="Practice manager",
+        fmt="csv",
+        actor=ACTOR,
+        data_dir=data_dir,
+    )
+    by_id = {str(i.id): i for i in campaign.items}
+    reader = csv.reader(io.StringIO(data.decode("utf-8-sig")))
+    rows = list(reader)
+    header = rows[0]
+    item_col, decision_col, why_col = (
+        header.index("Item ID"),
+        header.index("Decision"),
+        header.index("Justification"),
+    )
+    for row in rows[1:]:
+        reason = _revoke_reason(by_id[row[item_col]])
+        row[decision_col] = "revoke" if reason else "keep"
+        row[why_col] = reason or "Current partner; still working with us."
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\r\n").writerows(rows)
+    import_sheet(
+        session,
+        tenant=tenant,
+        campaign=campaign,
+        data=("﻿" + out.getvalue()).encode("utf-8"),
+        filename="practice-manager.csv",
+        actor=ACTOR,
+        data_dir=data_dir,
+        now=datetime(2026, 10, 17, 11, 0, tzinfo=UTC),
+    )
+
+    # Everyone else decides in the app, one by one, over the next days.
+    for n, item in enumerate(i for i in campaign.items if i.decision is None):
+        reason = _revoke_reason(item)
+        decision = "revoke" if reason else "keep"
+        why = reason or (DEMO_KEEP.get(item.item_group) if item.privileged else None)
+        if decision == "keep" and item.privileged and not why:
+            why = "Still needed; confirmed with the reviewer."
+        decide(
+            session,
+            tenant=tenant,
+            campaign=campaign,
+            item_ids=[item.id],
+            decision=decision,
+            justification=why,
+            actor=item.reviewer_label,
+            data_dir=data_dir,
+            now=datetime(2026, 10, 16, 10, 0, tzinfo=UTC).replace(hour=10 + n % 7),
+        )
+    complete(
+        session,
+        tenant=tenant,
+        campaign=campaign,
+        actor=ACTOR,
+        data_dir=data_dir,
+        now=DEMO_CAMPAIGN_DONE,
+    )
+    return 1
+
+
+def _resources(session: Session, snapshot_id: Any) -> list[Any]:
+    from adjudicator.models import Resource
+
+    return list(session.scalars(select(Resource).where(Resource.snapshot_id == snapshot_id)))
+
+
 def seed_demo(*, apply: bool) -> int:
     story = load_story()
     files = story["files"]
@@ -243,7 +416,8 @@ def seed_demo(*, apply: bool) -> int:
     plan = (
         f"{story['tenant']['display_name']}: {tools['maester']} Maester and "
         f"{tools['scubagear']} ScubaGear runs, "
-        f"{story['period']['start']} to {story['period']['end']}, plus 3 identity snapshots."
+        f"{story['period']['start']} to {story['period']['end']}, plus 3 identity "
+        "snapshots and a completed access review."
     )
     if not apply:
         print(f"Demo seed (dry run). Would import {plan}")
@@ -262,12 +436,14 @@ def seed_demo(*, apply: bool) -> int:
         ruled = seed_rulings(session, settings.data_dir)
         excepted = seed_exceptions(session, settings.data_dir)
         snapshots = seed_identity(session, settings.data_dir)
+        reviews = seed_access_review(session, settings.data_dir)
     print(synced.message())
     print(
         f"Demo seed applied for {report.tenant}: {report.imported} runs imported, "
         f"{report.already_present} already present; {suggested} example mapping "
         f"suggestions added for review; {ruled} ruling{'' if ruled == 1 else 's'} and "
         f"{excepted} exception{'' if excepted == 1 else 's'} recorded; "
-        f"{snapshots} identity snapshot{'' if snapshots == 1 else 's'} stored."
+        f"{snapshots} identity snapshot{'' if snapshots == 1 else 's'} stored; "
+        f"{reviews} completed access review{'' if reviews == 1 else 's'} added."
     )
     return 0
