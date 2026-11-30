@@ -49,6 +49,12 @@ class Settings(BaseSettings):
     ai_api_key: str = ""
     ai_timeout_seconds: float = 120.0
 
+    # Microsoft Graph (identity snapshots). Read-only app registration with a
+    # certificate credential: the app (client) ID here, the PEM path outside the
+    # repository. Client secrets are not supported.
+    graph_client_id: str = ""
+    graph_certificate: Path | None = None
+
     def resolved_database_url(self) -> str:
         if self.database_url:
             return self.database_url

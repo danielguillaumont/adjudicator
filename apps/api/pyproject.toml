@@ -47,7 +47,7 @@ plugins = ["pydantic.mypy"]
 exclude = ["migrations/"]
 
 [[tool.mypy.overrides]]
-module = ["alembic.*", "uvicorn.*"]
+module = ["alembic.*", "uvicorn.*", "msal", "msal.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
