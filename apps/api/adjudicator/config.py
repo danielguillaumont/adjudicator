@@ -62,6 +62,18 @@ class Settings(BaseSettings):
     remediation_client_id: str = ""
     remediation_certificate: Path | None = None
 
+    # Owner login (Phase 12). Off by default: the API listens on loopback only
+    # and anyone on this machine can use it. Turn it on before exposing the API
+    # to collectors on other machines; `adj owner set-password` creates the owner.
+    require_login: bool = False
+    # Session cookies are Secure by default (browsers accept them on
+    # http://127.0.0.1 and http://localhost; use HTTPS anywhere else).
+    cookie_secure: bool = True
+    session_hours: int = 12
+    session_idle_minutes: int = 120
+    # Where people open the web app, used for links in alerts ("" = relative links).
+    public_url: str = ""
+
     def resolved_database_url(self) -> str:
         if self.database_url:
             return self.database_url
