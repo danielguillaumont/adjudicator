@@ -8,8 +8,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** v1.0.0 released. Next: Phase 8 (timeline and period coverage).
-- **Next step:** Phase 8 on branch `phase-8-timeline`.
+- **Current phase:** Phase 8 (timeline and period coverage), branch `phase-8-timeline`.
+- **Next step:** Phase 9 (identity snapshots from Microsoft Graph, on recorded fictional responses).
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -215,3 +215,29 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 **Known gaps**
 - No `LICENSE` yet (Waiting on Daniel).
 - `npm run test:e2e` and `npm run screenshots` serve the last `next build`. Run `npm run build` first (see `docs/development.md`).
+
+### Phase 8: Timeline and period coverage (2026-11-30)
+
+**Delivered**
+- **Pure modules:**
+  - `timeline.py`: `daily_statuses` and `coverage`; a day is observed only when a mapped tool ran;
+  - `period.py`: period validation shared with writs.
+- `history.py`, the query layer: `control_timelines` for one or many controls (about 0.3 s per framework on the demo).
+- `drift.DriftEvent.previous_run_id`, so changes link both runs.
+- **API:** `GET /api/dockets/{framework}/controls/{ref}/timeline` (default: 90 days ending today; specific 422 errors).
+- **Web:** the docket's **Over the period** section has:
+  - period fields;
+  - the coverage line;
+  - an accessible strip (each day carries its status as text);
+  - a legend with counts;
+  - unknown ranges;
+  - check changes linked to both runs.
+- **Writ:** a coverage table in `summary.html`, plus `coverage` and `dailyStatus` in `controls.json`.
+- **Docs:** ADR 0011, `docs/statuses.md` (Period coverage), `docs/writs.md`.
+- **Tests:**
+  - `tests/test_timeline.py`: pure rules; a Hypothesis property that no day without a run is ever satisfied; exact story numbers (PR.AA-03, PR.AA-02, PR.IR-03, PR.DS-01, MS.AAD.1.1v1); unknown days equal days without a mapped-tool run, across three frameworks; drift events link both runs; API and its errors.
+  - `test_writ.py::test_writ_has_a_coverage_table`.
+  - Web: `tests/timeline.test.mjs`. Playwright: `e2e/timeline.spec.ts`; the screen checks now require "Over the period".
+
+**Known gaps**
+- None for the acceptance criteria.

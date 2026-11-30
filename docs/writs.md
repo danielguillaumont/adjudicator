@@ -27,8 +27,8 @@ A period can't end in the future and covers at most 400 days. Every export is re
 
 | File | What it is |
 | --- | --- |
-| `summary.html` | The report. It is self-contained and makes no network requests. It shows status at the end of the period (counts per status, no score), collection per tool with unknown days and gaps longer than the tool's usual interval, each control's status at the start and end with reasons, check changes, rulings, exceptions and gaps. |
-| `controls.json` | Every control: status at the start and end, reasons, mapped checks, ruling, exceptions. |
+| `summary.html` | The report. It is self-contained and makes no network requests. It shows status at the end of the period (counts per status, no score), collection per tool with unknown days and gaps longer than the tool's usual interval, **coverage over the period** (days per status for each control with mapped checks), each control's status at the start and end with reasons, check changes, rulings, exceptions and gaps. |
+| `controls.json` | Every control: status at the start and end, reasons, mapped checks, ruling, exceptions, and for controls with mapped checks, coverage and the status of every day (`dailyStatus`). |
 | `controls/<ref>/results.json` | Redacted results of the control's mapped checks in the period. |
 | `controls/<ref>/evidence/` | Documents attached to the control (PDF, PNG). |
 | `runs.json`, `documents.json`, `rulings.json`, `exceptions.json` | Indexes, each item pointing at the ledger entry that recorded it. |

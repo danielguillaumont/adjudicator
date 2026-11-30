@@ -51,7 +51,7 @@ Text the exporter redacted is flagged (`noteRedacted` etc.) and reported as not 
 - check changes between consecutive runs;
 - collection per tool.
 
-Daily status and measured coverage arrive with Phase 8's timeline, and the writ gains a coverage table then.
+Phase 8 added daily status and measured coverage: `controls.json` carries `coverage` and `dailyStatus`, and the summary has a coverage table (ADR 0011). Adding fields doesn't change the format version, because the verifier checks hashes, not field lists.
 
 **Collection gaps follow each tool's own rhythm.** All days without a run are counted as unknown. The summary also lists gaps longer than the tool's usual interval (the median between run days), so a weekly ScubaGear isn't reported as 78 separate gaps, but a missed week is. With fewer than two runs, every empty stretch is a gap.
 
