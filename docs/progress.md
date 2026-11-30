@@ -9,12 +9,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** release v1.1.0 on branch `release-v1.1.0`. Phase 12 merged as PR #47.
-- **Release status:** the CHANGELOG, version bump (1.1.0), README Excommunicado section, `docs/excommunicado.gif`, regenerated sample writ and screenshots are done. Remaining steps:
-  - open the PR "Release v1.1.0: Excommunicado" and merge it once CI is green;
-  - tag `v1.1.0` on the merge commit;
-  - create the GitHub release (notes lead with Excommunicado, GIF attached).
-- **After v1.1.0:** Phase 13 (v1.2) is out of scope for this run. Stop and report.
+- **Current phase:** none. **v1.1.0 is released** (PR #48 merged as `b005441`; tag `v1.1.0`; https://github.com/danielguillaumont/adjudicator/releases/tag/v1.1.0, with `excommunicado.gif` and the sample writ attached).
+- **Next:** Phase 13 (read-only MCP server), the start of v1.2 "Live". Phase 14 needs Daniel (a lab tenant); see "Waiting on Daniel".
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -451,3 +447,5 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
   - The day-95 snapshot is derived in code from the day-88 recording, minus two Global Administrator assignments (`scripts/demo/later_snapshot.py`; refuses any non-demo tenant; tested by `test_release_demo.py`). The demo itself is unchanged.
 - Sample writ regenerated: period coverage and the access review as PR.AA-05 evidence; key ID `225b6e0849af2b32`, ledger entries 1–185.
 - Screenshots regenerated at v1.1.0. `docs/development.md` documents the GIF steps.
+
+**Merged:** PR #48 (squash, `b005441`). CI and CodeQL were green on the first run. Tagged `v1.1.0` (annotated) and published the GitHub release "v1.1.0: Excommunicado". The notes lead with Excommunicado and the GIF; `excommunicado.gif` and the sample writ are attached.
