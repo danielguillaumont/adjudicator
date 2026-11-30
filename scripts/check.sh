@@ -22,7 +22,7 @@ step "Name check"
 
 if [ "$MODE" != "--web-only" ]; then
   cd "$ROOT/apps/api"
-  step "ruff";      "$PY" -m ruff check --output-format concise . && "$PY" -m ruff format --check .
+  step "ruff";      "$PY" -m ruff check --output-format concise . ../../scripts && "$PY" -m ruff format --check . ../../scripts
   step "mypy";      "$PY" -m mypy adjudicator
   step "pytest";    "$PY" -m pytest -q
   step "bandit";    "$PY" -m bandit -q -c pyproject.toml -r adjudicator

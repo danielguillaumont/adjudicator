@@ -37,8 +37,8 @@ def readme_violations(text: str) -> list[int]:
 
 
 def main() -> int:
-    result = subprocess.run(  # noqa: S603 - fixed argv, no shell
-        ["git", "grep", "-I", "-i", "-n", OLD_NAME, "--", "."],  # noqa: S607
+    result = subprocess.run(
+        ["git", "grep", "-I", "-i", "-n", OLD_NAME, "--", "."],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -53,7 +53,10 @@ def main() -> int:
         problems.append(line)
     readme = ROOT / "README.md"
     if readme.exists():
-        problems += [f"README.md:{n}: outside ## Origins" for n in readme_violations(readme.read_text("utf-8"))]
+        problems += [
+            f"README.md:{n}: outside ## Origins"
+            for n in readme_violations(readme.read_text("utf-8"))
+        ]
     if problems:
         print(f"Found the old product name outside the allowlist ({len(problems)}):")
         for problem in problems:

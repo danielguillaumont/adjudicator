@@ -3,3 +3,5 @@
 *.ps1 text eol=crlf
 *.png binary
 *.zip binary
+# Fixtures are compared byte-for-byte; never convert line endings.
+fixtures/** -text

@@ -1,0 +1,299 @@
+"""Domain model (BUILD_PLAN.md §4). Enumerations are stored as checked strings so
+the schema is identical on SQLite and PostgreSQL."""
+
+from __future__ import annotations
+
+import secrets
+import uuid
+from datetime import UTC, datetime
+from typing import Any, Final
+
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    Dialect,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    TypeDecorator,
+    UniqueConstraint,
+    Uuid,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from adjudicator.database import Base
+
+TOOLS: Final = ("scubagear", "maester", "manual")
+OUTCOMES: Final = ("pass", "fail", "warn", "manual", "skipped", "error", "not_applicable")
+RESULT_OVERRIDES: Final = ("omitted", "incorrect")
+EVIDENCE_KINDS: Final = ("check_result", "document", "screenshot", "note")
+MAPPING_ORIGINS: Final = ("curated", "ai_suggested", "owner")
+MAPPING_STATUSES: Final = ("pending", "approved", "rejected")
+RULING_DECISIONS: Final = ("effective", "ineffective", "not_applicable")
+
+DEFAULT_CONTROL_FRESHNESS_DAYS: Final = 7
+DEFAULT_RULING_FRESHNESS_DAYS: Final = 90
+MAX_EXCEPTION_DAYS: Final = 365
+
+
+def utcnow() -> datetime:
+    return datetime.now(UTC)
+
+
+class UTCDateTime(TypeDecorator[datetime]):
+    """Timezone-aware UTC datetimes on every backend (SQLite drops the offset)."""
+
+    impl = DateTime(timezone=True)
+    cache_ok = True
+
+    def process_bind_param(self, value: datetime | None, dialect: Dialect) -> datetime | None:
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            raise ValueError("Naive datetimes are not stored; pass an aware UTC datetime.")
+        return value.astimezone(UTC)
+
+    def process_result_value(self, value: datetime | None, dialect: Dialect) -> datetime | None:
+        if value is None:
+            return None
+        return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
+
+
+ENUM_LENGTH: Final = 32
+
+
+def _one_of(column: str, values: tuple[str, ...], name: str) -> CheckConstraint:
+    """A named CHECK constraint restricting ``column`` to ``values`` (NULL allowed)."""
+    allowed = ", ".join(f"'{value}'" for value in values)
+    return CheckConstraint(f"{column} IN ({allowed})", name=name)
+
+
+class Tenant(Base):
+    __tablename__ = "tenants"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    display_name: Mapped[str] = mapped_column(String(200))
+    tenant_guid: Mapped[str | None] = mapped_column(String(36), unique=True)
+    primary_domain: Mapped[str] = mapped_column(String(253))
+    is_demo: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Per-tenant salt for redaction tokens. Never returned by the API or exported.
+    redaction_salt: Mapped[str] = mapped_column(String(64), default=lambda: secrets.token_hex(32))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    runs: Mapped[list[CollectionRun]] = relationship(back_populates="tenant")
+
+
+class Artifact(Base):
+    """A raw file, content-addressed. Never rendered in the UI."""
+
+    __tablename__ = "artifacts"
+
+    sha256: Mapped[str] = mapped_column(String(64), primary_key=True)
+    media_type: Mapped[str] = mapped_column(String(100))
+    size: Mapped[int] = mapped_column(Integer)
+    storage_path: Mapped[str] = mapped_column(String(500))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    __table_args__ = (
+        CheckConstraint("size >= 0", name="artifact_size_non_negative"),
+        CheckConstraint("length(sha256) = 64", name="artifact_sha256_length"),
+    )
+
+
+class CollectionRun(Base):
+    __tablename__ = "collection_runs"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"))
+    tool: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    tool_version: Mapped[str] = mapped_column(String(50))
+    executed_at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
+    imported_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    artifact_sha256: Mapped[str] = mapped_column(ForeignKey("artifacts.sha256"))
+    parser_version: Mapped[str] = mapped_column(String(50))
+
+    tenant: Mapped[Tenant] = relationship(back_populates="runs")
+    artifact: Mapped[Artifact] = relationship()
+    results: Mapped[list[CheckResult]] = relationship(
+        back_populates="run", cascade="all, delete-orphan"
+    )
+
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "artifact_sha256", name="uq_run_tenant_artifact"),
+        _one_of("tool", TOOLS, "ck_run_tool"),
+    )
+
+
+class Check(Base):
+    """A check definition from a tool, e.g. ``scuba:MS.AAD.1.1v1`` or ``maester:MT.1001``."""
+
+    __tablename__ = "checks"
+
+    check_ref: Mapped[str] = mapped_column(String(120), primary_key=True)
+    tool: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    title: Mapped[str] = mapped_column(Text)
+    help_url: Mapped[str | None] = mapped_column(String(500))
+
+    __table_args__ = (_one_of("tool", TOOLS, "ck_check_tool"),)
+
+
+class CheckResult(Base):
+    __tablename__ = "check_results"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("collection_runs.id", ondelete="CASCADE"))
+    check_ref: Mapped[str] = mapped_column(ForeignKey("checks.check_ref"), index=True)
+    outcome: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    severity: Mapped[str | None] = mapped_column(String(40))
+    details_redacted: Mapped[str] = mapped_column(Text, default="")
+    # When the tool records an owner override (ScubaGear "Omitted" or "Incorrect
+    # result"), the tool's original evaluation is kept alongside the adjusted one.
+    original_outcome: Mapped[str | None] = mapped_column(String(ENUM_LENGTH))
+    override: Mapped[str | None] = mapped_column(String(ENUM_LENGTH))
+    override_note_redacted: Mapped[str | None] = mapped_column(Text)
+    # Tool-specific metadata (Maester Tag and Block, ScubaGear Criticality...).
+    attributes: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+    run: Mapped[CollectionRun] = relationship(back_populates="results")
+    check: Mapped[Check] = relationship()
+
+    __table_args__ = (
+        UniqueConstraint("run_id", "check_ref", name="uq_result_run_check"),
+        _one_of("outcome", OUTCOMES, "ck_result_outcome"),
+        _one_of("original_outcome", OUTCOMES, "ck_result_original_outcome"),
+        _one_of("override", RESULT_OVERRIDES, "ck_result_override"),
+    )
+
+
+class Framework(Base):
+    __tablename__ = "frameworks"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    key: Mapped[str] = mapped_column(String(60), unique=True)
+    name: Mapped[str] = mapped_column(String(200))
+    version: Mapped[str] = mapped_column(String(50))
+    licence: Mapped[str] = mapped_column(String(200))
+    text_included: Mapped[bool] = mapped_column(Boolean)
+
+    controls: Mapped[list[Control]] = relationship(back_populates="framework")
+
+
+class Control(Base):
+    __tablename__ = "controls"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    framework_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("frameworks.id", ondelete="CASCADE"))
+    ref: Mapped[str] = mapped_column(String(80))
+    title: Mapped[str] = mapped_column(Text)
+    # Null when the framework's text is licensed and not shipped.
+    text: Mapped[str | None] = mapped_column(Text)
+    family: Mapped[str | None] = mapped_column(String(200))
+    freshness_days: Mapped[int] = mapped_column(Integer, default=DEFAULT_CONTROL_FRESHNESS_DAYS)
+
+    framework: Mapped[Framework] = relationship(back_populates="controls")
+
+    __table_args__ = (
+        UniqueConstraint("framework_id", "ref", name="uq_control_framework_ref"),
+        CheckConstraint("freshness_days > 0", name="control_freshness_positive"),
+    )
+
+
+class Mapping(Base):
+    """Check → control. Only ``approved`` mappings affect statuses."""
+
+    __tablename__ = "mappings"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    check_ref: Mapped[str] = mapped_column(ForeignKey("checks.check_ref"), index=True)
+    control_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("controls.id", ondelete="CASCADE"))
+    origin: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    status: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    rationale: Mapped[str] = mapped_column(Text, default="")
+    citation_excerpt: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    decided_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    control: Mapped[Control] = relationship()
+    check: Mapped[Check] = relationship()
+
+    __table_args__ = (
+        UniqueConstraint("check_ref", "control_id", name="uq_mapping_check_control"),
+        _one_of("origin", MAPPING_ORIGINS, "ck_mapping_origin"),
+        _one_of("status", MAPPING_STATUSES, "ck_mapping_status"),
+    )
+
+
+class EvidenceItem(Base):
+    __tablename__ = "evidence_items"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"))
+    kind: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    artifact_sha256: Mapped[str | None] = mapped_column(ForeignKey("artifacts.sha256"))
+    # Manual evidence is attached to one control; check-result evidence is not.
+    control_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("controls.id"))
+    collected_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    title: Mapped[str] = mapped_column(String(300))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    __table_args__ = (_one_of("kind", EVIDENCE_KINDS, "ck_evidence_kind"),)
+
+
+class Ruling(Base):
+    """An attestation. Goes stale when its evidence fingerprint changes or it expires."""
+
+    __tablename__ = "rulings"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    control_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("controls.id", ondelete="CASCADE"))
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"))
+    decision: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    note: Mapped[str] = mapped_column(Text)
+    author: Mapped[str] = mapped_column(String(200))
+    evidence_fingerprint: Mapped[str] = mapped_column(String(64))
+    # The evidence items behind the fingerprint, so staleness can say what changed.
+    evidence_snapshot: Mapped[list[Any]] = mapped_column(JSON, default=list)
+    freshness_days: Mapped[int] = mapped_column(Integer, default=DEFAULT_RULING_FRESHNESS_DAYS)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    __table_args__ = (
+        CheckConstraint("freshness_days > 0", name="ruling_freshness_positive"),
+        _one_of("decision", RULING_DECISIONS, "ck_ruling_decision"),
+    )
+
+
+class ControlException(Base):
+    """A risk acceptance with an expiry. Named to avoid shadowing ``Exception``."""
+
+    __tablename__ = "exceptions"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    control_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("controls.id", ondelete="CASCADE"))
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"))
+    justification: Mapped[str] = mapped_column(Text)
+    owner_name: Mapped[str] = mapped_column(String(200))
+    starts_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class LedgerEntry(Base):
+    """Append-only, hash-chained, signed. Never updated or deleted (Phase 3 enforces it)."""
+
+    __tablename__ = "ledger_entries"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    tenant_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("tenants.id"), index=True)
+    entry_type: Mapped[str] = mapped_column(String(60), index=True)
+    actor: Mapped[str] = mapped_column(String(200))
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON)
+    payload_sha256: Mapped[str] = mapped_column(String(64))
+    prev_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    entry_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    signature: Mapped[str] = mapped_column(String(128))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    __table_args__ = (CheckConstraint("seq > 0", name="ledger_seq_positive"),)

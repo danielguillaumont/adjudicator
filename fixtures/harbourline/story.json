@@ -1,0 +1,861 @@
+{
+  "schema": "adjudicator.fixture-story.v1",
+  "seed": 20260901,
+  "tenant": {
+    "display_name": "Harbourline Dental Group (fictional)",
+    "primary_domain": "harbourline.example",
+    "tenant_guid": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+    "operator": "collector@harbourline.example",
+    "break_glass": [
+      "breakglass-01@harbourline.example",
+      "breakglass-02@harbourline.example"
+    ]
+  },
+  "period": {
+    "start": "2026-09-01",
+    "days": 90,
+    "end": "2026-11-29"
+  },
+  "schedule": {
+    "maester_days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ],
+    "scubagear_days": [
+      5,
+      12,
+      19,
+      26,
+      33,
+      40,
+      47,
+      54,
+      68,
+      75,
+      82,
+      89
+    ],
+    "outage_days": [
+      60,
+      61,
+      62,
+      63,
+      64
+    ]
+  },
+  "events": [
+    {
+      "day": 31,
+      "date": "2026-10-01",
+      "kind": "drift",
+      "description": "The \"Require MFA for all users\" policy is disabled for three days.",
+      "checks": {
+        "maester:MT.1007": "fail on days 31-33",
+        "scuba:MS.AAD.3.2v2": "fail on day 33"
+      }
+    },
+    {
+      "day": 52,
+      "date": "2026-10-22",
+      "kind": "drift",
+      "description": "Legacy authentication is allowed for the break-glass group.",
+      "checks": {
+        "maester:MT.1009": "fail from day 52",
+        "maester:MT.1033": "fail from day 52",
+        "scuba:MS.AAD.1.1v1": "fail from day 54"
+      }
+    },
+    {
+      "day": 60,
+      "date": "2026-10-30",
+      "kind": "outage",
+      "description": "Collector outage: no runs on days 60-64. These days are unknown.",
+      "checks": {}
+    },
+    {
+      "day": 75,
+      "date": "2026-11-14",
+      "kind": "drift",
+      "description": "A new privileged role assignment has no activation alert.",
+      "checks": {
+        "scuba:MS.AAD.7.9v1": "warn from day 75",
+        "maester:MT.1032": "manual from day 75"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "framework": "cisa-scuba",
+      "control": "MS.AAD.1.1v1",
+      "day": 52,
+      "starts": "2026-10-22",
+      "expires": "2026-11-21",
+      "owner_name": "IT lead (fictional)",
+      "justification": "The break-glass group needs legacy authentication while the old practice scanner is replaced. Review before expiry."
+    }
+  ],
+  "files": [
+    {
+      "path": "maester/TestResults-2026-09-01-060606.json",
+      "tool": "maester",
+      "day": 1,
+      "executed_at": "2026-09-01T06:06:06Z",
+      "sha256": "655a8b0385bb4a85b411185f6e0211c5bd13e6ef4b4ebd3061edeb14bf00e8f7"
+    },
+    {
+      "path": "maester/TestResults-2026-09-02-061228.json",
+      "tool": "maester",
+      "day": 2,
+      "executed_at": "2026-09-02T06:12:28Z",
+      "sha256": "9c9b671171d335fbadd0e36d9a18e8d7a91755937bf25929ef75a5ef55025c03"
+    },
+    {
+      "path": "maester/TestResults-2026-09-03-060816.json",
+      "tool": "maester",
+      "day": 3,
+      "executed_at": "2026-09-03T06:08:16Z",
+      "sha256": "142f276bd7d291fc3094e10a10d41fd577db08f240173ff066e3c1fe4a6905c4"
+    },
+    {
+      "path": "maester/TestResults-2026-09-04-060918.json",
+      "tool": "maester",
+      "day": 4,
+      "executed_at": "2026-09-04T06:09:18Z",
+      "sha256": "1af570000b9ec0432af9476bd37e0d7179099d66714c92a489d70fdb7fbfe9ee"
+    },
+    {
+      "path": "maester/TestResults-2026-09-05-061525.json",
+      "tool": "maester",
+      "day": 5,
+      "executed_at": "2026-09-05T06:15:25Z",
+      "sha256": "96df6b99bf5b383513ca69054647e63fa781bd2481f705b41803d9dba4abe21e"
+    },
+    {
+      "path": "scubagear/2026-09-05/ScubaResults_44c10937-aec5-45bd-a1c1-05c5726c628c.json",
+      "tool": "scubagear",
+      "day": 5,
+      "executed_at": "2026-09-05T07:15:37.392Z",
+      "sha256": "5df16febf2d79507410ffb995326cb6608b72737827be7dbcc045863ca1b7be4"
+    },
+    {
+      "path": "maester/TestResults-2026-09-06-060710.json",
+      "tool": "maester",
+      "day": 6,
+      "executed_at": "2026-09-06T06:07:10Z",
+      "sha256": "20700581e6ac774ce69e44203814ca8cc12cf62a4b63ce71b64cdbe74a674e64"
+    },
+    {
+      "path": "maester/TestResults-2026-09-07-060812.json",
+      "tool": "maester",
+      "day": 7,
+      "executed_at": "2026-09-07T06:08:12Z",
+      "sha256": "f0cdd64a810dc406143ebb19c56c604bbe81597829133133384226d7defdeee1"
+    },
+    {
+      "path": "maester/TestResults-2026-09-08-061059.json",
+      "tool": "maester",
+      "day": 8,
+      "executed_at": "2026-09-08T06:10:59Z",
+      "sha256": "931950f1831800ccb5a7da982edaf7e59f40226046afe45d54563468a8306acf"
+    },
+    {
+      "path": "maester/TestResults-2026-09-09-061721.json",
+      "tool": "maester",
+      "day": 9,
+      "executed_at": "2026-09-09T06:17:21Z",
+      "sha256": "dded4cfb060b9ce79bc051baa4f7605e02d01a7386413ed2b087c9c6f0e98125"
+    },
+    {
+      "path": "maester/TestResults-2026-09-10-061156.json",
+      "tool": "maester",
+      "day": 10,
+      "executed_at": "2026-09-10T06:11:56Z",
+      "sha256": "b082ecb9ad28cf67d78a5c3f03b712259acaba9b81e12fb39435a6879260408e"
+    },
+    {
+      "path": "maester/TestResults-2026-09-11-060629.json",
+      "tool": "maester",
+      "day": 11,
+      "executed_at": "2026-09-11T06:06:29Z",
+      "sha256": "4e9faa289e5e4d86dce6953e52a5b474c6a2d1a0ed364a371c54670e39b94850"
+    },
+    {
+      "path": "maester/TestResults-2026-09-12-060234.json",
+      "tool": "maester",
+      "day": 12,
+      "executed_at": "2026-09-12T06:02:34Z",
+      "sha256": "93139b628e0797d4c379336f6df164fdb8872618aa3e5efabaebfe4ddb7e69b1"
+    },
+    {
+      "path": "scubagear/2026-09-12/ScubaResults_9209a68e-28f9-4e04-afb8-a7941152395f.json",
+      "tool": "scubagear",
+      "day": 12,
+      "executed_at": "2026-09-12T07:11:14.005Z",
+      "sha256": "c99b063df619efe60f7281daf562f93fa8e9b4ed09e9a07a5e9e50e496c36a34"
+    },
+    {
+      "path": "maester/TestResults-2026-09-13-061212.json",
+      "tool": "maester",
+      "day": 13,
+      "executed_at": "2026-09-13T06:12:12Z",
+      "sha256": "7067f4cbfb53a5e867eebe4974675a7cfea3366baafdba22fc707a4a12cdac4d"
+    },
+    {
+      "path": "maester/TestResults-2026-09-14-061514.json",
+      "tool": "maester",
+      "day": 14,
+      "executed_at": "2026-09-14T06:15:14Z",
+      "sha256": "e76234b57303736abfeb4d225e26a6ff3fabafaad8e64407fe198e39d60722a1"
+    },
+    {
+      "path": "maester/TestResults-2026-09-15-060213.json",
+      "tool": "maester",
+      "day": 15,
+      "executed_at": "2026-09-15T06:02:13Z",
+      "sha256": "ca36fc90595c9132310af30cc7f1f329677aec8c82723996d4545fbb826a07e2"
+    },
+    {
+      "path": "maester/TestResults-2026-09-16-060421.json",
+      "tool": "maester",
+      "day": 16,
+      "executed_at": "2026-09-16T06:04:21Z",
+      "sha256": "19d0bcba6b5061ffdeff0e77ae5dbc382dd49bcb56e6286d57b8bc2c3fc0c654"
+    },
+    {
+      "path": "maester/TestResults-2026-09-17-061458.json",
+      "tool": "maester",
+      "day": 17,
+      "executed_at": "2026-09-17T06:14:58Z",
+      "sha256": "f9fc8d53eca90f9be65fff5e2fccd44f5e7bb6a532013bcf0b02f57a28b4274f"
+    },
+    {
+      "path": "maester/TestResults-2026-09-18-060332.json",
+      "tool": "maester",
+      "day": 18,
+      "executed_at": "2026-09-18T06:03:32Z",
+      "sha256": "ea941ccf08fa1576f0371427852fa9cf5465b58aec32cc57ef936be8956c74ee"
+    },
+    {
+      "path": "maester/TestResults-2026-09-19-061050.json",
+      "tool": "maester",
+      "day": 19,
+      "executed_at": "2026-09-19T06:10:50Z",
+      "sha256": "f77fe29c25d590072147e69deb9d2d01edceff4a76048a633c0e45d7151add2e"
+    },
+    {
+      "path": "scubagear/2026-09-19/ScubaResults_d3458d8f-be54-4384-a977-462cf080cca9.json",
+      "tool": "scubagear",
+      "day": 19,
+      "executed_at": "2026-09-19T07:01:49.526Z",
+      "sha256": "4195c1eb5587d7f87136d48cb30070581e0f93f92e8c0b4654436d1ea446e05b"
+    },
+    {
+      "path": "maester/TestResults-2026-09-20-060308.json",
+      "tool": "maester",
+      "day": 20,
+      "executed_at": "2026-09-20T06:03:08Z",
+      "sha256": "209c05511953948ef89f511cb6691f145fbed680d62fe57c91d61a019be37e2b"
+    },
+    {
+      "path": "maester/TestResults-2026-09-21-060741.json",
+      "tool": "maester",
+      "day": 21,
+      "executed_at": "2026-09-21T06:07:41Z",
+      "sha256": "7033b5054e2d0422214fcc0c00dc4f4969fba338bc45255a579527a4822608d3"
+    },
+    {
+      "path": "maester/TestResults-2026-09-22-060518.json",
+      "tool": "maester",
+      "day": 22,
+      "executed_at": "2026-09-22T06:05:18Z",
+      "sha256": "c90bf3a6676fe92b8329498c973cd560dd18b3e66d5c71a306e7ea8397691261"
+    },
+    {
+      "path": "maester/TestResults-2026-09-23-061759.json",
+      "tool": "maester",
+      "day": 23,
+      "executed_at": "2026-09-23T06:17:59Z",
+      "sha256": "6fae47dd4a7cb9f6f19026949838fdda799dc10066f26f394ed0363a9927bfe8"
+    },
+    {
+      "path": "maester/TestResults-2026-09-24-060046.json",
+      "tool": "maester",
+      "day": 24,
+      "executed_at": "2026-09-24T06:00:46Z",
+      "sha256": "2a19d8a03cd0ae629114c683f56311bfb135f36af013fba0b3e4516961a569c3"
+    },
+    {
+      "path": "maester/TestResults-2026-09-25-060139.json",
+      "tool": "maester",
+      "day": 25,
+      "executed_at": "2026-09-25T06:01:39Z",
+      "sha256": "38227b69d2a8d78df205ec1ce9e0a66d2b04287f3a0c730489639f140f3360b9"
+    },
+    {
+      "path": "maester/TestResults-2026-09-26-061905.json",
+      "tool": "maester",
+      "day": 26,
+      "executed_at": "2026-09-26T06:19:05Z",
+      "sha256": "9051716f24118fcccbe8c6d722fc8b408c6c37ef52bbd0c914487faa3ebcf4c0"
+    },
+    {
+      "path": "scubagear/2026-09-26/ScubaResults_51a2f05a-bc76-4ebe-aac0-b37c2b4cd986.json",
+      "tool": "scubagear",
+      "day": 26,
+      "executed_at": "2026-09-26T07:02:14.557Z",
+      "sha256": "75567e1221594f2dac5f8ed5b12f8ff5c353619ac6ccd5af9bb7934c59a4e1ca"
+    },
+    {
+      "path": "maester/TestResults-2026-09-27-060252.json",
+      "tool": "maester",
+      "day": 27,
+      "executed_at": "2026-09-27T06:02:52Z",
+      "sha256": "4024e1174a2e0b2e082d531af6e6754caf1aed3bfb444db7eea5916f0d9133bf"
+    },
+    {
+      "path": "maester/TestResults-2026-09-28-061114.json",
+      "tool": "maester",
+      "day": 28,
+      "executed_at": "2026-09-28T06:11:14Z",
+      "sha256": "f1786ba8ff159fc86ea8756b82074d282125a3fac9b465914dac39f50a038a91"
+    },
+    {
+      "path": "maester/TestResults-2026-09-29-061027.json",
+      "tool": "maester",
+      "day": 29,
+      "executed_at": "2026-09-29T06:10:27Z",
+      "sha256": "701205a292feaede9d1098cf84f69d81a6823649559a7467e438b3e510e30973"
+    },
+    {
+      "path": "maester/TestResults-2026-09-30-061752.json",
+      "tool": "maester",
+      "day": 30,
+      "executed_at": "2026-09-30T06:17:52Z",
+      "sha256": "ef83ddd2cca396623eefd54f211993be5cb871c804215ceaf7c8462ce96016cc"
+    },
+    {
+      "path": "maester/TestResults-2026-10-01-061127.json",
+      "tool": "maester",
+      "day": 31,
+      "executed_at": "2026-10-01T06:11:27Z",
+      "sha256": "44a2d8f41e9f0b2f89731f1f2afb7d81e889fe025869a1a772db2ec20d924ebf"
+    },
+    {
+      "path": "maester/TestResults-2026-10-02-060213.json",
+      "tool": "maester",
+      "day": 32,
+      "executed_at": "2026-10-02T06:02:13Z",
+      "sha256": "198a8c628cfb7af68a9220611825bd86e9de0f6c432ad72552bb9cf7e7e17e41"
+    },
+    {
+      "path": "maester/TestResults-2026-10-03-060612.json",
+      "tool": "maester",
+      "day": 33,
+      "executed_at": "2026-10-03T06:06:12Z",
+      "sha256": "004f3dd79970626ef39579b9a9105a521cfd2bc606199e726bdaaa53f76139b3"
+    },
+    {
+      "path": "scubagear/2026-10-03/ScubaResults_454ad0b0-b8dc-44f0-afea-0334f8a9e058.json",
+      "tool": "scubagear",
+      "day": 33,
+      "executed_at": "2026-10-03T07:18:19.552Z",
+      "sha256": "df50913477d71e47f3ce61518d46961c00131a4d892c34ef48f0ce1817149c52"
+    },
+    {
+      "path": "maester/TestResults-2026-10-04-061550.json",
+      "tool": "maester",
+      "day": 34,
+      "executed_at": "2026-10-04T06:15:50Z",
+      "sha256": "63c34d87cc9dc33b7abc018832e6f4c3b1db1e2044acefafa56b2054285b6602"
+    },
+    {
+      "path": "maester/TestResults-2026-10-05-061618.json",
+      "tool": "maester",
+      "day": 35,
+      "executed_at": "2026-10-05T06:16:18Z",
+      "sha256": "789c331ab0f82a896cbc0a8830e178160ee645ff5b5e14d44dd09837c74ba69f"
+    },
+    {
+      "path": "maester/TestResults-2026-10-06-060101.json",
+      "tool": "maester",
+      "day": 36,
+      "executed_at": "2026-10-06T06:01:01Z",
+      "sha256": "b1e21ae3aa1b2c20a85a9e5de13ae81e25f15ad4b68ba3c9be96d8289f0ca9b0"
+    },
+    {
+      "path": "maester/TestResults-2026-10-07-060110.json",
+      "tool": "maester",
+      "day": 37,
+      "executed_at": "2026-10-07T06:01:10Z",
+      "sha256": "077008f6564eda5288466e110a785089ed439beca875c6bb07b8e835cc39aace"
+    },
+    {
+      "path": "maester/TestResults-2026-10-08-060350.json",
+      "tool": "maester",
+      "day": 38,
+      "executed_at": "2026-10-08T06:03:50Z",
+      "sha256": "b93c802940ff310e28b11c38691f4990b5f73720594ef5d630e2b8828c72e55d"
+    },
+    {
+      "path": "maester/TestResults-2026-10-09-061159.json",
+      "tool": "maester",
+      "day": 39,
+      "executed_at": "2026-10-09T06:11:59Z",
+      "sha256": "e730b36d9919bb998407a335f447ec2de021cf5729f7f9c1019947fedb039df6"
+    },
+    {
+      "path": "maester/TestResults-2026-10-10-060506.json",
+      "tool": "maester",
+      "day": 40,
+      "executed_at": "2026-10-10T06:05:06Z",
+      "sha256": "be4485f3662169e4c2dd2a081044b867e56ec8028ad43eec5c581d07ce4809f6"
+    },
+    {
+      "path": "scubagear/2026-10-10/ScubaResults_26c10a76-0f56-4f16-bdef-d255f0cd5bf6.json",
+      "tool": "scubagear",
+      "day": 40,
+      "executed_at": "2026-10-10T07:09:11.880Z",
+      "sha256": "0d2a2cf0a6f0823cccf0cc363c63a2f4bcd000c66bd97be53193e125b0546680"
+    },
+    {
+      "path": "maester/TestResults-2026-10-11-060514.json",
+      "tool": "maester",
+      "day": 41,
+      "executed_at": "2026-10-11T06:05:14Z",
+      "sha256": "5f80c6c554babb9ae8dd84defd4a4de51bd49bb80f1daf389d9ec0bb4a2bda67"
+    },
+    {
+      "path": "maester/TestResults-2026-10-12-060527.json",
+      "tool": "maester",
+      "day": 42,
+      "executed_at": "2026-10-12T06:05:27Z",
+      "sha256": "9ddbf0fae1184399928b36a8da0bad0a6180f946bc9c106d2e61297dce303b6a"
+    },
+    {
+      "path": "maester/TestResults-2026-10-13-061638.json",
+      "tool": "maester",
+      "day": 43,
+      "executed_at": "2026-10-13T06:16:38Z",
+      "sha256": "8795ff7d3c2b6359fd6b61856d1c0df37f6f1a5f013379de6a6e0e82253347c8"
+    },
+    {
+      "path": "maester/TestResults-2026-10-14-061125.json",
+      "tool": "maester",
+      "day": 44,
+      "executed_at": "2026-10-14T06:11:25Z",
+      "sha256": "bb8e245cceb0d1cd0f4ea16a772fa7701a53f4673c21861fbcde58e93adb5a73"
+    },
+    {
+      "path": "maester/TestResults-2026-10-15-061507.json",
+      "tool": "maester",
+      "day": 45,
+      "executed_at": "2026-10-15T06:15:07Z",
+      "sha256": "e4915318a78c2ec349ccf538669ce844c0eab03540626ea09814bf1879d25abf"
+    },
+    {
+      "path": "maester/TestResults-2026-10-16-061947.json",
+      "tool": "maester",
+      "day": 46,
+      "executed_at": "2026-10-16T06:19:47Z",
+      "sha256": "b5d4e5b532f32ef404e0ee5e01af352de617750825ffc33387fd43f6d7a3b922"
+    },
+    {
+      "path": "maester/TestResults-2026-10-17-060646.json",
+      "tool": "maester",
+      "day": 47,
+      "executed_at": "2026-10-17T06:06:46Z",
+      "sha256": "cf3fe943d493925b5eb7ebc971e7af72475c3f676ae304b90f6b2a0658ad2c8c"
+    },
+    {
+      "path": "scubagear/2026-10-17/ScubaResults_8b8d5394-4ebd-455f-a904-9d5e6249d656.json",
+      "tool": "scubagear",
+      "day": 47,
+      "executed_at": "2026-10-17T07:16:51.605Z",
+      "sha256": "330571e2c406e8ebc042d697a1ccaea512b34b705ddfc068c8e14505ea5f8c28"
+    },
+    {
+      "path": "maester/TestResults-2026-10-18-061801.json",
+      "tool": "maester",
+      "day": 48,
+      "executed_at": "2026-10-18T06:18:01Z",
+      "sha256": "4a34a6cff04dfb5e30504408a80efb1d9ebced3ee6418a8af00b03dbcad63107"
+    },
+    {
+      "path": "maester/TestResults-2026-10-19-061503.json",
+      "tool": "maester",
+      "day": 49,
+      "executed_at": "2026-10-19T06:15:03Z",
+      "sha256": "e430073d240cd5d279825aedaf0551b1798c7f296be96e16c916441a3d3a9cfd"
+    },
+    {
+      "path": "maester/TestResults-2026-10-20-061712.json",
+      "tool": "maester",
+      "day": 50,
+      "executed_at": "2026-10-20T06:17:12Z",
+      "sha256": "149380fae11f51c2a53a3f8a23141e16c97784d1eab66687793b63f2c2ee25d9"
+    },
+    {
+      "path": "maester/TestResults-2026-10-21-061320.json",
+      "tool": "maester",
+      "day": 51,
+      "executed_at": "2026-10-21T06:13:20Z",
+      "sha256": "c7127ed9c691c72c9d1d0ced14c999c840a89bef149ee30d8b002b0710a8cba3"
+    },
+    {
+      "path": "maester/TestResults-2026-10-22-060627.json",
+      "tool": "maester",
+      "day": 52,
+      "executed_at": "2026-10-22T06:06:27Z",
+      "sha256": "f43e871a6950e352d43db810a11ada307c8d6f8b9324578dbdfa5bacdddea607"
+    },
+    {
+      "path": "maester/TestResults-2026-10-23-061211.json",
+      "tool": "maester",
+      "day": 53,
+      "executed_at": "2026-10-23T06:12:11Z",
+      "sha256": "b6defb6d23dd8ffc9f0effae4af1a607d6a10d64bb35d02862d5ccdba091a1f7"
+    },
+    {
+      "path": "maester/TestResults-2026-10-24-060108.json",
+      "tool": "maester",
+      "day": 54,
+      "executed_at": "2026-10-24T06:01:08Z",
+      "sha256": "de7f4b71afc12ec64d3c72610380f8c3dca64c6e9ca304f8bfa9307fb22a044d"
+    },
+    {
+      "path": "scubagear/2026-10-24/ScubaResults_0db415a8-1109-4c7c-b46b-bcafd142234f.json",
+      "tool": "scubagear",
+      "day": 54,
+      "executed_at": "2026-10-24T07:19:52.375Z",
+      "sha256": "5aca2510e99ec72cfbed7bf2887649a03c7bb4355a269593afd7e6b0e6a7bb86"
+    },
+    {
+      "path": "maester/TestResults-2026-10-25-061725.json",
+      "tool": "maester",
+      "day": 55,
+      "executed_at": "2026-10-25T06:17:25Z",
+      "sha256": "45e1d7dc4fbe87f70e41167fa46b437b43e9b3b5feca5727bb4f916f08c64f3c"
+    },
+    {
+      "path": "maester/TestResults-2026-10-26-061754.json",
+      "tool": "maester",
+      "day": 56,
+      "executed_at": "2026-10-26T06:17:54Z",
+      "sha256": "97190d019eec64c4f61b27e86af29f9609ce02c66bacb359af54c38ea592b9bc"
+    },
+    {
+      "path": "maester/TestResults-2026-10-27-061407.json",
+      "tool": "maester",
+      "day": 57,
+      "executed_at": "2026-10-27T06:14:07Z",
+      "sha256": "5b2af6bb4115430b3c6c86ef6066a80f11225ed21f0bf628e9d0c1a93cf3a6fe"
+    },
+    {
+      "path": "maester/TestResults-2026-10-28-060953.json",
+      "tool": "maester",
+      "day": 58,
+      "executed_at": "2026-10-28T06:09:53Z",
+      "sha256": "2708edc1d9d6d66696b349c8d00d36812dcc9f3c8d633deecde6bf0c3753825a"
+    },
+    {
+      "path": "maester/TestResults-2026-10-29-060417.json",
+      "tool": "maester",
+      "day": 59,
+      "executed_at": "2026-10-29T06:04:17Z",
+      "sha256": "f4a5653966b4649768dc92aaf7458bb6092b9f844beb9506c4efdc43ac3fc6ae"
+    },
+    {
+      "path": "maester/TestResults-2026-11-04-060834.json",
+      "tool": "maester",
+      "day": 65,
+      "executed_at": "2026-11-04T06:08:34Z",
+      "sha256": "533f96dbcda1317be109a1f5aa3109920e22c2748b7b12bcb71d86775b881ac2"
+    },
+    {
+      "path": "maester/TestResults-2026-11-05-060124.json",
+      "tool": "maester",
+      "day": 66,
+      "executed_at": "2026-11-05T06:01:24Z",
+      "sha256": "be13b315fdc08187f5e0585e3d8b6290b26992a20a44dfd9dd73941e50fcc8b1"
+    },
+    {
+      "path": "maester/TestResults-2026-11-06-060220.json",
+      "tool": "maester",
+      "day": 67,
+      "executed_at": "2026-11-06T06:02:20Z",
+      "sha256": "924d730c36c8c77cba3041643bc88773bc572463eba987a69d536d3d8760f99b"
+    },
+    {
+      "path": "maester/TestResults-2026-11-07-061736.json",
+      "tool": "maester",
+      "day": 68,
+      "executed_at": "2026-11-07T06:17:36Z",
+      "sha256": "dc528c258f9be7702d63917f0f388ce81340b82249c14cce8e95e38e6480feb7"
+    },
+    {
+      "path": "scubagear/2026-11-07/ScubaResults_dd083e89-2b60-4663-b104-d36be0e233e6.json",
+      "tool": "scubagear",
+      "day": 68,
+      "executed_at": "2026-11-07T07:12:09.526Z",
+      "sha256": "5e9665d9acbbcadb34fb5ce35f5c761e648f8ea25238de9f8337b18ea7842539"
+    },
+    {
+      "path": "maester/TestResults-2026-11-08-060748.json",
+      "tool": "maester",
+      "day": 69,
+      "executed_at": "2026-11-08T06:07:48Z",
+      "sha256": "92804fee18c4c0e92e29e74232a8d30835ad3f127ece32a96515e5f7fe7c1bb4"
+    },
+    {
+      "path": "maester/TestResults-2026-11-09-060413.json",
+      "tool": "maester",
+      "day": 70,
+      "executed_at": "2026-11-09T06:04:13Z",
+      "sha256": "1cb812b93e3d5c6a13726fb12b98df4c91076ebc29d3dc128202aefe9b0a76e1"
+    },
+    {
+      "path": "maester/TestResults-2026-11-10-061805.json",
+      "tool": "maester",
+      "day": 71,
+      "executed_at": "2026-11-10T06:18:05Z",
+      "sha256": "4c233636c49a1f64b3975f34dd212b2d37b84065d407d4736618cbcc93514811"
+    },
+    {
+      "path": "maester/TestResults-2026-11-11-060029.json",
+      "tool": "maester",
+      "day": 72,
+      "executed_at": "2026-11-11T06:00:29Z",
+      "sha256": "b61731559a36476d57784d91ad408377898577364ea450d1fc76ca67945fbf6a"
+    },
+    {
+      "path": "maester/TestResults-2026-11-12-060203.json",
+      "tool": "maester",
+      "day": 73,
+      "executed_at": "2026-11-12T06:02:03Z",
+      "sha256": "d07266c881df1baf932282c503d6204e5739234cceeb1645f5f2124ac0d4e0fb"
+    },
+    {
+      "path": "maester/TestResults-2026-11-13-061924.json",
+      "tool": "maester",
+      "day": 74,
+      "executed_at": "2026-11-13T06:19:24Z",
+      "sha256": "333bb68ce3f7204b187d6f01ee13dfeaf37bf8c0f603a35991a47df75abb6209"
+    },
+    {
+      "path": "maester/TestResults-2026-11-14-060424.json",
+      "tool": "maester",
+      "day": 75,
+      "executed_at": "2026-11-14T06:04:24Z",
+      "sha256": "02784cbbeff0f0ed8a1efbca9f7ab2948cbc2dfbbc4950506189e2f3ef02bf85"
+    },
+    {
+      "path": "scubagear/2026-11-14/ScubaResults_01c114fe-f656-4129-aeaa-28562a2d802b.json",
+      "tool": "scubagear",
+      "day": 75,
+      "executed_at": "2026-11-14T07:19:01.290Z",
+      "sha256": "afdb8f2c001e866fba812d0134d7b7c054b1fdf2cd9460c3c77d485cf7ecf8ae"
+    },
+    {
+      "path": "maester/TestResults-2026-11-15-061417.json",
+      "tool": "maester",
+      "day": 76,
+      "executed_at": "2026-11-15T06:14:17Z",
+      "sha256": "16755f0e7e5bfe814f25c016876be1dac7a6c2f96a17369398379bebf8e14c5c"
+    },
+    {
+      "path": "maester/TestResults-2026-11-16-060812.json",
+      "tool": "maester",
+      "day": 77,
+      "executed_at": "2026-11-16T06:08:12Z",
+      "sha256": "7602b2d1c562e5ef7d9e671ba2ff185d0f3c3cc8277e532cd8578da36553efcc"
+    },
+    {
+      "path": "maester/TestResults-2026-11-17-060958.json",
+      "tool": "maester",
+      "day": 78,
+      "executed_at": "2026-11-17T06:09:58Z",
+      "sha256": "3358c3f648670075e865a0f1f5e004448bf096b6e1a70cfad0da0147e1452593"
+    },
+    {
+      "path": "maester/TestResults-2026-11-18-061140.json",
+      "tool": "maester",
+      "day": 79,
+      "executed_at": "2026-11-18T06:11:40Z",
+      "sha256": "ba1d23be190bc28dc3aa01f11f18a45d4c897bd8f92aa50cf2974301bd681905"
+    },
+    {
+      "path": "maester/TestResults-2026-11-19-061620.json",
+      "tool": "maester",
+      "day": 80,
+      "executed_at": "2026-11-19T06:16:20Z",
+      "sha256": "99e4e392af8debb0a6ffdc76edac9a4727996b0f7000374cd89173330c5c6810"
+    },
+    {
+      "path": "maester/TestResults-2026-11-20-061750.json",
+      "tool": "maester",
+      "day": 81,
+      "executed_at": "2026-11-20T06:17:50Z",
+      "sha256": "ecc70b5415be6430878b951c8e8c5f7287859c7fb48d8ecd089bd14ab493f2f3"
+    },
+    {
+      "path": "maester/TestResults-2026-11-21-061717.json",
+      "tool": "maester",
+      "day": 82,
+      "executed_at": "2026-11-21T06:17:17Z",
+      "sha256": "e42e07e57a04057678649849b7b4740aded8d9781add1cc0bf202199e016b5e2"
+    },
+    {
+      "path": "scubagear/2026-11-21/ScubaResults_212fb0a0-2be7-4902-b68a-810b628db4c6.json",
+      "tool": "scubagear",
+      "day": 82,
+      "executed_at": "2026-11-21T07:01:06.754Z",
+      "sha256": "c38efdc79e9af0e42b5be2a4b83ea309f40a96eb6154cddd4f14b36df9c761c4"
+    },
+    {
+      "path": "maester/TestResults-2026-11-22-061831.json",
+      "tool": "maester",
+      "day": 83,
+      "executed_at": "2026-11-22T06:18:31Z",
+      "sha256": "5b9a8cfd2a36c7a8bb5da552df728e6452d376d3d4704b55a023bb319dd0cec8"
+    },
+    {
+      "path": "maester/TestResults-2026-11-23-061744.json",
+      "tool": "maester",
+      "day": 84,
+      "executed_at": "2026-11-23T06:17:44Z",
+      "sha256": "b3dcf812bcd851f7c2bfb6a4285f6ae502d51c7450897b0379ced9cea8d3bc49"
+    },
+    {
+      "path": "maester/TestResults-2026-11-24-061403.json",
+      "tool": "maester",
+      "day": 85,
+      "executed_at": "2026-11-24T06:14:03Z",
+      "sha256": "54540a16a7ea02ad45858e7640fda61e539fe54fac3ff61c22f40069d290493f"
+    },
+    {
+      "path": "maester/TestResults-2026-11-25-061057.json",
+      "tool": "maester",
+      "day": 86,
+      "executed_at": "2026-11-25T06:10:57Z",
+      "sha256": "5e4d25d3dba80383baf0b1a9de54a41cceb4b0b1060909f3ca56d1a261a9ef10"
+    },
+    {
+      "path": "maester/TestResults-2026-11-26-061539.json",
+      "tool": "maester",
+      "day": 87,
+      "executed_at": "2026-11-26T06:15:39Z",
+      "sha256": "5128274b854c6030fcf0a51f5ce770070e47189a09435b4f17753eb5456f28b1"
+    },
+    {
+      "path": "maester/TestResults-2026-11-27-061328.json",
+      "tool": "maester",
+      "day": 88,
+      "executed_at": "2026-11-27T06:13:28Z",
+      "sha256": "b96bfae4cd710d26fb47428927199881abd321b146ffe9ecf5bc002265fd8b78"
+    },
+    {
+      "path": "maester/TestResults-2026-11-28-060800.json",
+      "tool": "maester",
+      "day": 89,
+      "executed_at": "2026-11-28T06:08:00Z",
+      "sha256": "e5a81923b5bb30fab0a4e8b987540584679d0cd05cab705259f4db6b3d27952a"
+    },
+    {
+      "path": "scubagear/2026-11-28/ScubaResults_93695078-54d5-4e2b-87f3-e58c352b9227.json",
+      "tool": "scubagear",
+      "day": 89,
+      "executed_at": "2026-11-28T07:06:40.482Z",
+      "sha256": "616aba3b86a144dc1bd49e990656a9a3a255b82a274bd6401cd65c8c1ae12daa"
+    },
+    {
+      "path": "maester/TestResults-2026-11-29-060312.json",
+      "tool": "maester",
+      "day": 90,
+      "executed_at": "2026-11-29T06:03:12Z",
+      "sha256": "1b78834ede69089190423b6c3f393421a3ccc8c13611f84463635bfb2be1ff8a"
+    }
+  ]
+}
