@@ -15,6 +15,8 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 | **Identity snapshots** (v1.1) | Every user, guest, role, group and app permission in a tenant. The raw snapshot holds real names. |
 | **Access review decisions** (v1.1) | Who decided to keep or revoke which access, and why. Auditors rely on them. |
 | **The review-sheet secret** (`data/keys/review-sheets.key`) | Whoever holds it can forge rows on an offline reviewer sheet. |
+| **The remediation app's credentials** (v1.1, optional) | A certificate or token that can remove roles, memberships and app permissions. Off unless `ADJ_ENABLE_REMEDIATION=1`. |
+| **The revocation script** (v1.1) | It holds real object IDs, so it can run. Whoever runs it changes the tenant with their own sign-in. |
 
 ## Trust boundaries
 
@@ -22,7 +24,7 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 2. **Uploaded files.** ScubaGear and Maester output, and PDF or PNG evidence. These are untrusted input.
 3. **The data folder and the database.** Anyone with file-system or database access is outside what the app can stop. The ledger is designed so that their changes are **detected**, not prevented.
 4. **The writ, once it leaves.** An auditor receives a zip and has to be able to trust it without trusting us.
-5. **Microsoft Graph** (v1.1). Responses are untrusted input, and the client must never act on the tenant.
+5. **Microsoft Graph** (v1.1). Responses are untrusted input. The reader never acts on the tenant. Only remediation can, through a script the owner runs, or the CLI behind a feature flag with a separate app.
 
 ## STRIDE
 
@@ -50,6 +52,12 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 | **Denial of service / XXE:** a hostile .xlsx | Sheet import | 5 MB cap; zip member, total-size and compression-ratio limits; XML parsed with `defusedxml` with DTDs forbidden; row cap. CSV cells that would start a formula are prefixed with `'` on export. | `test_review_sheets.py::test_xml_entities_are_refused`, `::test_a_zip_bomb_is_refused` |
 | **Repudiation:** "I never revoked that" / "nobody reviewed it" | Access reviews | Each decision is its own ledger entry (also in bulk) with actor, channel (app or sheet) and a hash of the justification. Completion stores a hashed report and attaches it as evidence. | `test_campaigns.py::test_the_demo_review_is_complete_and_fully_ledgered` |
 | **Information disclosure:** identities in a review or its report | Access API, reports | Only `user-…`/`id-…` tokens and redacted names leave the API or enter the report. Scope groups and break-glass accounts are chosen by token. | `test_campaigns.py::test_nothing_identifying_leaves_the_access_api` |
+| **Tampering / elevation:** remediation removes more than was approved, or deletes an account | Remediation | Each revocation maps to exactly one request. Every request is checked against an allow-list before it is sent (only the six removal shapes; group memberships always by `/$ref`), so no user, group or app can be deleted or disabled. | `test_remediation.py::test_only_allow_listed_changes_can_be_sent`, `::test_every_action_is_one_allow_listed_request_and_none_deletes_an_object`, `test_remediation_execute.py::test_the_writer_refuses_anything_outside_the_allow_list` |
+| **Denial of service:** remediation locks everyone out | Remediation | The last enabled Global Administrator (direct or through a group) is never removed; checked in the plan and again live. Break-glass accounts and the operator's own account are never touched. | `test_remediation.py::test_the_last_global_admin_is_never_removed`, `::test_break_glass_accounts_are_never_touched`, `::test_the_script_checks_live_that_a_global_admin_remains`, `test_remediation_execute.py::test_the_operator_never_changes_their_own_access` |
+| **Spoofing:** a web page or another integration triggers changes in the tenant | Remediation | No HTTP endpoint writes to a tenant. Direct execution is CLI only, behind `ADJ_ENABLE_REMEDIATION=1`, with a separate app, a dry run of the same plan within 24 hours and the tenant domain typed back. MCP, webhooks and ingest have no remediation path. | `test_remediation_execute.py::test_direct_execution_is_off_unless_enabled`, `::test_a_dry_run_is_required_first`, `::test_the_tenant_domain_must_be_typed_back`, `::test_a_changed_plan_needs_a_new_dry_run` |
+| **Tampering:** a partial batch leaves an unknown state | Remediation | The batch stops at the first unexpected error and reports what was done, what failed and what wasn't attempted. Each outcome is ledgered. | `test_remediation_execute.py::test_the_batch_stops_at_the_first_unexpected_error`, `test_remediation.py::test_the_script_stops_at_the_first_unexpected_error` |
+| **Information disclosure:** the revocation script leaks object IDs | Script download | An explicit opt-in (a ticked acknowledgement; `includeRawIds: true` in the API), `Cache-Control: no-store`, never stored. Only its SHA-256 goes into the ledger. Remediation rows, views and ledger entries carry tokens only, and Graph error messages are redacted. | `test_remediation_store.py::test_the_script_download_is_an_explicit_ledgered_opt_in`, `::test_the_remediation_view_has_labels_and_no_raw_ids` |
+| **Repudiation:** "the access was removed" / "nobody ran that" | Remediation | Plans, downloads, dry runs, executions and verifications are each ledgered. Verification comes from a later snapshot, not from the script's say-so. | `test_remediation_store.py::test_the_day_88_snapshot_verifies_one_revocation_and_not_the_other` |
 
 ## Out of scope for v1.0
 

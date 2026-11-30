@@ -2,6 +2,26 @@
 
 ## Unreleased — v1.1 "Excommunicado"
 
+### Phase 11: Remediation ("excommunication")
+- **Excommunication (approved revocations).** Completing an access review plans one revocation per revoke decision, against the latest identity snapshot. A completed review shows each one as "Revoked (pending verification)", "Revoked (verified)", "Revocation not observed", "Blocked" (with the reason) or "Failed".
+- **Generate, don't execute (default).** Download a reviewed PowerShell script (Microsoft Graph PowerShell SDK, Windows PowerShell 5.1 and PowerShell 7).
+  - It has one commented block per decision and supports `-WhatIf`.
+  - It checks the tenant and the signed-in operator, counts Global Administrators live, and stops at the first unexpected error, listing what was and wasn't done.
+  - The download is an explicit opt-in, because it holds real object IDs. It is ledgered by hash and never stored.
+- **Guardrails, enforced in code:** never remove the last enabled Global Administrator; never touch break-glass accounts; never act on the operator's own account; never delete or disable an account, group or app (an allow-list of six removal requests; memberships only by `/$ref`); stop at the first unexpected error.
+- **Verification:** every new identity snapshot settles open revocations: gone means verified, still there means not observed. Each change is ledgered.
+- **Optional direct execution** (`adj remediate dry-run` / `execute`), CLI only. It needs:
+  - `ADJ_ENABLE_REMEDIATION=1`;
+  - a separate write-capable app registration, never the reader;
+  - a dry run of the same plan within 24 hours;
+  - the tenant's primary domain typed back.
+
+  It is tested only against mocked Microsoft Graph.
+- **`adj remediate plan | script | verify`** for the default path.
+- **Permissions:** the remediation app's least-privileged permissions are listed with reasons in `docs/graph-permissions.md`, checked against Microsoft Learn.
+- **Demo:** the Autumn review now also revokes the referrals guest who left on day 75. The day-88 snapshot verifies that revocation and shows the other seven as not observed. The demo ledger now has 185 entries.
+- **Dependencies:** none added.
+
 ### Phase 10: Review campaigns
 - **Access reviews (campaigns).** Choose what to review:
   - privileged roles;
@@ -20,7 +40,7 @@
 - **Completion** freezes the decisions, stores a redacted report, and attaches it as evidence to NIST PR.AA-05, SOC 2 CC6.2 and CC6.3, and ISO 5.15 and 5.18. The report appears in dockets and writs.
 - **Coverage:** the Campaigns screen and the Overview show grants that are unreviewed since the last review, and reviewed grants that have since changed (stale).
 - **Review settings:** partner domains, break-glass accounts and the Global Administrator limit.
-- **Demo:** a completed "Autumn access review" on the day-45 snapshot. The demo ledger now has 176 entries.
+- **Demo:** a completed "Autumn access review" on the day-45 snapshot. The demo ledger then had 176 entries.
 - **Dependencies:** `defusedxml` added, for safe XLSX parsing; `types-defusedxml` for type checking.
 
 ### Phase 9: Identity snapshots from Microsoft Graph

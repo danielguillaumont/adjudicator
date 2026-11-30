@@ -4,13 +4,13 @@
 
 Items below are blocked on something only Daniel can do. Everything else continues.
 
-1. **Microsoft Graph app registration (Phase 14, when you're ready).** Everything for identity snapshots runs on recorded fictional responses. To collect from your tenant, follow `docs/graph-permissions.md`: create a certificate, register a read-only app, grant the listed permissions with admin consent, then run `adj collect identity`. Nothing has been run against any tenant.
+1. **Microsoft Graph app registration (Phase 14, when you're ready).** Everything for identity snapshots runs on recorded fictional responses. To collect from your tenant, follow `docs/graph-permissions.md`: create a certificate, register a read-only app, grant the listed permissions with admin consent, then run `adj collect identity`. Nothing has been run against any tenant. The **remediation app** for direct execution is optional and separate (same doc, "The remediation app"). The default path needs no write app: you run the generated script yourself.
 2. **Licence for the repository.** There is no `LICENSE` file (there wasn't one in The Continental either). Pick one (e.g. MIT or Apache-2.0) and add it; `pyproject.toml` deliberately has no `license` field until then.
 
 ## Where we are
 
-- **Current phase:** Phase 10 (review campaigns), branch `phase-10-campaigns`.
-- **Next step:** Phase 11 (remediation: generated scripts, guarded direct execution, verification).
+- **Current phase:** Phase 11 (remediation), branch `phase-11-remediation`.
+- **Next step:** Phase 12 (continuous collection and alerts), then the v1.1.0 release.
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -303,3 +303,87 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 **Known gaps**
 - Reviewers are labels, not accounts. Anyone using the app can record a decision for any reviewer. Owner login arrives in Phase 12.
 - Revocations are not carried out yet; Phase 11 adds generated remediation scripts and verification.
+
+**Merged:** PR #45 (squash). CI went green after one fix: CI uploads a Maester run before seeding the demo, which creates the tenant without the demo flag. So the access-review seed now finds the tenant by GUID, as the other seeds do, and there's a regression test.
+
+### Phase 11: Remediation ("excommunication") (2026-11-30)
+
+**Delivered**
+- **Locators:** `identity.normalise` now also returns raw Graph identifiers per grant fingerprint (role assignment, group, app role assignment, delegated grant and scopes). They sit beside the grants, so state hashes don't change, and they are never stored in the database.
+- **Pure module `remediation.py`:**
+  - targets and the one Graph request each;
+  - a request allow-list;
+  - the guardrails: last enabled Global Administrator, directly or through a group; break-glass; operator; no locator; unsafe request;
+  - least-privileged permissions per plan;
+  - the plan hash;
+  - verification;
+  - the PowerShell script.
+- **Storage:** migration 0006 (`remediations`: states and reasons, no raw IDs) and seven ledger types (`remediation.*`).
+- **Service `remediation_store.py`:**
+  - plan on completion;
+  - re-plan on every script or dry run (break-glass changes block or unblock);
+  - settle open revocations whenever a snapshot is stored;
+  - the script download;
+  - the API view.
+- **Direct execution `remediation_execute.py`:**
+  - the flag;
+  - a separate client ID;
+  - the operator, tenant and permissions read from the token;
+  - a live Global Administrator count;
+  - a dry run ledgered with the plan hash, valid for 24 hours;
+  - `--confirm-domain`;
+  - an allow-listed `GraphWriter` (no redirects, throttling retried);
+  - a stop at the first unexpected error, with errors redacted.
+- **CLI:** `adj remediate plan | script | verify | dry-run | execute`.
+- **API:** `GET /api/access/campaigns/{id}/remediation` and `POST …/remediation/script` (`includeRawIds: true` required).
+- **Web:** the completed review gains **Excommunication (approved revocations)**:
+  - each revocation's state and reason;
+  - a summary line;
+  - the script download behind an acknowledgement;
+  - a note when direct execution is on.
+
+  Ledger rows for `remediation.*` are summarised and link to the review.
+- **Demo:** the Autumn review also revokes the referrals guest who leaves on day 75 (8 revokes, 54 keeps). After seeding, 1 revocation is verified by the day-88 snapshot and 7 are not observed. The demo ledger has 185 entries, and CI expects that.
+- **Docs:**
+  - `docs/remediation.md` (new);
+  - the remediation app in `docs/graph-permissions.md`, verified against Microsoft Learn on 2026-11-30;
+  - ADR 0014;
+  - `docs/access-reviews.md`, `docs/statuses.md`, `docs/threat-model.md` (six STRIDE rows), `.env.example`.
+- **Tests:**
+  - `test_remediation.py`:
+    - each guardrail blocks with its message, including Global Administrator through a group and disabled admins;
+    - the allow-list refuses user, group and app deletes, `members` without `$ref`, and odd bodies;
+    - delegated scope reduction;
+    - permissions and the plan hash;
+    - **the golden script** (`tests/golden/remediation-script.ps1`) and hostile text;
+    - the script **run in PowerShell with stubbed Graph cmdlets**: every block in order, `-WhatIf` changes nothing, stop at the first error, already gone, own account skipped, wrong tenant refused, live last-admin check.
+  - `test_remediation_store.py`:
+    - planning on completion;
+    - **the day-88 snapshot verifies the referrals guest and not the disabled Global Admin**, then a later snapshot verifies the rest;
+    - an older snapshot says nothing;
+    - break-glass re-planning;
+    - the API view with no raw IDs;
+    - the script opt-in and its ledger hash;
+    - the client header;
+    - the CLI.
+  - `test_remediation_execute.py` (mocked Graph only):
+    - off by default;
+    - dry run required;
+    - the domain typed back;
+    - a changed plan or an old dry run is refused;
+    - missing permissions;
+    - another tenant;
+    - the live Global Admin check;
+    - the operator's own account;
+    - exactly the planned requests, then verification;
+    - stop at the first error (redacted, no token);
+    - 404 counts as already gone;
+    - throttling is retried;
+    - the writer refuses non-allow-listed requests;
+    - token claims.
+  - Web: format and ledger tests; the Playwright campaign e2e now checks the revocation, the opt-in and the script download; the access-review screen check covers the new section.
+
+**Known gaps**
+- The PowerShell tests skip when neither `pwsh` nor Windows PowerShell is installed. GitHub's Ubuntu runners have `pwsh`, and Daniel's machine has Windows PowerShell 5.1.
+- Nothing has been run against a real tenant. Direct execution and the script are exercised only against mocks and stubs; Phase 14 runs the script against the lab.
+- The script's live Global Administrator check counts direct assignments. The plan's check, made before the script is written, also covers Global Administrators through a group and disabled accounts.

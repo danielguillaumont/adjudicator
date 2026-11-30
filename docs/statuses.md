@@ -62,6 +62,20 @@ The newest completed access review (campaign) whose scope covers a grant decides
 
 Inside a completed review, each item also shows what the latest snapshot says now: **Unchanged**, **Changed since** or **Gone**. Gone usually means a revocation was carried out.
 
+### Revocations (Excommunication)
+
+Each revoke decision in a completed review becomes a revocation. Only a snapshot taken **after** the review (or after Adjudicator carried it out) can settle it.
+
+| Status | Rule |
+| --- | --- |
+| **Revoked (pending verification)** | Planned, or carried out by Adjudicator, and no later snapshot yet. |
+| **Revoked (verified)** | A later snapshot no longer shows the access. |
+| **Revocation not observed** | A later snapshot still shows the access. |
+| **Blocked** | A guardrail stops Adjudicator from changing it (break-glass account, the operator's own account, the last Global Administrator, or no identifiers to remove it with). The reason is shown. |
+| **Failed** | Direct execution got an unexpected error, and the batch stopped there. |
+
+See [remediation.md](remediation.md#4-verify).
+
 ## Unknown data from Microsoft Graph
 
 An identity snapshot says what it couldn't see. There are three cases:
