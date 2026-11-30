@@ -73,6 +73,7 @@ def _cmd_import(args: argparse.Namespace) -> int:
                     data=path.read_bytes(),
                     data_dir=get_settings().data_dir,
                     tenant_id=tenant_id,
+                    actor="owner via CLI",
                 )
             except (ParseError, ImportRefused) as error:
                 session.rollback()
@@ -87,6 +88,24 @@ def _cmd_import(args: argparse.Namespace) -> int:
             label = "imported" if outcome.created else "present "
             print(f"{label} {path.name}: {outcome.message}")
     return 1 if failures else 0
+
+
+def _cmd_ledger_verify(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.ledger import verify_database
+
+    with get_session_factory()() as session:
+        report = verify_database(
+            session, get_settings().data_dir, check_artifacts=not args.skip_artifacts
+        )
+    if report.ok:
+        print(report.message)
+        if report.head_hash:
+            print(f"Head: entry {report.head_seq}, {report.head_hash}")
+        return 0
+    print(f"Ledger verification FAILED. {report.message}", file=sys.stderr)
+    print(f"Entries before the break that verified: {report.checked}.", file=sys.stderr)
+    return 1
 
 
 def _cmd_demo_seed(args: argparse.Namespace) -> int:
@@ -126,6 +145,16 @@ def build_parser() -> argparse.ArgumentParser:
         )
         tool_parser.add_argument("--tenant", help="Tenant id. Default: detect from the file.")
         tool_parser.set_defaults(handler=_cmd_import)
+
+    ledger = commands.add_parser("ledger", help="The evidence ledger.")
+    ledger_commands = ledger.add_subparsers(dest="ledger_command", required=True, metavar="ACTION")
+    verify = ledger_commands.add_parser(
+        "verify", help="Re-walk the hash chain and check every signature and artifact hash."
+    )
+    verify.add_argument(
+        "--skip-artifacts", action="store_true", help="Don't re-hash artifact files on disk."
+    )
+    verify.set_defaults(handler=_cmd_ledger_verify)
 
     demo = commands.add_parser("demo", help="Fictional demo data.")
     demo_commands = demo.add_subparsers(dest="demo_command", required=True, metavar="ACTION")
