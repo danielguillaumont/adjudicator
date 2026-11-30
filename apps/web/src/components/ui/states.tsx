@@ -30,7 +30,7 @@ export function ErrorState({ title, message, action }: { title: string; message:
 
 export function LoadingRows({ label, rows = 3 }: { label: string; rows?: number }) {
   return (
-    <div role="status" aria-live="polite" className="space-y-2">
+    <div role="status" aria-live="polite" data-loading="true" className="space-y-2">
       <span className="sr-only">{label}</span>
       {Array.from({ length: rows }, (_, index) => (
         <div key={index} className="h-11 animate-pulse rounded-[7px] bg-surface" />

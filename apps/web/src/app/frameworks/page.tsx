@@ -7,6 +7,7 @@ import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/buttons";
 import { PageBody, PageHeader, SectionTitle } from "@/components/ui/page";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/ui/states";
+import { TableScroll } from "@/components/ui/table-scroll";
 import {
   type AiStatus,
   type CheckRow,
@@ -307,7 +308,7 @@ function FrameworkCards({
 
 function ControlsTable({ detail }: { detail: FrameworkDetail }) {
   return (
-    <div className="relative overflow-x-auto rounded-[10px] border border-border-subtle">
+    <TableScroll label="Framework controls">
       <table className="w-full min-w-[820px] text-left text-[13px]">
         <thead>
           <tr className="h-9 border-b border-border-subtle text-[12px] text-text-muted">
@@ -352,7 +353,7 @@ function ControlsTable({ detail }: { detail: FrameworkDetail }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   );
 }
 

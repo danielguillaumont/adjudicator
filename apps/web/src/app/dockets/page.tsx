@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/buttons";
 import { PageBody, PageHeader, SectionTitle } from "@/components/ui/page";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/ui/states";
 import { ReviewChip, StatusChip } from "@/components/ui/status-chip";
+import { TableScroll } from "@/components/ui/table-scroll";
 import {
   type ControlDocket,
   type DocketCheck,
@@ -106,7 +107,7 @@ function ChecksTable({ docket }: { docket: ControlDocket }) {
     );
   }
   return (
-    <div className="relative overflow-x-auto rounded-[10px] border border-border-subtle">
+    <TableScroll label="Mapped check results">
       <table className="w-full min-w-[640px] text-left text-[13px]">
         <thead>
           <tr className="h-9 border-b border-border-subtle text-[12px] text-text-muted">
@@ -149,7 +150,7 @@ function ChecksTable({ docket }: { docket: ControlDocket }) {
       <p className="border-t border-border-subtle px-4 py-2 text-[12px] text-text-muted">
         One mark per run, oldest first (last 30). Days without a run are unknown, never counted as passing.
       </p>
-    </div>
+    </TableScroll>
   );
 }
 

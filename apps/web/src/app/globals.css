@@ -22,7 +22,7 @@
   /* Typography */
   --text-primary: #f1eee7;
   --text-secondary: #b8b3aa;
-  --text-muted: #88847d;
+  --text-muted: #948f87;
   --text-disabled: #625f5a;
   --text-inverse: #181714;
 
@@ -181,91 +181,94 @@
   --color-document-accent: var(--document-accent);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* Element defaults live in the base layer so Tailwind utilities (text-*, bg-*) win. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  min-width: 320px;
-  min-height: 100%;
-  background: var(--canvas);
-  color-scheme: dark;
-}
+  html {
+    min-width: 320px;
+    min-height: 100%;
+    background: var(--canvas);
+    color-scheme: dark;
+  }
 
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  background: var(--canvas);
-  color: var(--text-primary);
-  font-family:
-    var(--font-geist-sans),
-    Arial,
-    Helvetica,
-    sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text-primary);
+    font-family:
+      var(--font-geist-sans),
+      Arial,
+      Helvetica,
+      sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
 
-button {
-  color: inherit;
-}
+  button {
+    color: inherit;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
 
-::selection {
-  background: var(--gold-muted);
-  color: var(--text-primary);
-}
+  ::selection {
+    background: var(--gold-muted);
+    color: var(--text-primary);
+  }
 
-:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
 
-html {
-  scrollbar-color: var(--border-strong) var(--canvas);
-  scrollbar-width: thin;
-}
+  html {
+    scrollbar-color: var(--border-strong) var(--canvas);
+    scrollbar-width: thin;
+  }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
 
-::-webkit-scrollbar-track {
-  background: var(--canvas);
-}
+  ::-webkit-scrollbar-track {
+    background: var(--canvas);
+  }
 
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border: 2px solid var(--canvas);
-  border-radius: var(--radius-full);
-}
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border: 2px solid var(--canvas);
+    border-radius: var(--radius-full);
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
 }
 
 .font-display {
