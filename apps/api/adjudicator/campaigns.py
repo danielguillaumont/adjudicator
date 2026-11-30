@@ -939,6 +939,12 @@ def complete(
                 "campaignId": str(campaign.id),
             },
         )
+    # Excommunication: one planned revocation per revoke decision (Phase 11).
+    from adjudicator.remediation_store import plan_on_completion
+
+    plan_on_completion(
+        session, tenant=tenant, campaign=campaign, data_dir=data_dir, actor=actor, now=when
+    )
     session.commit()
     return campaign
 

@@ -1,8 +1,10 @@
 """Access reviews (Excommunicado): settings, campaigns, decisions, sheets, coverage.
 
 Writes need the client header (like every write) and each one is ledgered.
-Nothing here writes to Microsoft 365: revocations are decisions, carried out
-later by the owner (Phase 11). Responses carry tokens, never raw identities.
+Nothing here writes to Microsoft 365. Revocations are carried out by the owner
+with a generated script, or by the CLI behind ADJ_ENABLE_REMEDIATION (never over
+HTTP). Responses carry tokens, never raw identities; the one exception is the
+remediation script, which needs real IDs to run and is an explicit opt-in.
 """
 
 from __future__ import annotations
@@ -36,6 +38,11 @@ from adjudicator.config import get_settings
 from adjudicator.database import get_session
 from adjudicator.dockets import DocketProblem, NotFound, resolve_tenant
 from adjudicator.models import ReviewCampaign, Tenant
+from adjudicator.remediation_store import (
+    RemediationProblem,
+    generate_script,
+    remediation_view,
+)
 from adjudicator.review_sheets import MAX_SHEET_BYTES, SheetRefused
 from adjudicator.schemas import (
     AccessCoverage,
@@ -50,6 +57,8 @@ from adjudicator.schemas import (
     CampaignWriteResponse,
     DecisionRequest,
     GroupChoices,
+    RemediationView,
+    ScriptRequest,
     SheetRequest,
     TenantRead,
 )
@@ -328,4 +337,51 @@ async def import_reviewer_sheet(
             "Each is in the ledger."
         ),
         campaign=_detail(session, tenant, found),
+    )
+
+
+# ------------------------------------------------------------ excommunication
+
+
+@router.get("/campaigns/{campaign_id}/remediation", response_model=RemediationView)
+def remediation(campaign_id: uuid.UUID, session: SessionDep) -> RemediationView:
+    """What became of each revoke decision: planned, verified, not observed, blocked."""
+    found, tenant = _campaign(session, campaign_id)
+    view = remediation_view(
+        session, tenant, found, direct_enabled=get_settings().enable_remediation
+    )
+    return RemediationView.model_validate(view)
+
+
+@router.post("/campaigns/{campaign_id}/remediation/script")
+def remediation_script(
+    campaign_id: uuid.UUID, body: ScriptRequest, session: SessionDep, client: ClientDep
+) -> Response:
+    """The PowerShell script for the open revocations. It holds real IDs: opt-in, ledgered."""
+    found, tenant = _campaign(session, campaign_id)
+    if not body.include_raw_ids:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            "The script contains your tenant's real object IDs so it can run. "
+            "Confirm you want them (includeRawIds: true) and keep the file private.",
+        )
+    try:
+        text, filename = generate_script(
+            session,
+            tenant=tenant,
+            campaign=found,
+            data_dir=get_settings().data_dir,
+            actor=actor_for(client),
+        )
+    except RemediationProblem as error:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error)) from None
+    # A BOM so Windows PowerShell 5.1 reads the file as UTF-8.
+    return Response(
+        content=("\ufeff" + text).encode("utf-8"),
+        media_type="text/plain; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
     )
