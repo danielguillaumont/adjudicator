@@ -1,15 +1,17 @@
 "use client";
 
 import { AlertTriangle, CheckCircle2, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 import { AppShell } from "@/components/shell/app-shell";
 import { Button, LinkButton } from "@/components/ui/buttons";
 import { PageBody, PageHeader } from "@/components/ui/page";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/ui/states";
+import { TableScroll } from "@/components/ui/table-scroll";
 import { plainLabel } from "@/lib/branding";
 import { type LedgerRow, type LedgerVerifyResult, getLedger, verifyLedger } from "@/lib/ledger";
-import { linkedArtifact, linkedSummary } from "@/lib/ledger-format";
+import { linkedArtifact, linkedHref, linkedSummary } from "@/lib/ledger-format";
 import { formatUtc, shortHash } from "@/lib/runs-format";
 
 type Rows =
@@ -25,7 +27,7 @@ const selectClass =
 function VerifyBanner({ verify, onRetry }: { verify: Verify; onRetry: () => void }) {
   if (verify.state === "running") {
     return (
-      <p role="status" className="mb-6 text-[13px] text-text-muted">
+      <p role="status" data-loading="true" className="mb-6 text-[13px] text-text-muted">
         Verifying the chain, signatures and artifact files…
       </p>
     );
@@ -88,7 +90,7 @@ function VerifyBanner({ verify, onRetry }: { verify: Verify; onRetry: () => void
 
 function LedgerTable({ rows }: { rows: LedgerRow[] }) {
   return (
-    <div className="overflow-x-auto rounded-[10px] border border-border-subtle">
+    <TableScroll label="Ledger entries">
       <table className="w-full min-w-[860px] text-left text-[13px]">
         <thead>
           <tr className="h-9 border-b border-border-subtle text-[12px] text-text-muted">
@@ -104,13 +106,20 @@ function LedgerTable({ rows }: { rows: LedgerRow[] }) {
         <tbody>
           {rows.map((row) => {
             const artifact = linkedArtifact(row.payload);
+            const href = linkedHref(row.entryType, row.payload);
             return (
               <tr key={row.seq} className="h-11 border-b border-border-subtle last:border-0 hover:bg-surface-hover">
                 <td className="px-4 font-technical text-text-muted">{row.seq}</td>
                 <td className="whitespace-nowrap px-4 font-technical text-text-secondary">{formatUtc(row.createdAt)}</td>
                 <td className="whitespace-nowrap px-4 text-text-primary">{row.entryLabel}</td>
                 <td className="px-4 text-text-secondary">
-                  {linkedSummary(row.entryType, row.payload) || "—"}
+                  {href ? (
+                    <Link href={href} className="text-text-primary underline-offset-2 hover:underline">
+                      {linkedSummary(row.entryType, row.payload) || "Open"}
+                    </Link>
+                  ) : (
+                    linkedSummary(row.entryType, row.payload) || "—"
+                  )}
                   {row.tenantName && row.entryType !== "tenant.created" && (
                     <span className="text-text-muted"> · {row.tenantName}</span>
                   )}
@@ -142,7 +151,7 @@ function LedgerTable({ rows }: { rows: LedgerRow[] }) {
           })}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   );
 }
 

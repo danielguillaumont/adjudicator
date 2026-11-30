@@ -1,4 +1,5 @@
 import { CLIENT_HEADER, apiJson } from "@/lib/api";
+import type { ChangeKind } from "@/lib/overview-format";
 import type { Outcome, Tool } from "@/lib/runs-format";
 
 export type Tenant = {
@@ -50,4 +51,50 @@ export function uploadRun(tool: Tool, file: File, tenantId: string | null): Prom
     { method: "POST", body: form, headers: { [CLIENT_HEADER]: "web" } },
     120_000,
   );
+}
+
+export type RunResultRow = {
+  id: string;
+  checkRef: string;
+  outcome: Outcome;
+  severity: string | null;
+  detailsRedacted: string;
+  originalOutcome: Outcome | null;
+  override: string | null;
+  title: string;
+  helpUrl: string | null;
+};
+
+export type RunDetail = RunSummary & { results: RunResultRow[] };
+
+export type RunChange = {
+  checkRef: string;
+  title: string;
+  kind: ChangeKind;
+  before: Outcome | null;
+  after: Outcome | null;
+};
+
+export type RunDiff = {
+  before: RunSummary;
+  after: RunSummary;
+  changes: RunChange[];
+  unchanged: number;
+  counts: Partial<Record<ChangeKind, number>>;
+};
+
+export function listRunsBy(query: { tool?: Tool; tenantId?: string; limit?: number }): Promise<RunSummary[]> {
+  const params = new URLSearchParams({ limit: String(query.limit ?? 200) });
+  if (query.tool) params.set("tool", query.tool);
+  if (query.tenantId) params.set("tenantId", query.tenantId);
+  return apiJson<RunSummary[]>(`/runs?${params.toString()}`);
+}
+
+export function getRun(id: string): Promise<RunDetail> {
+  return apiJson<RunDetail>(`/runs/${encodeURIComponent(id)}`);
+}
+
+export function diffRun(id: string, against?: string): Promise<RunDiff> {
+  const query = against ? `?against=${encodeURIComponent(against)}` : "";
+  return apiJson<RunDiff>(`/runs/${encodeURIComponent(id)}/diff${query}`);
 }

@@ -54,3 +54,16 @@ export function linkedArtifact(payload: LedgerPayload): string | null {
   const sha = text(payload.artifactSha256);
   return sha && /^[0-9a-f]{64}$/.test(sha) ? sha : null;
 }
+
+/** Where a ledger entry's subject lives in the app, or null. */
+export function linkedHref(entryType: string, payload: LedgerPayload): string | null {
+  const runId = typeof payload.runId === "string" ? payload.runId : null;
+  if (entryType === "run.imported" && runId) return `/runs?run=${encodeURIComponent(runId)}`;
+  const framework = typeof payload.framework === "string" ? payload.framework : null;
+  const control = typeof payload.controlRef === "string" ? payload.controlRef : null;
+  if (["ruling.recorded", "exception.created", "document.added"].includes(entryType) && framework && control) {
+    return `/dockets?framework=${encodeURIComponent(framework)}&control=${encodeURIComponent(control)}`;
+  }
+  if (entryType === "mapping.decided" || entryType === "catalog.synced") return "/frameworks";
+  return null;
+}

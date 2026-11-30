@@ -5,6 +5,7 @@
 export const destinations = {
   overview: { href: "/", label: "Overview", description: "Posture at a glance" },
   import: { href: "/import", label: "Import results", description: "Add ScubaGear or Maester output" },
+  runs: { href: "/runs", label: "Runs", description: "Results and changes between runs" },
   dockets: { href: "/dockets", label: "Dockets", description: "Controls and their evidence" },
   ledger: { href: "/ledger", label: "Ledger", description: "Evidence history, signed and hash-linked" },
   frameworks: { href: "/frameworks", label: "Frameworks", description: "Controls and check mappings" },
@@ -13,7 +14,7 @@ export const destinations = {
 export type Destination = keyof typeof destinations;
 
 export const navigationGroups: { label: string; items: Destination[] }[] = [
-  { label: "Evidence", items: ["overview", "import", "dockets", "ledger"] },
+  { label: "Evidence", items: ["overview", "import", "runs", "dockets", "ledger"] },
   { label: "Setup", items: ["frameworks"] },
 ];
 
