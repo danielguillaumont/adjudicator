@@ -114,7 +114,7 @@ function LedgerTable({ rows }: { rows: LedgerRow[] }) {
                 <td className="whitespace-nowrap px-4 text-text-primary">{row.entryLabel}</td>
                 <td className="px-4 text-text-secondary">
                   {href ? (
-                    <Link href={href} className="text-text-primary underline-offset-2 hover:underline">
+                    <Link href={href} className="text-text-primary underline decoration-text-muted underline-offset-2 hover:decoration-text-primary">
                       {linkedSummary(row.entryType, row.payload) || "Open"}
                     </Link>
                   ) : (
