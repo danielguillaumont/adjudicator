@@ -13,6 +13,9 @@ import {
   parseDomains,
   previewLine,
   progressLine,
+  REMEDIATION_STATE_META,
+  remediationDetail,
+  remediationLine,
   shortcutDecision,
   topSuggestion,
 } from "../src/lib/campaigns-format.ts";
@@ -151,4 +154,40 @@ test("an access review report reads as such in a docket", () => {
 
 test("the overview access line", () => {
   assert.equal(accessLine({ stale: 1, snapshotTakenAt: "2026-11-27T05:30:00Z" }), "1 reviewed grant changed since · latest snapshot 27 Nov 2026");
+});
+
+test("revocation counts read worst news first and skip zeros", () => {
+  const counts = { planned: 1, executed: 1, verified: 1, notObserved: 7, failed: 0, blocked: 2 };
+  assert.equal(remediationLine(counts), "7 not observed · 2 blocked · 2 pending verification · 1 verified");
+  assert.equal(remediationLine({ planned: 0, executed: 0, verified: 0, notObserved: 0, failed: 0, blocked: 0 }), "");
+});
+
+test("revocation states use the plain labels from the build plan", () => {
+  assert.equal(REMEDIATION_STATE_META.planned.label, "Revoked (pending verification)");
+  assert.equal(REMEDIATION_STATE_META.verified.label, "Revoked (verified)");
+  assert.equal(REMEDIATION_STATE_META.not_observed.label, "Revocation not observed");
+  assert.equal(REMEDIATION_STATE_META.blocked.tone, "neutral");
+});
+
+test("a revocation's detail line says why or when", () => {
+  const base = { blockedReason: null, error: null, checkedAt: null, action: "Remove from the group" };
+  assert.equal(remediationDetail({ ...base, state: "planned" }), "Remove from the group.");
+  assert.equal(
+    remediationDetail({ ...base, state: "blocked", blockedReason: "Break-glass account: Adjudicator never changes it." }),
+    "Break-glass account: Adjudicator never changes it.",
+  );
+  assert.equal(
+    remediationDetail({ ...base, state: "verified", checkedAt: "2026-11-27T05:30:00Z" }),
+    "Checked in the identity snapshot of 27 Nov 2026.",
+  );
+  assert.equal(remediationDetail({ ...base, state: "failed", error: "Insufficient privileges (HTTP 403)" }), "Insufficient privileges (HTTP 403)");
+});
+
+test("revocation ledger entries are summarised and link to their review", () => {
+  const payload = { campaignId: "c1", principal: "user-3f9a", resource: "Global Administrator" };
+  assert.equal(linkedSummary("remediation.verified", payload), "Revocation verified: user-3f9a · Global Administrator");
+  assert.equal(linkedSummary("remediation.not_observed", payload), "Revocation not observed: user-3f9a · Global Administrator");
+  assert.equal(linkedSummary("remediation.planned", { items: [{}, {}] }), "2 revocations planned");
+  assert.equal(linkedSummary("remediation.script_generated", { inScript: 7 }), "Revocation script downloaded, 7 revocations in it");
+  assert.equal(linkedHref("remediation.executed", payload), "/access/campaigns/review?campaign=c1");
 });

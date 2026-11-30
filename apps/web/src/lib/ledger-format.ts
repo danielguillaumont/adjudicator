@@ -82,6 +82,23 @@ export function linkedSummary(entryType: string, payload: LedgerPayload): string
     const revoke = typeof counts.revoke === "number" ? `, ${counts.revoke} to revoke` : "";
     return `Access review “${text(payload.name) ?? "untitled"}” completed${revoke}`;
   }
+  if (entryType === "remediation.planned") {
+    const items = Array.isArray(payload.items) ? payload.items.length : 0;
+    return `${items} revocation${items === 1 ? "" : "s"} planned`;
+  }
+  if (entryType === "remediation.script_generated") {
+    const n = typeof payload.inScript === "number" ? payload.inScript : 0;
+    return `Revocation script downloaded, ${n} revocation${n === 1 ? "" : "s"} in it`;
+  }
+  if (entryType === "remediation.dry_run") {
+    const n = typeof payload.wouldChange === "number" ? payload.wouldChange : 0;
+    return `Dry run: ${n} revocation${n === 1 ? "" : "s"} would be carried out, nothing changed`;
+  }
+  const subject = `${text(payload.principal) ?? "account"} · ${text(payload.resource) ?? "access"}`;
+  if (entryType === "remediation.executed") return `Revoked by Adjudicator: ${subject}`;
+  if (entryType === "remediation.failed") return `Revocation failed: ${subject}`;
+  if (entryType === "remediation.verified") return `Revocation verified: ${subject}`;
+  if (entryType === "remediation.not_observed") return `Revocation not observed: ${subject}`;
   if (entryType === "access.settings_changed") {
     const limit = typeof payload.globalAdminLimit === "number" ? `Global Admin limit ${payload.globalAdminLimit}` : "";
     const domains = Array.isArray(payload.partnerDomains) ? `${payload.partnerDomains.length} partner domains` : "";
@@ -112,7 +129,7 @@ export function linkedHref(entryType: string, payload: LedgerPayload): string | 
   const snapshotId = typeof payload.snapshotId === "string" ? payload.snapshotId : null;
   if (entryType === "identity.snapshot" && snapshotId) return `/access/snapshots?snapshot=${encodeURIComponent(snapshotId)}`;
   const campaignId = typeof payload.campaignId === "string" ? payload.campaignId : null;
-  if (entryType.startsWith("campaign.") || entryType === "review.decided") {
+  if (entryType.startsWith("campaign.") || entryType.startsWith("remediation.") || entryType === "review.decided") {
     return campaignId ? `/access/campaigns/review?campaign=${encodeURIComponent(campaignId)}` : "/access/campaigns";
   }
   if (entryType === "access.settings_changed") return "/access/campaigns/settings";
