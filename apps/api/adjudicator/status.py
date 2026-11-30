@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from typing import Final, Literal
@@ -225,10 +225,32 @@ def evidence_fingerprint(
     return FingerprintedEvidence(hashlib.sha256(canonical.encode()).hexdigest(), snapshot)
 
 
+def outcome_since(history: Sequence[tuple[str, datetime]]) -> datetime | None:
+    """When the latest outcome began: the oldest result in the newest unbroken run of it.
+
+    ``history`` is (outcome, executed_at), newest first. A check that failed on
+    1 October and again on 2 October has been failing since 1 October.
+    """
+    if not history:
+        return None
+    current, since = history[0]
+    for outcome, executed_at in history[1:]:
+        if outcome != current:
+            break
+        since = executed_at
+    return since
+
+
 def describe_changes(
-    before: Sequence[dict[str, str | None]], after: Sequence[dict[str, str | None]]
+    before: Sequence[dict[str, str | None]],
+    after: Sequence[dict[str, str | None]],
+    since: Mapping[str, datetime] | None = None,
 ) -> str | None:
-    """Plain words for what changed between two snapshots, or None if nothing did."""
+    """Plain words for what changed between two snapshots, or None if nothing did.
+
+    ``since`` maps a check to when its current outcome began (see
+    ``outcome_since``); without it, a change is dated by the latest result.
+    """
     old_checks = {s["checkRef"]: s for s in before if s.get("kind") == "check"}
     new_checks = {s["checkRef"]: s for s in after if s.get("kind") == "check"}
     old_docs = {s["sha256"]: s for s in before if s.get("kind") == "document"}
@@ -246,7 +268,8 @@ def describe_changes(
         if was.get("outcome") != now.get("outcome"):
             before_word = was.get("outcome") or "no result"
             after_word = now.get("outcome") or "no result"
-            when = now.get("executedAt")
+            began = (since or {}).get(ref or "")
+            when = _aware(began).date().isoformat() if began else now.get("executedAt")
             suffix = f" on {when[:10]}" if when else ""
             changes.append(f"{name} changed from {before_word} to {after_word}{suffix}")
     for sha in sorted(set(new_docs) - set(old_docs), key=lambda s: s or ""):

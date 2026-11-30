@@ -1,6 +1,22 @@
 # Changelog
 
-## Unreleased — v1.0 "Ledger"
+## v1.0.0 — "Ledger" (released 2026-11-30)
+
+Adjudicator's first release. It turns Maester and ScubaGear output for a Microsoft 365 tenant into a tamper-evident evidence history, maps it to five frameworks, and exports signed evidence packs that an auditor can verify offline. Everything runs locally. The demo data is fictional.
+
+### Highlights
+- **Imports:** ScubaGear and Maester output is imported and redacted on import.
+- **Ledger (evidence history):** append-only, hash-linked and Ed25519-signed (`adj ledger verify`).
+- **Dockets (a control and its evidence):** named statuses with reasons, and a **View as of** date for any past day.
+- **Rulings (attestations) and exceptions:** a ruling goes stale when its evidence changes.
+- **Writs (evidence packs):** a signed zip with a self-contained report and a standalone `verify.py`.
+- **Frameworks:** NIST CSF 2.0 and CISA SCuBA with full text; CIS, ISO 27001 and SOC 2 as IDs and short neutral titles.
+
+### Release
+- **Dockets:** a **View as of (UTC day)** field shows statuses, rulings and evidence as they were at the end of any past day. The view is read-only. The docket header now shows when its ruling is stale.
+- **Fix:** a stale ruling's reason now dates a change from when the new outcome began, not from the latest run. For example, MFA off since 1 October now reads "changed from pass to fail on 2026-10-01" every day after, not the date of the latest failing run. The sample writ was regenerated.
+- **Fix:** ledger links are always underlined, so they can be told apart without colour.
+- README rewritten. Added the demo GIF (`scripts/demo/make_gif.py`), the threat model for v1.0 (`docs/threat-model.md`) and the `docket-drift` screenshot.
 
 ### Phase 0: Reset and rebrand
 - Rebuilt the repository as **Adjudicator**, a tamper-evident evidence ledger for Microsoft 365, with **Excommunicado** (access reviews) to follow. The career modules are removed; they remain in history and the `continental-final` and `v0.3.0` tags.
@@ -28,6 +44,48 @@
 - New **Ledger** (evidence history): every import and new tenant is recorded in an append-only, hash-linked chain signed with a key generated on this machine.
 - `adj ledger verify` and the Ledger screen check every link, signature and stored file, and name the first entry that doesn't verify.
 - The database refuses updates and deletes of ledger entries (triggers on SQLite and PostgreSQL), and so does the application.
+
+### Phase 4: Frameworks and mappings
+- Ships five framework catalogs. NIST CSF 2.0 and CISA SCuBA include full text. CIS Microsoft 365, ISO/IEC 27001:2022 and SOC 2 ship as IDs with short neutral titles only, and their licensed text is never included.
+- `adj catalog import-text` attaches your own licensed text to those IDs on your machine only.
+- Curated mappings link every fixture check to NIST CSF 2.0, each with a one-line reason. ScubaGear and Maester CIS checks also map to their own SCuBA or CIS item automatically.
+- New **Frameworks** screen: browse controls and their mapped checks, and approve or reject suggestions. Every decision is recorded in the ledger.
+- Optional AI mapping suggestions (Anthropic or OpenAI, off by default). They need consent for each request, send no tenant data, and are rejected unless every quote appears word for word in the control. They wait for your approval.
+- `adj catalog validate|sync|list`. `adj db upgrade` now also loads the catalogs, and works on a fresh clone without a `data/` folder.
+
+### Phase 5: Dockets, rulings and exceptions
+- New **Dockets** screen (a control and its evidence): a control navigator with status filters (Failing, Partial, Stale, No evidence, Excepted, Satisfied) and search. Each control shows its text, mapped checks with their latest result and last 30 runs, manual evidence, the ruling and exceptions.
+- Control statuses follow `docs/statuses.md` exactly: named, with reasons, no scores. They can be computed for any past moment (`?at=`), and a gap in collection shows as **Stale**, never as passing.
+- **Rulings** (attestations) record a decision and a note against a fingerprint of the evidence. They go stale when a check's outcome changes, a mapping or file changes, or the freshness window ends, and the reason names the check and the day.
+- **Exceptions** need a justification, an owner and an expiry of at most 365 days. Expired exceptions drop off on their own and stay listed as expired. The demo includes the story's legacy-authentication exception.
+- Attach PDF or PNG evidence to a control (up to 20 MB, identified by its bytes). Rulings, exceptions and files are all recorded in the ledger.
+- End-to-end tests (Playwright) in CI: open a failing control, add an exception, see the status change and the ledger entry.
+- Fixes: CI steps now fail when a piped command fails, and the Import, Frameworks and Dockets screens no longer scroll sideways on phones.
+
+### Phase 6: Overview and design pass
+- New **Overview**. For each framework it shows how many controls are in each status, and each count links to those controls. It also shows each tool's latest run and its age, how many of the last 30 days had a run (the rest are unknown), recent drift, stale rulings (attestations), and exceptions that are expiring or recently expired. There is no score.
+- New **Runs** screen: every imported run, its redacted results, and what changed against the previous run or any other run of the same tool. Also available as `GET /api/runs/{id}/diff` and `GET /api/overview`.
+- Ledger rows link to the run, control or framework they are about.
+- Accessibility:
+  - Every screen is checked with axe-core in CI, at desktop and phone width.
+  - Primary buttons now meet contrast (dark text on gold).
+  - Quiet text is a little lighter and meets WCAG AA on every surface.
+  - Wide tables can be scrolled from the keyboard.
+- `npm run screenshots` captures identity-verified screenshots of every screen from the demo into `docs/screenshots/`.
+
+### Phase 7: Writ (evidence pack)
+- New **Writs** screen and `adj export writ`. Each export is a signed zip for one framework and period, containing:
+  - a self-contained report (`summary.html`);
+  - redacted check results and attached documents per control;
+  - rulings and exceptions;
+  - the ledger chain from entry 1, with other tenants' entries sealed;
+  - a manifest of every file's SHA-256, signed with the ledger key.
+- Every export is recorded in the ledger (**Writ exported**).
+- `verify.py` (inside every writ) and `adj verify` check a writ offline with only Python and `cryptography`. Any changed, missing or extra file fails verification and is named. `--key-id` pins the signer; `adj ledger key` prints the ID to give auditors.
+- Redacted by default, including ruling notes and exception justifications. Raw tool output is included only on request, with a warning.
+- **Preview the summary** shows the report before exporting, with a strict Content-Security-Policy.
+- The demo now records a ruling on NIST CSF PR.AA-03 on day 25, which goes stale when the MFA drift starts on day 31. The demo ledger has 101 entries.
+- A sample writ from the demo is in `docs/sample-writ/`.
 
 ## v0.3.0 — Evidence Match (The Continental)
 
@@ -100,45 +158,3 @@ Started v0.2 Dossier Slice 2A: additive Opportunity/Requirement schema, source-p
 - Corrected mobile navigation's release label to v0.1.
 
 v0.1.0 was tagged and released after backend/frontend CI checks passed.
-
-### Phase 4: Frameworks and mappings
-- Ships five framework catalogs. NIST CSF 2.0 and CISA SCuBA include full text. CIS Microsoft 365, ISO/IEC 27001:2022 and SOC 2 ship as IDs with short neutral titles only, and their licensed text is never included.
-- `adj catalog import-text` attaches your own licensed text to those IDs on your machine only.
-- Curated mappings link every fixture check to NIST CSF 2.0, each with a one-line reason. ScubaGear and Maester CIS checks also map to their own SCuBA or CIS item automatically.
-- New **Frameworks** screen: browse controls and their mapped checks, and approve or reject suggestions. Every decision is recorded in the ledger.
-- Optional AI mapping suggestions (Anthropic or OpenAI, off by default). They need consent for each request, send no tenant data, and are rejected unless every quote appears word for word in the control. They wait for your approval.
-- `adj catalog validate|sync|list`. `adj db upgrade` now also loads the catalogs, and works on a fresh clone without a `data/` folder.
-
-### Phase 5: Dockets, rulings and exceptions
-- New **Dockets** screen (a control and its evidence): a control navigator with status filters (Failing, Partial, Stale, No evidence, Excepted, Satisfied) and search. Each control shows its text, mapped checks with their latest result and last 30 runs, manual evidence, the ruling and exceptions.
-- Control statuses follow `docs/statuses.md` exactly: named, with reasons, no scores. They can be computed for any past moment (`?at=`), and a gap in collection shows as **Stale**, never as passing.
-- **Rulings** (attestations) record a decision and a note against a fingerprint of the evidence. They go stale when a check's outcome changes, a mapping or file changes, or the freshness window ends, and the reason names the check and the day.
-- **Exceptions** need a justification, an owner and an expiry of at most 365 days. Expired exceptions drop off on their own and stay listed as expired. The demo includes the story's legacy-authentication exception.
-- Attach PDF or PNG evidence to a control (up to 20 MB, identified by its bytes). Rulings, exceptions and files are all recorded in the ledger.
-- End-to-end tests (Playwright) in CI: open a failing control, add an exception, see the status change and the ledger entry.
-- Fixes: CI steps now fail when a piped command fails, and the Import, Frameworks and Dockets screens no longer scroll sideways on phones.
-
-### Phase 6: Overview and design pass
-- New **Overview**. For each framework it shows how many controls are in each status, and each count links to those controls. It also shows each tool's latest run and its age, how many of the last 30 days had a run (the rest are unknown), recent drift, stale rulings (attestations), and exceptions that are expiring or recently expired. There is no score.
-- New **Runs** screen: every imported run, its redacted results, and what changed against the previous run or any other run of the same tool. Also available as `GET /api/runs/{id}/diff` and `GET /api/overview`.
-- Ledger rows link to the run, control or framework they are about.
-- Accessibility:
-  - Every screen is checked with axe-core in CI, at desktop and phone width.
-  - Primary buttons now meet contrast (dark text on gold).
-  - Quiet text is a little lighter and meets WCAG AA on every surface.
-  - Wide tables can be scrolled from the keyboard.
-- `npm run screenshots` captures identity-verified screenshots of every screen from the demo into `docs/screenshots/`.
-
-### Phase 7: Writ (evidence pack)
-- New **Writs** screen and `adj export writ`. Each export is a signed zip for one framework and period, containing:
-  - a self-contained report (`summary.html`);
-  - redacted check results and attached documents per control;
-  - rulings and exceptions;
-  - the ledger chain from entry 1, with other tenants' entries sealed;
-  - a manifest of every file's SHA-256, signed with the ledger key.
-- Every export is recorded in the ledger (**Writ exported**).
-- `verify.py` (inside every writ) and `adj verify` check a writ offline with only Python and `cryptography`. Any changed, missing or extra file fails verification and is named. `--key-id` pins the signer; `adj ledger key` prints the ID to give auditors.
-- Redacted by default, including ruling notes and exception justifications. Raw tool output is included only on request, with a warning.
-- **Preview the summary** shows the report before exporting, with a strict Content-Security-Policy.
-- The demo now records a ruling on NIST CSF PR.AA-03 on day 25, which goes stale when the MFA drift starts on day 31. The demo ledger has 101 entries.
-- A sample writ from the demo is in `docs/sample-writ/`.

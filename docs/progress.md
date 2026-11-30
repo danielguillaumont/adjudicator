@@ -8,8 +8,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 7 (Writ, the evidence pack), branch `phase-7-writ`.
-- **Next step:** release v1.0.0: rewrite the README (BUILD_PLAN §7), make a demo GIF, update CHANGELOG and version numbers, tag `v1.0.0`, and publish the GitHub release with screenshots. Then Phase 8 (timeline and period coverage).
+- **Current phase:** v1.0.0 released. Next: Phase 8 (timeline and period coverage).
+- **Next step:** Phase 8 on branch `phase-8-timeline`.
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -188,8 +188,30 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 - **Tests:**
   - `tests/test_writ.py`: round trip; changing every file in turn fails and names it; missing and extra files; key pinning; unsafe zip paths; sealed tenants; redaction; raw opt-in; summary with no external resources and no score; verifier imports; `verify.py` run standalone; period errors; API; CLI.
   - Playwright: Writs and writ summary in the screen checks (axe, identity, overflow), and a download test.
-- `docs/writs.md`, `docs/sample-writ/` (verifies with key ID `24e5402c2b0ed988`).
+- `docs/writs.md`, `docs/sample-writ/` (verifies with key ID `aa2d13750372b753`).
 
 **Known gaps**
 - Status over the period is start and end plus check changes. Daily status and measured coverage arrive in Phase 8, which also adds the writ's coverage table.
 - The writ always starts the ledger at entry 1. Fine for years of daily runs; a signed checkpoint could replace it later.
+
+### Release v1.0.0 "Ledger" (2026-11-30)
+
+**Delivered**
+- **README rewritten** per BUILD_PLAN §7:
+  - hero `docs/screenshots/docket-drift.png`: PR.AA-03 on 2026-10-02, Failing, with a stale ruling;
+  - "Why not just Maester or ScubaGear?";
+  - a 60-second start with `ADJ_DEMO=1` (PowerShell and bash);
+  - what works, with a link to the sample writ;
+  - the licensing note;
+  - the five-line security model;
+  - origins.
+- **`docs/threat-model.md`:** STRIDE over what v1.0 ships, each mitigation pointing to its test. Graph, remediation, ingest, webhooks, AI and MCP get added when they land.
+- **`docs/demo.gif`:** built by `scripts/demo/make_gif.py` from the identity-verified screenshots. Pillow is pinned in `scripts/demo/requirements.txt` and isn't an app dependency.
+- **Dockets View as of:** the `at` URL parameter and date field. Past views are read-only. The docket header now flags a stale ruling.
+- **Fix:** stale-ruling reasons date the change from when the new outcome began (`status.outcome_since`). Before, "MT.1009 changed from pass to fail on 2026-11-29" showed in the sample writ, although it had been failing since 10-22.
+- **Fix:** ledger links are always underlined (axe link-in-text-block; CI caught it once a writ export appeared in the ledger).
+- Versions bumped to 1.0.0. The sample writ was regenerated (key ID `aa2d13750372b753`).
+
+**Known gaps**
+- No `LICENSE` yet (Waiting on Daniel).
+- `npm run test:e2e` and `npm run screenshots` serve the last `next build`. Run `npm run build` first (see `docs/development.md`).

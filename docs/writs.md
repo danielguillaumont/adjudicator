@@ -52,7 +52,7 @@ On by default, and it can't be turned off for the summary and indexes:
 You need Python 3.10+ and `pip install cryptography`. Nothing else, and no network.
 
 ```bash
-python verify.py writ.zip --key-id 24e5402c2b0ed988
+python verify.py writ.zip --key-id aa2d13750372b753
 ```
 
 `adj verify writ.zip` runs the same code. It checks, and names the file at the first problem:

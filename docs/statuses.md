@@ -28,7 +28,7 @@ Details that follow from these rules:
 - **Manual evidence only** (files attached, no check results) is **Partial**: there is evidence, but nothing was tested.
 - **No approved mapping and no files** is **No evidence**.
 - An **exception** applies from its start until its expiry (at most 365 days). After that the control returns to its computed status, and the exception moves to the Expired list.
-- Every status can be computed for any past moment (`?at=` on the API), so the history shows what was known then.
+- Every status can be computed for any past moment: `?at=` on the API, or **View as of (UTC day)** on the Dockets screen, which shows the end of that day. The history shows what was known then. Past views are read-only.
 
 ## Rulings (attestations)
 
@@ -37,7 +37,7 @@ A ruling records a person's decision on a control (`effective`, `ineffective`, `
 | Status | Rule |
 | --- | --- |
 | **Current** | The evidence fingerprint is unchanged and the ruling is within its freshness window (default 90 days). |
-| **Stale** | The evidence changed since the ruling (the UI names the check and the change) or the ruling is older than its freshness window. |
+| **Stale** | The evidence changed since the ruling, or the ruling is older than its freshness window. The UI names the check, the change and the day the new outcome began. |
 
 ## Access reviews (Excommunicado)
 

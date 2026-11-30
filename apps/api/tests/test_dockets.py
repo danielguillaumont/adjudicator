@@ -224,6 +224,13 @@ def test_ruling_goes_stale_when_the_evidence_changes(
     assert [r.message for r in view.state.reasons] == [
         "MT.1007 changed from pass to fail on 2026-10-01."
     ]
+    # Still failing the next day: the change is still dated when it began.
+    add_run(synced, tenant, day(32, 18), {"maester:MT.1007": "fail"})
+    later = docket(synced, tenant, "nist-csf-2", "PR.AA-03", day(33)).ruling
+    assert later is not None
+    assert [r.message for r in later.state.reasons] == [
+        "MT.1007 changed from pass to fail on 2026-10-01."
+    ]
     # Rulings made later than the point in time are not shown.
     assert docket(synced, tenant, "nist-csf-2", "PR.AA-03", day(29)).ruling is None
 

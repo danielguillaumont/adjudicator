@@ -53,6 +53,14 @@ const SCREENS: Screen[] = [
     markers: [TENANT, "Users, services, and hardware are authenticated", "Mapped checks", "Ruling"],
   },
   {
+    // The README hero: the day the demo's MFA drift starts, with the ruling it made stale.
+    name: "docket-drift",
+    url: fixed("/dockets?framework=nist-csf-2&control=PR.AA-03&at=2026-10-02"),
+    path: "/dockets",
+    heading: "Dockets",
+    markers: [TENANT, "Viewing statuses as of", "MT.1007 failed in the run on 2026-10-02", "changed from pass to fail"],
+  },
+  {
     name: "ledger",
     url: fixed("/ledger"),
     path: "/ledger",

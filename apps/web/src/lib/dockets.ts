@@ -106,12 +106,15 @@ export type DocketWrite = { message: string; docket: ControlDocket };
 
 const enc = encodeURIComponent;
 
-export function getDocketSummary(framework: string): Promise<DocketSummary> {
-  return apiJson<DocketSummary>(`/dockets/${enc(framework)}`);
+const atQuery = (at?: string | null) => (at ? `?at=${enc(at)}` : "");
+
+/** ``at``: statuses as of that moment (ISO, UTC). Omitted means now. */
+export function getDocketSummary(framework: string, at?: string | null): Promise<DocketSummary> {
+  return apiJson<DocketSummary>(`/dockets/${enc(framework)}${atQuery(at)}`);
 }
 
-export function getControlDocket(framework: string, ref: string): Promise<ControlDocket> {
-  return apiJson<ControlDocket>(`/dockets/${enc(framework)}/controls/${enc(ref)}`);
+export function getControlDocket(framework: string, ref: string, at?: string | null): Promise<ControlDocket> {
+  return apiJson<ControlDocket>(`/dockets/${enc(framework)}/controls/${enc(ref)}${atQuery(at)}`);
 }
 
 function postJson<T>(path: string, body: unknown): Promise<T> {

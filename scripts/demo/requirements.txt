@@ -1,0 +1,2 @@
+# Only for scripts/demo/make_gif.py (builds docs/demo.gif). Not an app dependency.
+pillow==12.3.0
