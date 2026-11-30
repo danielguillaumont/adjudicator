@@ -9,8 +9,23 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 11 (remediation), branch `phase-11-remediation`.
-- **Next step:** Phase 12 (continuous collection and alerts), then the v1.1.0 release.
+- **Current phase:** Phase 12 (continuous collection and alerts), branch `phase-12-collection-alerts`. Phase 11 merged as PR #46.
+- **Phase 12 status:**
+  - **Done and committed:** the API part.
+    - Owner login: `auth.py` and `auth_store.py`, `ADJ_REQUIRE_LOGIN`, `adj owner set-password`, and `adj serve` refusing a non-loopback host without login.
+    - Ingest tokens: `/api/collection/tokens` and `POST /api/ingest/runs`.
+    - Alerts: `alerts.py`, `alerts_store.py`, `/api/alerts` and `adj alerts run`.
+    - Migration 0007.
+    - Tests: `test_auth.py`, `test_ingest.py`, `test_alerts.py`.
+  - **Still to do:**
+    - web: login page, 401 redirect, CSRF header, Collection and Alerts pages, sign out;
+    - `collectors/Invoke-AdjudicatorCollection.ps1` with Pester 5.7.1 tests and a CI job;
+    - `examples/github-actions/collect.yml`;
+    - docs: ADR 0015, `docs/collection.md`, `docs/alerts.md`, threat model, CHANGELOG;
+    - e2e and screenshots.
+- **Next step:** the v1.1.0 release.
+  - CHANGELOG, version bump, a README Excommunicado section, the demo GIF from the new-Global-Admin alert to a verified revocation, the tag and the GitHub release.
+  - Phase 13 is v1.2 and out of scope for this run.
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
