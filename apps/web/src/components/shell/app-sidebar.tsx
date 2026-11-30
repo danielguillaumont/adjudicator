@@ -2,30 +2,34 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Award, BriefcaseBusiness, FileSearch, FolderKanban, LayoutDashboard, LibraryBig, Tags, UserRound, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, type LucideIcon } from "lucide-react";
 
 import { BrandMark } from "@/components/shell/brand-mark";
-import { activeDestination, destinations, type Destination } from "@/lib/primary-navigation";
+import { PRODUCT_VERSION } from "@/lib/branding";
+import { activeDestination, destinations, navigationGroups, type Destination } from "@/lib/primary-navigation";
+
+const icons: Record<Destination, LucideIcon> = {
+  overview: LayoutDashboard,
+};
 
 function SidebarItem({
-  icon: Icon,
   destination,
   active,
   onSelect,
 }: {
-  icon: LucideIcon;
   destination: Destination;
   active: boolean;
   onSelect?: () => void;
 }) {
   const item = destinations[destination];
+  const Icon = icons[destination];
   return (
     <Link
       href={item.href}
       onClick={onSelect}
       aria-current={active ? "page" : undefined}
       className={[
-        "relative flex min-h-12 w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-gold",
+        "relative flex min-h-12 w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
         active
           ? "bg-surface-active text-text-primary"
           : "text-text-secondary hover:bg-surface-hover hover:text-text-primary",
@@ -46,37 +50,40 @@ export function SidebarNavigation({ onNavigate }: { onNavigate?: () => void }) {
   const active = activeDestination(pathname);
   return (
     <nav aria-label="Primary navigation" className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-5">
-      <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-text-muted">Workspace</p>
-      <SidebarItem icon={LayoutDashboard} destination="overview" active={active === "overview"} onSelect={onNavigate} />
-      <SidebarItem icon={UserRound} destination="profile" active={active === "profile"} onSelect={onNavigate} />
-      <p className="mb-2 mt-6 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-text-muted">Your career record</p>
-      <div className="space-y-1">
-        <SidebarItem icon={BriefcaseBusiness} destination="experiences" active={active === "experiences"} onSelect={onNavigate} />
-        <SidebarItem icon={FolderKanban} destination="projects" active={active === "projects"} onSelect={onNavigate} />
-        <SidebarItem icon={LibraryBig} destination="evidence" active={active === "evidence"} onSelect={onNavigate} />
-        <SidebarItem icon={Tags} destination="skills" active={active === "skills"} onSelect={onNavigate} />
-        <SidebarItem icon={Award} destination="certifications" active={active === "certifications"} onSelect={onNavigate} />
-      </div>
-      <p className="mb-2 mt-6 border-t border-border-subtle px-3 pt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-text-muted">Opportunity intelligence</p>
-      <SidebarItem icon={FileSearch} destination="dossier" active={active === "dossier"} onSelect={onNavigate} />
-      <p className="mt-5 border-t border-border-subtle px-3 pt-4 text-[11px] leading-5 text-text-muted">
-        Roles and projects describe your work. Evidence backs your skills with inspectable proof.
-      </p>
+      {navigationGroups.map((group, index) => (
+        <div key={group.label} className={index > 0 ? "mt-6 border-t border-border-subtle pt-5" : undefined}>
+          <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-text-muted">{group.label}</p>
+          <div className="space-y-1">
+            {group.items.map((destination) => (
+              <SidebarItem key={destination} destination={destination} active={active === destination} onSelect={onNavigate} />
+            ))}
+          </div>
+        </div>
+      ))}
     </nav>
+  );
+}
+
+export function SidebarFooter() {
+  return (
+    <div className="border-t border-border-subtle px-5 py-4">
+      <div className="flex items-center gap-2 text-[11px] text-text-muted">
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-muted" />
+        <span className="font-technical">v{PRODUCT_VERSION}</span>
+        <span>· runs on 127.0.0.1</span>
+      </div>
+    </div>
   );
 }
 
 export function AppSidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-10 hidden w-[232px] flex-col border-r border-border-subtle bg-sidebar lg:flex">
-      <div className="border-b border-border-subtle px-5 py-[18px]"><BrandMark /></div>
-      <SidebarNavigation />
-      <div className="border-t border-border-subtle px-5 py-4">
-        <div className="flex items-center gap-2 text-[11px] text-text-muted">
-          <span className="size-1.5 rounded-full bg-success" />
-          <span>v0.3 · Evidence Match</span>
-        </div>
+      <div className="border-b border-border-subtle px-5 py-[18px]">
+        <BrandMark />
       </div>
+      <SidebarNavigation />
+      <SidebarFooter />
     </aside>
   );
 }

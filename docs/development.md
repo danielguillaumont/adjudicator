@@ -1,0 +1,89 @@
+# Development
+
+## Quick start (Docker)
+
+```powershell
+# PowerShell
+docker compose up --build
+$env:ADJ_DEMO = "1"; docker compose up --build   # with fictional demo data
+```
+
+```bash
+# bash
+docker compose up --build
+ADJ_DEMO=1 docker compose up --build              # with fictional demo data
+```
+
+Open <http://127.0.0.1:3000>. The API is on <http://127.0.0.1:8400> (docs at `/docs`). Everything is published on `127.0.0.1` only; PostgreSQL is not published.
+
+Compose uses its own project name (`adjudicator`) and volumes (`adjudicator_pg`, `adjudicator_data`). To start over with an empty Adjudicator database, remove only those volumes:
+
+```bash
+docker compose down
+docker volume rm adjudicator_pg adjudicator_data
+```
+
+## Manual setup (three terminals)
+
+Needs Python 3.12 and Node 24 (22.6+ works). The API defaults to SQLite at `data/adjudicator.sqlite3`.
+
+### 1. API
+
+```powershell
+# PowerShell, from apps/api
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python -m pip install --no-deps -e .
+.\.venv\Scripts\adj db upgrade
+.\.venv\Scripts\adj serve            # http://127.0.0.1:8400
+```
+
+```bash
+# bash, from apps/api
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pip install --no-deps -e .
+.venv/bin/adj db upgrade
+.venv/bin/adj serve                  # http://127.0.0.1:8400
+```
+
+### 2. Web
+
+```powershell
+# PowerShell, from apps/web
+npm ci
+npm run dev                          # http://127.0.0.1:3000
+```
+
+```bash
+# bash, from apps/web
+npm ci
+npm run dev
+```
+
+If the API runs elsewhere, set `ADJ_API_URL` (PowerShell: `$env:ADJ_API_URL = "http://127.0.0.1:8400"`; bash: `export ADJ_API_URL=http://127.0.0.1:8400`). The web server proxies `/api/*` to it, so the browser only ever talks to `127.0.0.1:3000`.
+
+### 3. Optional: PostgreSQL instead of SQLite
+
+Run any local PostgreSQL 17 and set `ADJ_DATABASE_URL=postgresql+psycopg://USER:PASSWORD@127.0.0.1:PORT/DB` in `.env`.
+
+## Local check
+
+Must pass before every push. It mirrors CI.
+
+```powershell
+./scripts/check.ps1        # -ApiOnly or -WebOnly to narrow it
+```
+
+```bash
+./scripts/check.sh         # --api-only or --web-only
+```
+
+It runs: the name check, `ruff check`, `ruff format --check`, `mypy adjudicator`, `pytest`, `bandit`, `pip-audit`, then `eslint`, `npm test`, `next build` and `npm audit --omit=dev`.
+
+## Conventions
+
+- Business logic lives in pure modules (no FastAPI imports) under `apps/api/adjudicator/`.
+- Unit tests make no network calls. Integration tests may use only localhost services and the fake AI provider.
+- Pin every dependency exactly.
+- Fictional data only: tenant "Harbourline Dental Group (fictional)", domain `harbourline.example`, IPs from the documentation ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `2001:db8::/32`).

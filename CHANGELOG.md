@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased — v0.3 Evidence Match
+## Unreleased — v1.0 "Ledger"
+
+### Phase 0: Reset and rebrand
+- Rebuilt the repository as **Adjudicator**, a tamper-evident evidence ledger for Microsoft 365, with **Excommunicado** (access reviews) to follow. The career modules are removed; they remain in history and the `continental-final` and `v0.3.0` tags.
+- Renamed the Python package to `adjudicator` with `adjudicator` / `adj` CLI entry points; product naming lives in `branding.py` and `branding.ts`.
+- Kept the reusable engine as pure modules: `provenance.py`, `reviews.py`, `grounded_extraction.py`.
+- One-command start: `docker compose up` runs PostgreSQL, the API and the web app on `127.0.0.1` with new volume names; `ADJ_DEMO=1` seeds the fictional demo.
+- Added `scripts/check.ps1` / `scripts/check.sh` and CI for ruff, mypy, pytest, bandit, pip-audit, ESLint, web tests, Next.js build, npm audit, CodeQL, a name check and a fresh-clone Compose smoke test.
+- ADRs 0001–0003; design system and principles rewritten for Adjudicator; `docs/statuses.md` and `docs/development.md` added.
+
+## v0.3.0 — Evidence Match (The Continental)
 
 - Slice 3E2B (release candidate): align desktop/mobile version labels, package metadata and recruiter-first README; add the opt-in, manually reviewed fictional screenshot publication workflow and release-candidate checklist. The Git tag and GitHub release remain pending final acceptance.
 - Slice 3E2A: add a bounded browser network diagnostic for the three local Dossier GET requests and reusable screenshot branch handling. A development capture saw one canceled `net::ERR_ABORTED` request and succeeded after a read-only retry; a production-mode capture had zero failed requests or retries. This suggests a development lifecycle effect, not a proven root cause.

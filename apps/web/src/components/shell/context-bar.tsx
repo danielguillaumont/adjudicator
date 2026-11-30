@@ -1,5 +1,7 @@
 import { Menu } from "lucide-react";
 
+import { PRODUCT_NAME, PRODUCT_VERSION } from "@/lib/branding";
+
 export function ContextBar({
   sectionLabel,
   mobileMenuOpen,
@@ -21,42 +23,21 @@ export function ContextBar({
             onClick={onOpenMobileMenu}
             className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-text-secondary transition-colors duration-150 hover:border-border-strong hover:bg-surface-hover hover:text-text-primary"
           >
-            <Menu
-              aria-hidden="true"
-              className="size-[17px]"
-              strokeWidth={1.8}
-            />
+            <Menu aria-hidden="true" className="size-[17px]" strokeWidth={1.8} />
           </button>
-
           <div className="min-w-0">
-            <div className="truncate font-display text-[15px] font-semibold tracking-[0.06em] text-text-primary">
-              THE CONTINENTAL
+            <div className="truncate font-display text-[15px] font-semibold uppercase tracking-[0.06em] text-text-primary">
+              {PRODUCT_NAME}
             </div>
-
-            <div className="truncate text-[10px] uppercase tracking-[0.15em] text-text-muted">
-              {sectionLabel}
-            </div>
+            <div className="truncate text-[10px] uppercase tracking-[0.15em] text-text-muted">{sectionLabel}</div>
           </div>
         </div>
-
         <div className="hidden min-w-0 items-center gap-2 text-[12px] text-text-muted lg:flex">
-          <span className="font-medium text-text-secondary">
-            The Continental
-          </span>
-
-          <span
-            aria-hidden="true"
-            className="text-border-strong"
-          >
-            /
-          </span>
-
+          <span className="font-medium text-text-secondary">{PRODUCT_NAME}</span>
+          <span aria-hidden="true" className="text-border-strong">/</span>
           <span className="truncate">{sectionLabel}</span>
         </div>
-
-        <div className="font-technical text-[10px] uppercase tracking-[0.1em] text-text-muted">
-          v0.3.0
-        </div>
+        <div className="font-technical text-[10px] uppercase tracking-[0.1em] text-text-muted">v{PRODUCT_VERSION}</div>
       </div>
     </header>
   );

@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adjudicator"
+version = "1.0.0.dev0"
+description = "Tamper-evident security evidence for Microsoft 365."
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+authors = [{ name = "Daniel Guillaumont" }]
+# Runtime dependencies are pinned exactly in requirements.txt; this list is
+# intentionally unpinned so `pip install --no-deps .` never fights the lock.
+dependencies = []
+
+[project.scripts]
+adjudicator = "adjudicator.cli:main"
+adj = "adjudicator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["adjudicator*"]
+
+[tool.setuptools.package-data]
+adjudicator = ["py.typed"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["migrations/versions/_template.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "C4", "SIM", "RUF"]
+ignore = [
+    "S101",   # assert is fine in tests and for type narrowing
+    "RUF012", # SQLAlchemy/Pydantic class attributes
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B011"]
+"migrations/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+plugins = ["pydantic.mypy"]
+exclude = ["migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["alembic.*", "uvicorn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "postgres: needs a PostgreSQL server (set ADJ_TEST_POSTGRES_URL)",
+    "slow: slower performance tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:starlette.*",
+    "ignore:Using `httpx` with `starlette.testclient`",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "migrations"]

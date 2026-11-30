@@ -6,20 +6,14 @@ import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/600.css";
 import "./globals.css";
 
+import { PRODUCT_NAME, PRODUCT_TAGLINE } from "@/lib/branding";
+
 export const metadata: Metadata = {
-  title: {
-    default: "The Continental",
-    template: "%s | The Continental",
-  },
-  description:
-    "Career intelligence and operations built around evidence, grounded actions, and durable career memory.",
+  title: { default: PRODUCT_NAME, template: `%s | ${PRODUCT_NAME}` },
+  description: PRODUCT_TAGLINE,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>{children}</body>
