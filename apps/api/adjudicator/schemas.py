@@ -847,6 +847,51 @@ class CampaignWriteResponse(ApiModel):
     campaign: CampaignDetail
 
 
+RemediationStateName = Literal[
+    "planned", "executed", "verified", "not_observed", "failed", "blocked"
+]
+
+
+class RemediationRow(ApiModel):
+    """What became of one revoke decision. Labels and tokens only, never raw IDs."""
+
+    id: uuid.UUID
+    item_id: uuid.UUID
+    principal: ItemPrincipal
+    resource: ItemResource
+    assignment_type: AssignmentTypeName
+    state: RemediationStateName
+    state_label: str
+    action: str | None
+    blocked_reason: str | None
+    error: str | None
+    mode: Literal["script", "direct"] | None
+    executed_at: datetime | None
+    checked_at: datetime | None
+
+
+class RemediationCounts(ApiModel):
+    planned: int
+    executed: int
+    verified: int
+    not_observed: int
+    failed: int
+    blocked: int
+
+
+class RemediationView(ApiModel):
+    campaign_id: uuid.UUID
+    items: list[RemediationRow]
+    counts: RemediationCounts
+    open: int
+    direct_execution_enabled: bool
+
+
+class ScriptRequest(ApiModel):
+    # The script holds real object IDs so it can run: an explicit opt-in.
+    include_raw_ids: bool = False
+
+
 class CoverageCounts(ApiModel):
     unreviewed: int
     current: int

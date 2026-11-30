@@ -12,11 +12,14 @@ import { ErrorState, LoadingRows } from "@/components/ui/states";
 import {
   type CampaignDetail,
   type CampaignWrite,
+  type RemediationView,
   type ReviewItem,
   completeCampaign,
   decide,
+  downloadScript,
   exportSheet,
   getCampaign,
+  getRemediation,
   importSheet,
   saveBlob,
 } from "@/lib/campaigns";
@@ -27,6 +30,7 @@ import {
   GROUP_LABELS,
   ITEM_FILTERS,
   ITEM_REVIEW_STATUS,
+  REMEDIATION_STATE_META,
   type Decision,
   type ItemFilter,
   SUGGESTION_LABELS,
@@ -40,6 +44,8 @@ import {
   matchesItem,
   nextUndecided,
   progressLine,
+  remediationDetail,
+  remediationLine,
   shortcutDecision,
   topSuggestion,
 } from "@/lib/campaigns-format";
@@ -348,7 +354,7 @@ function CompletedSummary({ campaign }: { campaign: CampaignDetail }) {
         Completed {day(campaign.completedAt)}: {p.keep} kept, {p.revoke} to revoke
       </h2>
       <p className="mt-1 text-text-secondary">
-        Adjudicator doesn&apos;t change your tenant: carry out each revocation in Microsoft Entra, and the next identity snapshot shows whether it&apos;s gone.
+        Adjudicator doesn&apos;t change your tenant by itself: run the revocation script below, and the next identity snapshot shows whether each one is gone.
       </p>
       {campaign.evidence.length > 0 && (
         <p className="mt-2 text-text-secondary">
@@ -368,6 +374,88 @@ function CompletedSummary({ campaign }: { campaign: CampaignDetail }) {
           <span className="text-text-muted">(dockets: controls and their evidence)</span>
         </p>
       )}
+    </section>
+  );
+}
+
+/** Excommunication: what became of each revoke decision, and the script that carries them out. */
+function Excommunication({ campaignId }: { campaignId: string }) {
+  const [load, setLoad] = useState<Load<RemediationView>>({ state: "loading" });
+  const [consent, setConsent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<Message>(null);
+
+  const fetchView = useCallback(() => {
+    getRemediation(campaignId)
+      .then((data) => setLoad({ state: "ready", data }))
+      .catch((error: Error) => setLoad({ state: "error", message: error.message }));
+  }, [campaignId]);
+  useEffect(fetchView, [fetchView]);
+
+  if (load.state === "loading") return <LoadingRows label="Loading revocations" rows={2} />;
+  if (load.state === "error") return <ErrorState title="Couldn't load the revocations" message={load.message} />;
+  const view = load.data;
+  if (view.items.length === 0) return null;
+
+  async function download() {
+    setBusy(true);
+    try {
+      const { blob, fileName } = await downloadScript(campaignId);
+      saveBlob(blob, fileName);
+      setMessage({ tone: "success", text: `Downloaded ${fileName}, recorded in the ledger. Run it with -WhatIf first.` });
+      fetchView();
+    } catch (error) {
+      setMessage({ tone: "danger", text: (error as Error).message });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section aria-labelledby="excommunication-title" className="space-y-3">
+      <SectionTitle aside={remediationLine(view.counts)}>
+        <span id="excommunication-title">Excommunication (approved revocations)</span>
+      </SectionTitle>
+      <ul className="divide-y divide-border-subtle rounded-[10px] border border-border-subtle text-[13px]">
+        {view.items.map((row) => {
+          const meta = REMEDIATION_STATE_META[row.state];
+          const detail = remediationDetail(row);
+          return (
+            <li key={row.id} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 px-4 py-2.5">
+              <div className="min-w-0">
+                <p className="truncate text-text-primary">
+                  <span className={row.principal.kind === "member" || row.principal.kind === "guest" ? "font-mono text-[12px]" : ""}>{row.principal.label}</span> · {row.resource.name}
+                  <span className="text-text-muted"> ({ASSIGNMENT_LABELS[row.assignmentType] ?? row.assignmentType})</span>
+                </p>
+                {detail && <p className="text-[12px] text-text-muted">{detail}</p>}
+              </div>
+              <Tag tone={meta.tone} title={meta.hint}>
+                {meta.label}
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+      {view.open > 0 && (
+        <div className="space-y-2 rounded-[10px] border border-border-subtle p-4">
+          <p className="text-[13px] text-text-secondary">
+            The script removes each open revocation with the Microsoft Graph PowerShell SDK, one commented block per item. It never deletes an account, never touches break-glass accounts or your own, and stops at the first unexpected error.
+          </p>
+          <label className="flex items-start gap-2 text-[13px] text-text-primary">
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
+            <span>I understand the script contains my tenant&apos;s real object IDs, so I&apos;ll keep it private.</span>
+          </label>
+          <Button variant="primary" onClick={download} disabled={!consent || busy}>
+            Download revocation script (.ps1)
+          </Button>
+          {view.directExecutionEnabled && (
+            <p className="text-[12px] text-text-muted">
+              Direct execution is on. Run <code className="font-mono">adj remediate dry-run</code> in a terminal; it can&apos;t be started from the browser.
+            </p>
+          )}
+        </div>
+      )}
+      {message && <Notice tone={message.tone}>{message.text}</Notice>}
     </section>
   );
 }
@@ -509,6 +597,7 @@ function ReviewScreen() {
       />
       <div className="space-y-6">
         {campaign.status === "completed" && <CompletedSummary campaign={campaign} />}
+        {campaign.status === "completed" && <Excommunication campaignId={campaign.id} />}
         {message && <Notice tone={message.tone}>{message.text}</Notice>}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(300px,400px)_minmax(0,1fr)]">
           <nav aria-label="Review items" className="min-w-0 space-y-3">

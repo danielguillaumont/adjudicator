@@ -437,6 +437,201 @@ def _cmd_identity_whois(args: argparse.Namespace) -> int:
     return 0
 
 
+def _find_campaign(session: Any, tenant: Any, value: str) -> Any:
+    """An access review by id or exact name."""
+    import uuid
+
+    from sqlalchemy import select
+
+    from adjudicator.dockets import NotFound
+    from adjudicator.models import ReviewCampaign
+
+    query = select(ReviewCampaign).where(ReviewCampaign.tenant_id == tenant.id)
+    try:
+        found = session.scalar(query.where(ReviewCampaign.id == uuid.UUID(value)))
+    except ValueError:
+        matches = list(session.scalars(query.where(ReviewCampaign.name == value)))
+        found = matches[0] if len(matches) == 1 else None
+    if found is None:
+        raise NotFound(f"No access review in {tenant.display_name} matches {value!r}.")
+    return found
+
+
+def _print_plan(planned: Any) -> None:
+    from adjudicator.remediation import ACTION_LABELS
+
+    for number, p in enumerate(planned, start=1):
+        what = f"{p.item.principal_label} | {p.item.resource_name} ({p.item.assignment_type})"
+        if p.runnable and p.target:
+            print(f"  [{number}] {ACTION_LABELS[p.target.action]}: {what}")
+        elif p.gone:
+            print(f"  [{number}] Already gone: {what}")
+        else:
+            print(f"  [{number}] Not included: {what}. {p.blocked}")
+
+
+def _remediation_sign_in(args: argparse.Namespace, tenant: Any) -> Any:
+    """A token provider for the separate, write-capable remediation app."""
+    from adjudicator.graph_auth import certificate_token_provider, device_code_token_provider
+    from adjudicator.remediation import PERMISSIONS
+    from adjudicator.remediation_execute import ExecutionRefused
+
+    settings = get_settings()
+    client_id = args.client_id or settings.remediation_client_id
+    if not client_id:
+        raise ExecutionRefused(
+            "No remediation app (client) ID. Pass --client-id or set ADJ_REMEDIATION_CLIENT_ID "
+            "(see docs/graph-permissions.md)."
+        )
+    if settings.graph_client_id and client_id == settings.graph_client_id:
+        raise ExecutionRefused(
+            "That is the read-only snapshot app. Remediation needs its own app registration."
+        )
+    if not tenant.tenant_guid:
+        raise ExecutionRefused(f"{tenant.display_name} has no Microsoft tenant ID yet.")
+    if args.device_code:
+        scopes = sorted({p for perms in PERMISSIONS.values() for p in perms})
+        return device_code_token_provider(
+            tenant=tenant.tenant_guid,
+            client_id=client_id,
+            scopes=[f"https://graph.microsoft.com/{s}" for s in scopes],
+        )
+    certificate = args.certificate or settings.remediation_certificate
+    if certificate is None:
+        raise ExecutionRefused(
+            "Pass --certificate PATH or --device-code for the remediation app. "
+            "Client secrets are not supported."
+        )
+    return certificate_token_provider(
+        tenant=tenant.tenant_guid, client_id=client_id, certificate=Path(certificate)
+    )
+
+
+def _cmd_remediate(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.graph_auth import SignInProblem
+    from adjudicator.graph_client import GraphClient, GraphError
+    from adjudicator.remediation_execute import FLAG_OFF, GraphWriter, dry_run, execute
+    from adjudicator.remediation_store import (
+        RemediationProblem,
+        generate_script,
+        latest_snapshot,
+        make_plan,
+        settle,
+    )
+
+    settings = get_settings()
+    actor = "owner via CLI"
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+            campaign = _find_campaign(session, tenant, args.campaign)
+            action = args.remediate_command
+            if action == "plan":
+                result = make_plan(
+                    session,
+                    tenant=tenant,
+                    campaign=campaign,
+                    data_dir=settings.data_dir,
+                    actor=actor,
+                )
+                session.commit()
+                print(f"Revocations for '{campaign.name}' (latest snapshot):")
+                _print_plan(result.planned)
+                return 0
+            if action == "script":
+                text, name = generate_script(
+                    session,
+                    tenant=tenant,
+                    campaign=campaign,
+                    data_dir=settings.data_dir,
+                    actor=actor,
+                )
+                out = Path(args.out or name)
+                # A BOM so Windows PowerShell 5.1 reads the file as UTF-8.
+                out.write_text(text, encoding="utf-8-sig")
+                print(
+                    f"Wrote {out}. It contains real object IDs: keep it private. "
+                    "Run it with -WhatIf first."
+                )
+                return 0
+            if action == "verify":
+                snapshot = latest_snapshot(session, tenant)
+                if snapshot is None:
+                    print("error: no identity snapshot yet.", file=sys.stderr)
+                    return 1
+                changed = settle(
+                    session,
+                    tenant=tenant,
+                    snapshot=snapshot,
+                    data_dir=settings.data_dir,
+                    actor=actor,
+                )
+                session.commit()
+                print(f"Checked against the latest snapshot: {changed} revocation(s) changed.")
+                return 0
+            if not settings.enable_remediation:
+                print(f"error: {FLAG_OFF}", file=sys.stderr)
+                return 2
+            provider = _remediation_sign_in(args, tenant)
+            access_token = provider()
+            with GraphClient(provider) as reader:
+                if action == "dry-run":
+                    plan, lines, problems = dry_run(
+                        session,
+                        tenant=tenant,
+                        campaign=campaign,
+                        data_dir=settings.data_dir,
+                        access_token=access_token,
+                        reader=reader,
+                        enabled=settings.enable_remediation,
+                        actor=actor,
+                    )
+                    print(f"Dry run for '{campaign.name}'. Nothing was changed.")
+                    for line in lines:
+                        print("  " + line)
+                    for problem in problems:
+                        print(f"  Problem: {problem}")
+                    if problems:
+                        return 1
+                    print(
+                        f"To carry out {len(plan.runnable)} revocation(s): adj remediate execute "
+                        f"{args.campaign!r} --confirm-domain {tenant.primary_domain}"
+                    )
+                    return 0
+                writer = GraphWriter(provider)
+                try:
+                    outcome = execute(
+                        session,
+                        tenant=tenant,
+                        campaign=campaign,
+                        data_dir=settings.data_dir,
+                        access_token=access_token,
+                        reader=reader,
+                        writer=writer,
+                        enabled=settings.enable_remediation,
+                        confirm_domain=args.confirm_domain or "",
+                        actor=actor,
+                    )
+                finally:
+                    writer.close()
+            for line in outcome.lines:
+                print("  " + line)
+            if outcome.failed:
+                print("Stopped at the first unexpected error.")
+                print("Not attempted: " + ("; ".join(outcome.not_attempted) or "none") + ".")
+                return 1
+            print(
+                f"Done: {len(outcome.done)}; already gone: {len(outcome.already_gone)}. "
+                "Take a new identity snapshot to verify."
+            )
+            return 0
+        except (NotFound, RemediationProblem, SignInProblem, GraphError) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     settings = get_settings()
     parser = argparse.ArgumentParser(prog=CLI_NAME, description=PRODUCT_TAGLINE)
@@ -575,6 +770,50 @@ def build_parser() -> argparse.ArgumentParser:
     verify_writ.add_argument("writ", type=Path, help="The writ .zip file.")
     verify_writ.add_argument("--key-id", help="The signing key ID you expect.")
     verify_writ.set_defaults(handler=_cmd_verify)
+
+    remediate = commands.add_parser(
+        "remediate",
+        help="Excommunication: carry out approved revocations from a completed access review.",
+        description="By default Adjudicator only generates a PowerShell script for you to run. "
+        "Direct execution needs ADJ_ENABLE_REMEDIATION=1 and a separate app registration. "
+        "See docs/remediation.md.",
+    )
+    remediate_commands = remediate.add_subparsers(
+        dest="remediate_command", required=True, metavar="ACTION"
+    )
+    remediate_help = {
+        "plan": "Show what would be revoked, with guardrails applied. Changes nothing.",
+        "script": "Write the PowerShell script (Microsoft Graph PowerShell SDK, -WhatIf).",
+        "verify": "Check revocations against the latest identity snapshot.",
+        "dry-run": "Direct execution, step 1: check everything live. Changes nothing.",
+        "execute": "Direct execution, step 2: carry out the dry-run plan.",
+    }
+    for name, text in remediate_help.items():
+        sub = remediate_commands.add_parser(name, help=text, description=text)
+        sub.add_argument("campaign", help="The access review's id or exact name.")
+        sub.add_argument("--tenant", help="Tenant id or primary domain. Default: the only one.")
+        if name == "script":
+            sub.add_argument("--out", help="Where to write the script.")
+        if name in ("dry-run", "execute"):
+            sub.add_argument(
+                "--client-id",
+                help="Remediation app (client) ID. Default: ADJ_REMEDIATION_CLIENT_ID.",
+            )
+            auth = sub.add_mutually_exclusive_group()
+            auth.add_argument(
+                "--certificate",
+                help="PEM for the remediation app. Default: ADJ_REMEDIATION_CERTIFICATE.",
+            )
+            auth.add_argument(
+                "--device-code", action="store_true", help="Sign in with your own account."
+            )
+        if name == "execute":
+            sub.add_argument(
+                "--confirm-domain",
+                required=True,
+                help="Type the tenant's primary domain to confirm.",
+            )
+        sub.set_defaults(handler=_cmd_remediate)
 
     demo = commands.add_parser("demo", help="Fictional demo data.")
     demo_commands = demo.add_subparsers(dest="demo_command", required=True, metavar="ACTION")

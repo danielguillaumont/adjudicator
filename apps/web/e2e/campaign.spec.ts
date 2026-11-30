@@ -75,6 +75,19 @@ test("an access review from creation to completion, with every decision in the l
   const summary = page.getByRole("region", { name: /^Completed / });
   await expect(summary).toContainText("12 kept, 1 to revoke");
   await expect(page.getByRole("button", { name: "Keep K" })).toHaveCount(0);
+
+  // Excommunication: the revocation is planned; the script needs an explicit opt-in.
+  const revocations = page.getByRole("region", { name: "Excommunication (approved revocations)" });
+  await expect(revocations).toContainText("Revoked (pending verification)");
+  await expect(revocations).toContainText("Remove the role assignment.");
+  const scriptButton = revocations.getByRole("button", { name: "Download revocation script (.ps1)" });
+  await expect(scriptButton).toBeDisabled();
+  await revocations.getByRole("checkbox", { name: /real object IDs/ }).check();
+  const script = page.waitForEvent("download");
+  await scriptButton.click();
+  expect((await script).suggestedFilename()).toBe("excommunication-year-end-privileged-access.ps1");
+  await expect(revocations.getByTestId("notice")).toContainText("recorded in the ledger");
+
   await summary.getByRole("link", { name: "PR.AA-05" }).click();
 
   await expect(page).toHaveURL(/\/dockets\?framework=nist-csf-2&control=PR\.AA-05/);
@@ -83,5 +96,6 @@ test("an access review from creation to completion, with every decision in the l
   // The ledger tells the story; no UPN of the fictional tenant ever appears.
   await page.goto("/ledger");
   await expect(page.getByText("Access review “Year-end privileged access” completed, 1 to revoke")).toBeVisible();
+  await expect(page.getByText("Revocation script downloaded, 1 revocation in it")).toBeVisible();
   await expect(page.locator("body")).not.toContainText("@harbourline.example");
 });

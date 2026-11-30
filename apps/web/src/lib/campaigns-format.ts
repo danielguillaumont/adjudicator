@@ -262,3 +262,57 @@ export function previewLine(byGroup: Record<string, number>, total: number, flag
   const parts = GROUP_ORDER.filter((g) => byGroup[g]).map((g) => `${byGroup[g]} ${GROUP_LABELS[g].toLowerCase()}`);
   return `${plural(total, "item")}: ${parts.join(", ")}. ${flagged} flagged by a rule.`;
 }
+
+// ------------------------------------------------ Excommunication (approved revocations)
+
+export type RemediationState = "planned" | "executed" | "verified" | "not_observed" | "failed" | "blocked";
+export type RemediationCounts = Record<"planned" | "executed" | "verified" | "notObserved" | "failed" | "blocked", number>;
+
+export const REMEDIATION_STATE_META: Record<RemediationState, { label: string; hint: string; tone: Tone }> = {
+  planned: {
+    label: "Revoked (pending verification)",
+    hint: "Approved for revocation. The next identity snapshot shows whether it's gone.",
+    tone: "info",
+  },
+  executed: {
+    label: "Revoked (pending verification)",
+    hint: "Carried out by Adjudicator. The next identity snapshot confirms it.",
+    tone: "info",
+  },
+  verified: { label: "Revoked (verified)", hint: "A later identity snapshot no longer shows this access.", tone: "success" },
+  not_observed: {
+    label: "Revocation not observed",
+    hint: "A later identity snapshot still shows this access. Run the script, or remove it in Microsoft Entra.",
+    tone: "warning",
+  },
+  failed: { label: "Failed", hint: "Removing it failed. Check it in the Microsoft Entra admin center.", tone: "danger" },
+  blocked: { label: "Blocked", hint: "A guardrail stops Adjudicator from changing this.", tone: "neutral" },
+};
+
+/** "1 verified · 7 not observed", worst news first; "" when there is nothing to report. */
+export function remediationLine(counts: RemediationCounts): string {
+  const pending = counts.planned + counts.executed;
+  const parts: string[] = [];
+  if (counts.failed) parts.push(`${counts.failed} failed`);
+  if (counts.notObserved) parts.push(`${counts.notObserved} not observed`);
+  if (counts.blocked) parts.push(`${counts.blocked} blocked`);
+  if (pending) parts.push(`${pending} pending verification`);
+  if (counts.verified) parts.push(`${counts.verified} verified`);
+  return parts.join(" · ");
+}
+
+/** The one line under a revocation: why it's blocked, what failed, or which snapshot settled it. */
+export function remediationDetail(row: {
+  state: RemediationState;
+  blockedReason: string | null;
+  error: string | null;
+  checkedAt: string | null;
+  action: string | null;
+}): string {
+  if (row.state === "blocked" && row.blockedReason) return row.blockedReason;
+  if (row.state === "failed" && row.error) return row.error;
+  if ((row.state === "verified" || row.state === "not_observed") && row.checkedAt) {
+    return `Checked in the identity snapshot of ${day(row.checkedAt)}.`;
+  }
+  return row.action ? `${row.action}.` : "";
+}

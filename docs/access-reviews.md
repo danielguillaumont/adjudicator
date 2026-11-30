@@ -77,7 +77,9 @@ A review can be completed when every item is **keep** or **revoke** (none undeci
 
 The report then appears in those dockets and in writs, like any other manual evidence. Manual evidence alone makes a control **Partial**, not Satisfied; see [statuses.md](statuses.md).
 
-**Adjudicator doesn't change your tenant.** Carry out each revocation in Microsoft Entra. The next identity snapshot shows whether the access is gone: in the completed review, each item shows **Unchanged**, **Changed since** or **Gone**.
+Completing also plans one revocation per revoke decision: **Excommunication (approved revocations)**. By default Adjudicator doesn't change your tenant: it writes a PowerShell script for you to run, and the next identity snapshot verifies each revocation. See [remediation.md](remediation.md) for the script, the guardrails and the optional direct execution.
+
+In the completed review, each item also shows what the latest snapshot says now: **Unchanged**, **Changed since** or **Gone**.
 
 ## Coverage and staleness
 
@@ -127,5 +129,7 @@ Resolve a token on the local machine with `adj identity whois TOKEN`.
 | `POST /api/access/campaigns/{id}/sheets` | Download a reviewer sheet (`xlsx` or `csv`) |
 | `POST /api/access/campaigns/{id}/sheets/import` | Import a filled-in sheet (all or nothing) |
 | `POST /api/access/campaigns/{id}/complete` | Complete the review |
+| `GET /api/access/campaigns/{id}/remediation` | What became of each revoke decision (tokens only) |
+| `POST /api/access/campaigns/{id}/remediation/script` | Download the revocation script (needs `includeRawIds: true`; ledgered) |
 
 Writes need the `X-Adjudicator-Client` header, like every other write.

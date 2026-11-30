@@ -50,6 +50,8 @@ ASSIGNMENT_TYPES: Final = (
 CAMPAIGN_STATUSES: Final = ("open", "completed")
 REVIEW_DECISIONS: Final = ("keep", "revoke", "needs_info")
 ITEM_GROUPS: Final = ("privileged_roles", "other_roles", "guests", "app_permissions", "groups")
+REMEDIATION_STATES: Final = ("planned", "executed", "verified", "not_observed", "failed", "blocked")
+REMEDIATION_MODES: Final = ("script", "direct")
 
 DEFAULT_CONTROL_FRESHNESS_DAYS: Final = 7
 DEFAULT_RULING_FRESHNESS_DAYS: Final = 90
@@ -509,6 +511,49 @@ class ReviewItem(Base):
         UniqueConstraint("campaign_id", "grant_fingerprint", name="uq_item_campaign_grant"),
         _one_of("decision", REVIEW_DECISIONS, "ck_item_decision"),
         _one_of("item_group", ITEM_GROUPS, "ck_item_group"),
+    )
+
+
+class Remediation(Base):
+    """What became of one revoke decision (Excommunication: approved revocation).
+
+    No raw identifiers are stored here: the assignment to remove is located
+    from the latest snapshot each time a plan is made. Every state change is
+    also a ledger entry.
+    """
+
+    __tablename__ = "remediations"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"))
+    campaign_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("review_campaigns.id", ondelete="RESTRICT"), index=True
+    )
+    review_item_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("review_items.id", ondelete="RESTRICT"), unique=True
+    )
+    position: Mapped[int] = mapped_column(Integer)
+    state: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    # The change last planned (remediation.ACTION_LABELS), if one could be.
+    action: Mapped[str | None] = mapped_column(String(ENUM_LENGTH))
+    blocked_reason: Mapped[str | None] = mapped_column(String(300))
+    # How it was carried out, once Adjudicator knows: direct execution only.
+    mode: Mapped[str | None] = mapped_column(String(ENUM_LENGTH))
+    error: Mapped[str | None] = mapped_column(String(500))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    executed_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    # The snapshot that last settled it (verified or not observed), and when.
+    checked_snapshot_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("identity_snapshots.id", ondelete="RESTRICT")
+    )
+    checked_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    item: Mapped[ReviewItem] = relationship()
+
+    __table_args__ = (
+        _one_of("state", REMEDIATION_STATES, "ck_remediation_state"),
+        _one_of("mode", REMEDIATION_MODES, "ck_remediation_mode"),
     )
 
 

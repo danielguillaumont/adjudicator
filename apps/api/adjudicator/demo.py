@@ -241,6 +241,12 @@ DEMO_CAMPAIGN = "Autumn access review"
 DEMO_CAMPAIGN_START = datetime(2026, 10, 15, 9, 0, tzinfo=UTC)
 DEMO_CAMPAIGN_DUE = datetime(2026, 10, 31, 17, 0, tzinfo=UTC)
 DEMO_CAMPAIGN_DONE = datetime(2026, 10, 20, 16, 0, tzinfo=UTC)
+# The referrals guest the practice manager knows is leaving: revoked in the
+# review, removed on day 75, so the day-88 snapshot verifies that revocation.
+DEMO_LEAVING_GUEST = "Ida Brennan (ortho-referrals)"
+DEMO_LEAVING_REASON = (
+    "Referrals now go through the new portal; this guest no longer needs the group."
+)
 DEMO_REVIEWERS = {
     "privileged_roles": "IT lead",
     "guests": "Practice manager",
@@ -253,8 +259,10 @@ DEMO_KEEP = {
 }
 
 
-def _revoke_reason(item: Any) -> str | None:
+def _revoke_reason(item: Any, leaving: frozenset[str] = frozenset()) -> str | None:
     """Why the demo reviewers revoke an item, from its recommendations."""
+    if item.principal_object_id in leaving:
+        return DEMO_LEAVING_REASON
     codes = {r["code"] for r in item.recommendations or []}
     if "disabled_role_holder" in codes:
         return "Left the IT team in June; the account is disabled and needs no role."
@@ -359,8 +367,9 @@ def seed_access_review(
         header.index("Decision"),
         header.index("Justification"),
     )
+    leaving = _object_ids_named(session, data_dir, day45, DEMO_LEAVING_GUEST)
     for row in rows[1:]:
-        reason = _revoke_reason(by_id[row[item_col]])
+        reason = _revoke_reason(by_id[row[item_col]], leaving)
         row[decision_col] = "revoke" if reason else "keep"
         row[why_col] = reason or "Current partner; still working with us."
     out = io.StringIO()
@@ -403,6 +412,19 @@ def seed_access_review(
         now=DEMO_CAMPAIGN_DONE,
     )
     return 1
+
+
+def _object_ids_named(session: Session, data_dir: Path, snapshot: Any, name: str) -> frozenset[str]:
+    """Object IDs of fictional users with this display name, from the raw snapshot."""
+    from adjudicator.artifacts import read_blob
+    from adjudicator.models import Artifact
+
+    artifact = session.get(Artifact, snapshot.artifact_sha256)
+    if artifact is None:
+        return frozenset()
+    raw = json.loads(read_blob(data_dir, artifact))
+    users = raw.get("sections", {}).get("users", [])
+    return frozenset(str(u["id"]) for u in users if u.get("displayName") == name and u.get("id"))
 
 
 def _resources(session: Session, snapshot_id: Any) -> list[Any]:

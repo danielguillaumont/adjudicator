@@ -8,6 +8,8 @@ import type {
   ItemReviewStatus,
   Progress,
   Recommendation,
+  RemediationCounts,
+  RemediationState,
 } from "@/lib/campaigns-format";
 import type { AssignmentType, PrincipalKind } from "@/lib/identity-format";
 import { ApiError, errorMessage, withTimeout } from "@/lib/request";
@@ -204,6 +206,57 @@ export function importSheet(campaignId: string, file: File): Promise<CampaignWri
     { method: "POST", headers: { [CLIENT_HEADER]: "web" }, body: form },
     120_000,
   );
+}
+
+export type RemediationRow = {
+  id: string;
+  itemId: string;
+  principal: { key: string; label: string; kind: PrincipalKind };
+  resource: { name: string; privileged: boolean };
+  assignmentType: AssignmentType;
+  state: RemediationState;
+  stateLabel: string;
+  action: string | null;
+  blockedReason: string | null;
+  error: string | null;
+  mode: "script" | "direct" | null;
+  executedAt: string | null;
+  checkedAt: string | null;
+};
+
+export type RemediationView = {
+  campaignId: string;
+  items: RemediationRow[];
+  counts: RemediationCounts;
+  open: number;
+  directExecutionEnabled: boolean;
+};
+
+export function getRemediation(campaignId: string): Promise<RemediationView> {
+  return apiJson<RemediationView>(`/access/campaigns/${enc(campaignId)}/remediation`);
+}
+
+/** The revocation script. It holds real object IDs, so the caller must have the owner's opt-in. Ledgered. */
+export function downloadScript(campaignId: string): Promise<{ blob: Blob; fileName: string }> {
+  return withTimeout(async (signal) => {
+    const response = await fetch(`${API_PREFIX}/access/campaigns/${enc(campaignId)}/remediation/script`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", [CLIENT_HEADER]: "web" },
+      body: JSON.stringify({ includeRawIds: true }),
+      cache: "no-store",
+      signal,
+    });
+    if (!response.ok) {
+      let detail: unknown = null;
+      try {
+        detail = await response.json();
+      } catch {
+        detail = null;
+      }
+      throw new ApiError(errorMessage(response.status, detail), response.status);
+    }
+    return { blob: await response.blob(), fileName: attachmentName(response.headers.get("content-disposition")) };
+  }, 60_000);
 }
 
 /** Save a downloaded file through the browser. */

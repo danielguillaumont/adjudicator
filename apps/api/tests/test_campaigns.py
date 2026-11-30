@@ -76,7 +76,7 @@ def test_the_demo_review_is_complete_and_fully_ledgered(reviewed: Session) -> No
         "privileged_roles": 12,
         "groups": 12,
     }
-    assert Counter(i.decision for i in items) == {"keep": 55, "revoke": 7}
+    assert Counter(i.decision for i in items) == {"keep": 54, "revoke": 8}
     decided = _entries(reviewed, "review.decided")
     assert len(decided) == 62  # one ledger entry per item, however it was decided
     via = Counter(e.payload["via"] for e in decided)
@@ -181,7 +181,7 @@ def test_a_completed_review_is_evidence_in_dockets_and_writs(
     assert [d["controlRef"] for d in documents if d["mediaType"] == "application/json"] == [
         "PR.AA-05"
     ]
-    assert report["schema"] == "adjudicator.access-review.v1" and report["counts"]["revoke"] == 7
+    assert report["schema"] == "adjudicator.access-review.v1" and report["counts"]["revoke"] == 8
     assert "@harbourline.example" not in json.dumps(report)
 
 

@@ -151,6 +151,11 @@ def store_snapshot(
         if winner is None:
             raise
         return StoreOutcome(winner, False, f"Already stored: {describe(winner)}.")
+    # A new snapshot settles revocations planned or carried out before it.
+    from adjudicator.remediation_store import settle
+
+    settle(session, tenant=tenant, snapshot=snapshot, data_dir=data_dir, actor=actor)
+    session.commit()
     return StoreOutcome(
         snapshot, True, f"Stored the {describe(snapshot)} for {tenant.display_name}."
     )

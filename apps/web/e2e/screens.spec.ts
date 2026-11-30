@@ -99,7 +99,7 @@ const SCREENS: Screen[] = [
     markers: ["Review coverage", "Needs a review", "Autumn access review"],
   },
   {
-    // The demo's completed access review: summary, evidence links and an item with its recommendations.
+    // The demo's completed access review: summary, evidence, revocations and an item with its recommendations.
     name: "access-review",
     url: async (page) => {
       const response = await page.request.get("/api/access/campaigns");
@@ -110,7 +110,7 @@ const SCREENS: Screen[] = [
     },
     path: "/access/campaigns/review",
     heading: "Autumn access review",
-    markers: ["Completed 20 Oct 2026: 55 kept, 7 to revoke", "Evidence for", "Recommendations"],
+    markers: ["Completed 20 Oct 2026: 54 kept, 8 to revoke", "Evidence for", "Recommendations", "Revoked (verified)"],
   },
   {
     name: "access-new",

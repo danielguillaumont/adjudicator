@@ -54,7 +54,7 @@ function SettingsForm({ initial, onSaved }: { initial: AccessSettings; onSaved: 
       <section>
         <SectionTitle aside="Permanent by design">Break-glass accounts</SectionTitle>
         <p className="mb-2 text-[13px] text-text-secondary">
-          Emergency Global Administrator accounts. Reviews suggest keeping them, and remediation will never touch them.
+          Emergency Global Administrator accounts. Reviews suggest keeping them, and revocations never touch them.
         </p>
         {choices.length === 0 ? (
           <p className="text-[13px] text-text-secondary">Nobody holds Global Administrator in the latest snapshot.</p>

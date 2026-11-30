@@ -132,6 +132,10 @@ class Normalised:
     # Grants that point at objects the snapshot doesn't hold (devices, contacts,
     # deleted objects). Counted, so the total is honest.
     unresolved: int
+    # Raw Graph identifiers per grant fingerprint, for remediation only: the
+    # assignment, group or permission grant to remove. Never stored in grant
+    # attributes (that would change state hashes) and never sent by the API.
+    locators: dict[str, dict[str, str]] = field(default_factory=dict)
 
     @property
     def complete(self) -> bool:
@@ -354,6 +358,7 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
 
     resources: dict[str, ResourceRecord] = {}
     grants: dict[str, GrantRecord] = {}
+    locators: dict[str, dict[str, str]] = {}
     unresolved = 0
 
     def add_grant(
@@ -362,6 +367,7 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
         assignment_type: AssignmentType,
         scope: str,
         attributes: dict[str, Any] | None = None,
+        locator: dict[str, str] | None = None,
     ) -> None:
         nonlocal unresolved
         if principal_id not in principals:
@@ -369,6 +375,8 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
             return
         resources.setdefault(resource.resource_key, resource)
         fp = grant_fingerprint(principal_id, resource.resource_key, assignment_type, scope)
+        if locator and fp not in grants:
+            locators[fp] = {k: v for k, v in locator.items() if v}
         grants.setdefault(
             fp,
             GrantRecord(
@@ -408,6 +416,7 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
             role_resource(str(assignment.get("roleDefinitionId") or "")),
             "active",
             scope_label(assignment.get("directoryScopeId")),
+            locator={"roleAssignmentId": str(assignment.get("id") or "")},
         )
     for schedule in _items(raw, "roleEligibilitySchedules"):
         expiry = parse_time(
@@ -419,6 +428,10 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
             "eligible",
             scope_label(schedule.get("directoryScopeId")),
             {"expires": expiry.isoformat() if expiry else None},
+            locator={
+                "roleDefinitionId": str(schedule.get("roleDefinitionId") or ""),
+                "directoryScopeId": str(schedule.get("directoryScopeId") or "/"),
+            },
         )
 
     # Groups: membership and ownership. A group that can hold roles is privileged.
@@ -437,10 +450,14 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
             attributes={"key": token("id", group_id, salt)},
         )
         resources.setdefault(resource.resource_key, resource)
+        group_locator = {
+            "groupId": group_id,
+            "roleAssignable": "true" if group.get("isAssignableToRole") else "",
+        }
         for member in members.get(group_id, []):
-            add_grant(str(member.get("id") or ""), resource, "member", "/")
+            add_grant(str(member.get("id") or ""), resource, "member", "/", locator=group_locator)
         for owner in owners.get(group_id, []):
-            add_grant(str(owner.get("id") or ""), resource, "owner", "/")
+            add_grant(str(owner.get("id") or ""), resource, "owner", "/", locator=group_locator)
 
     # App permissions (application) and delegated grants.
     def resource_name(resource_sp_id: str) -> tuple[str, bool]:
@@ -472,6 +489,10 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
                 "app_permission",
                 "/",
                 {"granted": _iso(parse_time(assignment.get("createdDateTime")))},
+                locator={
+                    "resourceId": resource_sp,
+                    "appRoleAssignmentId": str(assignment.get("id") or ""),
+                },
             )
 
     for grant in _items(raw, "oauth2PermissionGrants"):
@@ -493,6 +514,11 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
                 "delegated_grant",
                 scope,
                 {"consentType": consent},
+                locator={
+                    "grantId": str(grant.get("id") or ""),
+                    "scope": " ".join(str(grant.get("scope") or "").split()),
+                    "value": value,
+                },
             )
 
     return Normalised(
@@ -505,6 +531,7 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
         missing=missing,
         unknowns=unknowns,
         unresolved=unresolved,
+        locators=locators,
     )
 
 
