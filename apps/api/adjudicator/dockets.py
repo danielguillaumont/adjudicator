@@ -45,6 +45,7 @@ from adjudicator.status import (
     compute_status,
     describe_changes,
     evidence_fingerprint,
+    outcome_since,
 )
 
 MAX_NOTE: Final = 2000
@@ -273,16 +274,60 @@ class ControlDocket:
     rulings: list[Ruling] = field(default_factory=list)
 
 
+def _changed_since(
+    session: Session,
+    tenant_id: uuid.UUID,
+    ruling: Ruling,
+    snapshot: list[dict[str, str | None]],
+    current: list[CheckEvidence],
+    at: datetime,
+) -> dict[str, datetime]:
+    """For checks whose outcome differs from the ruling's snapshot: when that began."""
+    was = {s.get("checkRef"): s.get("outcome") for s in snapshot if s.get("kind") == "check"}
+    changed = [
+        c.check_ref
+        for c in current
+        if c.check_ref in was and was[c.check_ref] != (c.outcome if c.has_result else None)
+    ]
+    since: dict[str, datetime] = {}
+    for ref in changed:
+        rows = session.execute(
+            select(CheckResult.outcome, CollectionRun.executed_at)
+            .join(CollectionRun, CheckResult.run_id == CollectionRun.id)
+            .where(
+                CollectionRun.tenant_id == tenant_id,
+                CheckResult.check_ref == ref,
+                CollectionRun.executed_at > ruling.created_at,
+                CollectionRun.executed_at <= at,
+            )
+            .order_by(CollectionRun.executed_at.desc())
+        ).all()
+        began = outcome_since([(o, _aware(when)) for o, when in rows])
+        if began:
+            since[ref] = began
+    return since
+
+
 def _ruling_view(
-    ruling: Ruling, current: list[CheckEvidence], manual: list[ManualEvidence], at: datetime
+    session: Session,
+    tenant_id: uuid.UUID,
+    ruling: Ruling,
+    current: list[CheckEvidence],
+    manual: list[ManualEvidence],
+    at: datetime,
 ) -> RulingView:
     now_fp = evidence_fingerprint(current, manual)
     snapshot = ruling.evidence_snapshot or []
+    since = (
+        _changed_since(session, tenant_id, ruling, snapshot, current, at)
+        if now_fp.fingerprint != ruling.evidence_fingerprint
+        else {}
+    )
     state = review_state(
         ReviewedSnapshot(ruling.evidence_fingerprint, ruling.created_at, ruling.freshness_days),
         now_fp.fingerprint,
         now=at,
-        change_description=describe_changes(snapshot, now_fp.snapshot),
+        change_description=describe_changes(snapshot, now_fp.snapshot, since),
     )
     return RulingView(ruling, state)
 
@@ -323,7 +368,9 @@ def build_dockets(
                 manual=items,
                 exceptions=excs.get(control.id, []),
                 active_exception=active,
-                ruling=_ruling_view(history[0], evidence, manual_ev, at) if history else None,
+                ruling=_ruling_view(session, tenant.id, history[0], evidence, manual_ev, at)
+                if history
+                else None,
                 rulings=history,
             )
         )

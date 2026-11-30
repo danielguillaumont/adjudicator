@@ -16,6 +16,7 @@ from adjudicator.status import (
     compute_status,
     describe_changes,
     evidence_fingerprint,
+    outcome_since,
 )
 
 AT = datetime(2026, 11, 29, 12, tzinfo=UTC)
@@ -235,3 +236,17 @@ def test_fingerprint_is_order_independent_and_tracks_mapping_changes() -> None:
     skipped = evidence_fingerprint([CheckEvidence("maester:MT.1007", "skipped", FRESH, "z")])
     nothing = evidence_fingerprint([CheckEvidence("maester:MT.1007")])
     assert skipped.fingerprint == nothing.fingerprint
+
+
+def test_a_change_is_dated_when_the_new_outcome_began() -> None:
+    oct1, oct2 = datetime(2026, 10, 1, 6, tzinfo=UTC), datetime(2026, 10, 2, 6, tzinfo=UTC)
+    before = evidence_fingerprint([CheckEvidence("maester:MT.1007", "pass", OLD, "a")])
+    after = evidence_fingerprint([CheckEvidence("maester:MT.1007", "fail", oct2, "c")])
+    began = outcome_since([("fail", oct2), ("fail", oct1), ("pass", OLD)])
+    assert began == oct1
+    assert describe_changes(before.snapshot, after.snapshot, {"maester:MT.1007": began}) == (
+        "MT.1007 changed from pass to fail on 2026-10-01."
+    )
+    assert outcome_since([]) is None
+    assert outcome_since([("fail", oct2)]) == oct2
+    assert outcome_since([("fail", oct2), ("pass", oct1), ("fail", OLD)]) == oct2
