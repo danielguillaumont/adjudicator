@@ -19,6 +19,7 @@ RUN pip install -r requirements.txt
 COPY apps/api/pyproject.toml apps/api/alembic.ini ./
 COPY apps/api/adjudicator ./adjudicator
 COPY apps/api/migrations ./migrations
+COPY fixtures/harbourline /srv/adjudicator/fixtures/harbourline
 COPY apps/api/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN pip install --no-deps -e . && chmod 0755 /usr/local/bin/docker-entrypoint.sh
 
