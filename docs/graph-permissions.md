@@ -1,0 +1,102 @@
+# Microsoft Graph permissions
+
+Excommunicado (access reviews) reads a tenant through Microsoft Graph. This page lists every permission it asks for, why, and how to set up sign-in.
+
+**Collection is read-only.** Every permission below is a `.Read.` permission, and the client only sends `GET` requests (`apps/api/adjudicator/graph_client.py`; a test asserts it). Write permissions for remediation come later (Phase 11), on a **separate** app registration. They will be listed in their own section here and are never added to the reader.
+
+Checked against Microsoft Learn on 2026-11-30: the [permissions reference](https://learn.microsoft.com/graph/permissions-reference) and the "Permissions" table of each API page linked below. Each entry is the least-privileged **application** permission that Microsoft lists for that call.
+
+## The reader app: what it needs and why
+
+| Permission (application) | Needed for | Calls | If it's missing |
+| --- | --- | --- | --- |
+| `User.Read.All` | Members and guests: name, UPN, type, enabled, created | [List users](https://learn.microsoft.com/graph/api/user-list) | **No snapshot.** The command stops and names this permission. |
+| `AuditLog.Read.All` | Last sign-in date (`signInActivity`) | [List users](https://learn.microsoft.com/graph/api/user-list) with `$select=signInActivity` | Partial snapshot. Sign-in is **unknown** with the reason, never "never signed in". |
+| `RoleManagement.Read.Directory` | Directory role definitions, active assignments, and PIM eligible assignments | [List roleAssignments](https://learn.microsoft.com/graph/api/rbacapplication-list-roleassignments), [List roleEligibilitySchedules](https://learn.microsoft.com/graph/api/rbacapplication-list-roleeligibilityschedules), [List roleDefinitions](https://learn.microsoft.com/graph/api/rbacapplication-list-roledefinitions) | Partial snapshot. No role data; PIM is unknown. |
+| `GroupMember.Read.All` | Groups, their members and their owners | [List groups](https://learn.microsoft.com/graph/api/group-list), [List members](https://learn.microsoft.com/graph/api/group-list-members), [List owners](https://learn.microsoft.com/graph/api/group-list-owners) | Partial snapshot. No groups. |
+| `Application.Read.All` | Enterprise apps, their Graph app permissions, app registrations, owners and credential expiry dates | [List servicePrincipals](https://learn.microsoft.com/graph/api/serviceprincipal-list), [List appRoleAssignments](https://learn.microsoft.com/graph/api/serviceprincipal-list-approleassignments), [List applications](https://learn.microsoft.com/graph/api/application-list), [List application owners](https://learn.microsoft.com/graph/api/application-list-owners) | Partial snapshot. No apps. |
+| `LicenseAssignment.Read.All` | Which licences the tenant has, so sign-in and PIM can be reported as unknown for the right reason | [List subscribedSkus](https://learn.microsoft.com/graph/api/subscribedsku-list) | Partial snapshot. Licence-dependent data is still requested, and Graph's answer decides. |
+| `Directory.Read.All` | Delegated permission grants (which apps act on users' behalf, with which scopes) | [List oauth2PermissionGrants](https://learn.microsoft.com/graph/api/oauth2permissiongrant-list) | Partial snapshot. No delegated grants. |
+
+Notes from the reference:
+
+- **`Directory.Read.All` is broad**, but it is read-only, and Microsoft lists it as the only application permission for `oauth2PermissionGrants`. Leave it out if you'd rather; snapshots are then marked partial and say exactly what is missing.
+- **`GroupMember.Read.All`** is used rather than `GroupMember.ReadBasic.All` because the owners call needs it. In Graph v1.0, group member lists do not include service principals (a documented known issue), so an app's group memberships may be incomplete.
+- **`RoleManagement.Read.Directory`** also covers `roleEligibilitySchedules`, so one permission serves both. `RoleEligibilitySchedule.Read.Directory` would be narrower, but it doesn't cover active assignments.
+- **Group and app owners** are read with the same permissions listed above; nothing extra is needed.
+
+### Licences
+
+| Data | Needs | Without it |
+| --- | --- | --- |
+| Sign-in activity | Microsoft Entra ID P1 or P2 | Unknown: "Sign-in activity needs a Microsoft Entra ID P1 or P2 licence, and the tenant has none." |
+| PIM eligible assignments | Microsoft Entra ID P2 | Unknown: "PIM eligible assignments need Microsoft Entra ID P2, and the tenant has none." |
+
+Microsoft 365 Business Premium includes P1, but not P2. The fictional Harbourline tenant is in that position: sign-in is known, and PIM is unknown.
+
+## Setting up sign-in (Daniel's step)
+
+There are two ways to sign in. **Client secrets and stored passwords are not supported.** Certificates and tokens never go in the repo, logs, the database or exports.
+
+### Option A: an app registration with a certificate (recommended, unattended)
+
+1. **Create a key and certificate** outside the repo. The PEM must hold the unencrypted private key and the certificate. Keep it readable only by you.
+
+   PowerShell (uses the `openssl.exe` that ships with Git for Windows):
+
+   ```powershell
+   $dir = "$env:USERPROFILE\.adjudicator"
+   New-Item -ItemType Directory -Force $dir | Out-Null
+   $openssl = "C:\Program Files\Git\usr\bin\openssl.exe"
+   & $openssl req -x509 -newkey rsa:3072 -sha256 -days 365 -nodes -subj "/CN=adjudicator-graph-reader" -keyout "$dir\graph-reader.key" -out "$dir\graph-reader.crt"
+   Get-Content "$dir\graph-reader.key", "$dir\graph-reader.crt" | Set-Content -Encoding ascii "$dir\graph-reader.pem"
+   Remove-Item "$dir\graph-reader.key"
+   icacls "$dir\graph-reader.pem" /inheritance:r /grant:r "${env:USERNAME}:R"
+   ```
+
+   bash:
+
+   ```bash
+   mkdir -p ~/.adjudicator && cd ~/.adjudicator
+   openssl req -x509 -newkey rsa:3072 -sha256 -days 365 -nodes \
+     -subj "/CN=adjudicator-graph-reader" -keyout graph-reader.key -out graph-reader.crt
+   cat graph-reader.key graph-reader.crt > graph-reader.pem && rm graph-reader.key
+   chmod 600 graph-reader.pem
+   ```
+
+2. **Register an app** in the Microsoft Entra admin center: *App registrations → New registration*, single tenant, no redirect URI. Name it something like "Adjudicator reader".
+3. **Upload the public certificate** (`graph-reader.crt`, never the `.pem`) under *Certificates & secrets → Certificates*.
+4. **Add the application permissions** from the table above (*API permissions → Add a permission → Microsoft Graph → Application permissions*), then **Grant admin consent**.
+5. **Collect:**
+
+   PowerShell:
+
+   ```powershell
+   $env:ADJ_GRAPH_CLIENT_ID = "<application (client) ID>"
+   $env:ADJ_GRAPH_CERTIFICATE = "$env:USERPROFILE\.adjudicator\graph-reader.pem"
+   adj collect identity --tenant <primary domain or tenant ID>
+   ```
+
+   bash:
+
+   ```bash
+   export ADJ_GRAPH_CLIENT_ID="<application (client) ID>"
+   export ADJ_GRAPH_CERTIFICATE=~/.adjudicator/graph-reader.pem
+   adj collect identity --tenant <primary domain or tenant ID>
+   ```
+
+The tenant must already exist in Adjudicator with its tenant ID (GUID), for example from an earlier Maester or ScubaGear import. The command refuses the fictional demo tenant.
+
+### Option B: device code with your own account (interactive)
+
+Use this when you'd rather not create a certificate. It runs as you, so your account needs a role that can read all of the above; **Global Reader** is enough.
+
+1. Register an app as in step 2, and turn on *Authentication → Allow public client flows*.
+2. Add the same permissions as **delegated** permissions, and grant admin consent.
+3. Run `adj collect identity --tenant <tenant> --client-id <client ID> --device-code` and follow the sign-in prompt. The token stays in memory for that one command.
+
+## What happens to the data
+
+- The raw snapshot is stored once, content-addressed under `data/`, and recorded in the ledger (evidence history) by its hash. It holds real names; it never leaves the machine.
+- Everything the web app and API show is **redacted**: people appear as `user-…` tokens (the same tokens as in Maester details), object IDs as `id-…`. `adj identity whois <token>` resolves a token on this machine only.
+- `--save PATH` also writes the raw, **unredacted** snapshot to a file. Keep that file out of the repo and out of shared folders.

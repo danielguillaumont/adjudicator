@@ -2,6 +2,28 @@
 
 ## Unreleased — v1.1 "Excommunicado"
 
+### Phase 9: Identity snapshots from Microsoft Graph
+- **`adj collect identity`** takes a read-only snapshot of a tenant through Microsoft Graph:
+  - users and guests;
+  - directory roles, including PIM eligibility where the licence allows;
+  - groups, with their members and owners;
+  - enterprise apps, with their app permissions and delegated grants;
+  - app registrations, with their owners and credential expiry dates.
+- **Sign-in** uses a certificate on an app registration, or a device code with your own account. Client secrets are not supported. The permissions are documented, with a reason for each, in `docs/graph-permissions.md`.
+- **Partial and unknown data:** a snapshot that couldn't read a section is marked **partial** and names the missing permission. Data the licence doesn't provide (sign-in activity, PIM) is **unknown**, with the reason, and never shown as "never signed in".
+- **Snapshots screen** (under Excommunicado · Access reviews) shows:
+  - privileged roles and who holds them;
+  - apps with high-privilege permissions, missing owners or expiring credentials;
+  - guests by home domain;
+  - the access added and removed between any two snapshots.
+- **Redaction:** people are shown as the same `user-…` tokens used in Maester details. `adj identity whois` resolves a token on the local machine only.
+- **Ledger:** each snapshot is stored once, hashed and recorded as an `identity.snapshot` entry.
+- **Demo:** the fictional demo has three recorded snapshots of Harbourline (days 1, 45 and 88), including a new Global Administrator on day 70. The demo ledger now has 104 entries.
+- **Dependencies:**
+  - `msal` added, for certificate and device-code sign-in;
+  - `httpx` is now a runtime dependency, for the Graph client;
+  - `respx` added for tests.
+
 ### Phase 8: Timeline and period coverage
 - **Dockets: Over the period.** Each docket shows:
   - a strip of daily statuses for any period (default: the 90 days ending on the viewed day);
