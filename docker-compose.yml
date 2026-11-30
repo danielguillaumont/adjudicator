@@ -1,29 +1,55 @@
+# One-command start: `docker compose up --build` (add ADJ_DEMO=1 for fictional demo data).
+# A new project name and new volume names keep any older local volumes untouched.
+# Every published port is bound to 127.0.0.1 only. PostgreSQL is not published.
+name: adjudicator
+
 services:
-  postgres:
+  db:
     image: postgres:17-alpine
-    container_name: continental-postgres
     restart: unless-stopped
-
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-
-    ports:
-      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
-
+      POSTGRES_DB: adjudicator
+      POSTGRES_USER: adjudicator
+      POSTGRES_PASSWORD: ${ADJ_PG_PASSWORD:-adjudicator-local-only}
     volumes:
-      - continental_postgres_data:/var/lib/postgresql/data
-
+      - adjudicator_pg:/var/lib/postgresql/data
     healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"
-        ]
+      test: ["CMD-SHELL", "pg_isready -U adjudicator -d adjudicator"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 12
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ADJ_DATABASE_URL: postgresql+psycopg://adjudicator:${ADJ_PG_PASSWORD:-adjudicator-local-only}@db:5432/adjudicator
+      ADJ_DATA_DIR: /data
+      ADJ_DEMO: ${ADJ_DEMO:-0}
+    volumes:
+      - adjudicator_data:/data
+    ports:
+      - "127.0.0.1:${ADJ_API_PORT:-8400}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: apps/web
+    restart: unless-stopped
+    environment:
+      ADJ_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${ADJ_WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
-  continental_postgres_data:
+  adjudicator_pg:
+    name: adjudicator_pg
+  adjudicator_data:
+    name: adjudicator_data

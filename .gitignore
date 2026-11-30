@@ -57,3 +57,13 @@ build/
 # Private local material
 private/
 local-data/
+
+# Adjudicator local data: database, artifacts, keys, salts. Never commit.
+/data/
+*.pem
+*.key
+*.pfx
+.hypothesis/
+apps/web/test-results/
+apps/web/playwright-report/
+*.egg-info/
