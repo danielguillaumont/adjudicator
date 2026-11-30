@@ -2,7 +2,7 @@
 
 Excommunicado (access reviews) reads a tenant through Microsoft Graph. This page lists every permission it asks for, why, and how to set up sign-in.
 
-**Collection is read-only.** Every permission below is a `.Read.` permission, and the client only sends `GET` requests (`apps/api/adjudicator/graph_client.py`; a test asserts it). Write permissions for remediation come later (Phase 11), on a **separate** app registration. They will be listed in their own section here and are never added to the reader.
+**Collection is read-only.** Every permission in the reader table is a `.Read.` permission, and the client only sends `GET` requests (`apps/api/adjudicator/graph_client.py`; a test asserts it). Write permissions for remediation are listed [in their own section](#the-remediation-app-optional-what-it-needs-and-why). They belong to a **separate** app registration and are never added to the reader.
 
 Checked against Microsoft Learn on 2026-11-30: the [permissions reference](https://learn.microsoft.com/graph/permissions-reference) and the "Permissions" table of each API page linked below. Each entry is the least-privileged **application** permission that Microsoft lists for that call.
 
@@ -94,6 +94,52 @@ Use this when you'd rather not create a certificate. It runs as you, so your acc
 1. Register an app as in step 2, and turn on *Authentication → Allow public client flows*.
 2. Add the same permissions as **delegated** permissions, and grant admin consent.
 3. Run `adj collect identity --tenant <tenant> --client-id <client ID> --device-code` and follow the sign-in prompt. The token stays in memory for that one command.
+
+## The remediation app (optional): what it needs and why
+
+Excommunication (approved revocations) is **script-first**: by default Adjudicator writes a PowerShell script and you run it, signed in as yourself, so it never holds write access. See [remediation.md](remediation.md).
+
+Only **direct execution** (off unless `ADJ_ENABLE_REMEDIATION=1`) needs an app of its own. It must be a different app registration from the reader; `adj remediate` refuses to use the reader's client ID. Give it only the permissions for the kinds of access you revoke. The dry run reads the permissions from the access token and names any that are missing.
+
+Checked against Microsoft Learn on 2026-11-30. Each entry is the least-privileged permission Microsoft lists for that call; the same names are used as delegated scopes by the script.
+
+| Permission | Needed to | Call | Notes |
+| --- | --- | --- | --- |
+| `RoleManagement.ReadWrite.Directory` | Remove an active directory role assignment, and count Global Administrators live before removing one | [Delete unifiedRoleAssignment](https://learn.microsoft.com/graph/api/unifiedroleassignment-delete) | For delegated sign-in, the person also needs **Privileged Role Administrator**. It also covers PIM requests, so the next row isn't needed when this one is granted. |
+| `RoleEligibilitySchedule.ReadWrite.Directory` | Remove an eligible (PIM) role assignment with an `adminRemove` request | [Create roleEligibilityScheduleRequests](https://learn.microsoft.com/graph/api/rbacapplication-post-roleeligibilityschedulerequests) | Only with Microsoft Entra ID P2. |
+| `GroupMember.ReadWrite.All` | Remove a member from a group | [Remove member](https://learn.microsoft.com/graph/api/group-delete-members) | Always by reference (`/members/{id}/$ref`). Without `$ref`, Graph can delete the member object itself, so Adjudicator never sends that form. Role-assignable groups also need `RoleManagement.ReadWrite.Directory`. |
+| `Group.ReadWrite.All` | Remove an owner from a group | [Remove owner](https://learn.microsoft.com/graph/api/group-delete-owners) | Microsoft refuses to remove a group's last owner; the batch then stops and says so. |
+| `AppRoleAssignment.ReadWrite.All` | Remove an app permission (application role assignment) from an app | [Delete appRoleAssignedTo](https://learn.microsoft.com/graph/api/serviceprincipal-delete-approleassignedto) | Removes the assignment only; the app stays. |
+| `DelegatedPermissionGrant.ReadWrite.All` | Remove delegated scopes from an app's grant, or the whole grant when none remain | [Update](https://learn.microsoft.com/graph/api/oauth2permissiongrant-update) or [delete](https://learn.microsoft.com/graph/api/oauth2permissiongrant-delete) an oAuth2PermissionGrant | Existing access tokens stay valid until they expire. |
+
+**What it never asks for:** `User.ReadWrite.All`, `Directory.ReadWrite.All` or `Application.ReadWrite.All`. Adjudicator never deletes or disables an account, group or app, and every request is checked against an allow-list before it is sent.
+
+### Setting up the remediation app (Daniel's step, only if you want direct execution)
+
+1. Create a **second** certificate as in Option A, step 1, named for example `graph-remediation.pem`.
+2. Register a second app, for example "Adjudicator remediation". Upload its public certificate.
+3. Add only the application permissions from the table you need, and grant admin consent.
+4. Turn the feature on and point at the app:
+
+   PowerShell:
+
+   ```powershell
+   $env:ADJ_ENABLE_REMEDIATION = "1"
+   $env:ADJ_REMEDIATION_CLIENT_ID = "<remediation app (client) ID>"
+   $env:ADJ_REMEDIATION_CERTIFICATE = "$env:USERPROFILE\.adjudicator\graph-remediation.pem"
+   adj remediate dry-run "Autumn access review"
+   ```
+
+   bash:
+
+   ```bash
+   export ADJ_ENABLE_REMEDIATION=1
+   export ADJ_REMEDIATION_CLIENT_ID="<remediation app (client) ID>"
+   export ADJ_REMEDIATION_CERTIFICATE=~/.adjudicator/graph-remediation.pem
+   adj remediate dry-run "Autumn access review"
+   ```
+
+`--device-code` also works, with the permissions added as delegated permissions. Then the guardrail against acting on your own account protects the account you signed in with. Remove the app, or its consent, when you no longer need it.
 
 ## What happens to the data
 
