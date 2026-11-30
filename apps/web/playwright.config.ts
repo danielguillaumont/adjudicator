@@ -25,6 +25,12 @@ export default defineConfig({
     ...devices["Desktop Chrome"],
     ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
   },
+  projects: [
+    // Every end-to-end test, including axe checks and identity-verified screen loads.
+    { name: "e2e" },
+    // `npm run screenshots`: the same screen checks, also saving docs/screenshots/*.png.
+    { name: "capture", testMatch: /screens\.spec\.ts/ },
+  ],
   webServer: [
     {
       command: `"${python}" ../../scripts/e2e/serve_api.py --port ${API_PORT}`,
