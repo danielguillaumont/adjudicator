@@ -20,6 +20,8 @@ import {
   dueFromDate,
   previewLine,
 } from "@/lib/campaigns-format";
+import { now } from "@/lib/clock";
+import { WriteGate } from "@/components/ui/write-gate";
 
 type PreviewState = { state: "idle" } | { state: "loading" } | { state: "ready"; data: CampaignPreview } | { state: "error"; message: string };
 
@@ -29,7 +31,7 @@ function NewCampaignScreen() {
   const [groups, setGroups] = useState<ItemGroup[]>(["privileged_roles", "guests", "app_permissions"]);
   const [groupKeys, setGroupKeys] = useState<string[]>([]);
   const [reviewers, setReviewers] = useState<Record<ItemGroup, string>>({ ...DEFAULT_REVIEWERS });
-  const [due, setDue] = useState(() => defaultDue());
+  const [due, setDue] = useState(() => defaultDue(now()));
   const [choices, setChoices] = useState<GroupChoice[] | null>(null);
   const [groupQuery, setGroupQuery] = useState("");
   const [preview, setPreview] = useState<PreviewState>({ state: "idle" });
@@ -75,7 +77,7 @@ function NewCampaignScreen() {
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    const problem = campaignFormProblem({ name, groups, groupKeys, due });
+    const problem = campaignFormProblem({ name, groups, groupKeys, due }, now());
     if (problem) {
       setSubmit({ state: "error", message: problem });
       return;
@@ -102,7 +104,7 @@ function NewCampaignScreen() {
         description="Choose what to review and who reviews it. Items are frozen from the latest identity snapshot when you start."
         actions={<LinkButton href="/access/campaigns">Cancel</LinkButton>}
       />
-      <form onSubmit={onSubmit} className="max-w-[860px] space-y-8" noValidate>
+      <WriteGate><form onSubmit={onSubmit} className="max-w-[860px] space-y-8" noValidate>
         <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
           <div>
             <label htmlFor="campaign-name" className={labelClass}>
@@ -206,7 +208,7 @@ function NewCampaignScreen() {
             {submit.state === "saving" ? "Starting…" : "Start access review"}
           </Button>
         </div>
-      </form>
+      </form></WriteGate>
     </PageBody>
   );
 }

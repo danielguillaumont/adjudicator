@@ -131,7 +131,7 @@ function Drift({ data }: { data: Overview }) {
       {data.drift.length === 0 ? (
         <p className="text-[13px] text-text-secondary">No check changed its result between runs in this period.</p>
       ) : (
-        <TableScroll label="Recent drift">
+        <TableScroll label="Recent drift table">
           <table className="w-full min-w-[620px] text-left text-[13px]">
             <thead>
               <tr className="h-9 border-b border-border-subtle text-[12px] text-text-muted">

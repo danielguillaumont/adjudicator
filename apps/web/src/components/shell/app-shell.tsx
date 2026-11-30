@@ -4,9 +4,11 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { AppSidebar } from "@/components/shell/app-sidebar";
 import { ContextBar } from "@/components/shell/context-bar";
+import { DemoBanner } from "@/components/shell/demo-banner";
 import { MobileNavigation } from "@/components/shell/mobile-navigation";
 import { redirectToSignIn } from "@/lib/api";
 import { getAuthSession } from "@/lib/auth";
+import { STATIC_DEMO } from "@/lib/demo-mode";
 
 export function AppShell({
   sectionLabel,
@@ -70,7 +72,9 @@ export function AppShell({
         owner={owner}
       />
 
-      <main className="lg:ml-[232px]">{children}</main>
+      <main className={STATIC_DEMO ? "pb-20 lg:ml-[232px]" : "lg:ml-[232px]"}>{children}</main>
+
+      <DemoBanner />
     </div>
   );
 }

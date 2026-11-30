@@ -14,6 +14,9 @@ import type { FrameworkSummary } from "@/lib/frameworks-format";
 import { formatUtc, shortHash } from "@/lib/runs-format";
 import { type WritList, exportWrit, listWrits } from "@/lib/writs";
 import { defaultPeriod, periodDays, periodProblem, summaryPath } from "@/lib/writs-format";
+import { now } from "@/lib/clock";
+import { WriteGate } from "@/components/ui/write-gate";
+import { SAMPLE_WRIT_URL, STATIC_DEMO } from "@/lib/demo-mode";
 
 type Load = { state: "loading" } | { state: "ready"; frameworks: FrameworkSummary[]; writs: WritList } | { state: "error"; message: string };
 type Submit = { state: "idle" } | { state: "working" } | { state: "done"; message: string } | { state: "error"; message: string };
@@ -67,11 +70,11 @@ function History({ list }: { list: WritList }) {
 }
 
 function ExportForm({ frameworks, list, onExported }: { frameworks: FrameworkSummary[]; list: WritList; onExported: () => void }) {
-  const [period, setPeriod] = useState(() => defaultPeriod(new Date()));
+  const [period, setPeriod] = useState(() => defaultPeriod(now()));
   const [framework, setFramework] = useState(() => frameworks.find((f) => f.key === "nist-csf-2")?.key ?? frameworks[0]?.key ?? "");
   const [includeRaw, setIncludeRaw] = useState(false);
   const [submit, setSubmit] = useState<Submit>({ state: "idle" });
-  const problem = periodProblem(period.from, period.to, new Date());
+  const problem = periodProblem(period.from, period.to, now());
   const days = periodDays(period.from, period.to);
   const tenantId = list.tenant?.id;
 
@@ -96,7 +99,7 @@ function ExportForm({ frameworks, list, onExported }: { frameworks: FrameworkSum
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-[10px] border border-border-subtle bg-surface p-5" aria-describedby="writ-help">
+    <WriteGate><form onSubmit={onSubmit} className="rounded-[10px] border border-border-subtle bg-surface p-5" aria-describedby="writ-help">
       <p id="writ-help" className="mb-4 max-w-[760px] text-[13px] text-text-secondary">
         A writ is a signed zip for one framework and period: a self-contained report, the redacted check results, attached
         documents, rulings, exceptions and the ledger chain, plus <code className="font-technical">verify.py</code> so an
@@ -145,12 +148,12 @@ function ExportForm({ frameworks, list, onExported }: { frameworks: FrameworkSum
         </Button>
         {!problem && framework && (
           <a
-            href={summaryPath({ framework, from: period.from, to: period.to, tenantId })}
+            href={STATIC_DEMO ? SAMPLE_WRIT_URL : summaryPath({ framework, from: period.from, to: period.to, tenantId })}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[13px] text-gold underline underline-offset-2"
           >
-            Preview the summary (opens a new tab)
+            {STATIC_DEMO ? "See a published sample writ (opens a new tab)" : "Preview the summary (opens a new tab)"}
           </a>
         )}
       </div>
@@ -162,7 +165,7 @@ function ExportForm({ frameworks, list, onExported }: { frameworks: FrameworkSum
           <ErrorState title="No writ was exported" message={submit.message} />
         </div>
       )}
-    </form>
+    </form></WriteGate>
   );
 }
 

@@ -6,6 +6,7 @@ import { BellRing, Camera, ClipboardCheck, FileArchive, FileUp, FolderOpen, Hist
 
 import { BrandMark } from "@/components/shell/brand-mark";
 import { PRODUCT_VERSION } from "@/lib/branding";
+import { STATIC_DEMO } from "@/lib/demo-mode";
 import { activeDestination, destinations, navigationGroups, type Destination } from "@/lib/primary-navigation";
 
 const icons: Record<Destination, LucideIcon> = {
@@ -80,7 +81,7 @@ export function SidebarFooter() {
       <div className="flex items-center gap-2 text-[11px] text-text-muted">
         <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-muted" />
         <span className="font-technical">v{PRODUCT_VERSION}</span>
-        <span>· runs on 127.0.0.1</span>
+        <span>{STATIC_DEMO ? "· read-only demo" : "· runs on 127.0.0.1"}</span>
       </div>
     </div>
   );
@@ -88,7 +89,7 @@ export function SidebarFooter() {
 
 export function AppSidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-10 hidden w-[232px] flex-col border-r border-border-subtle bg-sidebar lg:flex">
+    <aside className={`fixed ${STATIC_DEMO ? "top-0 bottom-10" : "inset-y-0"} left-0 z-10 hidden w-[232px] flex-col border-r border-border-subtle bg-sidebar lg:flex`}>
       <div className="border-b border-border-subtle px-5 py-[18px]">
         <BrandMark />
       </div>

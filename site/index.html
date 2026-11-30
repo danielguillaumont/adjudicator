@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="referrer" content="no-referrer">
+<title>Adjudicator: tamper-evident security evidence for Microsoft 365</title>
+<meta name="description" content="Turns Maester and ScubaGear runs into a signed, hash-chained audit ledger mapped to NIST CSF, SCuBA, CIS, ISO 27001 and SOC 2, plus Excommunicado: Entra access reviews without P2. Open source, MIT.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d0e">
+<link rel="canonical" href="{{siteUrl}}">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adjudicator">
+<meta property="og:title" content="Adjudicator: prove it was secure all quarter, not just today">
+<meta property="og:description" content="Tamper-evident security evidence for Microsoft 365, and Entra access reviews without P2. Open source, MIT.">
+<meta property="og:url" content="{{siteUrl}}">
+<meta property="og:image" content="{{siteUrl}}assets/brand/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The Adjudicator seal, three chain links pressed in wax, beside the line: Prove it was secure all quarter, not just today.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adjudicator: prove it was secure all quarter, not just today">
+<meta name="twitter:description" content="Tamper-evident security evidence for Microsoft 365, and Entra access reviews without P2.">
+<meta name="twitter:image" content="{{siteUrl}}assets/brand/social-preview.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="lockup" href="./" aria-label="Adjudicator home">
+      <img src="assets/brand/mark.svg" alt="" width="34" height="34">
+      <span class="lockup-name">Adjudicator</span>
+    </a>
+    <nav aria-label="Site">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#excommunicado">Access reviews</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="{{repoUrl}}">GitHub</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme" id="theme-toggle" aria-pressed="false">
+      <span class="theme-label">Light theme</span>
+    </button>
+  </div>
+  <div class="ticker" aria-label="Build status">
+    <div class="wrap ticker-row">
+      <span>LEDGER · <a href="sample-writ/"><b>VERIFIED</b></a></span>
+      <span>BUILD · <a href="{{releaseUrl}}"><b>v{{version}}</b></a></span>
+      <span>LICENCE · <a href="{{repoUrl}}/blob/main/LICENSE"><b>MIT</b></a></span>
+      <span class="ticker-extra">DEMO DATA · <b>FICTIONAL</b></span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title">
+        <img class="wordmark wordmark-light" src="assets/brand/wordmark-light.svg" alt="Adjudicator" width="560" height="62">
+        <img class="wordmark wordmark-dark" src="assets/brand/wordmark-dark.svg" alt="Adjudicator" width="560" height="62">
+      </h1>
+      <p class="promise">Prove it was secure all quarter, not just today.</p>
+      <p class="lede">Adjudicator turns your Maester and ScubaGear runs into a signed, hash-chained evidence history for Microsoft&nbsp;365. It maps that history to NIST CSF, CISA SCuBA, CIS, ISO 27001 and SOC 2, and packs it into an evidence pack an auditor can verify offline. <strong>Excommunicado</strong> (access reviews) does Entra access reviews without a P2 licence.</p>
+      <div class="ctas">
+        <a class="button primary" href="demo/">Live demo</a>
+        <a class="button" href="{{repoUrl}}">GitHub</a>
+        <a class="button" href="sample-writ/">Sample evidence pack</a>
+      </div>
+      <p class="fine">The demo is a read-only copy of the real app on a fictional tenant, Harbourline Dental Group (fictional). It runs in your browser, with no server behind it.</p>
+    </div>
+    <img class="hero-seal" src="assets/brand/mark.svg" alt="" width="320" height="320">
+  </div>
+</section>
+
+<section class="band" id="problem" aria-labelledby="problem-title">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">The problem</p>
+      <h2 id="problem-title">Your tools show today. Auditors ask about the period.</h2>
+      <p>Maester and ScubaGear are excellent at telling you how a tenant looks right now. An auditor asks something else: was MFA enforced every day from July to September, who signed it off, and can you prove nobody edited the record afterwards?</p>
+      <ul class="points">
+        <li><strong>A folder of HTML reports proves nothing.</strong> Anyone can edit or delete one. Adjudicator records every import, attestation and export in an append-only, signed ledger.</li>
+        <li><strong>Days without a run are unknown, never passing.</strong> Coverage reads "Satisfied on 84 of 90 days · Failing 3 · Unknown 3", not a score.</li>
+        <li><strong>Checks aren't controls.</strong> Results map to framework controls, and each control gets a named status with its reasons.</li>
+        <li><strong>Some things need a human.</strong> Attestations sit next to the automated evidence and go stale by themselves when that evidence changes.</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <img src="assets/shots/docket-drift.png" alt="The PR.AA-03 docket on 2 October 2026 in the fictional demo: MFA has been off since the day before, so the control is Failing, and the attestation recorded on 25 September is marked Stale with the reason." width="1440" height="1000" loading="lazy">
+      <figcaption>The fictional demo on 2 October 2026. MFA was switched off the day before, so NIST CSF PR.AA-03 is Failing and the earlier attestation is marked Stale. <a href="demo/dockets/?framework=nist-csf-2&amp;control=PR.AA-03&amp;at=2026-10-02">Open it in the demo</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-title">Collect, record, judge, export</h2>
+    <svg class="flow flow-wide" viewBox="0 0 1100 190" role="img" aria-labelledby="flow-title flow-desc">
+      <title id="flow-title">How evidence flows through Adjudicator</title>
+      <desc id="flow-desc">Five steps from left to right. Collect: Maester, ScubaGear and Microsoft Graph results come in. Ledger: each is recorded in the signed, hash-chained evidence history. Dockets: results are mapped to framework controls with a named status. Rulings: people record attestations and exceptions. Writ: a signed evidence pack for one framework and period, verifiable offline.</desc>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="flow-arrowhead" d="M0 0L10 5L0 10z"/></marker>
+      </defs>
+      <g class="flow-node"><rect x="10" y="30" width="180" height="124" rx="12"/><text class="flow-k" x="100" y="70">Collect</text><text class="flow-s" x="100" y="100">Maester · ScubaGear</text><text class="flow-s" x="100" y="122">Microsoft Graph</text></g>
+      <g class="flow-node gold"><rect x="237" y="30" width="180" height="124" rx="12"/><text class="flow-k" x="327" y="70">Ledger</text><text class="flow-s" x="327" y="100">Evidence history</text><text class="flow-s" x="327" y="122">signed · hash-chained</text></g>
+      <g class="flow-node"><rect x="464" y="30" width="180" height="124" rx="12"/><text class="flow-k" x="554" y="70">Dockets</text><text class="flow-s" x="554" y="100">Control and its evidence</text><text class="flow-s" x="554" y="122">named status, reasons</text></g>
+      <g class="flow-node"><rect x="691" y="30" width="180" height="124" rx="12"/><text class="flow-k" x="781" y="70">Rulings</text><text class="flow-s" x="781" y="100">Attestations</text><text class="flow-s" x="781" y="122">and exceptions</text></g>
+      <g class="flow-node gold"><rect x="918" y="30" width="172" height="124" rx="12"/><text class="flow-k" x="1004" y="70">Writ</text><text class="flow-s" x="1004" y="100">Evidence pack</text><text class="flow-s" x="1004" y="122">verify.py, offline</text></g>
+      <g class="flow-line"><path d="M192 92H233" marker-end="url(#arrow)"/><path d="M419 92H460" marker-end="url(#arrow)"/><path d="M646 92H687" marker-end="url(#arrow)"/><path d="M873 92H914" marker-end="url(#arrow)"/></g>
+      <g class="flow-chain"><path d="M327 154V176H1004V158" marker-end="url(#arrow)"/><text class="flow-s" x="665" y="170">every step is appended to the ledger</text></g>
+    </svg>
+    <svg class="flow flow-narrow" viewBox="0 0 320 560" role="img" aria-labelledby="flow-title-n flow-desc-n">
+      <title id="flow-title-n">How evidence flows through Adjudicator</title>
+      <desc id="flow-desc-n">Five steps from top to bottom: Collect, Ledger (evidence history), Dockets (control and its evidence), Rulings (attestations) and Writ (evidence pack).</desc>
+      <g class="flow-node"><rect x="20" y="4" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="38">Collect</text><text class="flow-s" x="160" y="64">Maester · ScubaGear · Graph</text></g>
+      <g class="flow-node gold"><rect x="20" y="118" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="152">Ledger</text><text class="flow-s" x="160" y="178">Evidence history, signed</text></g>
+      <g class="flow-node"><rect x="20" y="232" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="266">Dockets</text><text class="flow-s" x="160" y="292">Control and its evidence</text></g>
+      <g class="flow-node"><rect x="20" y="346" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="380">Rulings</text><text class="flow-s" x="160" y="406">Attestations and exceptions</text></g>
+      <g class="flow-node gold"><rect x="20" y="460" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="494">Writ</text><text class="flow-s" x="160" y="520">Evidence pack, verify offline</text></g>
+      <g class="flow-line"><path d="M160 86V114" marker-end="url(#arrow)"/><path d="M160 200V228" marker-end="url(#arrow)"/><path d="M160 314V342" marker-end="url(#arrow)"/><path d="M160 428V456" marker-end="url(#arrow)"/></g>
+    </svg>
+    <ol class="steps">
+      <li><strong>Collect.</strong> Import Maester and ScubaGear results, or let a scheduled collector upload them with an upload-only token. Identity snapshots come from Microsoft Graph, read-only.</li>
+      <li><strong>Ledger (evidence history).</strong> Every import, decision and export is an Ed25519-signed entry chained to the one before it. Edits show up.</li>
+      <li><strong>Dockets (control and its evidence).</strong> Results map to controls, each with a status: Satisfied, Partial, Failing, No evidence, Stale or Excepted, and the reasons. View any past day.</li>
+      <li><strong>Rulings (attestations).</strong> People sign off and record accepted risks with expiry dates. A ruling goes stale when its evidence changes.</li>
+      <li><strong>Writ (evidence pack).</strong> A signed zip for one framework and period, with a self-contained report and <code>verify.py</code> for the auditor.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="excommunicado" aria-labelledby="ex-title">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow"><img class="eyebrow-mark" src="assets/brand/excommunicado.svg" alt="" width="22" height="22"> Excommunicado</p>
+      <h2 id="ex-title">Access reviews, without Entra ID P2</h2>
+      <p>Every quarter, auditors ask: "Show me someone checked who has access, and removed what shouldn't be there." Entra's built-in access reviews need P2 or ID Governance licences that many small businesses on Business Premium don't have, so they use spreadsheets.</p>
+      <ul class="points">
+        <li><strong>Identity snapshots</strong> of users, guests, roles, groups and app permissions, read-only, with a certificate or device-code sign-in. Data your licence doesn't provide shows as unknown.</li>
+        <li><strong>Access reviews (campaigns).</strong> Keep or revoke each grant, with a justification and explained recommendations. Offline sheets for reviewers who never sign in.</li>
+        <li><strong>Excommunication (approved revocations).</strong> Adjudicator writes a reviewed PowerShell script and never changes your tenant by default. The next snapshot verifies each revocation.</li>
+        <li><strong>Alerts</strong> to Teams or a webhook when privileged access appears after a review.</li>
+      </ul>
+      <p><a href="demo/access/campaigns/">Open the access reviews in the demo</a></p>
+    </div>
+    <figure class="shot">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/shots/excommunicado-verified.png">
+        <img src="assets/shots/excommunicado.gif" alt="From the new Global Admin alert to a verified revocation in the fictional demo: the alert, the coverage gap, a privileged-roles review, a revoke decision, the completed review with revocations pending, the next snapshot verifying them, and the ledger." width="960" height="723" loading="lazy">
+      </picture>
+      <figcaption>From a new Global Admin alert to a verified revocation, in the fictional demo. The final snapshot (day 95) is generated only for this recording.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="security" aria-labelledby="sec-title">
+  <div class="wrap">
+    <p class="eyebrow">Security model</p>
+    <h2 id="sec-title">Built to be trusted with a tenant's evidence</h2>
+    <ul class="cards">
+      <li><h3>Local first</h3><p>Every service binds to 127.0.0.1. Reaching it from elsewhere needs owner sign-in: Argon2id, strict cookies, CSRF tokens, rate limits.</p></li>
+      <li><h3>Tamper-evident</h3><p>The ledger is append-only, hash-chained and signed with a key generated on your machine. Exports carry only the public key.</p></li>
+      <li><h3>Redacted by default</h3><p>User names, emails, object IDs and IPs become stable tokens before storage. Raw output never appears in the UI.</p></li>
+      <li><h3>Read-only towards Microsoft 365</h3><p>Least-privilege Graph permissions, certificates or device code, never client secrets. Revocations are a script you review and run.</p></li>
+      <li><h3>Uploads are untrusted</h3><p>Size and depth limits, safe parsing, and files refused when they don't match the tool you chose.</p></li>
+    </ul>
+    <p><a href="{{repoUrl}}/blob/main/docs/threat-model.md">Read the threat model</a></p>
+  </div>
+</section>
+
+<section class="band" id="measured" aria-labelledby="measured-title">
+  <div class="wrap">
+    <p class="eyebrow">Measured, not claimed</p>
+    <h2 id="measured-title">Numbers from this build</h2>
+    <p>Counted or timed from the repository when this page was built (commit <a href="{{commitUrl}}"><code>{{commitShort}}</code></a>). Each one links to where it comes from.</p>
+    <ul class="stats">
+{{measurements}}
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="licensing" aria-labelledby="lic-title">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Framework licensing</p>
+      <h2 id="lic-title">Only text we're allowed to share</h2>
+      <p>Adjudicator ships full control text only where the licence allows it. The rest are IDs and short neutral titles; if you hold a licence, attach your own copy locally and it is never exported.</p>
+    </div>
+    <table class="lic">
+      <caption class="sr-only">Frameworks and what ships with them</caption>
+      <thead><tr><th scope="col">Framework</th><th scope="col">Controls</th><th scope="col">What ships</th></tr></thead>
+      <tbody>
+{{frameworkRows}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <p class="eyebrow">Quick start</p>
+    <h2 id="start-title">Run it locally in 60 seconds</h2>
+    <p>You need Docker. This starts the app with the fictional demo data, on 127.0.0.1 only.</p>
+    <div class="code-pair">
+      <figure><figcaption>PowerShell</figcaption><pre tabindex="0"><code>git clone {{repoUrl}}.git
+cd adjudicator
+$env:ADJ_DEMO = "1"; docker compose up --build</code></pre></figure>
+      <figure><figcaption>bash</figcaption><pre tabindex="0"><code>git clone {{repoUrl}}.git
+cd adjudicator
+ADJ_DEMO=1 docker compose up --build</code></pre></figure>
+    </div>
+    <p>Then open <code>http://127.0.0.1:3000</code>. Manual setup and real imports are in the <a href="{{repoUrl}}/blob/main/docs/development.md">development guide</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="lockup"><img src="assets/brand/mark.svg" alt="" width="28" height="28"> <span class="lockup-name">Adjudicator</span></p>
+      <p>Open source under the <a href="{{repoUrl}}/blob/main/LICENSE">MIT licence</a>. Copyright Daniel Guillaumont.</p>
+    </div>
+    <div>
+      <p><strong>Origins: The Continental.</strong> Adjudicator began as The Continental, a career evidence tracker (v0.1 to v0.3). Its releases remain as the <a href="{{repoUrl}}/tree/main/docs/archive/continental">origin story</a>.</p>
+      <p>Fonts: Cormorant Garamond, Geist and Geist Mono, under the <a href="assets/fonts/LICENSES.txt">SIL Open Font License</a>. Everything in the demo and the sample evidence pack is fictional.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

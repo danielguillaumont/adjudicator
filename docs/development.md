@@ -139,6 +139,47 @@ npm run build && npm run release-gif
 ../../.gifenv/bin/python ../../scripts/demo/make_gif.py --release v1.1
 ```
 
+## Website, live demo and brand
+
+The site at <https://danielguillaumont.github.io/adjudicator/> is built and deployed by `.github/workflows/pages.yml`. It has three parts:
+
+- the explainer (`site/`);
+- the read-only demo, which is the real web app on recorded, fictional data;
+- the sample writ.
+
+Pull requests that touch it get the full build and checks. See [ADR 0016](adr/0016-brand-site-and-static-demo.md) for how the demo works.
+
+To build it locally, run from `apps/web` with the API venv. Recording takes about four minutes. `ADJ_DEMO_NOW` must be the same for the recording and both builds.
+
+```powershell
+# PowerShell, from apps/web
+$env:ADJ_DEMO_NOW = "2026-11-30T09:00:00Z"
+npm run build; $env:PW_CHANNEL = "chrome"; npm run record-demo   # writes public/demo-data/
+npm run build:demo                                               # static export in .next-demo/
+cd ..\..
+apps\api\.venv\Scripts\python scripts\site\measure.py --out _measure.json
+apps\api\.venv\Scripts\python scripts\site\build_site.py --measurements _measure.json
+python scripts\site\check_links.py _pages\adjudicator
+python scripts\site\check_fictional.py _pages\adjudicator
+cd apps\web; npm run test:site                                   # axe, console/CSP, same-origin
+```
+
+```bash
+# bash, from apps/web
+export ADJ_DEMO_NOW=2026-11-30T09:00:00Z
+npm run build && npm run record-demo && npm run build:demo
+cd ../..
+apps/api/.venv/bin/python scripts/site/measure.py --out _measure.json
+apps/api/.venv/bin/python scripts/site/build_site.py --measurements _measure.json
+python3 scripts/site/check_links.py _pages/adjudicator
+python3 scripts/site/check_fictional.py _pages/adjudicator
+(cd apps/web && npm run test:site)
+```
+
+The site is then in `_pages/adjudicator/`. To browse it at the same path as GitHub Pages, run `python -m http.server 4173 --bind 127.0.0.1 --directory _pages` and open <http://127.0.0.1:4173/adjudicator/>. Locally, the API runs on the real clock, so the demo's "as of" time is when you recorded it. CI starts the API's clock at `ADJ_DEMO_NOW` with libfaketime.
+
+The brand assets come from `scripts/brand/`; see the [brand guide](brand/brand.md).
+
 ## Conventions
 
 - Business logic lives in pure modules (no FastAPI imports) under `apps/api/adjudicator/`.

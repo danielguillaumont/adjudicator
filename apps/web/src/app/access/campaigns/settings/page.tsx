@@ -9,6 +9,7 @@ import { PageBody, PageHeader, SectionTitle } from "@/components/ui/page";
 import { ErrorState, LoadingRows } from "@/components/ui/states";
 import { type AccessSettings, getSettings, saveSettings } from "@/lib/campaigns";
 import { parseDomains } from "@/lib/campaigns-format";
+import { WriteGate } from "@/components/ui/write-gate";
 
 function SettingsForm({ initial, onSaved }: { initial: AccessSettings; onSaved: (s: AccessSettings) => void }) {
   const [domains, setDomains] = useState(initial.partnerDomains.join("\n"));
@@ -36,7 +37,7 @@ function SettingsForm({ initial, onSaved }: { initial: AccessSettings; onSaved: 
 
   const choices = initial.breakGlassChoices;
   return (
-    <form onSubmit={submit} className="max-w-[760px] space-y-8" noValidate>
+    <WriteGate><form onSubmit={submit} className="max-w-[760px] space-y-8" noValidate>
       <section>
         <SectionTitle aside="One per line">Recognised partner domains</SectionTitle>
         <label htmlFor="partner-domains" className={labelClass}>
@@ -93,7 +94,7 @@ function SettingsForm({ initial, onSaved }: { initial: AccessSettings; onSaved: 
       <Button type="submit" variant="primary" disabled={state.busy}>
         {state.busy ? "Saving…" : "Save settings"}
       </Button>
-    </form>
+    </form></WriteGate>
   );
 }
 

@@ -8,6 +8,7 @@ import { BrandMark } from "@/components/shell/brand-mark";
 import { Button } from "@/components/ui/buttons";
 import { type AuthSession, getAuthSession, signIn } from "@/lib/auth";
 import { safeNext } from "@/lib/auth-format";
+import { WriteGate } from "@/components/ui/write-gate";
 
 function SignInForm() {
   const next = safeNext(useSearchParams().get("next"));
@@ -42,7 +43,7 @@ function SignInForm() {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4" noValidate>
+    <WriteGate><form onSubmit={submit} className="space-y-4" noValidate>
       {session && !session.ownerConfigured && (
         <Notice tone="warning">No owner account yet. On the server, run: adj owner set-password</Notice>
       )}
@@ -65,7 +66,7 @@ function SignInForm() {
       <Button type="submit" variant="primary" disabled={state.busy || session === null} className="w-full">
         {state.busy ? "Signing in…" : "Sign in"}
       </Button>
-    </form>
+    </form></WriteGate>
   );
 }
 

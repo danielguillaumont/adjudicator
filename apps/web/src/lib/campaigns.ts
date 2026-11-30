@@ -1,4 +1,4 @@
-import { API_PREFIX, apiJson, writeHeaders } from "@/lib/api";
+import { API_PREFIX, apiJson, refuseInDemo, writeHeaders } from "@/lib/api";
 import type {
   CampaignStatus,
   CoverageStatus,
@@ -178,6 +178,7 @@ export function exportSheet(
   format: "xlsx" | "csv",
 ): Promise<{ blob: Blob; fileName: string }> {
   return withTimeout(async (signal) => {
+    refuseInDemo();
     const response = await fetch(`${API_PREFIX}/access/campaigns/${enc(campaignId)}/sheets`, {
       method: "POST",
       headers: writeHeaders({ "Content-Type": "application/json" }),
@@ -239,6 +240,7 @@ export function getRemediation(campaignId: string): Promise<RemediationView> {
 /** The revocation script. It holds real object IDs, so the caller must have the owner's opt-in. Ledgered. */
 export function downloadScript(campaignId: string): Promise<{ blob: Blob; fileName: string }> {
   return withTimeout(async (signal) => {
+    refuseInDemo();
     const response = await fetch(`${API_PREFIX}/access/campaigns/${enc(campaignId)}/remediation/script`, {
       method: "POST",
       headers: writeHeaders({ "Content-Type": "application/json" }),

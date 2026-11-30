@@ -79,6 +79,11 @@ writ-*.zip
 
 # Local venv for scripts/demo/make_gif.py
 .gifenv/
+.brandenv/
 
 # Pinned dev tools saved locally (e.g. Pester for the collector tests)
 .tools/
+
+# GitHub Pages build (scripts/site/build_site.py) and its measurements
+/_pages/
+/_measure.json

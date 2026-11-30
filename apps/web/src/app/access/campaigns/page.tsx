@@ -11,6 +11,7 @@ import { EmptyState, ErrorState, LoadingRows } from "@/components/ui/states";
 import { type AccessCoverage, type CampaignList, getCoverage, listCampaigns } from "@/lib/campaigns";
 import { CAMPAIGN_STATUS_META, COVERAGE_META, day, dueText, progressLine } from "@/lib/campaigns-format";
 import { ASSIGNMENT_LABELS, KIND_LABELS } from "@/lib/identity-format";
+import { now } from "@/lib/clock";
 
 const SHOWN = 12;
 
@@ -103,7 +104,7 @@ function Campaigns({ list }: { list: CampaignList }) {
                   </span>
                 </span>
                 <span className="flex items-center gap-2 text-[12px] text-text-muted">
-                  {dueText(c.status, c.dueAt, c.completedAt)}
+                  {dueText(c.status, c.dueAt, c.completedAt, now())}
                   <Tag tone={meta.tone}>{meta.label}</Tag>
                 </span>
               </Link>

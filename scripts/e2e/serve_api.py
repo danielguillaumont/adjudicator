@@ -1,8 +1,9 @@
 """Start a throwaway, seeded Adjudicator API for the Playwright end-to-end tests.
 
 Everything lives in a fresh temporary folder (SQLite database, signing key,
-artifacts) that is deleted when the server stops. It never touches ./data or
-any other database. Playwright starts this for you; to run it by hand:
+artifacts) that is deleted when the server stops. It never touches ./data.
+ADJ_E2E_DATABASE_URL swaps in an empty, throwaway database instead of SQLite.
+Playwright starts this for you; to run it by hand:
 
     PowerShell:  apps\\api\\.venv\\Scripts\\python scripts\\e2e\\serve_api.py --port 8499
     bash:        apps/api/.venv/bin/python scripts/e2e/serve_api.py --port 8499
@@ -27,7 +28,11 @@ def main() -> int:
     workdir = Path(tempfile.mkdtemp(prefix="adjudicator-e2e-"))
     data_dir = workdir / "data"
     os.environ["ADJ_DATA_DIR"] = str(data_dir)
-    os.environ["ADJ_DATABASE_URL"] = f"sqlite+pysqlite:///{(data_dir / 'e2e.db').as_posix()}"
+    # ADJ_E2E_DATABASE_URL: an empty, throwaway database to use instead (CI records the
+    # read-only demo against PostgreSQL). Default: a SQLite file in the temporary folder.
+    os.environ["ADJ_DATABASE_URL"] = os.environ.get("ADJ_E2E_DATABASE_URL") or (
+        f"sqlite+pysqlite:///{(data_dir / 'e2e.db').as_posix()}"
+    )
     os.environ["ADJ_AI_PROVIDER"] = "disabled"
     try:
         from adjudicator.cli import main as adj

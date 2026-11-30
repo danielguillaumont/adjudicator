@@ -3,6 +3,7 @@
 import { Check, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
+import { WriteGate } from "@/components/ui/write-gate";
 import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/buttons";
 import { PageBody, PageHeader, SectionTitle } from "@/components/ui/page";
@@ -431,9 +432,13 @@ export default function FrameworksPage() {
               <SectionTitle aside={pending.state === "ready" ? `${pending.data.length} waiting` : undefined}>
                 Review suggestions
               </SectionTitle>
-              <ReviewQueue pending={pending} onDecided={decided} />
+              <WriteGate>
+                <ReviewQueue pending={pending} onDecided={decided} />
+              </WriteGate>
             </section>
-            <SuggestPanel ai={ai} frameworks={frameworks.data} onCreated={refresh} />
+            <WriteGate>
+              <SuggestPanel ai={ai} frameworks={frameworks.data} onCreated={refresh} />
+            </WriteGate>
             <section>
               <SectionTitle>Frameworks</SectionTitle>
               <FrameworkCards frameworks={frameworks.data} selected={selected} onSelect={choose} />

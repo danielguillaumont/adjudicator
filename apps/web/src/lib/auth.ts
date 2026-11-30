@@ -1,4 +1,4 @@
-import { API_PREFIX, apiJson, writeHeaders } from "@/lib/api";
+import { API_PREFIX, apiJson, refuseInDemo, writeHeaders } from "@/lib/api";
 import { ApiError, errorMessage, withTimeout } from "@/lib/request";
 
 export type AuthSession = {
@@ -23,6 +23,7 @@ export function signIn(username: string, password: string): Promise<AuthSession>
 
 export async function signOut(): Promise<void> {
   await withTimeout(async (signal) => {
+    refuseInDemo();
     const response = await fetch(`${API_PREFIX}/auth/logout`, { method: "POST", headers: writeHeaders(), signal });
     if (!response.ok && response.status !== 401) {
       throw new ApiError(errorMessage(response.status, null), response.status);
