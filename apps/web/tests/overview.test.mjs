@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { linkedHref } from "../src/lib/ledger-format.ts";
+import { linkedHref, linkedSummary } from "../src/lib/ledger-format.ts";
 import { ageText, changeCountLine, collectionLine, postureLine } from "../src/lib/overview-format.ts";
 
 test("age of the latest evidence reads plainly", () => {
@@ -43,4 +43,13 @@ test("ledger entries link to what they are about", () => {
   assert.equal(linkedHref("mapping.decided", {}), "/frameworks");
   assert.equal(linkedHref("tenant.created", {}), null);
   assert.equal(linkedHref("ruling.recorded", { framework: "nist-csf-2" }), null);
+});
+
+test("writ exports are summarised and link to the Writs screen", () => {
+  assert.equal(
+    linkedSummary("writ.exported", { framework: "nist-csf-2", periodFrom: "2026-09-01", periodTo: "2026-11-29" }),
+    "Writ for nist-csf-2, 2026-09-01 to 2026-11-29",
+  );
+  assert.equal(linkedSummary("writ.exported", { framework: "cis-m365", includesRaw: true }), "Writ for cis-m365, with raw output");
+  assert.equal(linkedHref("writ.exported", {}), "/writs");
 });

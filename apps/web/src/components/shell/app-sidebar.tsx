@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileUp, FolderOpen, History, LayoutDashboard, Library, ScrollText, type LucideIcon } from "lucide-react";
+import { FileArchive, FileUp, FolderOpen, History, LayoutDashboard, Library, ScrollText, type LucideIcon } from "lucide-react";
 
 import { BrandMark } from "@/components/shell/brand-mark";
 import { PRODUCT_VERSION } from "@/lib/branding";
@@ -13,6 +13,7 @@ const icons: Record<Destination, LucideIcon> = {
   import: FileUp,
   runs: History,
   dockets: FolderOpen,
+  writs: FileArchive,
   ledger: ScrollText,
   frameworks: Library,
 };
