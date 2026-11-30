@@ -72,3 +72,7 @@ apps/web/playwright-report/
 apps/web/test-results/
 apps/web/playwright-report/
 apps/web/blob-report/
+
+# Exported writs (evidence packs) contain tenant evidence; only the fictional sample is committed.
+writ-*.zip
+!docs/sample-writ/writ-*.zip

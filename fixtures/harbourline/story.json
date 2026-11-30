@@ -166,6 +166,17 @@
       }
     }
   ],
+  "rulings": [
+    {
+      "framework": "nist-csf-2",
+      "control": "PR.AA-03",
+      "day": 25,
+      "at": "2026-09-25T10:00:00",
+      "decision": "effective",
+      "freshness_days": 90,
+      "note": "Reviewed the Conditional Access policies: MFA is required for all users and admins, and legacy authentication is blocked."
+    }
+  ],
   "exceptions": [
     {
       "framework": "cisa-scuba",

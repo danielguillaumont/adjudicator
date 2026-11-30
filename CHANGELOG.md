@@ -128,3 +128,17 @@ v0.1.0 was tagged and released after backend/frontend CI checks passed.
   - Quiet text is a little lighter and meets WCAG AA on every surface.
   - Wide tables can be scrolled from the keyboard.
 - `npm run screenshots` captures identity-verified screenshots of every screen from the demo into `docs/screenshots/`.
+
+### Phase 7: Writ (evidence pack)
+- New **Writs** screen and `adj export writ`. Each export is a signed zip for one framework and period, containing:
+  - a self-contained report (`summary.html`);
+  - redacted check results and attached documents per control;
+  - rulings and exceptions;
+  - the ledger chain from entry 1, with other tenants' entries sealed;
+  - a manifest of every file's SHA-256, signed with the ledger key.
+- Every export is recorded in the ledger (**Writ exported**).
+- `verify.py` (inside every writ) and `adj verify` check a writ offline with only Python and `cryptography`. Any changed, missing or extra file fails verification and is named. `--key-id` pins the signer; `adj ledger key` prints the ID to give auditors.
+- Redacted by default, including ruling notes and exception justifications. Raw tool output is included only on request, with a warning.
+- **Preview the summary** shows the report before exporting, with a strict Content-Security-Policy.
+- The demo now records a ruling on NIST CSF PR.AA-03 on day 25, which goes stale when the MFA drift starts on day 31. The demo ledger has 101 entries.
+- A sample writ from the demo is in `docs/sample-writ/`.

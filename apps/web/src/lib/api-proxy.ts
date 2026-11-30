@@ -30,6 +30,10 @@ export const FORWARDED_RESPONSE_HEADERS = [
   "content-type",
   "set-cookie",
   "cache-control",
+  // The writ summary preview is HTML; keep the API's lock-down headers on it.
+  "content-security-policy",
+  "x-content-type-options",
+  "x-adjudicator-ledger-seq",
 ] as const;
 
 const SAFE_SEGMENT = /^[A-Za-z0-9._~-]+$/;

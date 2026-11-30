@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from adjudicator.config import ROOT_DIR, get_settings
 from adjudicator.database import get_session_factory
 from adjudicator.importer import import_run, record_tenant_created
-from adjudicator.models import ControlException, Tenant
+from adjudicator.models import ControlException, Ruling, Tenant
 
 FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline"
 ACTOR = "demo seed"
@@ -170,6 +170,42 @@ def seed_exceptions(session: Session, data_dir: Path, fixture_dir: Path = FIXTUR
     return created
 
 
+def seed_rulings(session: Session, data_dir: Path, fixture_dir: Path = FIXTURE_DIR) -> int:
+    """Record the story's rulings (attestations) at the time they were made (idempotent)."""
+    from adjudicator.dockets import get_control, get_framework, record_ruling
+
+    story = load_story(fixture_dir)
+    tenant = ensure_demo_tenant(session, story, data_dir)
+    created = 0
+    for entry in story.get("rulings", []):
+        framework = get_framework(session, entry["framework"])
+        control = get_control(session, framework, entry["control"])
+        when = datetime.fromisoformat(entry["at"]).replace(tzinfo=UTC)
+        exists = session.scalar(
+            select(Ruling).where(
+                Ruling.tenant_id == tenant.id,
+                Ruling.control_id == control.id,
+                Ruling.created_at == when,
+            )
+        )
+        if exists is not None:
+            continue
+        record_ruling(
+            session,
+            tenant=tenant,
+            framework=framework,
+            control=control,
+            decision=entry["decision"],
+            note=entry["note"],
+            freshness_days=entry["freshness_days"],
+            actor=ACTOR,
+            data_dir=data_dir,
+            now=when,
+        )
+        created += 1
+    return created
+
+
 def seed_demo(*, apply: bool) -> int:
     story = load_story()
     files = story["files"]
@@ -193,12 +229,13 @@ def seed_demo(*, apply: bool) -> int:
         )
         report = seed(session, settings.data_dir)
         suggested = seed_suggestions(session)
+        ruled = seed_rulings(session, settings.data_dir)
         excepted = seed_exceptions(session, settings.data_dir)
     print(synced.message())
     print(
         f"Demo seed applied for {report.tenant}: {report.imported} runs imported, "
         f"{report.already_present} already present; {suggested} example mapping "
-        f"suggestions added for review; {excepted} "
-        f"exception{'' if excepted == 1 else 's'} recorded."
+        f"suggestions added for review; {ruled} ruling{'' if ruled == 1 else 's'} and "
+        f"{excepted} exception{'' if excepted == 1 else 's'} recorded."
     )
     return 0

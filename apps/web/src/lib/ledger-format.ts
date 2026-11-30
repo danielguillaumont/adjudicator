@@ -40,6 +40,12 @@ export function linkedSummary(entryType: string, payload: LedgerPayload): string
   if (entryType === "document.added") {
     return `${text(payload.title) ?? "File"} attached to ${text(payload.controlRef) ?? "control"}`;
   }
+  if (entryType === "writ.exported") {
+    const from = text(payload.periodFrom);
+    const to = text(payload.periodTo);
+    const raw = payload.includesRaw === true ? ", with raw output" : "";
+    return `Writ for ${text(payload.framework) ?? "framework"}${from && to ? `, ${from} to ${to}` : ""}${raw}`;
+  }
   if (entryType === "catalog.synced") {
     const catalogs = Array.isArray(payload.catalogs) ? payload.catalogs.length : 0;
     const changes = (payload.changes ?? {}) as Record<string, unknown>;
@@ -65,5 +71,6 @@ export function linkedHref(entryType: string, payload: LedgerPayload): string | 
     return `/dockets?framework=${encodeURIComponent(framework)}&control=${encodeURIComponent(control)}`;
   }
   if (entryType === "mapping.decided" || entryType === "catalog.synced") return "/frameworks";
+  if (entryType === "writ.exported") return "/writs";
   return null;
 }

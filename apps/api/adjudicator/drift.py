@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import statistics
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
@@ -138,3 +139,33 @@ def day_coverage(run_times: Sequence[datetime], *, end: datetime, days: int) -> 
     seen = {t.astimezone(UTC).date() for t in run_times}
     missing = tuple(d for d in window if d not in seen)
     return DayCoverage(days, days - len(missing), missing)
+
+
+@dataclass(frozen=True)
+class Cadence:
+    """How often a tool usually runs, and the gaps longer than that."""
+
+    usual_days: int | None
+    long_gaps: tuple[tuple[date, date], ...]
+
+
+def cadence(run_days: Iterable[date], *, start: date, end: date) -> Cadence:
+    """The usual interval between run days in [start, end], and every longer gap.
+
+    A daily tool that misses one day has a gap of one; a weekly tool's normal
+    six empty days are not a gap, but a missed week is. With fewer than two
+    runs there is no usual interval, and every empty stretch is a gap.
+    """
+    days = sorted({d for d in run_days if start <= d <= end})
+    usual = (
+        int(statistics.median_low(b.toordinal() - a.toordinal() for a, b in pairwise(days)))
+        if len(days) >= 2
+        else None
+    )
+    bounds = [start - timedelta(days=1), *days, end + timedelta(days=1)]
+    gaps = tuple(
+        (a + timedelta(days=1), b - timedelta(days=1))
+        for a, b in pairwise(bounds)
+        if b.toordinal() - a.toordinal() > (usual or 1)
+    )
+    return Cadence(usual, gaps)

@@ -7,7 +7,7 @@ storage paths, and check results expose only redacted details.
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -490,3 +490,32 @@ class RunDiffResponse(ApiModel):
     changes: list[RunChangeRow]
     unchanged: int
     counts: dict[str, int]
+
+
+class WritExportRequest(ApiModel):
+    tenant_id: uuid.UUID | None = None
+    framework: str = Field(min_length=1, max_length=60)
+    period_from: date
+    period_to: date
+    include_raw: bool = False
+
+
+class WritRow(ApiModel):
+    ledger_seq: int
+    created_at: datetime
+    actor: str
+    framework: str
+    framework_name: str
+    period_from: date
+    period_to: date
+    head_seq: int
+    manifest_sha256: str
+    zip_sha256: str
+    file_count: int
+    includes_raw: bool
+
+
+class WritList(ApiModel):
+    tenant: TenantRead | None
+    key_id: str | None
+    writs: list[WritRow]

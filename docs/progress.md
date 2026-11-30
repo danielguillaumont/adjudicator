@@ -8,8 +8,8 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 ## Where we are
 
-- **Current phase:** Phase 6 (Overview and design pass), branch `phase-6-overview`.
-- **Next step:** Phase 7 (Writ, the evidence pack): `adj export writ` and a UI button produce a signed zip (manifest, self-contained summary.html, redacted results, verify.py). Then `adj verify`, tamper tests, `docs/sample-writ/`, and the v1.0.0 release (README §7, demo GIF, notes, screenshots from `npm run screenshots`).
+- **Current phase:** Phase 7 (Writ, the evidence pack), branch `phase-7-writ`.
+- **Next step:** release v1.0.0: rewrite the README (BUILD_PLAN §7), make a demo GIF, update CHANGELOG and version numbers, tag `v1.0.0`, and publish the GitHub release with screenshots. Then Phase 8 (timeline and period coverage).
 - **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
 A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
@@ -167,3 +167,29 @@ A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.m
 - The run list loads at most 500 runs (no paging yet; the demo has 97).
 - Drift shows at most 12 events from the last 30 days; older drift is visible through the Runs diff.
 - Collection coverage uses a fixed 30-day window; selectable periods arrive with the Phase 8 timeline.
+
+### Phase 7: Writ, the evidence pack (2026-11-30)
+
+**Delivered**
+- `adjudicator/writ.py`: `collect` (read-only), `package` (signed manifest, zip) and `export_writ` (also ledgers `writ.exported`). `writ_summary.py` renders the self-contained report. `writ_verify.py` is the standalone verifier (stdlib + `cryptography`), shipped in every writ as `verify.py`.
+- **Format `adjudicator-writ/1`** (ADR 0010):
+  - the ledger chain from entry 1, with other tenants sealed;
+  - indexes cross-checked against their ledger entries;
+  - owner text redacted with flags;
+  - raw output only with `--include-raw`.
+- **API:**
+  - `POST /api/writs` returns the zip;
+  - `GET /api/writs` lists exports from the ledger, plus the key ID;
+  - `GET /api/writs/summary` is an unsigned preview with a strict CSP.
+- **CLI:** `adj export writ`, `adj verify`, `adj ledger key`.
+- **Web:** **Writs** screen (Evidence group): the export form with the raw-output warning, a preview link, the key ID for auditors, and the export history. The proxy forwards CSP headers.
+- `drift.cadence`: each tool's usual run interval, and gaps longer than it.
+- **Demo:** the story now includes a ruling on PR.AA-03 (day 25) that goes stale on day 31. The ledger has 101 entries, and the CI compose check is updated.
+- **Tests:**
+  - `tests/test_writ.py`: round trip; changing every file in turn fails and names it; missing and extra files; key pinning; unsafe zip paths; sealed tenants; redaction; raw opt-in; summary with no external resources and no score; verifier imports; `verify.py` run standalone; period errors; API; CLI.
+  - Playwright: Writs and writ summary in the screen checks (axe, identity, overflow), and a download test.
+- `docs/writs.md`, `docs/sample-writ/` (verifies with key ID `24e5402c2b0ed988`).
+
+**Known gaps**
+- Status over the period is start and end plus check changes. Daily status and measured coverage arrive in Phase 8, which also adds the writ's coverage table.
+- The writ always starts the ledger at entry 1. Fine for years of daily runs; a signed checkpoint could replace it later.

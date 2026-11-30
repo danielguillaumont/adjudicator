@@ -60,6 +60,21 @@ const SCREENS: Screen[] = [
     markers: ["Run imported", "verified"],
   },
   {
+    name: "writs",
+    url: fixed("/writs"),
+    path: "/writs",
+    heading: "Writs",
+    markers: [TENANT, "Export a writ (evidence pack)", "Signing key", "Download writ"],
+  },
+  {
+    // The writ's summary.html, served unsigned as a preview with the same content.
+    name: "writ-summary",
+    url: fixed("/api/writs/summary?framework=nist-csf-2&from=2026-09-01&to=2026-11-29"),
+    path: "/api/writs/summary",
+    heading: "NIST Cybersecurity Framework",
+    markers: [TENANT, "Status at the end of the period", "Rulings (attestations)", "Verify this writ"],
+  },
+  {
     name: "frameworks",
     url: fixed("/frameworks"),
     path: "/frameworks",
