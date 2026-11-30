@@ -4,3 +4,4 @@ extend = "../apps/api/pyproject.toml"
 [lint.per-file-ignores]
 "fixtures/generate.py" = ["E501"]
 "ci/*.py" = ["S603", "S607"]
+"fixtures/generate_identity.py" = ["E501"]
