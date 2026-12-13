@@ -20,7 +20,7 @@ The API endpoint is `POST /api/ingest/runs`. It takes multipart fields `tool` (`
 
 ## The collector script
 
-The script works in Windows PowerShell 5.1 and PowerShell 7. Maester and/or ScubaGear must already be installed and able to sign in.
+The script works in Windows PowerShell 5.1 and PowerShell 7. Maester, ScubaGear and/or Prowler must already be installed and able to sign in.
 
 **1. Store the token for your Windows account.** `Export-Clixml` protects it with DPAPI, so only your account on this machine can read it.
 
@@ -37,10 +37,11 @@ Read-Host -AsSecureString 'Ingest token' | Export-Clixml "$env:USERPROFILE\.adju
 
 | Parameter | Meaning |
 | --- | --- |
-| `-Tool` | `Maester`, `ScubaGear` or `Both`. |
+| `-Tool` | `Maester`, `ScubaGear`, `Prowler`, `Both` (Maester and ScubaGear) or `All` (all three). |
 | `-MaesterTestsPath` | The folder with your Maester tests (`Install-MaesterTests`). |
 | `-ScubaProductNames` | Default: `aad, defender, exo, sharepoint, teams`. |
 | `-ScubaParameters` | Extra `Invoke-SCuBA` parameters, e.g. `@{ AppID = '…'; CertificateThumbprint = '…'; Organization = 'harbourline.example' }` for non-interactive sign-in. |
+| `-ProwlerArguments` | Sign-in arguments for `prowler m365`. Default: `--az-cli-auth`. For a scheduled task, use certificate sign-in: `@('--certificate-auth', '--certificate-path', 'C:\certs\prowler.pfx', '--tenant-id', '<tenant id>')`. Exit code 3 (some checks failed) is a normal result. |
 | `-ResultFile` | Upload an existing results file instead of running the tool. |
 | `-OutputFolder` | Where results are written. Default: a folder under your temp directory. |
 

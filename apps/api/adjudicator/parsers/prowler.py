@@ -14,7 +14,7 @@ OCSF Detection Finding records, one per check *per resource*. Fields used, as wr
 - ``time_dt`` or ``time``, ``metadata.product.version``
 
 Adjudicator stores one result per check, so findings are rolled up per check
-(docs/adr/0018-prowler-import.md):
+(docs/adr/0017-prowler-import.md):
 
 ====================================  ==============================================
 Findings for one check                Outcome
