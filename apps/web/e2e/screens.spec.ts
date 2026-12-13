@@ -61,6 +61,43 @@ const SCREENS: Screen[] = [
     markers: [TENANT, "Viewing statuses as of", "MT.1007 failed in the run on 2026-10-02", "changed from pass to fail"],
   },
   {
+    // v2: every tenant on one screen, the ones needing attention first.
+    name: "portfolio",
+    url: fixed("/portfolio"),
+    path: "/portfolio",
+    heading: "Portfolio",
+    markers: [TENANT, "Larchmont Legal LLP (fictional)", "Ostrander Precision Manufacturing (fictional)", "Open this tenant"],
+  },
+  {
+    // v2: a fictional control where Prowler and Maester disagree (admin MFA, report-only policy).
+    name: "docket-conflicting",
+    url: async (page) => {
+      const response = await page.request.get("/api/tenants");
+      const tenants = (await response.json()) as { id: string; displayName: string }[];
+      const ostrander = tenants.find((t) => t.displayName.startsWith("Ostrander"));
+      expect(ostrander, "the demo seed has the Ostrander tenant").toBeTruthy();
+      return `/dockets?framework=cis-m365&control=5.2.2.1&at=2026-11-29&tenant=${ostrander?.id}`;
+    },
+    path: "/dockets",
+    heading: "Dockets",
+    markers: ["Ostrander Precision Manufacturing (fictional)", "Sources disagree on", "Witnesses (sources)", "Neither result takes precedence"],
+  },
+  {
+    // v2: Microsoft TCM drift, kept after Microsoft deletes it.
+    name: "drift",
+    url: fixed("/drift"),
+    path: "/drift",
+    heading: "Configuration drift",
+    markers: [TENANT, "No longer reported", "Fixed", "Monitors"],
+  },
+  {
+    name: "witnesses",
+    url: fixed("/witnesses"),
+    path: "/witnesses",
+    heading: "Disagreements",
+    markers: ["settings are compared across tools"],
+  },
+  {
     name: "ledger",
     url: fixed("/ledger"),
     path: "/ledger",
