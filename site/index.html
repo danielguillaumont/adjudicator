@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="{{csp}}">
 <meta name="referrer" content="no-referrer">
 <title>Adjudicator: tamper-evident security evidence for Microsoft 365</title>
-<meta name="description" content="Turns Maester and ScubaGear runs into a signed, hash-chained audit ledger mapped to NIST CSF, SCuBA, CIS, ISO 27001 and SOC 2, plus Excommunicado: Entra access reviews without P2. Open source, MIT.">
+<meta name="description" content="Turns Maester, ScubaGear and Prowler runs and Microsoft TCM drift into a signed, hash-chained audit ledger mapped to NIST CSF, SCuBA, CIS, ISO 27001 and SOC 2, plus Excommunicado: Entra access reviews without P2. Open source, MIT.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0d0e">
 <link rel="canonical" href="{{siteUrl}}">
@@ -72,7 +72,7 @@
         <img class="wordmark wordmark-dark" src="assets/brand/wordmark-dark.svg" alt="Adjudicator" width="560" height="62">
       </h1>
       <p class="promise">Prove it was secure all quarter, not just today.</p>
-      <p class="lede">Adjudicator turns your Maester and ScubaGear runs into a signed, hash-chained evidence history for Microsoft&nbsp;365. It maps that history to NIST CSF, CISA SCuBA, CIS, ISO 27001 and SOC 2, and packs it into an evidence pack an auditor can verify offline. <strong>Excommunicado</strong> (access reviews) does Entra access reviews without a P2 licence.</p>
+      <p class="lede">Adjudicator turns your Maester, ScubaGear and Prowler runs, and Microsoft&apos;s own configuration drift records, into a signed, hash-chained evidence history for Microsoft&nbsp;365. It maps that history to NIST CSF, CISA SCuBA, CIS, ISO 27001 and SOC 2, shows every tenant you look after on one screen, and packs it into an evidence pack an auditor can verify offline. <strong>Excommunicado</strong> (access reviews) does Entra access reviews without a P2 licence.</p>
       <div class="ctas">
         <a class="button primary" href="demo/">Live demo</a>
         <a class="button" href="{{repoUrl}}">GitHub</a>
@@ -110,11 +110,11 @@
     <h2 id="how-title">Collect, record, judge, export</h2>
     <svg class="flow flow-wide" viewBox="0 0 1100 190" role="img" aria-labelledby="flow-title flow-desc">
       <title id="flow-title">How evidence flows through Adjudicator</title>
-      <desc id="flow-desc">Five steps from left to right. Collect: Maester, ScubaGear and Microsoft Graph results come in. Ledger: each is recorded in the signed, hash-chained evidence history. Dockets: results are mapped to framework controls with a named status. Rulings: people record attestations and exceptions. Writ: a signed evidence pack for one framework and period, verifiable offline.</desc>
+      <desc id="flow-desc">Five steps from left to right. Collect: Maester, ScubaGear, Prowler, Microsoft TCM and Microsoft Graph results come in. Ledger: each is recorded in the signed, hash-chained evidence history. Dockets: results are mapped to framework controls with a named status. Rulings: people record attestations and exceptions. Writ: a signed evidence pack for one framework and period, verifiable offline.</desc>
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="flow-arrowhead" d="M0 0L10 5L0 10z"/></marker>
       </defs>
-      <g class="flow-node"><rect x="10" y="30" width="180" height="124" rx="12"/><text class="flow-k" x="100" y="70">Collect</text><text class="flow-s" x="100" y="100">Maester · ScubaGear</text><text class="flow-s" x="100" y="122">Microsoft Graph</text></g>
+      <g class="flow-node"><rect x="10" y="30" width="180" height="124" rx="12"/><text class="flow-k" x="100" y="70">Collect</text><text class="flow-s" x="100" y="100">Maester · ScubaGear</text><text class="flow-s" x="100" y="122">Prowler · TCM · Graph</text></g>
       <g class="flow-node gold"><rect x="237" y="30" width="180" height="124" rx="12"/><text class="flow-k" x="327" y="70">Ledger</text><text class="flow-s" x="327" y="100">Evidence history</text><text class="flow-s" x="327" y="122">signed · hash-chained</text></g>
       <g class="flow-node"><rect x="464" y="30" width="180" height="124" rx="12"/><text class="flow-k" x="554" y="70">Dockets</text><text class="flow-s" x="554" y="100">Control and its evidence</text><text class="flow-s" x="554" y="122">named status, reasons</text></g>
       <g class="flow-node"><rect x="691" y="30" width="180" height="124" rx="12"/><text class="flow-k" x="781" y="70">Rulings</text><text class="flow-s" x="781" y="100">Attestations</text><text class="flow-s" x="781" y="122">and exceptions</text></g>
@@ -125,7 +125,7 @@
     <svg class="flow flow-narrow" viewBox="0 0 320 560" role="img" aria-labelledby="flow-title-n flow-desc-n">
       <title id="flow-title-n">How evidence flows through Adjudicator</title>
       <desc id="flow-desc-n">Five steps from top to bottom: Collect, Ledger (evidence history), Dockets (control and its evidence), Rulings (attestations) and Writ (evidence pack).</desc>
-      <g class="flow-node"><rect x="20" y="4" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="38">Collect</text><text class="flow-s" x="160" y="64">Maester · ScubaGear · Graph</text></g>
+      <g class="flow-node"><rect x="20" y="4" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="38">Collect</text><text class="flow-s" x="160" y="64">Maester · ScubaGear · Prowler · TCM</text></g>
       <g class="flow-node gold"><rect x="20" y="118" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="152">Ledger</text><text class="flow-s" x="160" y="178">Evidence history, signed</text></g>
       <g class="flow-node"><rect x="20" y="232" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="266">Dockets</text><text class="flow-s" x="160" y="292">Control and its evidence</text></g>
       <g class="flow-node"><rect x="20" y="346" width="280" height="80" rx="12"/><text class="flow-k" x="160" y="380">Rulings</text><text class="flow-s" x="160" y="406">Attestations and exceptions</text></g>
@@ -133,16 +133,37 @@
       <g class="flow-line"><path d="M160 86V114" marker-end="url(#arrow)"/><path d="M160 200V228" marker-end="url(#arrow)"/><path d="M160 314V342" marker-end="url(#arrow)"/><path d="M160 428V456" marker-end="url(#arrow)"/></g>
     </svg>
     <ol class="steps">
-      <li><strong>Collect.</strong> Import Maester and ScubaGear results, or let a scheduled collector upload them with an upload-only token. Identity snapshots come from Microsoft Graph, read-only.</li>
+      <li><strong>Collect.</strong> Import Maester, ScubaGear and Prowler results, or let a scheduled collector upload them with an upload-only token. Configuration drift and identity snapshots come from Microsoft Graph, read-only.</li>
       <li><strong>Ledger (evidence history).</strong> Every import, decision and export is an Ed25519-signed entry chained to the one before it. Edits show up.</li>
-      <li><strong>Dockets (control and its evidence).</strong> Results map to controls, each with a status: Satisfied, Partial, Failing, No evidence, Stale or Excepted, and the reasons. View any past day.</li>
+      <li><strong>Dockets (control and its evidence).</strong> Results map to controls, each with a status: Satisfied, Partial, Failing, Conflicting, No evidence, Stale or Excepted, and the reasons. View any past day.</li>
       <li><strong>Rulings (attestations).</strong> People sign off and record accepted risks with expiry dates. A ruling goes stale when its evidence changes.</li>
       <li><strong>Writ (evidence pack).</strong> A signed zip for one framework and period, with a self-contained report and <code>verify.py</code> for the auditor.</li>
     </ol>
   </div>
 </section>
 
-<section class="band" id="excommunicado" aria-labelledby="ex-title">
+<section class="band" id="portfolio" aria-labelledby="pf-title">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">New in v2</p>
+      <h2 id="pf-title">Many tenants, many witnesses</h2>
+      <p>For MSPs and anyone looking after more than one tenant, and for anyone running more than one scanner.</p>
+      <ul class="points">
+        <li><strong>Portfolio.</strong> Every tenant on one screen, the ones needing attention first: failing and conflicting controls, quiet collectors, active drift, unreviewed privileged access. A tenant switcher scopes every screen.</li>
+        <li><strong>Conflicting.</strong> When two tools test the same setting and disagree, the control says so and shows both runs, instead of quietly picking one.</li>
+        <li><strong>Drift Microsoft deletes, kept.</strong> Tenant Configuration Management drops a fixed drift after 30 days, and every drift when a baseline changes. Adjudicator keeps each one, signed.</li>
+        <li><strong>Prowler and Maester multi-tenant reports</strong> import alongside Maester and ScubaGear.</li>
+      </ul>
+      <p><a href="demo/portfolio/">Open the portfolio in the demo</a></p>
+    </div>
+    <figure class="shot">
+      <img src="assets/shots/portfolio.png" alt="The Portfolio in the fictional demo: three fictional tenants with their control statuses, last collection per source, configuration drift and privileged access, sorted by what needs attention." width="1440" height="1000" loading="lazy">
+      <figcaption>Three fictional tenants in the demo: a dental group, a law firm whose collection stopped, and a manufacturer whose scanners disagree about admin MFA.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="excommunicado" aria-labelledby="ex-title">
   <div class="wrap two">
     <div>
       <p class="eyebrow"><img class="eyebrow-mark" src="assets/brand/excommunicado.svg" alt="" width="22" height="22"> Excommunicado</p>
@@ -166,7 +187,7 @@
   </div>
 </section>
 
-<section class="band alt" id="security" aria-labelledby="sec-title">
+<section class="band" id="security" aria-labelledby="sec-title">
   <div class="wrap">
     <p class="eyebrow">Security model</p>
     <h2 id="sec-title">Built to be trusted with a tenant's evidence</h2>
@@ -181,7 +202,7 @@
   </div>
 </section>
 
-<section class="band" id="measured" aria-labelledby="measured-title">
+<section class="band alt" id="measured" aria-labelledby="measured-title">
   <div class="wrap">
     <p class="eyebrow">Measured, not claimed</p>
     <h2 id="measured-title">Numbers from this build</h2>
@@ -192,7 +213,7 @@
   </div>
 </section>
 
-<section class="band alt" id="licensing" aria-labelledby="lic-title">
+<section class="band" id="licensing" aria-labelledby="lic-title">
   <div class="wrap two">
     <div>
       <p class="eyebrow">Framework licensing</p>
@@ -209,7 +230,7 @@
   </div>
 </section>
 
-<section class="band" id="start" aria-labelledby="start-title">
+<section class="band alt" id="start" aria-labelledby="start-title">
   <div class="wrap">
     <p class="eyebrow">Quick start</p>
     <h2 id="start-title">Run it locally in 60 seconds</h2>

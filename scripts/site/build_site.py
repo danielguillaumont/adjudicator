@@ -69,6 +69,7 @@ FONTS = [
 
 SHOTS = {
     "docket-drift.png": DOCS / "screenshots" / "docket-drift.png",
+    "portfolio.png": DOCS / "screenshots" / "portfolio.png",
     "excommunicado.gif": DOCS / "excommunicado.gif",
     "excommunicado-verified.png": DOCS / "screenshots" / "release-v1.1" / "06-verified.png",
 }
