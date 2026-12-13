@@ -1,0 +1,175 @@
+{
+ "notTier0": [
+  {
+   "principal": "Hugo Bergstrom",
+   "reason": "User Administrator (through Identity admins) and owner of role-assignable groups that don't hold tier-0 roles."
+  },
+  {
+   "principal": "Identity admins",
+   "reason": "Holds User Administrator: can't reset administrators' credentials."
+  },
+  {
+   "principal": "Helpdesk operators",
+   "reason": "Holds Helpdesk Administrator only."
+  },
+  {
+   "principal": "Selin Corrigan",
+   "reason": "Security Administrator and Global Reader: powerful, but not a route to Global Administrator."
+  },
+  {
+   "principal": "Jada Lindqvist",
+   "reason": "Global Reader and owner of a group that isn't role-assignable."
+  },
+  {
+   "principal": "Dane Ollerton",
+   "reason": "Exchange Administrator; owns All staff, which nests department groups but holds no role."
+  },
+  {
+   "principal": "Mail Archiver (third-party)",
+   "reason": "Mail.ReadWrite is high impact but grants no directory roles."
+  },
+  {
+   "principal": "Intranet Search",
+   "reason": "Sites.FullControl.All is high impact but grants no directory roles."
+  },
+  {
+   "principal": "All staff",
+   "reason": "Nests the department groups; holds no role."
+  }
+ ],
+ "sod": [
+  {
+   "holds": [
+    "Cloud Application Administrator",
+    "Privileged Role Administrator"
+   ],
+   "planted": "S1",
+   "principal": "Lumi Szabo",
+   "rule": "consent-and-role-assignment"
+  },
+  {
+   "holds": [
+    "Payments - submit",
+    "Payments - approve"
+   ],
+   "planted": "S2",
+   "principal": "Mira Castellan",
+   "rule": "payments-submit-and-approve"
+  },
+  {
+   "holds": [
+    "Vendor master - edit"
+   ],
+   "planted": "S3 (decoy: one side only, must not match)",
+   "principal": "Rafe Kavanagh",
+   "rule": "vendor-edit-and-payments"
+  },
+  {
+   "holds": [
+    "Security Administrator",
+    "Global Reader"
+   ],
+   "planted": "S4 (decoy: allowed combination, must not match)",
+   "principal": "Selin Corrigan",
+   "rule": "security-admin-and-global-reader"
+  }
+ ],
+ "tier0": [
+  {
+   "kind": "group",
+   "planted": "T1",
+   "principal": "Tier-0 admins",
+   "reason": "Holds Global Administrator (active)."
+  },
+  {
+   "kind": "member",
+   "planted": "T1",
+   "principal": "Teo Ravensworth",
+   "reason": "Member of Tier-0 admins, which holds Global Administrator."
+  },
+  {
+   "kind": "member",
+   "planted": "T1",
+   "principal": "Ines Wakefield",
+   "reason": "Member of Tier-0 admins, which holds Global Administrator."
+  },
+  {
+   "kind": "member",
+   "planted": "T2",
+   "principal": "Noor Halloran",
+   "reason": "Owns Tier-0 admins (role-assignable): can add themself, and so become Global Administrator."
+  },
+  {
+   "kind": "group",
+   "planted": "T3",
+   "principal": "Break-glass accounts",
+   "reason": "Holds Global Administrator (active)."
+  },
+  {
+   "kind": "member",
+   "planted": "T3",
+   "principal": "Emergency Access 01",
+   "reason": "Member of Break-glass accounts (Global Administrator)."
+  },
+  {
+   "kind": "member",
+   "planted": "T3",
+   "principal": "Emergency Access 02",
+   "reason": "Member of Break-glass accounts (Global Administrator)."
+  },
+  {
+   "kind": "member",
+   "planted": "T4",
+   "principal": "Orla Draycott",
+   "reason": "Eligible (PIM) for Global Administrator."
+  },
+  {
+   "kind": "guest",
+   "planted": "T5",
+   "principal": "Cyrus Petrakis",
+   "reason": "Active Privileged Authentication Administrator: can reset any Global Administrator's credentials."
+  },
+  {
+   "kind": "member",
+   "planted": "T6",
+   "principal": "Lumi Szabo",
+   "reason": "Active Privileged Role Administrator: can assign any role, including Global Administrator."
+  },
+  {
+   "kind": "service_principal",
+   "planted": "T7",
+   "principal": "Directory Sync Helper",
+   "reason": "Application permission RoleManagement.ReadWrite.Directory: can assign any role."
+  },
+  {
+   "kind": "member",
+   "planted": "T7",
+   "principal": "Rafe Kavanagh",
+   "reason": "Owns Directory Sync Helper's app registration: can add a credential and act as it."
+  },
+  {
+   "kind": "service_principal",
+   "planted": "T8",
+   "principal": "Automation Runner",
+   "reason": "Application permission AppRoleAssignment.ReadWrite.All: can grant itself RoleManagement.ReadWrite.Directory."
+  },
+  {
+   "kind": "service_principal",
+   "planted": "T9",
+   "principal": "Legacy HR Connector",
+   "reason": "Application permission Application.ReadWrite.All: can add credentials to Directory Sync Helper and act as it."
+  },
+  {
+   "kind": "member",
+   "planted": "T9",
+   "principal": "Mira Castellan",
+   "reason": "Owns Legacy HR Connector's app registration: can act as it."
+  },
+  {
+   "kind": "member",
+   "planted": "T10",
+   "principal": "Kasia Montague",
+   "reason": "Active Application Administrator: can add credentials to any app, including tier-0 ones."
+  }
+ ]
+}
