@@ -92,6 +92,7 @@ test("record the read-only demo's data", async ({ page }) => {
     "/frameworks",
     "/access/snapshots",
     "/access/campaigns",
+    "/access/workloads",
     "/access/campaigns/new",
     "/access/campaigns/settings",
     "/collection",
@@ -179,6 +180,7 @@ test("record the read-only demo's data", async ({ page }) => {
       "/requests",
       "/access/snapshots",
       "/access/campaigns",
+      "/access/workloads",
       "/collection",
       "/alerts",
     ]) {

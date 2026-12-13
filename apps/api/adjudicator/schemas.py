@@ -636,6 +636,7 @@ class SnapshotList(ApiModel):
 
 class CredentialInfo(ApiModel):
     type: Literal["secret", "certificate"]
+    start_date_time: str | None = None
     end_date_time: str | None
 
 
@@ -1302,3 +1303,39 @@ class RequestLinkCreate(ApiModel):
     framework: str | None = Field(default=None, max_length=60)
     control_ref: str | None = Field(default=None, max_length=80)
     evidence_id: uuid.UUID | None = None
+
+
+# ------------------------------------------------------------------ workload identities (v4 M1)
+
+WorkloadLevel = Literal["critical", "high", "medium", "low", "none"]
+
+
+class WorkloadFinding(ApiModel):
+    code: str
+    level: WorkloadLevel
+    message: str
+
+
+class WorkloadRead(ApiModel):
+    key: str
+    label: str
+    level: WorkloadLevel
+    tier: Literal["tier0", "high", "standard", "none"]
+    permissions: list[str]
+    findings: list[WorkloadFinding]
+    usage: str
+
+
+class WorkloadCounts(ApiModel):
+    critical: int
+    high: int
+    medium: int
+    low: int
+    none: int
+
+
+class WorkloadList(ApiModel):
+    snapshot_id: str
+    taken_at: datetime
+    counts: WorkloadCounts
+    workloads: list[WorkloadRead]

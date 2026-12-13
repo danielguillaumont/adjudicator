@@ -242,7 +242,14 @@ def _credentials(*objects: Mapping[str, Any]) -> list[dict[str, str | None]]:
                 if not isinstance(credential, dict):
                     continue
                 end = parse_time(credential.get("endDateTime"))
-                out.append({"type": kind, "endDateTime": end.isoformat() if end else None})
+                start = parse_time(credential.get("startDateTime"))
+                out.append(
+                    {
+                        "type": kind,
+                        "startDateTime": start.isoformat() if start else None,
+                        "endDateTime": end.isoformat() if end else None,
+                    }
+                )
     out.sort(key=lambda c: (c["endDateTime"] or "", c["type"] or ""))
     return out
 
@@ -350,6 +357,12 @@ def normalise(raw: Mapping[str, Any], salt: str) -> Normalised:
             attributes={
                 "appId": token("id", app_id, salt) if app_id else None,
                 "registeredHere": application is not None,
+                # Whether the organisation that owns the app is this tenant (v4 M1).
+                "homeTenant": (
+                    str(sp.get("appOwnerOrganizationId")) == str(raw.get("tenantId"))
+                    if sp.get("appOwnerOrganizationId") and raw.get("tenantId")
+                    else None
+                ),
                 "servicePrincipalType": str(sp.get("servicePrincipalType") or ""),
                 "owners": sorted(token("id", owner, salt) for owner in owner_ids),
                 "credentials": _credentials(sp, application or {}),
