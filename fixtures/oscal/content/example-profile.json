@@ -1,0 +1,49 @@
+{
+  "profile": {
+    "uuid": "8a295070-a521-5b8e-acfa-0819e52c5cdf",
+    "metadata": {
+      "title": "Example Baseline (fictional)",
+      "last-modified": "2026-12-13T00:00:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3"
+    },
+    "imports": [
+      {
+        "href": "#27fab36c-d3cf-5a16-91c1-e28a81064e05",
+        "include-controls": [
+          {
+            "with-ids": [
+              "ex-1"
+            ],
+            "with-child-controls": "yes"
+          },
+          {
+            "with-ids": [
+              "ex-3"
+            ]
+          }
+        ],
+        "exclude-controls": [
+          {
+            "with-ids": [
+              "ex-3"
+            ]
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "27fab36c-d3cf-5a16-91c1-e28a81064e05",
+          "title": "Example Controls (fictional)",
+          "rlinks": [
+            {
+              "href": "example-catalog.json"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

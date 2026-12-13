@@ -201,9 +201,17 @@ def test_field_shapes_match_the_real_tools() -> None:
     )
 
 
+# Published NIST reference files, vendored unchanged (see their READMEs): they carry
+# NIST's own contact addresses, not tenant data, so they're not scanned.
+VENDORED_REFERENCE = ("fixtures/oscal/schema/", "fixtures/oscal/content/NIST_")
+
+
 def _all_fixture_text() -> Iterator[tuple[str, str]]:
     for path in sorted(FIXTURES.rglob("*.json")):
-        yield path.relative_to(ROOT).as_posix(), path.read_text(encoding="utf-8-sig")
+        name = path.relative_to(ROOT).as_posix()
+        if name.startswith(VENDORED_REFERENCE):
+            continue
+        yield name, path.read_text(encoding="utf-8-sig")
 
 
 def test_fixtures_contain_only_fictional_identifiers() -> None:

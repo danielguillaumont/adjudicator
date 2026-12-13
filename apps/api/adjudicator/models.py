@@ -32,7 +32,7 @@ TOOLS: Final = ("scubagear", "maester", "prowler", "tcm", "manual")
 OUTCOMES: Final = ("pass", "fail", "warn", "manual", "skipped", "error", "not_applicable")
 RESULT_OVERRIDES: Final = ("omitted", "incorrect")
 EVIDENCE_KINDS: Final = ("check_result", "document", "screenshot", "note", "access_review")
-MAPPING_ORIGINS: Final = ("curated", "ai_suggested", "owner")
+MAPPING_ORIGINS: Final = ("curated", "ai_suggested", "owner", "derived")
 MAPPING_STATUSES: Final = ("pending", "approved", "rejected")
 RULING_DECISIONS: Final = ("effective", "ineffective", "not_applicable")
 SNAPSHOT_COMPLETENESS: Final = ("complete", "partial")
@@ -259,6 +259,38 @@ class Mapping(Base):
         UniqueConstraint("check_ref", "control_id", name="uq_mapping_check_control"),
         _one_of("origin", MAPPING_ORIGINS, "ck_mapping_origin"),
         _one_of("status", MAPPING_STATUSES, "ck_mapping_status"),
+    )
+
+
+class CrosswalkPair(Base):
+    """One control-to-control relationship from an imported OSCAL mapping (v3 M5)."""
+
+    __tablename__ = "crosswalk_pairs"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    crosswalk: Mapped[str] = mapped_column(String(200))
+    source_control_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("controls.id", ondelete="CASCADE"), index=True
+    )
+    target_control_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("controls.id", ondelete="CASCADE")
+    )
+    # IR 8477 relationship (column "relationship"; the attribute avoids SQLAlchemy's name).
+    relation: Mapped[str] = mapped_column("relationship", String(64))
+    file_sha256: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    source: Mapped[Control] = relationship(foreign_keys=[source_control_id])
+    target: Mapped[Control] = relationship(foreign_keys=[target_control_id])
+
+    __table_args__ = (
+        UniqueConstraint(
+            "crosswalk",
+            "source_control_id",
+            "target_control_id",
+            "relationship",
+            name="uq_crosswalk_pair",
+        ),
     )
 
 

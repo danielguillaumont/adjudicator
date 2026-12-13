@@ -246,6 +246,7 @@ def sync_catalogs(
         )
         report.ledger_seq = entry.seq
     session.commit()
+    _rederive(session, data_dir=data_dir, actor=actor)
     return report
 
 
@@ -357,6 +358,15 @@ def _clean_note(note: str | None) -> str | None:
     return note.strip()
 
 
+def _rederive(session: Session, *, data_dir: Path, actor: str) -> None:
+    """Approved mappings changed: bring derived mappings (crosswalks, v3 M5) in line."""
+    from adjudicator.models import CrosswalkPair
+    from adjudicator.oscal_store import derive_mappings
+
+    if session.scalar(select(CrosswalkPair.id).limit(1)) is not None:
+        derive_mappings(session, data_dir=data_dir, actor=actor)
+
+
 def decide_mapping(
     session: Session,
     mapping_id: uuid.UUID,
@@ -394,6 +404,7 @@ def decide_mapping(
         session, entry_type="mapping.decided", payload=payload, actor=actor, data_dir=data_dir
     )
     session.commit()
+    _rederive(session, data_dir=data_dir, actor=actor)
     return mapping
 
 
@@ -452,6 +463,7 @@ def add_owner_mapping(
         session, entry_type="mapping.decided", payload=payload, actor=actor, data_dir=data_dir
     )
     session.commit()
+    _rederive(session, data_dir=data_dir, actor=actor)
     return mapping
 
 

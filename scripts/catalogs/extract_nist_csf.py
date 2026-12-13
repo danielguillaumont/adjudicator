@@ -28,8 +28,13 @@ SUBCATEGORY = re.compile(r"^o ([A-Z]{2}\.[A-Z]{2}-\d{2}): (.*)$")
 NOISE = re.compile(r"^(NIST CSWP 29\b.*|February 26, 2024|\d{1,3})$")
 
 
+# A hyphenated word split across PDF lines ("incident-" / "related"), but not a
+# suspended hyphen ("short- and long-term").
+_SPLIT_HYPHEN = re.compile(r"(?<=[a-z])- (?!(?:and|or|to)\b)(?=[a-z])")
+
+
 def _clean(text: str) -> str:
-    text = " ".join(text.split())
+    text = _SPLIT_HYPHEN.sub("-", " ".join(text.split()))
     return text.replace(" -- ", " — ").replace("--", "—")
 
 
