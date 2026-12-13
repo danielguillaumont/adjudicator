@@ -13,7 +13,7 @@ import { type SodReport, getSod } from "@/lib/sod";
 import { sodLine } from "@/lib/tier0-format";
 
 type Load = { state: "loading" } | { state: "none" } | { state: "ready"; data: SodReport } | { state: "error"; message: string };
-const card = "rounded-[10px] border border-border bg-surface-raised px-4 py-3 text-[13px]";
+const card = "min-w-0 rounded-[10px] border border-border bg-surface-raised px-4 py-3 text-[13px] [overflow-wrap:anywhere]";
 
 export default function SodPage() {
   const [load, setLoad] = useState<Load>({ state: "loading" });
@@ -64,7 +64,7 @@ export default function SodPage() {
                   <li key={`${match.ruleId}-${match.key}`} className={card}>
                     <p>
                       <span className="font-semibold">{match.label}</span>
-                      <span className={`ml-2 inline-flex rounded-full border px-2 py-0.5 text-[12px] ${TONE_CLASSES.danger}`}>
+                      <span className={`ml-2 inline-block max-w-full rounded-full border px-2 py-0.5 text-[12px] ${TONE_CLASSES.danger}`}>
                         {match.ruleId} · {match.ruleTitle}
                       </span>
                     </p>
