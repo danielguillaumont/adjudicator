@@ -28,6 +28,12 @@
 - Tenant isolation is tested on every tenant-scoped read.
 - The demo has two more fictional tenants: Larchmont Legal LLP and Ostrander Precision Manufacturing.
 
+### v2 M5: Witness agreement
+- A new status, **Conflicting**: two tools test the same setting and their fresh results disagree. Both results are shown side by side; neither takes precedence. A clear failure stays Failing and names the disagreement (ADR 0021, `docs/statuses.md`).
+- Witness groups in `catalogs/witnesses/witnesses.yaml`: legacy authentication, MFA for all users and MFA for admins, across Maester, Prowler and ScubaGear, each with its sources.
+- A **Witnesses** panel on every docket, a **Disagreements** screen with a CSV download, and Conflicting counts on the overview, portfolio, timelines and writs.
+- Fixed: Prowler and TCM checks now count towards a control only once they have reported a result for the tenant, so TCM resource types nobody baselines no longer make controls Partial. TCM's older `microsoft.aad.*` spelling is read as `microsoft.entra.*`.
+
 ## v1.1.1 — "Brand and live demo" (released 2026-11-30)
 
 A brand, a public website with a live read-only demo, and a tighter README. No change to how Adjudicator handles evidence.
