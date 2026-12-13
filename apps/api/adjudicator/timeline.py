@@ -20,6 +20,7 @@ from adjudicator.status import (
     CheckEvidence,
     ManualEvidence,
     compute_status,
+    relevant_checks,
 )
 
 DayStatusName = Literal[
@@ -131,9 +132,12 @@ def daily_statuses(
     now = _aware(now)
     tools = {check_tool(r) for r in check_refs}
     # Only runs that have happened by ``now`` count.
+    run_times_all: dict[str, list[datetime]] = {
+        tool: [_aware(t) for t in stamps] for tool, stamps in run_times.items()
+    }
     run_days: dict[str, set[date]] = {
-        tool: {_aware(t).astimezone(UTC).date() for t in stamps if _aware(t) <= now}
-        for tool, stamps in run_times.items()
+        tool: {t.astimezone(UTC).date() for t in stamps if t <= now}
+        for tool, stamps in run_times_all.items()
     }
     by_check: dict[str, list[ResultPoint]] = {ref: [] for ref in check_refs}
     for point in results:
@@ -147,6 +151,12 @@ def daily_statuses(
     out: list[DayStatus] = []
     for day in days:
         at = min(_end_of(day), now)
+        collected = {t for t, stamps in run_times_all.items() if any(s <= at for s in stamps)}
+        collected.update(
+            check_tool(ref) for ref, stamps in times.items() if stamps and stamps[0] <= at
+        )
+        day_refs = relevant_checks(check_refs, collected)
+        tools = {check_tool(r) for r in day_refs}
         ran = sorted(t for t in tools if day in run_days.get(t, set()))
         if not tools:
             out.append(DayStatus(day, "unknown", ("No checks are mapped to this control.",)))
@@ -155,7 +165,7 @@ def daily_statuses(
             out.append(DayStatus(day, "unknown", (f"No {_tool_list(tools)} run on this day.",)))
             continue
         evidence = []
-        for ref in check_refs:
+        for ref in day_refs:
             index = bisect.bisect_right(times[ref], at) - 1
             if index < 0:
                 evidence.append(CheckEvidence(ref))

@@ -30,6 +30,10 @@ Details that follow from these rules:
 - An **exception** applies from its start until its expiry (at most 365 days). After that the control returns to its computed status, and the exception moves to the Expired list.
 - Every status can be computed for any past moment: `?at=` on the API, or **View as of (UTC day)** on the Dockets screen, which shows the end of that day. The history shows what was known then. Past views are read-only.
 
+### Optional sources
+
+Maester and ScubaGear are the core sources: their mapped checks always count, and a mapped check with no result yet makes a control Partial. **Prowler is optional.** Its mapped checks (for example, Prowler checks mapped to CIS recommendations) count towards a control only once the tenant has at least one Prowler run at or before the moment being shown. A tenant that never runs Prowler is not held to Prowler's checks, and its controls don't turn Partial just because Prowler support exists. The same rule applies to each day of a timeline. If every check mapped to a control is from an optional source the tenant hasn't used, the control reads "No results yet" rather than "No approved check mapping".
+
 ## Rulings (attestations)
 
 A ruling records a person's decision on a control (`effective`, `ineffective`, `not_applicable`) with a note. It stores a fingerprint of the evidence at the time: each mapped check's latest **outcome** plus the hashes of attached files (ADR 0008). A new run with the same outcome does not make a ruling stale; a changed outcome, a new or removed mapping, or a new file does.

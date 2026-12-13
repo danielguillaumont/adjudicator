@@ -297,7 +297,10 @@ def validate_mapping_file(
         _unknown(here, row, _MAPPING_KEYS)
         check_ref = _text(here, row, "check", limit=120)
         if not _CHECK.match(check_ref):
-            raise CatalogError(f"{here}: check {check_ref!r} must look like 'maester:MT.1001' or 'prowler:<check_id>'.")
+            raise CatalogError(
+                f"{here}: check {check_ref!r} must look like 'maester:MT.1001' "
+                "or 'prowler:<check_id>'."
+            )
         control_ref = _text(here, row, "control", limit=80)
         if catalog.control(control_ref) is None:
             raise CatalogError(f"{here}: {framework} has no control {control_ref!r}.")

@@ -52,8 +52,9 @@ def _mapping(session: Session, check_ref: str, framework: str, control_ref: str)
 def test_sync_loads_frameworks_controls_and_curated_mappings(synced: Session) -> None:
     assert synced.scalar(select(func.count()).select_from(Framework)) == 5
     assert synced.scalar(select(func.count()).select_from(Control)) == 144 + 109 + 93 + 106 + 61
-    # 25 Maester + 109 ScubaGear → NIST, 109 ScubaGear → SCuBA, 144 Maester CIS → CIS.
-    assert synced.scalar(select(func.count()).select_from(Mapping)) == 25 + 109 + 109 + 144
+    # 25 Maester + 109 ScubaGear → NIST, 109 ScubaGear → SCuBA, 144 Maester CIS → CIS,
+    # 115 Prowler → CIS.
+    assert synced.scalar(select(func.count()).select_from(Mapping)) == 25 + 109 + 109 + 144 + 115
     statuses = set(synced.scalars(select(Mapping.status)))
     assert statuses == {"approved"}
     assert set(synced.scalars(select(Mapping.origin))) == {"curated"}
@@ -67,6 +68,8 @@ def test_sync_loads_frameworks_controls_and_curated_mappings(synced: Session) ->
     # Checks referenced before any import exist as placeholders with the right tool.
     check = synced.get(Check, "maester:CIS.M365.5.2.2.2")
     assert check is not None and check.tool == "maester"
+    prowler_check = synced.get(Check, "prowler:entra_admin_users_cloud_only")
+    assert prowler_check is not None and prowler_check.tool == "prowler"
 
 
 def test_sync_is_ledgered_once_and_is_idempotent(synced: Session, data_dir: Path) -> None:
@@ -75,7 +78,7 @@ def test_sync_is_ledgered_once_and_is_idempotent(synced: Session, data_dir: Path
     payload = entries[0].payload
     assert payload["fingerprint"] == BUNDLE.fingerprint
     assert {c["key"] for c in payload["catalogs"]} == {c.key for c in BUNDLE.catalogs}
-    assert payload["changes"]["mappingsAdded"] == 387
+    assert payload["changes"]["mappingsAdded"] == 387 + 115
 
     again = sync_catalogs(synced, BUNDLE, data_dir=data_dir)
     assert not again.changed and again.ledger_seq is None

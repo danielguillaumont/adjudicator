@@ -30,7 +30,12 @@ CHECKS = [
         [
             ("PASS", False, "admin-01", "User admin-01@harbourline.example is cloud-only."),
             ("PASS", False, "admin-02", "User admin-02@harbourline.example is cloud-only."),
-            ("PASS", False, "breakglass-01", "User breakglass-01@harbourline.example is cloud-only."),
+            (
+                "PASS",
+                False,
+                "breakglass-01",
+                "User breakglass-01@harbourline.example is cloud-only.",
+            ),
         ],
     ),
     (
@@ -49,7 +54,12 @@ CHECKS = [
         ["1.2.1"],
         [
             ("PASS", False, "Front Desk", "Group Front Desk is private."),
-            ("FAIL", False, "Clinic Social", "Group Clinic Social is public (owner ops-lead@harbourline.example)."),
+            (
+                "FAIL",
+                False,
+                "Clinic Social",
+                "Group Clinic Social is public (owner ops-lead@harbourline.example).",
+            ),
         ],
     ),
     (
@@ -78,7 +88,12 @@ def finding(check: tuple, row: tuple, index: int) -> dict:
         "message": detail,
         "metadata": {
             "event_code": check_id,
-            "product": {"name": "Prowler", "uid": "prowler", "vendor_name": "Prowler", "version": "5.56.0"},
+            "product": {
+                "name": "Prowler",
+                "uid": "prowler",
+                "vendor_name": "Prowler",
+                "version": "5.56.0",
+            },
             "profiles": ["cloud", "datetime"],
             "tenant_uid": TENANT,
             "version": "1.5.0",
@@ -124,7 +139,13 @@ def finding(check: tuple, row: tuple, index: int) -> dict:
         "class_name": "Detection Finding",
         "class_uid": 2004,
         "cloud": {
-            "account": {"name": DOMAIN, "type": "M365 Tenant", "type_id": 99, "uid": DOMAIN, "labels": []},
+            "account": {
+                "name": DOMAIN,
+                "type": "M365 Tenant",
+                "type_id": 99,
+                "uid": DOMAIN,
+                "labels": [],
+            },
             "org": {"name": "Harbourline Dental Group (fictional)", "uid": TENANT},
             "provider": "m365",
             "region": "global",

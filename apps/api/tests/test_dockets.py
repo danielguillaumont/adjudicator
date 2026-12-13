@@ -493,3 +493,41 @@ def test_tenant_resolution(synced: Session) -> None:
         resolve_tenant(synced, None)
     with pytest.raises(NotFound, match="doesn't exist"):
         resolve_tenant(synced, uuid.uuid4())
+
+
+def test_prowler_checks_join_cis_dockets_only_after_a_prowler_run(
+    synced: Session, data_dir: Path
+) -> None:
+    """Optional sources don't make controls Partial for tenants that don't use them."""
+    from adjudicator.importer import import_run
+
+    root = Path(__file__).resolve().parents[3]
+    maester = root / "fixtures" / "contract" / "maester" / "v2.1" / "TestResults-contract.json"
+    prowler = (
+        root
+        / "fixtures"
+        / "contract"
+        / "prowler"
+        / "v5.56"
+        / "prowler-output-harbourline.ocsf.json"
+    )
+    first = import_run(synced, tool="maester", data=maester.read_bytes(), data_dir=data_dir)
+    tenant = first.run.tenant
+    framework = get_framework(synced, "cis-m365")
+    control = get_control(synced, framework, "1.1.3")
+    at = datetime(2027, 1, 1, tzinfo=UTC)
+
+    before = build_dockets(synced, tenant, [control], at)[0]
+    assert not any("prowler:" in r for r in before.status.reasons)
+
+    # The Prowler file is for another fictional tenant; import it into this one by ID.
+    data = prowler.read_bytes().replace(
+        b"d5ffead2-0555-4abc-b5f0-734ccd124d13", (tenant.tenant_guid or "").encode()
+    )
+    data = data.replace(b"harbourline.example", (tenant.primary_domain or "x.example").encode())
+    import_run(synced, tool="prowler", data=data, data_dir=data_dir, tenant_id=tenant.id)
+    after = build_dockets(synced, tenant, [control], at)[0]
+    assert after.status.status == "failing"
+    assert any(
+        "admincenter_users_between_two_and_four_global_admins" in r for r in after.status.reasons
+    )
