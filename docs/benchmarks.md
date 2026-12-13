@@ -22,6 +22,24 @@ ADJ_BENCH_DATABASE_URL=postgresql+psycopg://postgres:x@127.0.0.1:55440/adj_bench
 | `ADJ_BENCH_DATABASE_URL` | SQLite in the temp folder | Use an empty PostgreSQL database instead (its tables are dropped first) |
 | `ADJ_BENCH_OUT` | `bench-results.json` | Where the JSON result goes |
 
+## v3 bar: the same year, with checkpoints, proofs and timestamps
+
+The year above, then a checkpoint over every entry, an inclusion proof for the middle entry, a timestamp from the in-process demo TSA (no network), the ledger verified again (now also recomputing the checkpoint's Merkle root), and a 90-day NIST CSF 2.0 writ for one tenant with every entry proven.
+
+Measured 2026-12-13 on a 2-CPU Linux x86_64 cloud runner, Python 3.12.13:
+
+| Measure | SQLite | PostgreSQL 16 | Target |
+| --- | --- | --- | --- |
+| Import 3,285 runs | 59.7 s (55 runs/s) | 61.7 s (53 runs/s) | **≤ 180 s** |
+| Checkpoint over 3,289 entries | 12 ms | 15 ms | |
+| Inclusion proof for one entry (12 sibling hashes) | 8.8 ms | 9.6 ms | |
+| Timestamp the checkpoint (demo TSA, in-process) | 6 ms | 8 ms | |
+| `adj ledger verify` with the checkpoint root (3,291 entries) | 0.77 s | 0.75 s | **≤ 5 s** |
+| 90-day writ, one tenant: 1,097 entries proven, 2,192 other tenants' left out, 0.9 MB | 2.8 s | 3.0 s | |
+| Portfolio (3 tenants, 5 frameworks) | 0.77 s | 0.54 s | **≤ 2 s** |
+
+Checkpoints don't slow imports: they are made on request and at writ export, not per import (ADR 0023).
+
 ## v2 bar: a year of daily runs, 3 tenants, 3 scanners
 
 3,285 imports (Maester, ScubaGear and Prowler, every day for 365 days, for Harbourline, Larchmont and Ostrander), then a full ledger verification (every entry's hash and signature, and every stored artifact's SHA-256), the portfolio and one tenant's NIST CSF 2.0 dockets.

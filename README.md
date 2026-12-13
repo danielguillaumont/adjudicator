@@ -24,7 +24,7 @@ Tamper-evident security evidence for Microsoft 365, and Entra access reviews wit
   <a href="https://github.com/danielguillaumont/adjudicator/releases/latest">Latest release</a>
 </p>
 
-Adjudicator turns your Maester, ScubaGear and Prowler runs, and Microsoft's own configuration drift records, into a signed, hash-chained evidence history. It maps that history to NIST CSF, CISA SCuBA, CIS, ISO 27001 and SOC 2, shows every tenant you look after on one screen, and packs the evidence into a pack an auditor can verify offline. **Excommunicado** (access reviews) does Entra access reviews from Microsoft Graph, without an Entra ID P2 licence.
+Adjudicator turns your Maester, ScubaGear and Prowler runs, and Microsoft's own configuration drift records, into a signed, hash-chained evidence history with timestamped Merkle checkpoints. It maps that history to NIST CSF, CISA SCuBA, CIS, ISO 27001, SOC 2 or any OSCAL catalog, shows every tenant you look after on one screen, answers auditors' request lists, and packs the evidence into a pack an auditor can verify offline, even in a browser. **Excommunicado** (access reviews) does Entra access reviews from Microsoft Graph, without an Entra ID P2 licence.
 
 ![The PR.AA-03 docket on 2 October 2026 in the fictional demo. MFA has been off since the day before, so the control is Failing, and the attestation recorded on 25 September is marked Stale with the reason.](docs/screenshots/docket-drift.png)
 
@@ -62,6 +62,18 @@ For MSPs and anyone looking after more than one tenant: a **Portfolio** puts eve
 ![A Conflicting control in the fictional demo: Prowler says the admin MFA policy isn't enforced (it was switched to report-only), Maester's test still passes, and the Witnesses panel shows both runs.](docs/screenshots/docket-conflicting.png)
 
 *Ostrander Precision Manufacturing (fictional): the admin MFA policy drifted to report-only. Prowler counts only enforced policies and fails; Maester still passes. CIS 5.2.2.1 is Conflicting, with both results and their runs. Microsoft TCM recorded the drift too.*
+
+## Notarised evidence (v3)
+
+The ledger is signed by a key on your machine, so on its own it proves only that the key holder wrote it. v3 adds proof that doesn't depend on trusting you:
+
+- **Merkle checkpoints** (RFC 9162): a signed tree head over the whole ledger. One entry is proved with a dozen hashes, and a later checkpoint is proved to extend an earlier one, so nothing was rewritten in between.
+- **Independent timestamps** (RFC 3161), opt-in: a timestamp authority you choose signs the checkpoint's hash, so the evidence provably existed by that time. Only the 32-byte hash leaves your machine.
+- **Writs that verify themselves:** each entry in an evidence pack carries its proof, other tenants' entries are left out, and `verify.html` checks the whole pack in the auditor's browser with no install and no network. CI checks it agrees with `verify.py`, word for word. [Try it on the sample writ](https://danielguillaumont.github.io/adjudicator/verify/).
+- **OSCAL in and out:** every writ carries OSCAL 1.2.3 Assessment Results and a POA&M, validated against NIST's schemas; import any OSCAL catalog or baseline (SP 800-53 Moderate, for example) as a framework, and crosswalks that let evidence count across frameworks, labelled as derived.
+- **Evidence request lists:** import the auditor's list, confirm what answers each request, and send back each one marked Provided, Partial or Missing.
+
+![The Requests screen in the fictional demo: an auditor's quarterly request list with each request Provided, Partial or Missing, and the controls and documents that answer it.](docs/screenshots/requests.png)
 
 ## Excommunicado (access reviews)
 
@@ -124,7 +136,6 @@ Counted from the repository at v2.0.0. The [website](https://danielguillaumont.g
 
 ## Roadmap
 
-- **v3 "Notarised":** OSCAL import and export, Merkle checkpoints with inclusion proofs, opt-in RFC 3161 timestamps, and a writ that verifies itself in the browser.
 - **v4 "Blood Oath":** Excommunicado grows into identity governance.
 - **v5 to v10:** your own checks as data, trust in the tool itself, an assistant with receipts, integrations, real-tenant field tests, and a public flagship release.
 

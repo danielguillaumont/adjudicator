@@ -71,7 +71,12 @@ def main() -> int:
 
     settings = get_settings()
     engine = database.get_engine()
-    database.Base.metadata.drop_all(engine) if "postgresql" in str(engine.url) else None
+    if engine.dialect.name == "postgresql":
+        from sqlalchemy import text
+
+        database.Base.metadata.drop_all(engine)
+        with engine.begin() as connection:  # the append-only trigger's function outlives its table
+            connection.execute(text("DROP FUNCTION IF EXISTS ledger_entries_append_only() CASCADE"))
     database.Base.metadata.create_all(engine)
     template = base.load_scuba_template()
     session = database.get_session_factory()()
@@ -138,6 +143,35 @@ def main() -> int:
     verify_seconds = time.perf_counter() - t0
     assert report.ok, report.message
 
+    # v3: a checkpoint over every entry, one inclusion proof, a timestamp from the
+    # in-process demo TSA (no network), then verification again (with the Merkle root).
+    from adjudicator import checkpoints, demo_tsa, timestamping
+
+    t0 = time.perf_counter()
+    head = checkpoints.create(session, data_dir=settings.data_dir, actor="benchmark")
+    checkpoint_seconds = time.perf_counter() - t0
+    middle = max(1, head.tree_size // 2)
+    t0 = time.perf_counter()
+    proof = checkpoints.inclusion(session, middle, head.seq)
+    proof_seconds = time.perf_counter() - t0
+    assert checkpoints.verify_inclusion_document(proof)
+    tsa = demo_tsa.load_or_create(settings.data_dir / "demo-tsa")
+    t0 = time.perf_counter()
+    timestamping.timestamp(
+        session,
+        data_dir=settings.data_dir,
+        actor="benchmark",
+        respond=tsa.respond,
+        roots=[tsa.root],
+        tsa_url="demo:",
+        checkpoint_seq=head.seq,
+    )
+    timestamp_seconds = time.perf_counter() - t0
+    t0 = time.perf_counter()
+    report = verify_database(session, settings.data_dir)
+    verify_with_checkpoint_seconds = time.perf_counter() - t0
+    assert report.ok, report.message
+
     at = datetime.combine(base.START, datetime.min.time(), tzinfo=UTC) + timedelta(days=days)
     t0 = time.perf_counter()
     rows = build_portfolio(session, at)
@@ -149,6 +183,24 @@ def main() -> int:
     t0 = time.perf_counter()
     framework_dockets(session, tenant, framework, at)
     dockets_seconds = time.perf_counter() - t0
+
+    # A writ for the last 90 days of one tenant: every entry proven in the checkpoint.
+    from adjudicator.writ import export_writ, parse_period
+
+    end = (at - timedelta(days=1)).date()
+    period = parse_period((end - timedelta(days=89)).isoformat(), end.isoformat(), today=at.date())
+    t0 = time.perf_counter()
+    writ = export_writ(
+        session,
+        data_dir=settings.data_dir,
+        tenant=tenant,
+        framework=framework,
+        period=period,
+        include_raw=False,
+        actor="benchmark",
+        now=at,
+    )
+    writ_seconds = time.perf_counter() - t0
     session.close()
 
     result: dict[str, Any] = {
@@ -169,6 +221,16 @@ def main() -> int:
         "portfolioSeconds": round(portfolio_seconds, 2),
         "portfolioTenants": len(rows),
         "docketsNistSeconds": round(dockets_seconds, 2),
+        "checkpointTreeSize": head.tree_size,
+        "checkpointSeconds": round(checkpoint_seconds, 3),
+        "inclusionProofSeconds": round(proof_seconds, 4),
+        "inclusionProofSiblings": len(proof["path"]),
+        "timestampSeconds": round(timestamp_seconds, 3),
+        "ledgerVerifyWithCheckpointSeconds": round(verify_with_checkpoint_seconds, 2),
+        "writ90DaysSeconds": round(writ_seconds, 2),
+        "writ90DaysEntries": writ.manifest["ledger"]["entries"],
+        "writ90DaysOmittedEntries": writ.manifest["ledger"]["omittedEntries"],
+        "writ90DaysBytes": len(writ.data),
     }
     print(json.dumps(result, indent=2))
     out = Path(os.environ.get("ADJ_BENCH_OUT", "bench-results.json"))
