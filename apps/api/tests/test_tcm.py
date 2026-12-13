@@ -321,7 +321,8 @@ def test_demo_seed_and_drift_api(engine: Engine, data_dir: Path, client: TestCli
         assert demo.seed_tcm(s, data_dir) == 0  # idempotent
     body = client.get("/api/tcm/drifts").json()
     assert body["tenant"]["displayName"].startswith("Harbourline")
-    assert [m["displayName"] for m in body["monitors"]] == ["Exchange baseline", "Identity baseline"]
+    monitors = [m["displayName"] for m in body["monitors"]]
+    assert monitors == ["Exchange baseline", "Identity baseline"]
     assert body["counts"] == {"active": 0, "fixed": 1, "gone": 1}
     assert [d["status"] for d in body["drifts"]] == ["gone", "fixed"]
     assert "@harbourline.example" not in json.dumps(body)
