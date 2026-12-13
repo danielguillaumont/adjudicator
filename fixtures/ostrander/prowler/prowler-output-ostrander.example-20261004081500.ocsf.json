@@ -1,0 +1,746 @@
+[
+  {
+    "message": "No Conditional Access policy blocks legacy authentication for all users.",
+    "metadata": {
+      "event_code": "entra_legacy_authentication_blocked",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "No Conditional Access policy blocks legacy authentication for all users.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "5.2.2.3"
+        ]
+      },
+      "scan_id": "4b77aa2d-c9ef-5673-8507-7072c85543d5",
+      "provider_uid": "ostrander.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1791101700,
+      "created_time_dt": "2026-10-04T08:15:00.000000Z",
+      "desc": "Legacy authentication is blocked (fictional fixture).",
+      "title": "Legacy authentication is blocked",
+      "uid": "prowler-m365-entra_legacy_authentication_blocked-ostrander.example-0",
+      "name": "entra",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "entra",
+        "type": "M365Resource",
+        "uid": "entra/entra_legacy_authentication_blocked",
+        "group": {
+          "name": "entra"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "ostrander.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "ostrander.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Ostrander Precision Manufacturing (fictional)",
+        "uid": "93d72ec6-961b-55dc-8e27-e164119d03b7"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: legacy authentication is blocked.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/entra_legacy_authentication_blocked"
+      ]
+    },
+    "risk_details": "",
+    "time": 1791101700,
+    "time_dt": "2026-10-04T08:15:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "37 users are not covered by an MFA Conditional Access policy.",
+    "metadata": {
+      "event_code": "entra_users_mfa_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "37 users are not covered by an MFA Conditional Access policy.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "5.2.2.2"
+        ]
+      },
+      "scan_id": "4b77aa2d-c9ef-5673-8507-7072c85543d5",
+      "provider_uid": "ostrander.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1791101700,
+      "created_time_dt": "2026-10-04T08:15:00.000000Z",
+      "desc": "All users have MFA (fictional fixture).",
+      "title": "All users have MFA",
+      "uid": "prowler-m365-entra_users_mfa_enabled-ostrander.example-1",
+      "name": "entra",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "entra",
+        "type": "M365Resource",
+        "uid": "entra/entra_users_mfa_enabled",
+        "group": {
+          "name": "entra"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "ostrander.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "ostrander.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Ostrander Precision Manufacturing (fictional)",
+        "uid": "93d72ec6-961b-55dc-8e27-e164119d03b7"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: all users have mfa.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/entra_users_mfa_enabled"
+      ]
+    },
+    "risk_details": "",
+    "time": 1791101700,
+    "time_dt": "2026-10-04T08:15:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Configured as expected.",
+    "metadata": {
+      "event_code": "entra_admin_users_mfa_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Configured as expected.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "5.2.2.1"
+        ]
+      },
+      "scan_id": "4b77aa2d-c9ef-5673-8507-7072c85543d5",
+      "provider_uid": "ostrander.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1791101700,
+      "created_time_dt": "2026-10-04T08:15:00.000000Z",
+      "desc": "Admins have MFA (fictional fixture).",
+      "title": "Admins have MFA",
+      "uid": "prowler-m365-entra_admin_users_mfa_enabled-ostrander.example-2",
+      "name": "entra",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "entra",
+        "type": "M365Resource",
+        "uid": "entra/entra_admin_users_mfa_enabled",
+        "group": {
+          "name": "entra"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "ostrander.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "ostrander.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Ostrander Precision Manufacturing (fictional)",
+        "uid": "93d72ec6-961b-55dc-8e27-e164119d03b7"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: admins have mfa.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/entra_admin_users_mfa_enabled"
+      ]
+    },
+    "risk_details": "",
+    "time": 1791101700,
+    "time_dt": "2026-10-04T08:15:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Configured as expected.",
+    "metadata": {
+      "event_code": "admincenter_users_between_two_and_four_global_admins",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Configured as expected.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "1.1.3"
+        ]
+      },
+      "scan_id": "4b77aa2d-c9ef-5673-8507-7072c85543d5",
+      "provider_uid": "ostrander.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1791101700,
+      "created_time_dt": "2026-10-04T08:15:00.000000Z",
+      "desc": "Between two and four Global Administrators (fictional fixture).",
+      "title": "Between two and four Global Administrators",
+      "uid": "prowler-m365-admincenter_users_between_two_and_four_global_admins-ostrander.example-3",
+      "name": "admincenter",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "admincenter",
+        "type": "M365Resource",
+        "uid": "admincenter/admincenter_users_between_two_and_four_global_admins",
+        "group": {
+          "name": "admincenter"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "ostrander.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "ostrander.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Ostrander Precision Manufacturing (fictional)",
+        "uid": "93d72ec6-961b-55dc-8e27-e164119d03b7"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: between two and four global administrators.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/admincenter_users_between_two_and_four_global_admins"
+      ]
+    },
+    "risk_details": "",
+    "time": 1791101700,
+    "time_dt": "2026-10-04T08:15:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Configured as expected.",
+    "metadata": {
+      "event_code": "entra_pim_global_administrator_approval_required",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Configured as expected.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "5.3.4"
+        ]
+      },
+      "scan_id": "4b77aa2d-c9ef-5673-8507-7072c85543d5",
+      "provider_uid": "ostrander.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1791101700,
+      "created_time_dt": "2026-10-04T08:15:00.000000Z",
+      "desc": "Global Administrator activation needs approval (fictional fixture).",
+      "title": "Global Administrator activation needs approval",
+      "uid": "prowler-m365-entra_pim_global_administrator_approval_required-ostrander.example-4",
+      "name": "entra",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "entra",
+        "type": "M365Resource",
+        "uid": "entra/entra_pim_global_administrator_approval_required",
+        "group": {
+          "name": "entra"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "ostrander.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "ostrander.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Ostrander Precision Manufacturing (fictional)",
+        "uid": "93d72ec6-961b-55dc-8e27-e164119d03b7"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: global administrator activation needs approval.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/entra_pim_global_administrator_approval_required"
+      ]
+    },
+    "risk_details": "",
+    "time": 1791101700,
+    "time_dt": "2026-10-04T08:15:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Configured as expected.",
+    "metadata": {
+      "event_code": "defender_domain_dmarc_records_published",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Configured as expected.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "2.1.10"
+        ]
+      },
+      "scan_id": "4b77aa2d-c9ef-5673-8507-7072c85543d5",
+      "provider_uid": "ostrander.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1791101700,
+      "created_time_dt": "2026-10-04T08:15:00.000000Z",
+      "desc": "DMARC records are published (fictional fixture).",
+      "title": "DMARC records are published",
+      "uid": "prowler-m365-defender_domain_dmarc_records_published-ostrander.example-5",
+      "name": "defender",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "defender",
+        "type": "M365Resource",
+        "uid": "defender/defender_domain_dmarc_records_published",
+        "group": {
+          "name": "defender"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "ostrander.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "ostrander.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Ostrander Precision Manufacturing (fictional)",
+        "uid": "93d72ec6-961b-55dc-8e27-e164119d03b7"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: dmarc records are published.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/defender_domain_dmarc_records_published"
+      ]
+    },
+    "risk_details": "",
+    "time": 1791101700,
+    "time_dt": "2026-10-04T08:15:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Configured as expected.",
+    "metadata": {
+      "event_code": "exchange_organization_mailbox_auditing_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Configured as expected.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "6.1.1"
+        ]
+      },
+      "scan_id": "4b77aa2d-c9ef-5673-8507-7072c85543d5",
+      "provider_uid": "ostrander.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1791101700,
+      "created_time_dt": "2026-10-04T08:15:00.000000Z",
+      "desc": "Mailbox auditing is on (fictional fixture).",
+      "title": "Mailbox auditing is on",
+      "uid": "prowler-m365-exchange_organization_mailbox_auditing_enabled-ostrander.example-6",
+      "name": "exchange",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "exchange",
+        "type": "M365Resource",
+        "uid": "exchange/exchange_organization_mailbox_auditing_enabled",
+        "group": {
+          "name": "exchange"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "ostrander.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "ostrander.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Ostrander Precision Manufacturing (fictional)",
+        "uid": "93d72ec6-961b-55dc-8e27-e164119d03b7"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: mailbox auditing is on.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/exchange_organization_mailbox_auditing_enabled"
+      ]
+    },
+    "risk_details": "",
+    "time": 1791101700,
+    "time_dt": "2026-10-04T08:15:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Review the Safe Links policy by hand.",
+    "metadata": {
+      "event_code": "defender_safelinks_policy_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "MANUAL",
+    "status_detail": "Review the Safe Links policy by hand.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "2.1.1"
+        ]
+      },
+      "scan_id": "4b77aa2d-c9ef-5673-8507-7072c85543d5",
+      "provider_uid": "ostrander.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1791101700,
+      "created_time_dt": "2026-10-04T08:15:00.000000Z",
+      "desc": "Safe Links policy is enabled (fictional fixture).",
+      "title": "Safe Links policy is enabled",
+      "uid": "prowler-m365-defender_safelinks_policy_enabled-ostrander.example-7",
+      "name": "defender",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "defender",
+        "type": "M365Resource",
+        "uid": "defender/defender_safelinks_policy_enabled",
+        "group": {
+          "name": "defender"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "ostrander.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "ostrander.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Ostrander Precision Manufacturing (fictional)",
+        "uid": "93d72ec6-961b-55dc-8e27-e164119d03b7"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: safe links policy is enabled.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/defender_safelinks_policy_enabled"
+      ]
+    },
+    "risk_details": "",
+    "time": 1791101700,
+    "time_dt": "2026-10-04T08:15:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  }
+]

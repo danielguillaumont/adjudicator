@@ -2,6 +2,7 @@
 
 import { Menu } from "lucide-react";
 
+import { TenantSwitcher } from "@/components/shell/tenant-switcher";
 import { signOut } from "@/lib/auth";
 import { PRODUCT_NAME, PRODUCT_VERSION } from "@/lib/branding";
 
@@ -42,7 +43,8 @@ export function ContextBar({
           <span aria-hidden="true" className="text-border-strong">/</span>
           <span className="truncate">{sectionLabel}</span>
         </div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <TenantSwitcher />
           {owner && (
             <button
               type="button"

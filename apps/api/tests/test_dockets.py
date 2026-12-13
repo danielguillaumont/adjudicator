@@ -177,8 +177,9 @@ def test_docket_errors_are_specific(client: TestClient, synced: Session) -> None
     for name in ("Tenant A (fictional)", "Tenant B (fictional)"):
         synced.add(Tenant(display_name=name, primary_domain="a.example", is_demo=True))
     synced.commit()
+    # Without tenantId, the first tenant by name (ADR 0020).
     response = client.get("/api/dockets/nist-csf-2")
-    assert response.status_code == 422 and "tenantId" in response.json()["detail"]
+    assert response.status_code == 200 and response.json()["tenantName"] == "Tenant A (fictional)"
     tenant_id = synced.scalars(select(Tenant.id)).first()
     assert client.get("/api/dockets/nope", params={"tenantId": str(tenant_id)}).status_code == 404
     missing = client.get(

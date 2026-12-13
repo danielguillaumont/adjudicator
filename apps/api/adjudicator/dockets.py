@@ -87,12 +87,12 @@ def resolve_tenant(session: Session, tenant_id: uuid.UUID | None) -> Tenant:
         if tenant is None:
             raise NotFound("That tenant doesn't exist. Pick one from the tenant list.")
         return tenant
-    tenants = list(session.scalars(select(Tenant).order_by(Tenant.display_name).limit(2)))
-    if not tenants:
+    # Without tenantId, the first tenant by name: the same default as the overview and
+    # the web app's tenant switcher (ADR 0020). The web app always sends tenantId.
+    tenant = session.scalar(select(Tenant).order_by(Tenant.display_name, Tenant.id).limit(1))
+    if tenant is None:
         raise NotFound("No tenant yet. Import a ScubaGear or Maester run first.")
-    if len(tenants) > 1:
-        raise DocketProblem("There is more than one tenant. Say which one with tenantId.")
-    return tenants[0]
+    return tenant
 
 
 def get_framework(session: Session, key: str) -> Framework:

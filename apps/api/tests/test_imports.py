@@ -355,10 +355,15 @@ def test_demo_seed_apply_is_idempotent(
     assert cli.main(["demo", "seed", "--apply"]) == 0
     assert "97 runs imported, 0 already present" in capsys.readouterr().out
     assert cli.main(["demo", "seed", "--apply"]) == 0
-    assert "0 runs imported, 97 already present" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "0 runs imported, 97 already present" in out
+    assert "Larchmont Legal LLP (fictional): 0 runs imported, 11 already present" in out
+    assert "Ostrander Precision Manufacturing (fictional): 0 runs imported, 61 already" in out
     with Session(engine) as session:
-        tenant = session.scalars(select(Tenant)).one()
-        assert tenant.is_demo
+        tenants = list(session.scalars(select(Tenant).order_by(Tenant.display_name)))
+        names = [t.display_name.split()[0] for t in tenants]
+        assert names == ["Harbourline", "Larchmont", "Ostrander"]
+        assert all(t.is_demo for t in tenants)
 
 
 MAESTER_MERGED = FIXTURES / "contract" / "maester" / "v2.1" / "MultiTenantReport-contract.json"

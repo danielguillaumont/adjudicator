@@ -33,6 +33,7 @@ import random
 import shutil
 import sys
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -201,18 +202,18 @@ def _uuid(rng: random.Random) -> str:
     return str(uuid.UUID(int=rng.getrandbits(128), version=4))
 
 
-def make_identity(rng: random.Random) -> Identity:
+def make_identity(rng: random.Random, domain: str = DOMAIN) -> Identity:
     return Identity(
         tenant_id=_uuid(rng),
         breakglass=(
-            (f"breakglass-01@{DOMAIN}", _uuid(rng)),
-            (f"breakglass-02@{DOMAIN}", _uuid(rng)),
+            (f"breakglass-01@{domain}", _uuid(rng)),
+            (f"breakglass-02@{domain}", _uuid(rng)),
         ),
         breakglass_group=_uuid(rng),
         mfa_policy=_uuid(rng),
         legacy_policy=_uuid(rng),
-        contractor=(f"it-contractor@{DOMAIN}", _uuid(rng)),
-        operator=f"collector@{DOMAIN}",
+        contractor=(f"it-contractor@{domain}", _uuid(rng)),
+        operator=f"collector@{domain}",
     )
 
 
@@ -296,12 +297,17 @@ def maester_detail(test_id: str, result: str, ident: Identity) -> str:
 
 
 def maester_report(
-    rng: random.Random, ident: Identity, day: int
+    rng: random.Random,
+    ident: Identity,
+    day: int,
+    *,
+    tenant_name: str = TENANT_NAME,
+    outcome: Callable[[str, int], tuple[str, str | None]] = maester_outcome,
 ) -> tuple[datetime, dict[str, Any]]:
     executed = run_time(rng, day, 6)
     tests: list[dict[str, Any]] = []
     for index, (test_id, title, severity, product) in enumerate(MAESTER_TESTS, start=1):
-        result, skipped_reason = maester_outcome(test_id, day)
+        result, skipped_reason = outcome(test_id, day)
         name = f"{test_id}: {title}"
         tests.append(
             {
@@ -370,7 +376,7 @@ def maester_report(
         "DiscoveryDuration": "00:00:02",
         "FrameworkDuration": "00:00:01",
         "TenantId": ident.tenant_id,
-        "TenantName": TENANT_NAME,
+        "TenantName": tenant_name,
         "Account": ident.operator,
         "CurrentVersion": MAESTER_VERSION,
         "LatestVersion": MAESTER_VERSION,

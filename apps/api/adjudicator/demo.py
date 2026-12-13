@@ -25,6 +25,8 @@ from adjudicator.models import ControlException, Ruling, Tenant
 FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline"
 IDENTITY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-identity"
 TCM_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-tcm"
+# The portfolio's other fictional tenants (v2 M4), each with its own story.json.
+PORTFOLIO_FIXTURE_DIRS = (ROOT_DIR / "fixtures" / "larchmont", ROOT_DIR / "fixtures" / "ostrander")
 ACTOR = "demo seed"
 # Maester checks that get example suggestions against CISA SCuBA, so the mapping
 # review queue isn't empty in the demo. They come from the offline keyword
@@ -91,6 +93,17 @@ def seed(session: Session, data_dir: Path, fixture_dir: Path = FIXTURE_DIR) -> S
         else:
             present += 1
     return SeedReport(tenant=tenant.display_name, imported=imported, already_present=present)
+
+
+def seed_portfolio(
+    session: Session, data_dir: Path, fixture_dirs: tuple[Path, ...] = PORTFOLIO_FIXTURE_DIRS
+) -> list[SeedReport]:
+    """The other fictional tenants: Larchmont Legal and Ostrander Precision. Idempotent."""
+    reports = []
+    for fixture_dir in fixture_dirs:
+        if (fixture_dir / "story.json").is_file():
+            reports.append(seed(session, data_dir, fixture_dir))
+    return reports
 
 
 def seed_suggestions(session: Session) -> int:
@@ -467,7 +480,9 @@ def seed_demo(*, apply: bool) -> int:
         f"{story['tenant']['display_name']}: {tools['maester']} Maester and "
         f"{tools['scubagear']} ScubaGear runs, "
         f"{story['period']['start']} to {story['period']['end']}, plus 3 identity "
-        "snapshots, Microsoft TCM drift collections and a completed access review."
+        "snapshots, Microsoft TCM drift collections and a completed access review; "
+        "plus two more fictional tenants for the portfolio (Larchmont Legal LLP and "
+        "Ostrander Precision Manufacturing)."
     )
     if not apply:
         print(f"Demo seed (dry run). Would import {plan}")
@@ -487,6 +502,7 @@ def seed_demo(*, apply: bool) -> int:
         excepted = seed_exceptions(session, settings.data_dir)
         snapshots = seed_identity(session, settings.data_dir)
         tcm_runs = seed_tcm(session, settings.data_dir)
+        others = seed_portfolio(session, settings.data_dir)
         reviews = seed_access_review(session, settings.data_dir)
     print(synced.message())
     print(
@@ -498,4 +514,9 @@ def seed_demo(*, apply: bool) -> int:
         f"{tcm_runs} TCM collection{'' if tcm_runs == 1 else 's'} imported; "
         f"{reviews} completed access review{'' if reviews == 1 else 's'} added."
     )
+    for other in others:
+        print(
+            f"Demo seed applied for {other.tenant}: {other.imported} runs imported, "
+            f"{other.already_present} already present."
+        )
     return 0

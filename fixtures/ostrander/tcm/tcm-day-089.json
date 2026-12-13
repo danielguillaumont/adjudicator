@@ -1,0 +1,115 @@
+{
+  "schema": "adjudicator.tcm-raw/1",
+  "collector": "graph-tcm/1",
+  "tenantId": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+  "takenAt": "2026-11-28T06:30:00Z",
+  "monitors": [
+    {
+      "id": "e0d19a3a-6000-5233-bbd6-ee15acab7e0a",
+      "displayName": "Plant identity baseline",
+      "description": "Plant identity baseline (fictional)",
+      "status": "active",
+      "mode": "monitorOnly",
+      "monitorRunFrequencyInHours": 6,
+      "tenantId": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "createdDateTime": "2026-10-25T10:00:00.0000000Z",
+      "lastModifiedDateTime": "2026-10-25T10:00:00.0000000Z",
+      "inactivationReason": null,
+      "parameters": {},
+      "baseline": {
+        "id": "7b23fb12-f673-5616-bab3-afce1055a3fd",
+        "displayName": "Plant identity baseline baseline",
+        "description": "Fictional baseline for the Ostrander demo.",
+        "parameters": [],
+        "resources": [
+          {
+            "displayName": "Require MFA for administrators",
+            "resourceType": "microsoft.entra.conditionalaccesspolicy",
+            "properties": {
+              "DisplayName": "Require MFA for administrators",
+              "State": "Enabled",
+              "Ensure": "Present"
+            }
+          },
+          {
+            "displayName": "Block legacy authentication (office staff)",
+            "resourceType": "microsoft.entra.conditionalaccesspolicy",
+            "properties": {
+              "DisplayName": "Block legacy authentication (office staff)",
+              "State": "Enabled",
+              "Ensure": "Present"
+            }
+          },
+          {
+            "displayName": "Authentication methods policy",
+            "resourceType": "microsoft.entra.authenticationmethodpolicy",
+            "properties": {
+              "Id": "authenticationMethodsPolicy",
+              "RegistrationEnforcement": "enabled"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "monitoringResults": [
+    {
+      "id": "d15cdbf8-0a35-562b-b066-1a6e7647e632",
+      "monitorId": "e0d19a3a-6000-5233-bbd6-ee15acab7e0a",
+      "tenantId": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "runInitiationDateTime": "2026-11-28T06:00:00.0000000Z",
+      "runCompletionDateTime": "2026-11-28T06:01:00.0000000Z",
+      "runStatus": "successful",
+      "driftsCount": 1
+    },
+    {
+      "id": "66d5f18c-3081-5b67-9445-6e42cde2b463",
+      "monitorId": "e0d19a3a-6000-5233-bbd6-ee15acab7e0a",
+      "tenantId": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "runInitiationDateTime": "2026-11-28T00:00:00.0000000Z",
+      "runCompletionDateTime": "2026-11-28T00:01:00.0000000Z",
+      "runStatus": "successful",
+      "driftsCount": 1
+    },
+    {
+      "id": "639e6a99-05b8-5033-8a05-483013a55d6a",
+      "monitorId": "e0d19a3a-6000-5233-bbd6-ee15acab7e0a",
+      "tenantId": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "runInitiationDateTime": "2026-11-27T18:00:00.0000000Z",
+      "runCompletionDateTime": "2026-11-27T18:01:00.0000000Z",
+      "runStatus": "successful",
+      "driftsCount": 1
+    },
+    {
+      "id": "f31fec3a-0faf-52b4-91ed-245bccf67f62",
+      "monitorId": "e0d19a3a-6000-5233-bbd6-ee15acab7e0a",
+      "tenantId": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "runInitiationDateTime": "2026-11-27T12:00:00.0000000Z",
+      "runCompletionDateTime": "2026-11-27T12:01:00.0000000Z",
+      "runStatus": "successful",
+      "driftsCount": 1
+    }
+  ],
+  "drifts": [
+    {
+      "id": "96d07ddf-7c97-5c08-8572-74bf4faf873d",
+      "monitorId": "e0d19a3a-6000-5233-bbd6-ee15acab7e0a",
+      "tenantId": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+      "resourceType": "microsoft.entra.conditionalaccesspolicy",
+      "baselineResourceDisplayName": "Require MFA for administrators",
+      "firstReportedDateTime": "2026-11-23T00:04:00.0000000Z",
+      "status": "active",
+      "resourceInstanceIdentifier": {
+        "DisplayName": "Require MFA for administrators"
+      },
+      "driftedProperties": [
+        {
+          "propertyName": "State",
+          "currentValue": "EnabledForReportingButNotEnforced",
+          "desiredValue": "Enabled"
+        }
+      ]
+    }
+  ],
+  "missing": []
+}
