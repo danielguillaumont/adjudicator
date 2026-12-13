@@ -1,0 +1,10 @@
+Audit: Harbourline Dental Group (fictional) - quarterly IT controls review,,,,
+Prepared by: Marlowe & Pike Assurance (fictional),,,,
+,,,,
+Request ID,Evidence requested,Control,Due date,Notes
+REQ-01,Show that multi-factor authentication is required for every user (PR.AA-03).,PR.AA-03,2026-12-15,
+REQ-02,Provide the current list of identities and their access (PR.AA-01).,PR.AA-01,2026-12-15,
+REQ-03,Evidence that legacy authentication protocols are blocked.,MS.AAD.1.1v1,2026-12-18,
+REQ-04,Copy of the completed autumn access review and its sign-off.,,2026-12-18,
+REQ-05,Show how security awareness training is tracked (PR.AT-01).,PR.AT-01,2026-12-20,
+REQ-06,"Describe your incident response plan, including contacts for alex.morgan@harbourline.example.",RS.MA-01,2026-12-20,

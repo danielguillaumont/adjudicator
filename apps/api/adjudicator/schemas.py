@@ -1223,3 +1223,82 @@ class ConsistencyProof(ApiModel):
     second: CheckpointRef
     algorithm: str
     path: list[str]
+
+
+# ------------------------------------------------------------------ evidence requests (v3 M6)
+
+RequestStatusName = Literal["provided", "partial", "missing"]
+
+
+class RequestCounts(ApiModel):
+    provided: int
+    partial: int
+    missing: int
+
+
+class RequestListRow(ApiModel):
+    id: str
+    title: str
+    auditor: str | None
+    framework: str | None
+    source_file: str
+    created_at: datetime
+    requests: int
+    counts: RequestCounts
+
+
+class RequestListIndex(ApiModel):
+    tenant: TenantRead | None
+    lists: list[RequestListRow]
+
+
+class RequestLinkRead(ApiModel):
+    id: str
+    kind: Literal["control", "document"]
+    origin: Literal["suggested", "owner"]
+    status: MappingStatus
+    reason: str
+    label: str
+    detail: str
+    has_evidence: bool
+    framework: str | None = None
+    control_ref: str | None = None
+    control_status: str | None = None
+    stale: bool = False
+    evidence_id: str | None = None
+    artifact_sha256: str | None = None
+
+
+class EvidenceRequestRead(ApiModel):
+    id: str
+    position: int
+    ref: str
+    text: str
+    hint: str | None
+    due: date | None
+    status: RequestStatusName
+    reason: str
+    links: list[RequestLinkRead]
+
+
+class RequestListDetail(ApiModel):
+    id: str
+    title: str
+    auditor: str | None
+    framework: str | None
+    source_file: str
+    source_sha256: str
+    created_at: datetime
+    at: datetime
+    counts: RequestCounts
+    requests: list[EvidenceRequestRead]
+
+
+class RequestLinkDecision(ApiModel):
+    decision: Literal["approve", "reject"]
+
+
+class RequestLinkCreate(ApiModel):
+    framework: str | None = Field(default=None, max_length=60)
+    control_ref: str | None = Field(default=None, max_length=80)
+    evidence_id: uuid.UUID | None = None

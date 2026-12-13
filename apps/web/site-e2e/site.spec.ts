@@ -126,6 +126,7 @@ test.describe("read-only demo", () => {
     ["frameworks", "/frameworks/", "Frameworks", "Review suggestions"],
     ["ledger", "/ledger/", /Ledger/, "Verified"],
     ["writs", "/writs/", /Writs/, "Read-only demo — run it locally to try this."],
+    ["evidence requests", "/requests/", "Requests", "Quarterly IT controls review (fictional)"],
     ["access reviews", "/access/campaigns/", /Access reviews|Campaigns/, "Autumn access review"],
     ["identity snapshots", "/access/snapshots/", /snapshots/i, TENANT],
     ["alerts", "/alerts/", "Alerts", "Read-only demo — run it locally to try this."],

@@ -376,6 +376,21 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
     unknown = sum(c.days - c.collected for c in content.coverage if c.runs)
     add(f"<li>{unknown} tool-days without a run (see Collection).</li></ul>")
 
+    if content.request_lists:
+        add('<h2 id="requests">Evidence requests</h2>')
+        add(
+            "<p>Auditors' request lists and how each request is answered, as of the end of "
+            "the period. The answered lists are in <code>requests/</code>.</p><ul>"
+        )
+        for view in content.request_lists:
+            counts = view.counts
+            add(
+                f"<li>{escape(view.title)}: {counts['provided']} provided, "
+                f"{counts['partial']} partial, {counts['missing']} missing "
+                f"(of {len(view.requests)}).</li>"
+            )
+        add("</ul>")
+
     add('<h2 id="verify">Verify this writ</h2>')
     add(
         "<p>Every file in the zip is listed with its SHA-256 in <code>manifest.json</code>, "

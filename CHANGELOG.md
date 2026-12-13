@@ -32,6 +32,11 @@
 - **Crosswalks:** import an OSCAL mapping between two frameworks (`adj catalog import-crosswalk`) and checks approved for one framework count for the related controls of the other, as **derived** mappings that say why, follow the approvals they come from, and never override your decisions.
 - **Fixed:** the shipped CSF 2.0 catalog had "incident- related" in RC.RP-06, from the PDF extraction. Found by checking it against NIST's own OSCAL catalog, which a test now does.
 
+### v3 M6: Evidence request lists
+- **Requests screen:** import an auditor's evidence request list (.csv or .xlsx), confirm the controls and documents Adjudicator suggests for each request, and see each one as **Provided**, **Partial** or **Missing**, with each control's own status beside it (ADR 0028, `docs/requests.md`).
+- Export the answered list as .xlsx or .csv; every writ carries the answered lists too. Imports and decisions are ledgered; request text is redacted.
+- `adj requests import|show|export`. The demo includes a fictional request list.
+
 ## v2.0.0 — "Many Witnesses" (released 2026-12-13)
 
 ### v2 M0: Roadmap mode

@@ -349,6 +349,85 @@ def _cmd_catalog_derive(_args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_requests_import(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import DocketProblem
+    from adjudicator.request_lists import RequestProblem, answer, import_list
+
+    settings = get_settings()
+    path = Path(args.file)
+    if not path.is_file():
+        print(f"refused  {path}: no such file.", file=sys.stderr)
+        return 2
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+            request_list = import_list(
+                session,
+                tenant=tenant,
+                title=args.title,
+                data=path.read_bytes(),
+                filename=path.name,
+                actor="owner via CLI",
+                data_dir=settings.data_dir,
+                auditor=args.auditor,
+                framework_key=args.framework,
+            )
+        except (RequestProblem, DocketProblem) as error:
+            session.rollback()
+            print(f"refused  {path.name}: {error}", file=sys.stderr)
+            return 1
+        view = answer(session, request_list)
+        suggested = sum(1 for r in view.requests for link in r.links if link.status == "pending")
+    print(
+        f"Imported {len(view.requests)} requests into {view.title!r} (list {view.id}). "
+        f"{suggested} suggested links are waiting for review on the Requests screen."
+    )
+    return 0
+
+
+def _cmd_requests_show(args: argparse.Namespace) -> int:
+    import uuid
+
+    from adjudicator.database import get_session_factory
+    from adjudicator.models import RequestList
+    from adjudicator.request_lists import REQUEST_LABELS, answer
+
+    with get_session_factory()() as session:
+        request_list = session.get(RequestList, uuid.UUID(args.list_id))
+        if request_list is None:
+            print("No such request list.", file=sys.stderr)
+            return 1
+        view = answer(session, request_list)
+    counts = view.counts
+    print(
+        f"{view.title}: {counts['provided']} provided, {counts['partial']} partial, "
+        f"{counts['missing']} missing."
+    )
+    for request in view.requests:
+        print(f"  {request.ref:10} {REQUEST_LABELS[request.status]:9} {request.reason}")
+    return 0
+
+
+def _cmd_requests_export(args: argparse.Namespace) -> int:
+    import uuid
+
+    from adjudicator.database import get_session_factory
+    from adjudicator.models import RequestList
+    from adjudicator.request_lists import answer, export
+
+    with get_session_factory()() as session:
+        request_list = session.get(RequestList, uuid.UUID(args.list_id))
+        if request_list is None:
+            print("No such request list.", file=sys.stderr)
+            return 1
+        data = export(answer(session, request_list), args.format)
+    out = Path(args.out or f"answered-requests.{args.format}")
+    out.write_bytes(data)
+    print(f"Wrote {out} ({len(data):,} bytes).")
+    return 0
+
+
 def _cmd_import(args: argparse.Namespace) -> int:
     import uuid
 
@@ -1327,6 +1406,30 @@ def build_parser() -> argparse.ArgumentParser:
     )
     oscal.add_argument("--out", help="Output file or folder. Default: the current folder.")
     oscal.set_defaults(handler=_cmd_export_oscal)
+
+    requests = commands.add_parser("requests", help="Auditors' evidence request lists.")
+    requests_commands = requests.add_subparsers(
+        dest="requests_command", required=True, metavar="ACTION"
+    )
+    requests_import = requests_commands.add_parser(
+        "import", help="Import an auditor's request list (.csv or .xlsx)."
+    )
+    requests_import.add_argument("file", metavar="FILE")
+    requests_import.add_argument("--title", required=True, help="The audit's name.")
+    requests_import.add_argument("--tenant", help="Tenant id or primary domain.")
+    requests_import.add_argument("--auditor", help="Who sent it (stored redacted).")
+    requests_import.add_argument(
+        "--framework", help="Framework the list refers to (helps match numeric control IDs)."
+    )
+    requests_import.set_defaults(handler=_cmd_requests_import)
+    requests_show = requests_commands.add_parser("show", help="Each request's status.")
+    requests_show.add_argument("list_id", metavar="LIST_ID")
+    requests_show.set_defaults(handler=_cmd_requests_show)
+    requests_export = requests_commands.add_parser("export", help="Export the answered list.")
+    requests_export.add_argument("list_id", metavar="LIST_ID")
+    requests_export.add_argument("--format", choices=("csv", "xlsx"), default="xlsx")
+    requests_export.add_argument("--out", help="Output file.")
+    requests_export.set_defaults(handler=_cmd_requests_export)
 
     verify_writ = commands.add_parser("verify", help="Verify a writ (evidence pack) offline.")
     verify_writ.add_argument("writ", type=Path, help="The writ .zip file.")
