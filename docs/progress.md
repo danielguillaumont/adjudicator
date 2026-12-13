@@ -15,7 +15,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" is complete on `main`** (commit c825091); its tag and GitHub release are waiting on Daniel (see "Waiting on Daniel").
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **Next:** v4 "Blood Oath" plan (`docs/roadmap/v4-plan.md`).
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **Current:** v4 "Blood Oath" (`docs/roadmap/v4-plan.md`). **Next:** M0, the 2,000-user fictional tenant.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -602,3 +602,7 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 ### v3 bars and release (2026-12-13)
 
 **Delivered:** every v3 bar. Merkle, checkpoint, proof and timestamp tamper tests (M1–M3); `verify.html` matches `verify.py` on the sample writ and tampered copies in Chromium in CI (site check) and on 14 cases under Node in pytest; every OSCAL export validated against the official 1.2.3 schemas; a writ for one tenant contains no other tenant's entries (test); the year benchmark with checkpoints, proofs, timestamps and a 90-day writ (`docs/benchmarks.md`); README, site ("Verify in your browser"), features, release screenshots (Requests, ledger with checkpoints) and the sample writ (key `c5c6462857bb30c6`, with an answered request list) show v3. Writs now include every request list of the tenant. Versions 3.0.0; `docs/releases/v3.0.0.md`.
+
+### v4 M0 (part 1): plan (2026-12-13)
+
+**Delivered:** `docs/roadmap/v4-plan.md`: weaknesses W1–W6 (flat grants, apps as second-class identities, unranked queues, no SoD rules, no review-quality evidence, small fixtures), a competition re-check with sources (BloodHound CE v8, EntraFalcon, QAZPT, Entra ID Governance licensing, the Entra Permissions Management retirement), milestones M0–M5, bars and out of scope. All v4 work is read-only analysis of existing snapshots: no new Graph permissions.
