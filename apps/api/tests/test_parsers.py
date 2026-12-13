@@ -69,7 +69,7 @@ def test_scubagear_v2_contract() -> None:
 
 def test_maester_v21_contract_maps_every_result() -> None:
     run = maester.parse(MAESTER_21.read_bytes())
-    assert (run.tool, run.tool_version, run.parser_version) == ("maester", "2.1.0", "maester-1")
+    assert (run.tool, run.tool_version, run.parser_version) == ("maester", "2.1.0", "maester-2")
     assert run.tenant_domain == "harbourline.example"
     results = _by_ref(run)
     assert {ref: r.outcome for ref, r in results.items()} == {

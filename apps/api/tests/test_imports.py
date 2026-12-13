@@ -64,7 +64,7 @@ def test_import_creates_tenant_run_results_and_artifact(session: Session, data_d
     )
     assert tenant.primary_domain == "harbourline.example"
     run = outcome.run
-    assert (run.tool, run.parser_version) == ("maester", "maester-1")
+    assert (run.tool, run.parser_version) == ("maester", "maester-2")
     digest = hashlib.sha256(data).hexdigest()
     assert run.artifact_sha256 == digest
     artifact = session.get(Artifact, digest)

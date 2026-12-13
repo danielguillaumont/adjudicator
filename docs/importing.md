@@ -15,9 +15,10 @@ These are the versions the parser contract tests cover (`fixtures/contract/`). O
 <!-- supported-versions:start -->
 | Tool | Version tested | File | Parser |
 | --- | --- | --- | --- |
-| Maester | 1.3.0 | results file | `maester-1` |
-| Maester | 2.1.0 | multi-tenant report (Merge-MtMaesterResult), 2 tenants | `maester-1` |
-| Maester | 2.1.0 | results file | `maester-1` |
+| Maester | 1.3.0 | results file | `maester-2` |
+| Maester | 2.1.0 | multi-tenant report (Merge-MtMaesterResult), 2 tenants | `maester-2` |
+| Maester | 2.1.0 | results file | `maester-2` |
+| Maester | 3.0.0 | results file | `maester-2` |
 | ScubaGear | 2.0.0 | results file | `scubagear-1` |
 | Prowler | 5.56.0 | results file | `prowler-ocsf-1` |
 <!-- supported-versions:end -->
@@ -65,6 +66,10 @@ The response is `201` for a new run and `200` when the same file was already imp
 ## Maester multi-tenant reports
 
 A report from `Merge-MtMaesterResult` (Maester 2.1+) holds results for several tenants. Importing it creates **one run per tenant**, matched by each tenant's ID, from a single stored file (`docs/adr/0018-multi-tenant-reports.md`). If you choose a tenant when uploading, or upload with an ingest token, only that tenant's run is imported. A report where a tenant has no ID, or the same tenant appears twice, is refused.
+
+## Maester 3.0 families
+
+Maester 3.0 reports a test that runs once per object (for example MT.1033, once per user) as one row per instance (`MT.1033.0`, `MT.1033.1`, …). Adjudicator rolls them up into **one result for MT.1033**: failing if any instance failed, with every instance and its outcome in the detail. Rows Maester marks `NotRun` (not selected) don't count, and a skip with reason `NotApplicable` counts as not applicable. Maester 2.x repeated the same ID per instance; those rows are rolled up the same way. See [ADR 0022](adr/0022-maester-3-families.md).
 
 ## Prowler
 

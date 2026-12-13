@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: v3 "Notarised"
+
+### v3 M0: Plan and Maester 3.0
+- `docs/roadmap/v3-plan.md`: where v2 is weak, a competition re-check, milestones and bars.
+- **Maester 3.0:** a test that runs per object (a family such as MT.1033, once per user) is one result, failing if any instance failed, with every instance in the detail. `NotRun` rows don't count; a `NotApplicable` skip is not applicable (parser `maester-2`, ADR 0022).
+- **Fixed:** with Maester 2.x, rows repeating the same test ID kept only the last one, so one user's failure could be hidden by another's pass. They're rolled up the same way now.
+- Check titles are scrubbed of UPNs/emails and GUIDs before they're stored, since titles are shared by every tenant.
+
 ## v2.0.0 — "Many Witnesses" (released 2026-12-13)
 
 ### v2 M0: Roadmap mode

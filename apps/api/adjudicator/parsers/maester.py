@@ -13,7 +13,16 @@ Investigate         manual
 Info                not_applicable
 ==================  ======================
 
-``Tag`` and ``Block`` are kept in the result attributes.
+A ``Skipped`` row whose ``ReasonCode`` is ``NotApplicable`` (Maester 3.0) is
+``not_applicable``. ``Tag`` and ``Block`` are kept in the result attributes.
+
+**Families (parser ``maester-2``, docs/adr/0022-maester-3-families.md).** A test that
+runs once per object produces several rows: in Maester 3.0 each has ``ParentId`` (for
+example ``MT.1033``) and its own ``Id`` (``MT.1033.0``); in 2.x the rows repeat the same
+``Id``. They become one result for the parent, with the worst outcome of the rows that
+ran (fail, error, manual, warn, pass, not applicable; skipped only if nothing ran) and
+every instance named in the detail. ``NotRun`` rows (not selected) never count in a
+family. Before ``maester-2`` the last row with an ID silently won.
 
 Multi-tenant reports from ``Merge-MtMaesterResult`` (Maester 2.1+) wrap one result per
 tenant in a ``Tenants`` array; ``parse_merged`` returns one run per tenant
@@ -22,6 +31,7 @@ tenant in a ``Tenants`` array; ``parse_merged`` returns one run per tenant
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any, Final
 
 from adjudicator.parsers.common import (
@@ -36,7 +46,7 @@ from adjudicator.parsers.common import (
     text_field,
 )
 
-PARSER_VERSION: Final = "maester-1"
+PARSER_VERSION: Final = "maester-2"
 MAX_TENANTS: Final = 500
 CHECK_PREFIX: Final = "maester:"
 
@@ -98,11 +108,118 @@ def _test_id(test: dict[str, Any]) -> tuple[str, str]:
     raise ParseError("A Maester test has no Id and no 'Id: Title' name.")
 
 
+# Worst first: which outcome a family reports when its rows differ.
+_SEVERITY: Final[tuple[Outcome, ...]] = (
+    "fail",
+    "error",
+    "manual",
+    "warn",
+    "pass",
+    "not_applicable",
+    "skipped",
+)
+MAX_INSTANCE_LINES: Final = 50
+
+
+def _family(test: dict[str, Any], test_id: str) -> str:
+    parent = test.get("ParentId")
+    if isinstance(parent, str) and parent.strip() and test_id.startswith(parent.strip()):
+        return parent.strip()[:100]
+    return test_id
+
+
+def _not_run(test: dict[str, Any]) -> bool:
+    value = test.get("Result")
+    return isinstance(value, str) and value.strip().lower() == "notrun"
+
+
+def _common_title(titles: list[str], fallback: str) -> str:
+    """The part every instance title shares, without a trailing "(" or ":" (Maester puts
+    the object, often a user's UPN, at the end of each instance's title)."""
+    if not titles:
+        return fallback
+    prefix = titles[0]
+    for title in titles[1:]:
+        while not title.startswith(prefix):
+            prefix = prefix[:-1]
+    prefix = prefix.rstrip(" (:-\u2013\u2014").strip()
+    return prefix if len(prefix) >= 8 else fallback
+
+
+def _roll_up(family: str, rows: list[tuple[dict[str, Any], ParsedResult]]) -> ParsedResult:
+    """One result for a family of rows (see the module docstring)."""
+    ran = [(test, r) for test, r in rows if not _not_run(test)]
+    if not ran:
+        # Nothing ran (not selected): no result, under the family's own ID.
+        first = rows[0][1]
+        return replace(
+            first,
+            check_ref=f"{CHECK_PREFIX}{family}",
+            title=_common_title([r.title for _, r in rows if r.title], family)
+            if len(rows) > 1 or first.check_ref != f"{CHECK_PREFIX}{family}"
+            else first.title,
+        )
+    if len(rows) == 1 and rows[0][1].check_ref == f"{CHECK_PREFIX}{family}":
+        return rows[0][1]
+    evaluated = [r for _, r in ran if r.outcome != "skipped"] or [r for _, r in ran]
+    outcome = min((r.outcome for r in evaluated), key=_SEVERITY.index)
+    counts: dict[str, int] = {}
+    for _, r in ran:
+        counts[r.outcome] = counts.get(r.outcome, 0) + 1
+    summary = ", ".join(
+        f"{n} {o.replace('_', ' ')}"
+        for o, n in sorted(counts.items(), key=lambda kv: _SEVERITY.index(kv[0]))
+    )
+    lines = [f"{len(ran)} instance{'s' if len(ran) != 1 else ''} ran: {summary}."]
+    ordered = sorted((r for _, r in ran), key=lambda r: (_SEVERITY.index(r.outcome), r.check_ref))
+    for r in ordered[:MAX_INSTANCE_LINES]:
+        instance = r.check_ref.removeprefix(CHECK_PREFIX)
+        label = instance if instance != family else (r.title or family)
+        line = f"{label}: {r.outcome.replace('_', ' ')}"
+        lines.append(f"{line}. {r.details}" if r.details else line)
+    if len(ran) > MAX_INSTANCE_LINES:
+        lines.append(f"…and {len(ran) - MAX_INSTANCE_LINES} more instances.")
+    first = ran[0][1]
+    tags: list[str] = []
+    for _, r in ran:
+        for tag in r.attributes.get("tag") or []:
+            if tag not in tags:
+                tags.append(tag)
+    worst_row = next(test for test, r in ran if r.outcome == outcome)
+    return ParsedResult(
+        check_ref=f"{CHECK_PREFIX}{family}",
+        title=_common_title([r.title for _, r in ran if r.title], family),
+        help_url=first.help_url,
+        outcome=outcome,
+        severity=first.severity,
+        details=text_field("\n".join(lines), limit=4000),
+        attributes={
+            "tag": tags[:50],
+            "block": first.attributes.get("block"),
+            "toolResult": worst_row.get("Result")
+            if isinstance(worst_row.get("Result"), str)
+            else None,
+            "instances": len(ran),
+            "instanceOutcomes": {
+                r.check_ref.removeprefix(CHECK_PREFIX): r.outcome
+                for _, r in ran[:MAX_INSTANCE_LINES]
+            },
+        },
+    )
+
+
 def _result(test: dict[str, Any]) -> ParsedResult:
     test_id, title = _test_id(test)
     raw_detail = test.get("ResultDetail")
     detail: dict[str, Any] = raw_detail if isinstance(raw_detail, dict) else {}
     outcome = map_result(test.get("Result"))
+    reason = test.get("ReasonCode")
+    if (
+        outcome == "skipped"
+        and isinstance(reason, str)
+        and reason.strip().lower() == "notapplicable"
+    ):
+        outcome = "not_applicable"
     text = text_field(detail.get("TestResult"))
     if outcome == "skipped":
         text = text_field(detail.get("SkippedReason")) or text
@@ -177,12 +294,14 @@ def _parse_document(document: object, *, fallback_version: object = None) -> Par
     tests = document["Tests"]
     if len(tests) > MAX_RESULTS:
         raise ParseError(f"The file has more than {MAX_RESULTS} tests.")
-    results: dict[str, ParsedResult] = {}
+    families: dict[str, list[tuple[dict[str, Any], ParsedResult]]] = {}
     for test in tests:
         if not isinstance(test, dict):
             raise ParseError("A Maester test entry is not an object.")
         parsed = _result(test)
-        results[parsed.check_ref] = parsed
+        family = _family(test, parsed.check_ref.removeprefix(CHECK_PREFIX))
+        families.setdefault(family, []).append((test, parsed))
+    results = {f"{CHECK_PREFIX}{fam}": _roll_up(fam, rows) for fam, rows in families.items()}
     if not results:
         raise ParseError("The Maester file contains no test results.")
     tenant = document.get("TenantId")

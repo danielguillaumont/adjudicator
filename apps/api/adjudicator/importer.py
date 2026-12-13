@@ -21,7 +21,7 @@ from adjudicator.artifacts import sha256_hex, store_artifact
 from adjudicator.models import Check, CheckResult, CollectionRun, Tenant
 from adjudicator.parsers import LABELS, ParsedRun, ToolName, parse_runs_for_tool
 from adjudicator.parsers.common import MAX_UPLOAD_BYTES, ParseError
-from adjudicator.redaction import redact, redact_value
+from adjudicator.redaction import redact, redact_value, scrub_title
 
 UNKNOWN_DOMAIN = "unknown.invalid"
 DEFAULT_ACTOR = "owner"
@@ -120,12 +120,12 @@ def _upsert_checks(session: Session, parsed: ParsedRun) -> None:
                 Check(
                     check_ref=result.check_ref,
                     tool=parsed.tool,
-                    title=result.title,
+                    title=scrub_title(result.title),
                     help_url=result.help_url,
                 )
             )
         else:
-            check.title = result.title
+            check.title = scrub_title(result.title)
             check.help_url = result.help_url or check.help_url
 
 
