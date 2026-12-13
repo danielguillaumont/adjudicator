@@ -8,8 +8,10 @@ and validates the groups and gathers the results the logic needs (ADR 0021).
 from __future__ import annotations
 
 import re
+import uuid
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Final
@@ -107,3 +109,76 @@ def load(catalog_dir: Path) -> WitnessCatalog:
 
 def tools_of(check_refs: Sequence[str]) -> list[str]:
     return sorted({check_tool(r) for r in check_refs})
+
+
+# ------------------------------------------------------------------ views
+
+
+@dataclass(frozen=True)
+class WitnessCheckView:
+    check_ref: str
+    outcome: str | None
+    executed_at: datetime | None
+    run_id: uuid.UUID | None
+    fresh: bool
+    mapped: bool
+    group: str | None
+
+
+@dataclass(frozen=True)
+class WitnessSourceView:
+    tool: str
+    latest_at: datetime | None
+    fresh: bool
+    checks: tuple[WitnessCheckView, ...]
+
+
+def _aware(value: datetime) -> datetime:
+    return value if value.tzinfo is not None else value.replace(tzinfo=UTC)
+
+
+def source_views(
+    mapped: Sequence[str],
+    latest: Mapping[str, Any],
+    witness_latest: Mapping[str, Any],
+    groups_by_check: Mapping[str, Sequence[WitnessGroup]],
+    *,
+    at: datetime,
+    freshness_days: int,
+) -> list[WitnessSourceView]:
+    """Which sources cover a control, with each check's latest result and freshness.
+
+    ``latest`` and ``witness_latest`` map a check to an object with ``result`` and
+    ``run`` (dockets.LatestResult). Mapped checks come first within each source.
+    """
+    cutoff = _aware(at) - timedelta(days=freshness_days)
+    rows: dict[str, list[WitnessCheckView]] = {}
+    for ref, is_mapped in [*((r, True) for r in mapped), *((r, False) for r in witness_latest)]:
+        found = latest.get(ref) if is_mapped else witness_latest.get(ref)
+        when = _aware(found.run.executed_at) if found is not None else None
+        outcome = found.result.outcome if found is not None else None
+        groups = groups_by_check.get(ref, ())
+        rows.setdefault(check_tool(ref), []).append(
+            WitnessCheckView(
+                check_ref=ref,
+                outcome=outcome,
+                executed_at=when,
+                run_id=found.run.id if found is not None else None,
+                fresh=when is not None and when >= cutoff and outcome != "skipped",
+                mapped=is_mapped,
+                group=groups[0].key if groups else None,
+            )
+        )
+    views = []
+    for tool in sorted(rows):
+        checks = tuple(rows[tool])
+        stamps = [c.executed_at for c in checks if c.executed_at is not None]
+        views.append(
+            WitnessSourceView(
+                tool=tool,
+                latest_at=max(stamps) if stamps else None,
+                fresh=any(c.fresh for c in checks),
+                checks=checks,
+            )
+        )
+    return views

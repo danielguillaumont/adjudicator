@@ -10,6 +10,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, UploadFile, status
 from sqlalchemy.orm import Session
 
+from adjudicator import witnesses
 from adjudicator.config import get_settings
 from adjudicator.database import get_session
 from adjudicator.dockets import (
@@ -45,6 +46,7 @@ from adjudicator.period import PeriodProblem, parse_period
 from adjudicator.schemas import (
     ControlDocketDetail,
     ControlTimelineResponse,
+    DisagreementRow,
     DocketCheck,
     DocketControlRow,
     DocketSummary,
@@ -61,9 +63,11 @@ from adjudicator.schemas import (
     TimelineChange,
     TimelineCoverage,
     TimelineDay,
+    WitnessCheck,
+    WitnessSource,
 )
 from adjudicator.security import CLIENT_HEADER, actor_for
-from adjudicator.status import STATUS_ORDER, check_tool
+from adjudicator.status import STATUS_ORDER, TOOL_NAMES, CheckEvidence, check_tool
 
 router = APIRouter(prefix="/api", tags=["Dockets"])
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -185,6 +189,38 @@ def _detail(
                 }
             )
         )
+    witness_catalog = witnesses.load(get_settings().catalog_dir)
+    groups_by_check = witness_catalog.by_check()
+    all_titles = check_titles(session, [*docket.checks, *docket.witness_latest])
+
+    def witness_check(view: witnesses.WitnessCheckView) -> WitnessCheck:
+        found = all_titles.get(view.check_ref)
+        return WitnessCheck(
+            check_ref=view.check_ref,
+            title=found.title if found else view.check_ref,
+            outcome=view.outcome,
+            executed_at=view.executed_at,
+            run_id=view.run_id,
+            fresh=view.fresh,
+            mapped=view.mapped,
+            group=view.group,
+        )
+
+    sources = witnesses.source_views(
+        docket.checks,
+        docket.latest,
+        docket.witness_latest,
+        groups_by_check,
+        at=at,
+        freshness_days=control.freshness_days,
+    )
+    views_by_ref = {c.check_ref: c for s in sources for c in s.checks}
+
+    def side(items: tuple[CheckEvidence, ...]) -> list[WitnessCheck]:
+        return [
+            witness_check(views_by_ref[e.check_ref]) for e in items if e.check_ref in views_by_ref
+        ]
+
     if framework.text_included:
         text, source = control.text, "catalog" if control.text else None
     else:
@@ -211,6 +247,26 @@ def _detail(
             "exceptions": [
                 exception_row(e, control, framework, exception_state(e, at))
                 for e in docket.exceptions
+            ],
+            "witnesses": [
+                WitnessSource(
+                    tool=s.tool,
+                    label=TOOL_NAMES.get(s.tool, s.tool),
+                    latest_at=s.latest_at,
+                    fresh=s.fresh,
+                    checks=[witness_check(c) for c in s.checks],
+                )
+                for s in sources
+            ],
+            "disagreements": [
+                DisagreementRow(
+                    group=d.group.key,
+                    title=d.group.title,
+                    note=d.group.note,
+                    failing=side(d.failing),
+                    passing=side(d.passing),
+                )
+                for d in docket.disagreements
             ],
         }
     )

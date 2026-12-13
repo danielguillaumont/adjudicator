@@ -24,6 +24,7 @@ from adjudicator.routes import (
     portfolio,
     runs,
     tcm,
+    witnesses,
     writs,
 )
 from adjudicator.security import (
@@ -78,6 +79,7 @@ def create_app() -> FastAPI:
     app.include_router(alerts.router)
     app.include_router(tcm.router)
     app.include_router(portfolio.router)
+    app.include_router(witnesses.router)
     return app
 
 

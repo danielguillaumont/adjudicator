@@ -46,10 +46,15 @@ class TenantRow:
     def failing(self) -> int:
         return sum(c.get("failing", 0) for c in self.frameworks.values())
 
+    @property
+    def conflicting(self) -> int:
+        return sum(c.get("conflicting", 0) for c in self.frameworks.values())
+
     def sort_key(self) -> tuple[Any, ...]:
         return (
             -len(self.attention),
             -self.failing,
+            -self.conflicting,
             -sum(1 for s in self.sources if s.quiet),
             -(self.active_drift or 0),
             -(self.privileged_unreviewed or 0),
@@ -70,6 +75,8 @@ def attention_lines(row: TenantRow) -> list[str]:
     lines: list[str] = []
     if row.failing:
         lines.append(f"{_plural(row.failing, 'failing control')} across frameworks")
+    if row.conflicting:
+        lines.append(f"{_plural(row.conflicting, 'conflicting control')}: sources disagree")
     if row.active_drift:
         lines.append(f"{_plural(row.active_drift, 'active configuration drift')}")
     if row.privileged_unreviewed:

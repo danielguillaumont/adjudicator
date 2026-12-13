@@ -377,6 +377,33 @@ class ExceptionRow(ApiModel):
     state: ExceptionStateName
 
 
+class WitnessCheck(ApiModel):
+    check_ref: str
+    title: str
+    outcome: Outcome | None
+    executed_at: datetime | None
+    run_id: uuid.UUID | None
+    fresh: bool
+    mapped: bool
+    group: str | None
+
+
+class WitnessSource(ApiModel):
+    tool: Tool
+    label: str
+    latest_at: datetime | None
+    fresh: bool
+    checks: list[WitnessCheck]
+
+
+class DisagreementRow(ApiModel):
+    group: str
+    title: str
+    note: str | None
+    failing: list[WitnessCheck]
+    passing: list[WitnessCheck]
+
+
 class ControlDocketDetail(ApiModel):
     tenant_id: uuid.UUID
     tenant_name: str
@@ -396,6 +423,8 @@ class ControlDocketDetail(ApiModel):
     ruling: RulingRow | None
     earlier_rulings: list[RulingRow]
     exceptions: list[ExceptionRow]
+    witnesses: list[WitnessSource] = Field(default_factory=list)
+    disagreements: list[DisagreementRow] = Field(default_factory=list)
 
 
 class RulingRequest(ApiModel):
@@ -1130,3 +1159,19 @@ class Portfolio(ApiModel):
     quiet_days: int
     frameworks: list[PortfolioFramework]
     tenants: list[PortfolioRow]
+
+
+class TenantDisagreementRow(ApiModel):
+    tenant: TenantRead
+    group: str
+    title: str
+    note: str | None
+    failing: list[WitnessCheck]
+    passing: list[WitnessCheck]
+
+
+class DisagreementReport(ApiModel):
+    at: datetime
+    freshness_days: int
+    groups: int
+    rows: list[TenantDisagreementRow]

@@ -10,8 +10,11 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from adjudicator import witnesses
+from adjudicator import demo, witnesses
+from adjudicator.catalogs import load_bundle
 from adjudicator.config import get_settings
+from adjudicator.database import get_session_factory
+from adjudicator.frameworks import sync_catalogs
 from adjudicator.status import (
     PASSING,
     ActiveException,
@@ -226,3 +229,99 @@ def test_witness_file_refusals(data: dict[str, object], message: str) -> None:
 
 def test_missing_file_means_no_groups(tmp_path: Path) -> None:
     assert witnesses.load(tmp_path).groups == ()
+
+
+# ------------------------------------------------------------------ with the demo
+
+
+@pytest.fixture
+def demo_tenants(engine: object, data_dir: Path) -> None:
+    with get_session_factory()() as session:
+        sync_catalogs(session, load_bundle(get_settings().catalog_dir), data_dir=data_dir)
+        demo.seed(session, data_dir)
+        demo.seed_tcm(session, data_dir)
+        demo.seed_portfolio(session, data_dir)
+
+
+def _tenant_id(client: object, name: str) -> str:
+    tenants = client.get("/api/tenants").json()  # type: ignore[attr-defined]
+    return next(t["id"] for t in tenants if t["displayName"].startswith(name))
+
+
+def test_docket_shows_witnesses_and_the_conflict(demo_tenants: None, client: object) -> None:
+    ostrander = _tenant_id(client, "Ostrander")
+    body = client.get(  # type: ignore[attr-defined]
+        "/api/dockets/cis-m365/controls/5.2.2.1",
+        params={"tenantId": ostrander, "at": "2026-11-29T23:59:59Z"},
+    ).json()
+    assert body["status"]["status"] == "conflicting"
+    tools = {w["tool"]: w for w in body["witnesses"]}
+    assert set(tools) == {"maester", "prowler"}
+    maester = next(c for c in tools["maester"]["checks"] if c["checkRef"] == "maester:MT.1006")
+    assert not maester["mapped"]
+    assert maester["outcome"] == "pass" and maester["fresh"] and maester["group"] == "mfa-admins"
+    assert tools["prowler"]["checks"][0]["mapped"]
+    (d,) = body["disagreements"]
+    assert d["group"] == "mfa-admins"
+    assert [c["checkRef"] for c in d["failing"]] == ["prowler:entra_admin_users_mfa_enabled"]
+    assert [c["checkRef"] for c in d["passing"]] == ["maester:MT.1006"]
+    # A week earlier, before the drift, the two sources agree.
+    before = client.get(  # type: ignore[attr-defined]
+        "/api/dockets/cis-m365/controls/5.2.2.1",
+        params={"tenantId": ostrander, "at": "2026-11-20T23:59:59Z"},
+    ).json()
+    assert before["status"]["status"] == "partial" and before["disagreements"] == []
+
+
+def test_harbourline_failure_names_the_disagreement(demo_tenants: None, client: object) -> None:
+    harbourline = _tenant_id(client, "Harbourline")
+    body = client.get(  # type: ignore[attr-defined]
+        "/api/dockets/nist-csf-2/controls/PR.AA-03",
+        params={"tenantId": harbourline, "at": "2026-10-22T23:59:59Z"},
+    ).json()
+    # MT.1033 failed too, with nothing contradicting it: Failing, with the disagreement named.
+    assert body["status"]["status"] == "failing"
+    assert any("Legacy authentication is blocked" in r for r in body["status"]["reasons"])
+    assert [d["group"] for d in body["disagreements"]] == ["legacy-auth-blocked"]
+
+
+def test_timeline_marks_conflicting_days(demo_tenants: None, client: object) -> None:
+    ostrander = _tenant_id(client, "Ostrander")
+    body = client.get(  # type: ignore[attr-defined]
+        "/api/dockets/cis-m365/controls/5.2.2.1/timeline",
+        params={"tenantId": ostrander, "from": "2026-11-01", "to": "2026-11-29"},
+    ).json()
+    by_day = {d["day"]: d["status"] for d in body["days"]}
+    assert by_day["2026-11-29"] == "conflicting"
+    assert by_day["2026-11-20"] in {"satisfied", "unknown"}
+    assert body["coverage"]["counts"]["conflicting"] >= 1
+
+
+def test_disagreement_report_screen_and_csv(demo_tenants: None, client: object) -> None:
+    at = {"at": "2026-11-29T23:59:59Z"}
+    body = client.get("/api/witnesses/disagreements", params=at).json()  # type: ignore[attr-defined]
+    assert body["groups"] == 3
+    rows = [(r["tenant"]["displayName"].split()[0], r["group"]) for r in body["rows"]]
+    assert ("Ostrander", "mfa-admins") in rows
+    csv_response = client.get(  # type: ignore[attr-defined]
+        "/api/witnesses/disagreements", params={**at, "format": "csv"}
+    )
+    assert csv_response.headers["content-type"].startswith("text/csv")
+    lines = csv_response.text.strip().splitlines()
+    assert lines[0] == "tenant,witness_group,setting,side,tool,check,outcome,executed_at,run_id"
+    assert any(",mfa-admins," in line and ",failed,Prowler," in line for line in lines[1:])
+    assert "@" not in csv_response.text
+    other = _tenant_id(client, "Larchmont")
+    assert (
+        client.get(  # type: ignore[attr-defined]
+            "/api/witnesses/disagreements", params={**at, "tenantId": other}
+        ).json()["rows"]
+        == []
+    )
+
+
+def test_csv_neutralises_formulas() -> None:
+    from adjudicator.witness_report import _safe
+
+    assert _safe("=HYPERLINK()") == "'=HYPERLINK()"
+    assert _safe("Harbourline") == "Harbourline"
