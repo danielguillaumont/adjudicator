@@ -28,6 +28,10 @@ export ADJ_TSA_ROOTS=/path/to/tsa-roots.pem
 
 `adj ledger timestamp` makes a checkpoint if there is nothing new to cover, asks the TSA, **verifies the token before storing it**, and records a **Checkpoint timestamped (RFC 3161)** ledger entry. With a TSA set, the Ledger screen also shows **Get a timestamp**. A TSA that can't be reached, or a token that doesn't verify, never blocks anything else: nothing is stored and the reason is shown.
 
+## In writs
+
+With a TSA set, exporting a writ also timestamps the writ's checkpoint, and the writ carries the token (`ledger/timestamp.tst`). If the TSA doesn't answer, the writ is exported without one. An auditor checks the token with OpenSSL and the TSA's root; the writ's `README.txt` has the exact command, and [writs.md](writs.md) explains the rest.
+
 ## Verify
 
 ```bash

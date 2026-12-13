@@ -21,7 +21,7 @@ adj = "adjudicator.cli:main"
 include = ["adjudicator*"]
 
 [tool.setuptools.package-data]
-adjudicator = ["py.typed"]
+adjudicator = ["py.typed", "writ_verify.html"]
 
 [tool.ruff]
 target-version = "py312"

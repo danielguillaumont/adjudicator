@@ -130,11 +130,18 @@ def time_writ_verify(runs: int = 5) -> dict[str, Any]:
             if result.returncode != 0:
                 raise SystemExit(f"The sample writ failed verification:\n{output}")
     files = re.search(r"(\d+) files match", output)
-    entries = re.search(r"ledger entries (\d+) to (\d+)", output)
+    proven = re.search(r"(\d+) signed ledger entries are proven", output)
+    chain = re.search(r"ledger entries (\d+) to (\d+)", output)  # adjudicator-writ/1
     return {
         "ms": round(statistics.median(timings) * 1000),
         "files": int(files.group(1)) if files else None,
-        "entries": int(entries.group(2)) - int(entries.group(1)) + 1 if entries else None,
+        "entries": (
+            int(proven.group(1))
+            if proven
+            else int(chain.group(2)) - int(chain.group(1)) + 1
+            if chain
+            else None
+        ),
         "keyId": key_id.group(1),
         "output": output,
         "archive": archive.name,

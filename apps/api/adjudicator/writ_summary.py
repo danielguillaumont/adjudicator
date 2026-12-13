@@ -185,8 +185,22 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
         ("Statuses as of", _when(content.status_at)),
         ("Framework version", escape(f.version)),
         (
-            "Ledger head",
-            f"entry {content.head_seq}, <code>{escape(content.head_hash)}</code>",
+            "Checkpoint",
+            (
+                f"entry {content.checkpoint_entry['seq']}: entries 1 to {content.tree_size}, "
+                f"Merkle root <code>{escape(content.root_hash)}</code>"
+            )
+            if content.checkpoint_entry
+            else f"made at export (entries 1 to {content.tree_size})",
+        ),
+        (
+            "Timestamp",
+            (
+                f"{escape(str(content.timestamp_entry['payload'].get('genTime')))} from "
+                f"{escape(str(content.timestamp_entry['payload'].get('tsa')))} (RFC 3161)"
+            )
+            if content.timestamp_entry
+            else "none (timestamps are off or the TSA didn't answer)",
         ),
         ("Signing key ID", f"<code>{escape(content.key_id)}</code>"),
         (
@@ -366,9 +380,11 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
     add(
         "<p>Every file in the zip is listed with its SHA-256 in <code>manifest.json</code>, "
         "which is signed with the ledger's Ed25519 key. <code>ledger/entries.jsonl</code> holds "
-        f"the hash chain from entry 1 to entry {content.head_seq}; "
-        f"{content.sealed_count} entries for other tenants are sealed (hash and signature only). "
-        "To check it offline:</p>"
+        f"the {len(content.entries)} ledger entries for this tenant (and tenant-less ones), each "
+        f"with a Merkle proof that it's in the signed checkpoint of entries 1 to "
+        f"{content.tree_size}. The {content.omitted_count} entries for other tenants are left "
+        "out entirely. To check it offline, open <code>verify.html</code> from the zip in a "
+        "browser and choose the zip, or run:</p>"
     )
     add(f"<p><code>python verify.py writ.zip --key-id {escape(content.key_id)}</code></p>")
     add(

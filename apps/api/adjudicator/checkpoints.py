@@ -113,8 +113,7 @@ def inclusion(session: Session, seq: int, checkpoint_seq: int | None = None) -> 
         raise CheckpointProblem(
             f"Checkpoint {head.seq} covers entries 1 to {head.tree_size}, not entry {seq}."
         )
-    tree = leaves(session, head.tree_size)
-    path = merkle.inclusion_proof(seq - 1, tree)
+    path = merkle.Tree(leaves(session, head.tree_size)).inclusion_proof(seq - 1)
     return {
         "seq": seq,
         "entryHash": entry.entry_hash,

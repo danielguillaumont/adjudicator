@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ei6jVJ6/9N2mYtUJcdVZQ6nolcZo0fJfKVDqrvJvAUQ='; style-src 'sha256-P6a9d6HtirJvyK4xZoNto5NWsFGnhsrg943FKzTd8hc='; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Verify an Adjudicator writ</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1d232b; --muted: #5b6573; --line: #d8dde3; --bg: #f7f8fa;
+    --card: #ffffff; --ok: #1f7a4d; --bad: #b42318; --accent: #3a4b8c; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e6e9ee; --muted: #a3acb9; --line: #343b46;
+    --bg: #14181d; --card: #1c2128; --ok: #5cc28e; --bad: #f2867c; --accent: #9fb0f0; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 20px; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  input[type=text] { width: 100%; max-width: 260px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--ink); font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .drop { border: 2px dashed var(--line); border-radius: 10px; padding: 24px; text-align: center; margin-top: 8px; }
+  .drop.over { border-color: var(--accent); }
+  button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent);
+    color: #fff; cursor: pointer; }
+  #result { margin-top: 20px; }
+  .verdict { font-weight: 700; font-size: 17px; }
+  .ok .verdict { color: var(--ok); }
+  .bad .verdict { color: var(--bad); }
+  #message { overflow-wrap: anywhere; }
+  ul { padding-left: 20px; }
+  .foot { margin-top: 24px; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Verify an Adjudicator writ</h1>
+  <p class="muted">Checks a writ (evidence pack) here in your browser. Nothing is uploaded or sent anywhere:
+    this page makes no network requests. It runs the same checks as <code>verify.py</code>.</p>
+
+  <div class="card">
+    <label for="key">Signing key ID you expect (recommended)</label>
+    <input id="key" type="text" inputmode="latin" autocomplete="off" spellcheck="false" maxlength="16" placeholder="16 hex characters">
+    <p class="muted">Get it from the tenant owner (<code>adj ledger key</code>), not from the writ.</p>
+
+    <label for="file">Writ (.zip)</label>
+    <div class="drop" id="drop">
+      <input id="file" type="file" accept=".zip,application/zip">
+      <p class="muted">or drop the zip here</p>
+    </div>
+  </div>
+
+  <div id="result" class="card" hidden aria-live="polite">
+    <div class="verdict" id="verdict"></div>
+    <p id="message"></p>
+    <ul id="notes"></ul>
+  </div>
+
+  <p class="muted foot">Needs a current browser (Ed25519 in Web Crypto and DecompressionStream:
+    Chrome or Edge 137+, Firefox 130+, Safari 17+). If yours lacks them, use <code>python verify.py writ.zip --key-id ID</code>.</p>
+</main>
+<script>
+"use strict";
+// A browser port of writ_verify.py. Keep the checks and messages in step with it:
+// CI compares the two on the sample writ and on tampered copies.
+(() => {
+  const FORMAT = "adjudicator-writ/2", FORMAT_V1 = "adjudicator-writ/1", FORMATS = [FORMAT_V1, FORMAT];
+  const MANIFEST = "manifest.json", ENTRIES = "ledger/entries.jsonl", PUBLIC_KEY = "ledger/public-key.pem";
+  const CHECKPOINT = "ledger/checkpoint.json", TIMESTAMP_FILE = "ledger/timestamp.tst";
+  const INDEXES = ["runs.json", "documents.json", "rulings.json", "exceptions.json"];
+  const GENESIS_HASH = "0".repeat(64), MERKLE_ALGORITHM = "RFC 9162 SHA-256", MAX_PROOF = 64;
+  const MAX_MEMBER_BYTES = 512 * 1024 * 1024, MAX_MEMBERS = 100000;
+  const utf8 = new TextEncoder();
+
+  class WritProblem extends Error {}
+
+  // ---------------------------------------------------------------- JSON that keeps numbers
+  // Numbers are kept as Num so canonical bytes match Python's json.dumps of json.loads.
+  class Num {
+    constructor(lexeme) { this.lexeme = lexeme; this.isInt = /^-?\d+$/.test(lexeme); }
+    value() { return Number(this.lexeme); }
+    canonical() {
+      if (this.isInt) return BigInt(this.lexeme).toString();
+      return pyFloatRepr(Number(this.lexeme));
+    }
+  }
+
+  function pyFloatRepr(x) {
+    if (!Number.isFinite(x)) throw new WritProblem("A number in the writ isn't finite.");
+    if (x === 0) return Object.is(x, -0) ? "-0.0" : "0.0";
+    const [mant, expText] = x.toExponential().split("e");
+    const exp = Number(expText);
+    const neg = mant.startsWith("-");
+    const digits = mant.replace("-", "").replace(".", "");
+    let out;
+    if (exp < -4 || exp >= 16) {
+      out = digits[0] + (digits.length > 1 ? "." + digits.slice(1) : "") + "e" + (exp < 0 ? "-" : "+") +
+        String(Math.abs(exp)).padStart(2, "0");
+    } else if (exp < 0) {
+      out = "0." + "0".repeat(-exp - 1) + digits;
+    } else if (digits.length > exp + 1) {
+      out = digits.slice(0, exp + 1) + "." + digits.slice(exp + 1);
+    } else {
+      out = digits + "0".repeat(exp + 1 - digits.length) + ".0";
+    }
+    return (neg ? "-" : "") + out;
+  }
+
+  function parseJson(text) {
+    let i = 0;
+    const ws = () => { while (i < text.length && " \t\n\r".includes(text[i])) i++; };
+    const fail = (what) => { throw new SyntaxError(what + " at character " + i); };
+    function value() {
+      ws();
+      const c = text[i];
+      if (c === "{") {
+        i++; const obj = Object.create(null); ws();
+        if (text[i] === "}") { i++; return obj; }
+        for (;;) {
+          ws(); if (text[i] !== '"') fail("Expecting property name");
+          const key = string(); ws();
+          if (text[i] !== ":") fail("Expecting ':'"); i++;
+          obj[key] = value(); ws();
+          if (text[i] === ",") { i++; continue; }
+          if (text[i] === "}") { i++; return obj; }
+          fail("Expecting ',' or '}'");
+        }
+      }
+      if (c === "[") {
+        i++; const arr = []; ws();
+        if (text[i] === "]") { i++; return arr; }
+        for (;;) {
+          arr.push(value()); ws();
+          if (text[i] === ",") { i++; continue; }
+          if (text[i] === "]") { i++; return arr; }
+          fail("Expecting ',' or ']'");
+        }
+      }
+      if (c === '"') return string();
+      if (text.startsWith("true", i)) { i += 4; return true; }
+      if (text.startsWith("false", i)) { i += 5; return false; }
+      if (text.startsWith("null", i)) { i += 4; return null; }
+      const m = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(text.slice(i, i + 400));
+      if (!m) fail("Expecting value");
+      i += m[0].length;
+      return new Num(m[0]);
+    }
+    function string() {
+      const start = i; i++;
+      for (;;) {
+        if (i >= text.length) fail("Unterminated string");
+        const ch = text.charCodeAt(i);
+        if (ch === 0x22) break;
+        if (ch < 0x20) fail("Invalid control character");
+        if (ch === 0x5c) i += text[i + 1] === "u" ? 6 : 2; else i++;
+      }
+      i++;
+      return JSON.parse(text.slice(start, i));
+    }
+    const result = value(); ws();
+    if (i !== text.length) fail("Extra data");
+    return result;
+  }
+
+  const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v) && !(v instanceof Num);
+  const isInt = (v) => v instanceof Num && v.isInt;
+  const isStr = (v) => typeof v === "string";
+  const get = (o, k) => (isObj(o) && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
+  const truthy = (v) => {
+    if (v instanceof Num) return v.value() !== 0;
+    if (Array.isArray(v)) return v.length > 0;
+    if (isObj(v)) return Object.keys(v).length > 0;
+    return Boolean(v);
+  };
+  function cmpCodePoints(a, b) {
+    const x = Array.from(a), y = Array.from(b);
+    for (let k = 0; k < Math.min(x.length, y.length); k++) {
+      const d = x[k].codePointAt(0) - y[k].codePointAt(0);
+      if (d) return d;
+    }
+    return x.length - y.length;
+  }
+  function canonical(v) {
+    if (v === null) return "null";
+    if (v === true) return "true";
+    if (v === false) return "false";
+    if (v instanceof Num) return v.canonical();
+    if (isStr(v)) return JSON.stringify(v);
+    if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+    return "{" + Object.keys(v).sort(cmpCodePoints).map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}";
+  }
+  // Python == on JSON values: numbers by value, the rest by canonical form.
+  function same(a, b) {
+    if (a instanceof Num && b instanceof Num) return a.value() === b.value();
+    if (a instanceof Num || b instanceof Num) {
+      const n = a instanceof Num ? a : b, o = a instanceof Num ? b : a;
+      return typeof o === "boolean" && n.value() === (o ? 1 : 0);
+    }
+    if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return a === b;
+    return canonical(a) === canonical(b);
+  }
+  const canonicalBytes = (v) => utf8.encode(canonical(v));
+  const show = (v) => (v === null ? "None" : v instanceof Num ? v.canonical() : String(v));
+
+  // ---------------------------------------------------------------- bytes and crypto
+  const hex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  function fromHex(text) {
+    if (!isStr(text) || text.length % 2 || /[^0-9a-fA-F]/.test(text)) throw new RangeError("not hex");
+    const out = new Uint8Array(text.length / 2);
+    for (let k = 0; k < out.length; k++) out[k] = parseInt(text.substr(k * 2, 2), 16);
+    return out;
+  }
+  const sha256 = async (bytes) => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  const sha256Hex = async (bytes) => hex(await sha256(bytes));
+  const concat = (...parts) => {
+    const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+    let at = 0;
+    for (const p of parts) { out.set(p, at); at += p.length; }
+    return out;
+  };
+  const equalBytes = (a, b) => a.length === b.length && a.every((x, k) => x === b[k]);
+
+  async function loadKey(pem) {
+    const body = pem.replace(/-----(BEGIN|END) PUBLIC KEY-----/g, "").replace(/\s+/g, "");
+    let der;
+    try { der = Uint8Array.from(atob(body), (c) => c.charCodeAt(0)); } catch { return null; }
+    const prefix = [0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00];
+    if (!/^-----BEGIN PUBLIC KEY-----/.test(pem.trim()) || der.length !== 44 || !prefix.every((b, k) => der[k] === b)) {
+      return { notEd25519: !/^-----BEGIN PUBLIC KEY-----/.test(pem.trim()) ? false : true, der };
+    }
+    let key;
+    try {
+      key = await crypto.subtle.importKey("spki", der, { name: "Ed25519" }, false, ["verify"]);
+    } catch (error) {
+      throw new WritProblem("This browser can't check Ed25519 signatures. Use verify.py instead.");
+    }
+    return { key, id: (await sha256Hex(der.slice(12))).slice(0, 16) };
+  }
+  async function signatureOk(key, signatureHex, message) {
+    if (!isStr(signatureHex)) return false;
+    let sig;
+    try { sig = fromHex(signatureHex); } catch { return false; }
+    try { return await crypto.subtle.verify({ name: "Ed25519" }, key.key, sig, message); } catch { return false; }
+  }
+
+  // ---------------------------------------------------------------- zip
+  async function inflate(data) {
+    if (typeof DecompressionStream === "undefined") {
+      throw new WritProblem("This browser can't unzip (no DecompressionStream). Use verify.py instead.");
+    }
+    const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  const BAD_ZIP = "not a zip file, or the zip is damaged.";
+  function readZip(buf, fileName) {
+    const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    let eocd = -1;
+    for (let p = buf.length - 22; p >= Math.max(0, buf.length - 22 - 65535); p--) {
+      if (view.getUint32(p, true) === 0x06054b50) { eocd = p; break; }
+    }
+    if (eocd < 0) throw new WritProblem(`${fileName}: ${BAD_ZIP}`);
+    const count = view.getUint16(eocd + 10, true);
+    const cdSize = view.getUint32(eocd + 12, true), cdOffset = view.getUint32(eocd + 16, true);
+    if (cdOffset + cdSize > buf.length) throw new WritProblem(`${fileName}: ${BAD_ZIP}`);
+    const infos = [];
+    let p = cdOffset;
+    for (let k = 0; k < count; k++) {
+      if (p + 46 > buf.length || view.getUint32(p, true) !== 0x02014b50) throw new WritProblem(`${fileName}: ${BAD_ZIP}`);
+      const flags = view.getUint16(p + 8, true), method = view.getUint16(p + 10, true);
+      const crc = view.getUint32(p + 16, true);
+      const csize = view.getUint32(p + 20, true), usize = view.getUint32(p + 24, true);
+      const nlen = view.getUint16(p + 28, true), elen = view.getUint16(p + 30, true), clen = view.getUint16(p + 32, true);
+      const local = view.getUint32(p + 42, true);
+      const raw = buf.subarray(p + 46, p + 46 + nlen);
+      const name = flags & 0x800 ? new TextDecoder().decode(raw) : Array.from(raw, (b) => CP437[b]).join("");
+      infos.push({ name, method, csize, usize, local, crc });
+      p += 46 + nlen + elen + clen;
+    }
+    return infos;
+  }
+  // Python's zipfile decodes names without the UTF-8 flag as cp437.
+  const CP437 = (() => {
+    const hi = "ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■\u00a0";
+    return Array.from({ length: 256 }, (_, b) => (b < 128 ? String.fromCharCode(b) : hi[b - 128]));
+  })();
+  function crc32(data) {
+    let c = ~0;
+    for (let k = 0; k < data.length; k++) {
+      c ^= data[k];
+      for (let j = 0; j < 8; j++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+    }
+    return ~c >>> 0;
+  }
+  async function readMember(buf, info) {
+    const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    const p = info.local;
+    const damaged = () => new WritProblem(`${info.name}: can't be read from the zip (the zip is damaged).`);
+    if (p + 30 > buf.length || view.getUint32(p, true) !== 0x04034b50) throw damaged();
+    const start = p + 30 + view.getUint16(p + 26, true) + view.getUint16(p + 28, true);
+    const raw = buf.subarray(start, start + info.csize);
+    if (raw.length !== info.csize) throw damaged();
+    let data;
+    if (info.method === 0) data = raw.slice();
+    else if (info.method === 8) {
+      try { data = await inflate(raw); } catch (error) {
+        if (error instanceof WritProblem) throw error;
+        throw damaged();
+      }
+    } else throw new WritProblem(`${info.name}: can't be read from the zip (compression method ${info.method}).`);
+    if (data.length !== info.usize || crc32(data) !== info.crc) throw damaged();
+    return data;
+  }
+  function members(infos) {
+    if (infos.length > MAX_MEMBERS) {
+      throw new WritProblem(`The zip has ${infos.length} files; a writ never has more than ${MAX_MEMBERS}.`);
+    }
+    const out = new Map();
+    for (const info of infos) {
+      const name = info.name;
+      if (name.endsWith("/")) continue;
+      const parts = name.split("/");
+      if (name.includes("\\") || name.startsWith("/") || parts.includes("..")) {
+        throw new WritProblem(`${name}: unsafe path in the zip.`);
+      }
+      if (out.has(name)) throw new WritProblem(`${name}: appears more than once in the zip.`);
+      if (info.usize > MAX_MEMBER_BYTES) throw new WritProblem(`${name}: larger than ${MAX_MEMBER_BYTES / (1024 * 1024)} MB.`);
+      out.set(name, info);
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- the checks
+  const strictUtf8 = new TextDecoder("utf-8", { fatal: true });
+  function json(name, data) {
+    try { return parseJson(strictUtf8.decode(data)); } catch (error) {
+      throw new WritProblem(`${name}: not valid JSON (${error.message}).`);
+    }
+  }
+  const PY_SPACE = /^[\t\n\x0b\x0c\r\x1c-\x1f \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*$/;
+  const lines = (data) => strictUtf8.decode(data).split("\n");
+
+  async function checkManifest(manifest) {
+    if (!isObj(manifest) || !FORMATS.includes(get(manifest, "format"))) {
+      throw new WritProblem(`${MANIFEST}: not an Adjudicator writ manifest (format ${FORMATS.join(" or ")}).`);
+    }
+    const pub = get(manifest, "publicKey");
+    if (!isObj(pub) || !isStr(get(pub, "pem"))) throw new WritProblem(`${MANIFEST}: the public key is missing.`);
+    const key = await loadKey(pub.pem);
+    if (key === null || (key.key === undefined && !key.notEd25519)) {
+      throw new WritProblem(`${MANIFEST}: the public key can't be read.`);
+    }
+    if (key.key === undefined) throw new WritProblem(`${MANIFEST}: the public key is not an Ed25519 key.`);
+    if (get(pub, "keyId") !== key.id) throw new WritProblem(`${MANIFEST}: the key ID doesn't match the public key.`);
+    const unsigned = Object.create(null);
+    for (const k of Object.keys(manifest)) if (k !== "signature") unsigned[k] = manifest[k];
+    if (!(await signatureOk(key, get(manifest, "signature"), canonicalBytes(unsigned)))) {
+      throw new WritProblem(`${MANIFEST}: the signature doesn't match its contents (the manifest was changed after it was signed).`);
+    }
+    return key;
+  }
+
+  async function checkFiles(buf, all, manifest) {
+    const listed = get(manifest, "files");
+    if (!Array.isArray(listed)) throw new WritProblem(`${MANIFEST}: the file list is missing.`);
+    const contents = new Map();
+    for (const item of listed) {
+      if (!isObj(item) || !isStr(get(item, "path"))) throw new WritProblem(`${MANIFEST}: a file entry is malformed.`);
+      const name = item.path;
+      if (contents.has(name)) throw new WritProblem(`${name}: listed twice in the manifest.`);
+      const info = all.get(name);
+      if (!info) throw new WritProblem(`${name}: listed in the manifest but missing from the zip.`);
+      const data = await readMember(buf, info);
+      const bytes = get(item, "bytes");
+      if (!(bytes instanceof Num) || bytes.value() !== data.length || (await sha256Hex(data)) !== get(item, "sha256")) {
+        throw new WritProblem(`${name}: its contents changed (the SHA-256 doesn't match the manifest).`);
+      }
+      contents.set(name, data);
+    }
+    for (const name of all.keys()) {
+      if (name !== MANIFEST && !contents.has(name)) throw new WritProblem(`${name}: in the zip but not listed in the manifest.`);
+    }
+    return contents;
+  }
+
+  async function entryHash(entry) {
+    const body = { seq: entry.seq, tenantId: entry.tenantId, type: entry.type, actor: entry.actor,
+      createdAt: entry.createdAt, payloadSha256: entry.payloadSha256 };
+    for (const k of Object.keys(body)) if (!(k in entry)) throw new TypeError(`missing ${k}`);
+    if (!isStr(entry.prevHash)) throw new TypeError("prevHash");
+    return sha256Hex(concat(utf8.encode(entry.prevHash), canonicalBytes(body)));
+  }
+
+  async function fullEntry(entry, where, key) {
+    if (!isObj(entry)) throw new WritProblem(`${where}: not a ledger entry.`);
+    try {
+      if (!("payload" in entry) || !("payloadSha256" in entry)) throw new TypeError("incomplete");
+      if ((await sha256Hex(canonicalBytes(entry.payload))) !== entry.payloadSha256) {
+        throw new WritProblem(`${where}: the payload was changed after it was recorded.`);
+      }
+      if ((await entryHash(entry)) !== get(entry, "entryHash")) {
+        throw new WritProblem(`${where}: the entry hash doesn't match its contents.`);
+      }
+    } catch (error) {
+      if (error instanceof WritProblem) throw error;
+      throw new WritProblem(`${where}: the entry is incomplete.`);
+    }
+    if (!(await signatureOk(key, get(entry, "signature"), utf8.encode(entry.entryHash)))) {
+      throw new WritProblem(`${where}: the signature is invalid (not made by this key).`);
+    }
+    return entry;
+  }
+
+  async function checkLedgerV1(data, manifest, key) {
+    const ledger = get(manifest, "ledger");
+    if (!isObj(ledger)) throw new WritProblem(`${MANIFEST}: the ledger range is missing.`);
+    const full = new Map();
+    let expectedSeq = 1, expectedPrev = GENESIS_HASH, number = 0;
+    for (const line of lines(data)) {
+      number++;
+      if (PY_SPACE.test(line)) continue;
+      const entry = json(`${ENTRIES} line ${number}`, utf8.encode(line));
+      const where = `${ENTRIES}: entry ${isObj(entry) ? show(get(entry, "seq")) : "?"}`;
+      const seq = get(entry, "seq");
+      if (!isObj(entry) || !(seq instanceof Num) || seq.value() !== expectedSeq) {
+        throw new WritProblem(`${ENTRIES}: line ${number} should be entry ${expectedSeq}.`);
+      }
+      if (get(entry, "prevHash") !== expectedPrev) throw new WritProblem(`${where}: its link to the previous entry is broken.`);
+      if (!truthy(get(entry, "sealed"))) {
+        try {
+          if (!("payload" in entry) || !("payloadSha256" in entry)) throw new TypeError("incomplete");
+          if ((await sha256Hex(canonicalBytes(entry.payload))) !== entry.payloadSha256) {
+            throw new WritProblem(`${where}: the payload was changed after it was recorded.`);
+          }
+          if ((await entryHash(entry)) !== get(entry, "entryHash")) {
+            throw new WritProblem(`${where}: the entry hash doesn't match its contents.`);
+          }
+        } catch (error) {
+          if (error instanceof WritProblem) throw error;
+          throw new WritProblem(`${where}: the entry is incomplete.`);
+        }
+        full.set(expectedSeq, entry);
+      }
+      const hash = get(entry, "entryHash");
+      if (!isStr(hash) || !(await signatureOk(key, get(entry, "signature"), utf8.encode(hash)))) {
+        throw new WritProblem(`${where}: the signature is invalid (not made by this key).`);
+      }
+      expectedPrev = hash;
+      expectedSeq++;
+    }
+    const headSeq = expectedSeq - 1;
+    const recorded = get(ledger, "headSeq");
+    if (!(recorded instanceof Num) || recorded.value() !== headSeq || expectedPrev !== get(ledger, "headHash")) {
+      throw new WritProblem(`${ENTRIES}: the chain ends at entry ${headSeq}, not at the head the manifest records (entry ${show(recorded)}).`);
+    }
+    return full;
+  }
+
+  const leafOf = async (entryHashHex) => sha256(concat(new Uint8Array([0]), fromHex(entryHashHex)));
+  const node = async (l, r) => sha256(concat(new Uint8Array([1]), l, r));
+  async function inclusionOk(index, size, leaf, proof, root) {
+    if (!(index >= 0 && index < size)) return false;
+    let fn = index, sn = size - 1, r = leaf;
+    for (const p of proof) {
+      if (sn === 0) return false;
+      if (fn % 2 === 1 || fn === sn) {
+        r = await node(p, r);
+        if (fn % 2 === 0) while (fn && fn % 2 === 0) { fn = Math.floor(fn / 2); sn = Math.floor(sn / 2); }
+      } else {
+        r = await node(r, p);
+      }
+      fn = Math.floor(fn / 2); sn = Math.floor(sn / 2);
+    }
+    return sn === 0 && equalBytes(r, root);
+  }
+
+  function der(data, pos) {
+    if (pos + 2 > data.length) throw new RangeError("truncated");
+    const tag = data[pos];
+    let length = data[pos + 1];
+    pos += 2;
+    if (length & 0x80) {
+      const count = length & 0x7f;
+      if (count < 1 || count > 4 || pos + count > data.length) throw new RangeError("bad length");
+      length = 0;
+      for (let k = 0; k < count; k++) length = length * 256 + data[pos + k];
+      pos += count;
+    }
+    if (pos + length > data.length) throw new RangeError("truncated");
+    return [tag, pos, pos + length];
+  }
+  function children(data, start, end) {
+    const out = [];
+    while (start < end) { const c = der(data, start); out.push(c); start = c[2]; }
+    return out;
+  }
+  function at(list, k) { if (k >= list.length) throw new RangeError("missing"); return list[k]; }
+  function tokenImprint(token) {
+    let [, s, e] = der(token, 0);
+    const content = at(children(token, s, e), 1);
+    const signed = at(children(token, content[1], content[2]), 0);
+    const encap = at(children(token, signed[1], signed[2]), 2);
+    const explicit = at(children(token, encap[1], encap[2]), 1);
+    const octets = at(children(token, explicit[1], explicit[2]), 0);
+    const tst = token.subarray(octets[1], octets[2]);
+    [, s, e] = der(tst, 0);
+    const imprint = at(children(tst, s, e), 2);
+    const hashed = at(children(tst, imprint[1], imprint[2]), 1);
+    return tst.subarray(hashed[1], hashed[2]);
+  }
+
+  async function checkCheckpoint(contents, manifest, key) {
+    const ledger = get(manifest, "ledger");
+    if (!isObj(ledger)) throw new WritProblem(`${MANIFEST}: the ledger section is missing.`);
+    if (!contents.has(CHECKPOINT)) throw new WritProblem(`${CHECKPOINT}: missing from the writ.`);
+    const doc = json(CHECKPOINT, contents.get(CHECKPOINT));
+    if (!isObj(doc)) throw new WritProblem(`${CHECKPOINT}: malformed.`);
+    const checkpoint = await fullEntry(get(doc, "checkpoint"), `${CHECKPOINT}: the checkpoint`, key);
+    const payload = checkpoint.payload;
+    if (get(checkpoint, "type") !== "ledger.checkpoint" || get(checkpoint, "tenantId") !== null ||
+        !isObj(payload) || get(payload, "algorithm") !== MERKLE_ALGORITHM) {
+      throw new WritProblem(`${CHECKPOINT}: not a ledger checkpoint entry.`);
+    }
+    const size = get(payload, "treeSize"), root = get(payload, "rootHash");
+    if (!isInt(size) || !(checkpoint.seq instanceof Num) || !(0 < size.value() && size.value() < checkpoint.seq.value()) ||
+        !same(get(ledger, "treeSize"), size) || !same(get(ledger, "rootHash"), root) ||
+        !same(get(ledger, "checkpointSeq"), checkpoint.seq) || get(ledger, "checkpointHash") !== checkpoint.entryHash) {
+      throw new WritProblem(`${CHECKPOINT}: doesn't match the checkpoint the manifest records.`);
+    }
+    const notes = [];
+    let stamp = get(doc, "timestamp");
+    if (stamp === null) {
+      if (truthy(get(ledger, "timestamped")) || contents.has(TIMESTAMP_FILE)) {
+        throw new WritProblem(`${CHECKPOINT}: the timestamp record is missing.`);
+      }
+      notes.push("The checkpoint has no RFC 3161 timestamp.");
+      return [checkpoint, notes];
+    }
+    const where = `${CHECKPOINT}: the timestamp`;
+    stamp = await fullEntry(stamp, where, key);
+    const sp = stamp.payload;
+    if (get(stamp, "type") !== "ledger.timestamped" || !isObj(sp) || !same(get(sp, "checkpointSeq"), checkpoint.seq) ||
+        get(sp, "checkpointHash") !== checkpoint.entryHash || !truthy(get(ledger, "timestamped"))) {
+      throw new WritProblem(`${where}: doesn't name this checkpoint.`);
+    }
+    const token = contents.get(TIMESTAMP_FILE);
+    if (!token || get(doc, "timestampToken") !== TIMESTAMP_FILE) throw new WritProblem(`${TIMESTAMP_FILE}: missing from the writ.`);
+    if ((await sha256Hex(token)) !== get(sp, "artifactSha256")) {
+      throw new WritProblem(`${TIMESTAMP_FILE}: doesn't match the hash recorded in the ledger.`);
+    }
+    let imprint;
+    try { imprint = tokenImprint(token); } catch {
+      throw new WritProblem(`${TIMESTAMP_FILE}: not an RFC 3161 timestamp token.`);
+    }
+    if (hex(imprint) !== checkpoint.entryHash) {
+      throw new WritProblem(`${TIMESTAMP_FILE}: timestamps a different hash, not this checkpoint.`);
+    }
+    notes.push(`The checkpoint is timestamped by ${show(get(sp, "tsa"))} at ${show(get(sp, "genTime"))}. The token ` +
+      "names the checkpoint's hash; check the TSA's signature with `openssl ts -verify` (see README.txt).");
+    return [checkpoint, notes];
+  }
+
+  async function checkProven(data, checkpoint, key, tenantId) {
+    const size = checkpoint.payload.treeSize.value();
+    const root = fromHex(checkpoint.payload.rootHash);
+    const full = new Map();
+    let previous = null, number = 0;
+    for (const line of lines(data)) {
+      number++;
+      if (PY_SPACE.test(line)) continue;
+      const entry = json(`${ENTRIES} line ${number}`, utf8.encode(line));
+      const seqNum = isObj(entry) ? get(entry, "seq") : null;
+      if (!isInt(seqNum) || !(0 < seqNum.value() && seqNum.value() <= size)) {
+        throw new WritProblem(`${ENTRIES}: line ${number} isn't an entry in the checkpoint.`);
+      }
+      const seq = seqNum.value();
+      const where = `${ENTRIES}: entry ${seqNum.canonical()}`;
+      if (previous !== null && seq <= previous.seq.value()) throw new WritProblem(`${where}: out of order.`);
+      await fullEntry(entry, where, key);
+      const tenant = get(entry, "tenantId");
+      if (!(tenant === null || same(tenant, tenantId))) throw new WritProblem(`${where}: belongs to another tenant.`);
+      if (previous !== null && seq === previous.seq.value() + 1 && get(entry, "prevHash") !== previous.entryHash) {
+        throw new WritProblem(`${where}: its link to the previous entry is broken.`);
+      }
+      const proof = get(entry, "proof");
+      let path = null;
+      if (Array.isArray(proof)) { try { path = proof.map(fromHex); } catch { path = null; } }
+      if (path === null || path.length > MAX_PROOF || path.some((p) => p.length !== 32) ||
+          !(await inclusionOk(seq - 1, size, await leafOf(entry.entryHash), path, root))) {
+        throw new WritProblem(`${where}: its Merkle proof doesn't lead to the checkpoint.`);
+      }
+      full.set(seq, entry);
+      previous = entry;
+    }
+    return full;
+  }
+
+  function ledgered(full, seq, entryType, where) {
+    const entry = isInt(seq) ? full.get(seq.value()) : undefined;
+    if (!entry || get(entry, "type") !== entryType) throw new WritProblem(`${where}: not backed by a ${entryType} entry in the ledger.`);
+    if (!isObj(entry.payload)) throw new WritProblem(`${where}: the ledger entry has no payload.`);
+    return entry.payload;
+  }
+
+  async function checkIndexes(contents, full, tenantId) {
+    const notes = [];
+    for (const name of INDEXES) if (!contents.has(name)) throw new WritProblem(`${name}: missing from the writ.`);
+    for (const entry of full.values()) {
+      const tenant = get(entry, "tenantId");
+      if (!(tenant === null || same(tenant, tenantId))) {
+        throw new WritProblem(`${ENTRIES}: entry ${show(entry.seq)} belongs to another tenant but isn't sealed.`);
+      }
+    }
+    const list = (name) => {
+      const items = json(name, contents.get(name));
+      if (!Array.isArray(items)) throw new TypeError(`${name} is not a list`);
+      return items;
+    };
+    let i = 0;
+    for (const run of list("runs.json")) {
+      const where = `runs.json item ${++i}`;
+      const payload = ledgered(full, get(run, "ledgerSeq"), "run.imported", where);
+      if (!same(get(payload, "runId"), get(run, "runId")) || !same(get(payload, "artifactSha256"), get(run, "artifactSha256"))) {
+        throw new WritProblem(`${where}: doesn't match ledger entry ${show(get(run, "ledgerSeq"))}.`);
+      }
+      const raw = get(run, "rawPath");
+      if (raw !== null && (await sha256Hex(contents.get(raw) || new Uint8Array())) !== get(run, "artifactSha256")) {
+        throw new WritProblem(`${raw}: doesn't match the run's recorded artifact hash.`);
+      }
+    }
+    i = 0;
+    for (const doc of list("documents.json")) {
+      const where = `documents.json item ${++i}`;
+      const payload = ledgered(full, get(doc, "ledgerSeq"), "document.added", where);
+      const path = get(doc, "path");
+      if (!same(get(payload, "artifactSha256"), get(doc, "artifactSha256")) || !contents.has(path)) {
+        throw new WritProblem(`${where}: doesn't match ledger entry ${show(get(doc, "ledgerSeq"))}.`);
+      }
+      if ((await sha256Hex(contents.get(path))) !== payload.artifactSha256) {
+        throw new WritProblem(`${path}: doesn't match the hash recorded in the ledger.`);
+      }
+    }
+    const texts = [
+      ["rulings.json", "ruling.recorded", "rulingId", [["note", "noteSha256"]]],
+      ["exceptions.json", "exception.created", "exceptionId",
+        [["justification", "justificationSha256"], ["ownerName", "ownerNameSha256"]]],
+    ];
+    for (const [name, entryType, idField, fields] of texts) {
+      i = 0;
+      for (const item of list(name)) {
+        const where = `${name} item ${++i}`;
+        const payload = ledgered(full, get(item, "ledgerSeq"), entryType, where);
+        if (!same(get(payload, idField), get(item, idField))) {
+          throw new WritProblem(`${where}: doesn't match ledger entry ${show(get(item, "ledgerSeq"))}.`);
+        }
+        for (const [textField, hashField] of fields) {
+          if (truthy(get(item, `${textField}Redacted`))) {
+            notes.push(`${where}: ${textField} is redacted, so its hash isn't compared.`);
+            continue;
+          }
+          const text = get(item, textField);
+          if (!isStr(text) || (await sha256Hex(utf8.encode(text))) !== get(payload, hashField)) {
+            throw new WritProblem(`${where}: the ${textField} differs from what was ledgered.`);
+          }
+        }
+      }
+    }
+    return notes;
+  }
+
+  async function verifyWrit(bytes, expectedKeyId, fileName = "writ.zip") {
+    let manifest, key, contents, full, notes;
+    try {
+      const buf = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+      const all = members(readZip(buf, fileName));
+      if (!all.has(MANIFEST)) throw new WritProblem(`${MANIFEST}: missing, so this is not a writ.`);
+      manifest = json(MANIFEST, await readMember(buf, all.get(MANIFEST)));
+      key = await checkManifest(manifest);
+      if (expectedKeyId && key.id !== expectedKeyId.trim().toLowerCase()) {
+        throw new WritProblem(`${MANIFEST}: signed by key ${key.id}, not the expected key ${expectedKeyId}.`);
+      }
+      contents = await checkFiles(buf, all, manifest);
+      const pem = contents.get(PUBLIC_KEY);
+      if (!pem || new TextDecoder().decode(pem).trim() !== manifest.publicKey.pem.trim()) {
+        throw new WritProblem(`${PUBLIC_KEY}: doesn't match the key in the manifest.`);
+      }
+      if (!contents.has(ENTRIES)) throw new WritProblem(`${ENTRIES}: missing from the writ.`);
+      const tenant = get(manifest, "tenant");
+      const tenantId = get(tenant, "id");
+      let ledgerNotes = [];
+      if (manifest.format === FORMAT_V1) {
+        full = await checkLedgerV1(contents.get(ENTRIES), manifest, key);
+      } else {
+        const [checkpoint, cpNotes] = await checkCheckpoint(contents, manifest, key);
+        ledgerNotes = cpNotes;
+        full = await checkProven(contents.get(ENTRIES), checkpoint, key, tenantId);
+      }
+      notes = [...ledgerNotes, ...(await checkIndexes(contents, full, tenantId))];
+    } catch (error) {
+      if (error instanceof WritProblem) return { ok: false, message: error.message, notes: [] };
+      return { ok: false, message: `The writ is malformed (${error.name}: ${error.message}).`, notes: [] };
+    }
+    const ledger = manifest.ledger;
+    if (!expectedKeyId) {
+      notes.push(`Signed by key ${key.id}. Pass --key-id with the ID the tenant owner gives you (adj ledger key) to prove it's their key.`);
+    }
+    const chain = manifest.format === FORMAT_V1
+      ? `ledger entries 1 to ${show(ledger.headSeq)} form an unbroken signed chain (head ${String(ledger.headHash).slice(0, 16)})`
+      : `${full.size} signed ledger entries are proven in checkpoint ${show(ledger.checkpointSeq)} (entries 1 to ${show(ledger.treeSize)}, root ${String(ledger.rootHash).slice(0, 16)})`;
+    return { ok: true, message: `Writ verified: ${contents.size} files match the signed manifest; ${chain}; key ${key.id}.`, notes };
+  }
+
+  window.verifyWrit = verifyWrit;
+
+  // ---------------------------------------------------------------- page
+  const $ = (id) => document.getElementById(id);
+  async function run(file) {
+    const box = $("result");
+    box.hidden = false;
+    box.className = "card";
+    $("verdict").textContent = "Checking…";
+    $("message").textContent = file.name;
+    $("notes").replaceChildren();
+    const key = $("key").value.trim();
+    const report = await verifyWrit(new Uint8Array(await file.arrayBuffer()), key || null, file.name);
+    box.className = "card " + (report.ok ? "ok" : "bad");
+    $("verdict").textContent = report.ok ? "Verified" : "Verification FAILED";
+    $("message").textContent = report.message;
+    for (const note of report.notes) {
+      const li = document.createElement("li");
+      li.textContent = note;
+      $("notes").append(li);
+    }
+    box.dataset.state = report.ok ? "ok" : "failed";
+  }
+  $("file").addEventListener("change", (e) => { if (e.target.files[0]) run(e.target.files[0]); });
+  const drop = $("drop");
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => {
+    e.preventDefault(); drop.classList.remove("over");
+    if (e.dataTransfer.files[0]) run(e.dataTransfer.files[0]);
+  });
+})();
+</script>
+</body>
+</html>

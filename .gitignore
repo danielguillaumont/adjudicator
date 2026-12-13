@@ -61,6 +61,8 @@ local-data/
 # Adjudicator local data: database, artifacts, keys, salts. Never commit.
 /data/
 *.pem
+# The demo TSA's public root certificate (fictional, no key), for the sample writ's OpenSSL check.
+!docs/sample-writ/demo-tsa-root.pem
 *.key
 *.pfx
 .hypothesis/

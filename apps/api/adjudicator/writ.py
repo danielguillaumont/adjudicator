@@ -7,7 +7,8 @@ justifications and owner names) is redacted here. ``render_summary``
 ``package`` signs a manifest and zips it all. ``export_writ`` does the three
 and records a ``writ.exported`` ledger entry.
 
-Layout (format ``adjudicator-writ/1``, verified by ``writ_verify``):
+Layout (format ``adjudicator-writ/2``, verified by ``writ_verify``, which also
+still verifies ``/1`` writs):
 
     manifest.json              signed: files + sha256, ledger head, public key
     summary.html               self-contained report, no external requests
@@ -15,18 +16,23 @@ Layout (format ``adjudicator-writ/1``, verified by ``writ_verify``):
     controls/<ref>/results.json  redacted results of mapped checks in the period
     controls/<ref>/evidence/*  attached manual evidence (PDF/PNG)
     runs.json, documents.json, rulings.json, exceptions.json   ledger-backed indexes
-    ledger/entries.jsonl       the chain from entry 1; other tenants sealed
+    ledger/entries.jsonl       this tenant's and tenant-less entries, each with a
+                               Merkle inclusion proof; other tenants' are left out
+    ledger/checkpoint.json     the signed checkpoint the proofs lead to, and its
+                               RFC 3161 timestamp record if there is one
+    ledger/timestamp.tst       the timestamp token (only when timestamped)
     ledger/public-key.pem
     raw/*.json                 only with include_raw (unredacted tool output)
-    verify.py, README.txt
+    verify.py, verify.html, README.txt
 
-See docs/adr/0010-writ-format.md.
+See docs/adr/0010-writ-format.md and docs/adr/0025-writ-proofs.md.
 """
 
 from __future__ import annotations
 
 import io
 import json
+import logging
 import re
 import uuid
 import zipfile
@@ -36,12 +42,13 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Final
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from adjudicator import __version__, writ_verify
+from adjudicator import __version__, checkpoints, merkle, writ_verify
 from adjudicator.artifacts import read_blob
 from adjudicator.branding import PRODUCT_NAME
+from adjudicator.checkpoints import Checkpoint
 from adjudicator.dockets import ControlDocket, check_titles, framework_dockets
 from adjudicator.drift import cadence, day_coverage, drift_events
 from adjudicator.history import control_timelines
@@ -69,6 +76,8 @@ from adjudicator.status import STATUS_LABELS
 from adjudicator.timeline import Coverage, DayStatus
 
 FORMAT: Final = writ_verify.FORMAT
+VERIFY_HTML: Final = Path(writ_verify.__file__).with_name("writ_verify.html")
+logger = logging.getLogger(__name__)
 _EXTENSIONS: Final = {"application/pdf": "pdf", "image/png": "png", "application/json": "json"}
 _SAFE: Final = re.compile(r"[^A-Za-z0-9._-]+")
 
@@ -166,6 +175,11 @@ class WritContent:
     head_seq: int
     head_hash: str
     entries: list[dict[str, Any]]
+    tree_size: int
+    root_hash: str
+    checkpoint_entry: dict[str, Any] | None  # None only in an unsigned preview
+    timestamp_entry: dict[str, Any] | None
+    timestamp_token: bytes | None
     controls: list[ControlView]
     results: dict[str, list[dict[str, Any]]]
     runs: list[dict[str, Any]]
@@ -177,8 +191,9 @@ class WritContent:
     files: dict[str, bytes] = field(default_factory=dict)  # evidence and raw files
 
     @property
-    def sealed_count(self) -> int:
-        return sum(1 for e in self.entries if e.get("sealed"))
+    def omitted_count(self) -> int:
+        """Entries in the checkpointed tree that this writ leaves out (other tenants')."""
+        return self.tree_size - len(self.entries)
 
 
 def _aware(value: datetime) -> datetime:
@@ -213,15 +228,7 @@ def _ledger_index(
     return {str(payload.get(id_field)): seq for seq, payload in rows}
 
 
-def _entry_json(entry: EntryView, tenant: Tenant) -> dict[str, Any]:
-    if entry.tenant_id not in (None, str(tenant.id)):
-        return {
-            "seq": entry.seq,
-            "sealed": True,
-            "prevHash": entry.prev_hash,
-            "entryHash": entry.entry_hash,
-            "signature": entry.signature,
-        }
+def _entry_json(entry: EntryView) -> dict[str, Any]:
     return {
         "seq": entry.seq,
         "tenantId": entry.tenant_id,
@@ -250,6 +257,84 @@ def _seq(index: dict[str, int], key: str, what: str) -> int:
     return index[key]
 
 
+@dataclass(frozen=True)
+class _Proven:
+    entries: list[dict[str, Any]]
+    tree_size: int
+    root_hash: str
+    checkpoint_entry: dict[str, Any] | None
+    timestamp_entry: dict[str, Any] | None
+    timestamp_token: bytes | None
+
+
+def _current_checkpoint(session: Session) -> Checkpoint | None:
+    """The latest checkpoint, if nothing but checkpoints and timestamps came after the
+    entries it covers."""
+    latest = checkpoints.all_checkpoints(session)
+    if not latest:
+        return None
+    head = latest[-1]
+    later = session.scalar(
+        select(func.count())
+        .select_from(LedgerEntry)
+        .where(
+            LedgerEntry.seq > head.tree_size,
+            LedgerEntry.entry_type.not_in([checkpoints.CHECKPOINT, checkpoints.TIMESTAMPED]),
+        )
+    )
+    return head if not later else None
+
+
+def _proven_entries(
+    session: Session,
+    data_dir: Path,
+    tenant: Tenant,
+    checkpoint: Checkpoint | None,
+    head_seq: int,
+) -> _Proven:
+    checkpoint = checkpoint or _current_checkpoint(session)
+    size = checkpoint.tree_size if checkpoint else head_seq
+    views = [entry for entry in iter_entries(session) if entry.seq <= size]
+    tree = merkle.Tree([merkle.leaf_hash(entry.entry_hash) for entry in views])
+    root = tree.root().hex()
+    if checkpoint is not None and root != checkpoint.root_hash:
+        raise WritRefused(
+            f"Checkpoint {checkpoint.seq} doesn't match the ledger. Run `adj ledger verify`."
+        )
+    mine = (None, str(tenant.id))
+    entries = [
+        {**_entry_json(entry), "proof": [p.hex() for p in tree.inclusion_proof(entry.seq - 1)]}
+        for entry in views
+        if entry.tenant_id in mine
+    ]
+    if checkpoint is None:
+        return _Proven(entries, size, root, None, None, None)
+    by_seq = {
+        e.seq: e
+        for e in iter_entries(session)
+        if e.seq == checkpoint.seq
+        or (
+            e.entry_type == checkpoints.TIMESTAMPED
+            and e.payload.get("checkpointSeq") == checkpoint.seq
+        )
+    }
+    stamp = next((e for s, e in sorted(by_seq.items()) if s != checkpoint.seq), None)
+    token = None
+    if stamp is not None:
+        artifact = session.get(Artifact, stamp.payload["artifactSha256"])
+        if artifact is None:
+            raise WritRefused(f"The timestamp token for entry {stamp.seq} is missing.")
+        token = read_blob(data_dir, artifact)
+    return _Proven(
+        entries,
+        size,
+        root,
+        _entry_json(by_seq[checkpoint.seq]),
+        _entry_json(stamp) if stamp else None,
+        token,
+    )
+
+
 def collect(
     session: Session,
     *,
@@ -260,8 +345,13 @@ def collect(
     include_raw: bool = False,
     actor: str = "owner",
     now: datetime | None = None,
+    checkpoint: Checkpoint | None = None,
 ) -> WritContent:
-    """Gather everything a writ contains. Reads only; records nothing."""
+    """Gather everything a writ contains. Reads only; records nothing.
+
+    ``checkpoint`` is the one the entry proofs lead to; ``export_writ`` makes it just
+    before. Without one (the unsigned preview) the latest current checkpoint is used,
+    or an unsigned tree over every entry if there isn't one."""
     now = _aware(now or utcnow())
     report = verify_database(session, data_dir, check_artifacts=False)
     if not report.ok:
@@ -434,11 +524,7 @@ def collect(
         if e.check_ref in mapped
     ]
 
-    entries = [
-        _entry_json(entry, tenant)
-        for entry in iter_entries(session)
-        if entry.seq <= report.head_seq
-    ]
+    proven = _proven_entries(session, data_dir, tenant, checkpoint, report.head_seq)
     return WritContent(
         tenant=tenant,
         framework=framework,
@@ -451,7 +537,12 @@ def collect(
         public_pem=public_key_pem(public),
         head_seq=report.head_seq,
         head_hash=report.head_hash,
-        entries=entries,
+        entries=proven.entries,
+        tree_size=proven.tree_size,
+        root_hash=proven.root_hash,
+        checkpoint_entry=proven.checkpoint_entry,
+        timestamp_entry=proven.timestamp_entry,
+        timestamp_token=proven.timestamp_token,
         controls=controls,
         results=results,
         runs=run_rows,
@@ -574,7 +665,23 @@ the one printed above, and prefer your own copy of verify.py
 (apps/api/adjudicator/writ_verify.py in the {product} repository) over the
 one in this zip. Any change to any file makes verification fail and names
 the file.
-{raw}"""
+
+Or open verify.html (from this zip, or the copy on the project site) in a
+current browser and choose this zip. It runs the same checks on your machine
+and sends nothing anywhere.
+
+The ledger entries in this writ carry Merkle inclusion proofs (RFC 9162) to
+the signed checkpoint in ledger/checkpoint.json. Entries for other tenants
+are not in the writ at all.
+{timestamp}{raw}"""
+
+_TIMESTAMP_NOTE = """
+The checkpoint is timestamped by {tsa} (RFC 3161, {gen_time}). To check
+the token with OpenSSL, using that TSA's root certificate (root.pem):
+
+    openssl ts -verify -token_in -in ledger/timestamp.tst \\
+        -digest {digest} -CAfile root.pem
+"""
 
 _RAW_WARNING = """
 WARNING: this writ includes raw tool output in raw/. Those files are NOT
@@ -586,6 +693,8 @@ def package(
     content: WritContent, *, data_dir: Path, summary_html: str
 ) -> tuple[bytes, dict[str, Any]]:
     """Sign a manifest over every file and return ``(zip bytes, manifest)``."""
+    if content.checkpoint_entry is None:
+        raise WritRefused("A writ needs a checkpoint. Export it with export_writ.")
     name = file_name(content)
     files: dict[str, bytes] = {
         "summary.html": summary_html.encode("utf-8"),
@@ -621,8 +730,16 @@ def package(
         "rulings.json": _json_bytes(content.rulings),
         "exceptions.json": _json_bytes(content.exceptions),
         "ledger/entries.jsonl": b"".join(canonical_bytes(e) + b"\n" for e in content.entries),
+        "ledger/checkpoint.json": _json_bytes(
+            {
+                "checkpoint": content.checkpoint_entry,
+                "timestamp": content.timestamp_entry,
+                "timestampToken": writ_verify.TIMESTAMP_FILE if content.timestamp_token else None,
+            }
+        ),
         "ledger/public-key.pem": content.public_pem.encode("ascii"),
         "verify.py": Path(writ_verify.__file__).read_bytes(),
+        "verify.html": VERIFY_HTML.read_bytes(),
         "README.txt": _README.format(
             product=PRODUCT_NAME,
             tenant=f"{content.tenant.display_name} ({content.tenant.primary_domain})",
@@ -632,8 +749,19 @@ def package(
             key_id=content.key_id,
             name=name,
             raw=_RAW_WARNING if content.include_raw else "",
+            timestamp=(
+                _TIMESTAMP_NOTE.format(
+                    tsa=content.timestamp_entry["payload"].get("tsa"),
+                    gen_time=content.timestamp_entry["payload"].get("genTime"),
+                    digest=content.checkpoint_entry["entryHash"],
+                )
+                if content.timestamp_entry
+                else ""
+            ),
         ).encode("utf-8"),
     }
+    if content.timestamp_token:
+        files[writ_verify.TIMESTAMP_FILE] = content.timestamp_token
     files.update({path: _json_bytes(rows) for path, rows in content.results.items()})
     files.update(content.files)
 
@@ -660,10 +788,13 @@ def package(
         "redacted": True,
         "includesRaw": content.include_raw,
         "ledger": {
-            "headSeq": content.head_seq,
-            "headHash": content.head_hash,
+            "checkpointSeq": content.checkpoint_entry["seq"],
+            "checkpointHash": content.checkpoint_entry["entryHash"],
+            "treeSize": content.tree_size,
+            "rootHash": content.root_hash,
             "entries": len(content.entries),
-            "sealedEntries": content.sealed_count,
+            "omittedEntries": content.omitted_count,
+            "timestamped": content.timestamp_token is not None,
         },
         "publicKey": {"pem": content.public_pem, "keyId": content.key_id},
         "files": [
@@ -685,6 +816,22 @@ def package(
             info.external_attr = 0o644 << 16
             archive.writestr(info, data)
     return buffer.getvalue(), manifest
+
+
+def _timestamp_if_configured(session: Session, head: Checkpoint, actor: str) -> Checkpoint:
+    """With ADJ_TSA_URL set, timestamp the writ's checkpoint. A TSA that's down or answers
+    badly doesn't stop the export: the writ goes out without a timestamp."""
+    from adjudicator import timestamping
+    from adjudicator.config import get_settings
+
+    if not get_settings().tsa_url:
+        return head
+    try:
+        timestamping.timestamp_with_settings(session, actor=actor, checkpoint_seq=head.seq)
+    except Exception as error:  # noqa: BLE001 - any TSA failure leaves the writ untimestamped
+        session.rollback()
+        logger.warning("Writ exported without a timestamp: %s", error)
+    return head
 
 
 @dataclass(frozen=True)
@@ -709,6 +856,16 @@ def export_writ(
     """Build, sign and ledger a writ. Commits the ``writ.exported`` entry."""
     from adjudicator.writ_summary import render_summary
 
+    try:
+        verified = verify_database(session, data_dir, check_artifacts=False)
+        if verified.ok and verified.head_seq:
+            # Only checkpoint a ledger that verifies; collect refuses the rest.
+            head = checkpoints.create(session, data_dir=data_dir, actor=actor)
+            head = _timestamp_if_configured(session, head, actor)
+        else:
+            head = None
+    except checkpoints.CheckpointProblem as error:
+        raise WritRefused(str(error)) from None
     content = collect(
         session,
         data_dir=data_dir,
@@ -718,6 +875,7 @@ def export_writ(
         include_raw=include_raw,
         actor=actor,
         now=now,
+        checkpoint=head,
     )
     data, manifest = package(content, data_dir=data_dir, summary_html=render_summary(content))
     manifest_bytes = _json_bytes(manifest)
@@ -733,6 +891,7 @@ def export_writ(
             "periodFrom": period.start.isoformat(),
             "periodTo": period.end.isoformat(),
             "headSeq": content.head_seq,
+            "checkpointSeq": content.checkpoint_entry["seq"] if content.checkpoint_entry else None,
             "manifestSha256": sha256_bytes(manifest_bytes),
             "zipSha256": sha256_bytes(data),
             "fileCount": len(manifest["files"]) + 1,

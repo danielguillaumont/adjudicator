@@ -112,3 +112,25 @@ def test_bad_arguments() -> None:
     assert not merkle.verify_inclusion(5, 3, leaves[0], [], merkle.root(leaves))
     assert not merkle.verify_consistency(2, 2, b"", b"", [b""])
     assert not merkle.verify_consistency(1, 3, b"", b"", [])
+
+
+@pytest.mark.parametrize("n", [1, 2, 3, 5, 8, 13, 31, 64, 100])
+def test_tree_matches_the_plain_functions(n: int) -> None:
+    leaves = _leaves(n)
+    tree = merkle.Tree(leaves)
+    assert tree.root() == merkle.root(leaves) and len(tree) == n
+    for i in range(n):
+        assert tree.inclusion_proof(i) == merkle.inclusion_proof(i, leaves)
+    with pytest.raises(ValueError):
+        tree.inclusion_proof(n)
+
+
+def test_tree_is_fast_for_a_big_ledger() -> None:
+    import time
+
+    tree = merkle.Tree(_leaves(5000))
+    started = time.perf_counter()
+    top = tree.root()
+    for i in range(0, 5000, 7):
+        assert merkle.verify_inclusion(i, 5000, tree.leaves[i], tree.inclusion_proof(i), top)
+    assert time.perf_counter() - started < 5

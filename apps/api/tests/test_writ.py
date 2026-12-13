@@ -93,8 +93,15 @@ def test_export_then_verify_passes(story: Session, data_dir: Path, tmp_path: Pat
     assert report.message.startswith("Writ verified:")
 
     manifest = writ.manifest
-    assert manifest["format"] == "adjudicator-writ/1"
-    assert manifest["ledger"]["headSeq"] == head_before
+    assert manifest["format"] == "adjudicator-writ/2"
+    # Export checkpoints every entry so far, then the writ is proven against it.
+    checkpoint = story.get(LedgerEntry, manifest["ledger"]["checkpointSeq"])
+    assert checkpoint is not None and checkpoint.entry_type == "ledger.checkpoint"
+    assert checkpoint.seq == head_before + 1
+    assert manifest["ledger"]["treeSize"] == head_before
+    assert manifest["ledger"]["rootHash"] == checkpoint.payload["rootHash"]
+    assert manifest["ledger"]["timestamped"] is False
+    assert "proven in checkpoint" in report.message
     assert manifest["period"] == {
         "from": "2026-09-01",
         "to": "2026-11-29",
@@ -106,10 +113,18 @@ def test_export_then_verify_passes(story: Session, data_dir: Path, tmp_path: Pat
     # The export itself is ledgered after the head it covers.
     entry = story.get(LedgerEntry, writ.ledger_seq)
     assert entry is not None and entry.entry_type == "writ.exported"
-    assert entry.seq == head_before + 1
-    assert entry.payload["headSeq"] == head_before
+    assert entry.seq == head_before + 2
+    assert entry.payload["checkpointSeq"] == head_before + 1
     names = set(_members(writ.data))
-    assert {"manifest.json", "summary.html", "verify.py", "ledger/entries.jsonl"} <= names
+    assert {
+        "manifest.json",
+        "summary.html",
+        "verify.py",
+        "verify.html",
+        "ledger/entries.jsonl",
+        "ledger/checkpoint.json",
+    } <= names
+    assert "ledger/timestamp.tst" not in names
     assert not any(name.startswith("raw/") for name in names)
 
 
@@ -201,7 +216,7 @@ def test_unsafe_zip_paths_are_refused(tmp_path: Path) -> None:
 # ------------------------------------------------------------------ privacy
 
 
-def test_other_tenants_are_sealed(story: Session, data_dir: Path) -> None:
+def test_other_tenants_are_left_out(story: Session, data_dir: Path, tmp_path: Path) -> None:
     other = Tenant(display_name="Other Practice (fictional)", primary_domain="other.example")
     story.add(other)
     story.flush()
@@ -214,16 +229,14 @@ def test_other_tenants_are_sealed(story: Session, data_dir: Path) -> None:
         payload={"displayName": other.display_name, "primaryDomain": other.primary_domain},
     )
     story.commit()
-    members = _members(_export(story, data_dir).data)
+    writ = _export(story, data_dir)
+    members = _members(writ.data)
     entries = [json.loads(line) for line in members["ledger/entries.jsonl"].splitlines()]
-    sealed = [e for e in entries if e.get("sealed")]
-    assert len(sealed) == 1 and set(sealed[0]) == {
-        "seq",
-        "sealed",
-        "prevHash",
-        "entryHash",
-        "signature",
-    }
+    other_seq = story.scalar(select(LedgerEntry.seq).where(LedgerEntry.tenant_id == other.id))
+    assert other_seq not in {e["seq"] for e in entries}
+    assert all(not e.get("sealed") and "proof" in e for e in entries)
+    assert writ.manifest["ledger"]["omittedEntries"] == 1
+    assert verify_writ(_save(tmp_path, writ.data)).ok
     for name, data in members.items():
         assert b"other.example" not in data and b"Other Practice" not in data, name
 

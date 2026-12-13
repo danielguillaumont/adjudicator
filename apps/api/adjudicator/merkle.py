@@ -144,3 +144,50 @@ def verify_consistency(
         fn >>= 1
         sn >>= 1
     return fr == first_root and sr == second_root and sn == 0
+
+
+class Tree:
+    """A fixed tree with memoised subtree roots, for many proofs over the same leaves.
+
+    ``inclusion_proof`` on a bare list recomputes subtree roots on every call; a writ
+    needs one proof per entry, so this keeps each subtree's root once (O(n) roots in
+    all, O(log n) per proof).
+    """
+
+    def __init__(self, leaves: Sequence[bytes]) -> None:
+        self.leaves = list(leaves)
+        self._roots: dict[tuple[int, int], bytes] = {}
+
+    def __len__(self) -> int:
+        return len(self.leaves)
+
+    def root(self, lo: int = 0, hi: int | None = None) -> bytes:
+        hi = len(self.leaves) if hi is None else hi
+        n = hi - lo
+        if n == 0:
+            return _sha256(b"")
+        if n == 1:
+            return self.leaves[lo]
+        key = (lo, hi)
+        found = self._roots.get(key)
+        if found is None:
+            k = _split(n)
+            found = node_hash(self.root(lo, lo + k), self.root(lo + k, hi))
+            self._roots[key] = found
+        return found
+
+    def inclusion_proof(self, index: int) -> list[bytes]:
+        """PATH(index, D_n), the same as ``inclusion_proof(index, leaves)``."""
+        if not 0 <= index < len(self.leaves):
+            raise ValueError("The entry isn't in this tree.")
+        lo, hi = 0, len(self.leaves)
+        siblings: list[bytes] = []
+        while hi - lo > 1:
+            k = _split(hi - lo)
+            if index < lo + k:
+                siblings.append(self.root(lo + k, hi))
+                hi = lo + k
+            else:
+                siblings.append(self.root(lo, lo + k))
+                lo += k
+        return siblings[::-1]
