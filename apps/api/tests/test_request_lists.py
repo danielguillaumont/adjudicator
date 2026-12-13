@@ -376,3 +376,13 @@ def test_answered_lists_travel_in_the_writ(story: Session, data_dir: Path, tmp_p
     path = tmp_path / "w.zip"
     path.write_bytes(writ.data)
     assert verify_writ(path).ok
+
+
+def test_demo_seed_finds_a_tenant_created_by_an_upload(story: Session, data_dir: Path) -> None:
+    """In CI an upload creates the tenant before the demo seed runs, so it isn't flagged
+    as the demo tenant; the seed must still find it (by GUID, like the other seeds)."""
+    tenant = _tenant(story)
+    tenant.is_demo = False
+    story.commit()
+    assert demo.seed_requests(story, data_dir) == 1
+    assert demo.seed_requests(story, data_dir) == 0  # idempotent

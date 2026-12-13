@@ -499,10 +499,12 @@ def seed_requests(
     from adjudicator.models import RequestList
     from adjudicator.request_lists import add_link, decide_link, import_list
 
-    tenant = session.scalars(select(Tenant).where(Tenant.is_demo.is_(True))).first()
     path = fixture_dir / "sample-request-list.csv"
-    if tenant is None or not path.is_file():
+    if not path.is_file():
         return 0
+    # The same tenant the other seeds use, found by GUID (an upload before seeding may
+    # have created it, so it isn't necessarily flagged as the demo tenant).
+    tenant = ensure_demo_tenant(session, load_story(FIXTURE_DIR), data_dir)
     if session.scalar(
         select(RequestList).where(
             RequestList.tenant_id == tenant.id, RequestList.title == REQUEST_LIST_TITLE
