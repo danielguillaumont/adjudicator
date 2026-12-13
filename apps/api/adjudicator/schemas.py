@@ -241,6 +241,8 @@ class ImportResponse(ApiModel):
     tenant_created: bool
     message: str
     run: RunSummary
+    # Every run from the file: several for a multi-tenant Maester report, else just ``run``.
+    runs: list[RunSummary] = []
 
 
 class LedgerRow(ApiModel):

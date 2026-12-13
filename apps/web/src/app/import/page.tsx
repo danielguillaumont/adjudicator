@@ -36,8 +36,18 @@ function ResultNotice({ result }: { result: ImportResponse }) {
         <div className="min-w-0 text-[13px] leading-[19px]">
           <p className="font-semibold">{result.created ? "Imported" : "Already imported"}</p>
           <p className="mt-1 text-text-secondary">{result.message}</p>
-          <p className="mt-1 text-text-muted">{outcomeSummary(result.run.outcomeCounts)}</p>
-          {result.tenantCreated && (
+          {(result.runs?.length ?? 1) > 1 ? (
+            <ul className="mt-1 text-text-muted">
+              {result.runs?.map((run) => (
+                <li key={run.id}>
+                  {run.tenantName}: {outcomeSummary(run.outcomeCounts)}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1 text-text-muted">{outcomeSummary(result.run.outcomeCounts)}</p>
+          )}
+          {result.tenantCreated && (result.runs?.length ?? 1) === 1 && (
             <p className="mt-1 text-text-muted">
               A new tenant was created from the file: {result.run.tenantName}.
             </p>

@@ -359,3 +359,61 @@ def test_demo_seed_apply_is_idempotent(
     with Session(engine) as session:
         tenant = session.scalars(select(Tenant)).one()
         assert tenant.is_demo
+
+
+MAESTER_MERGED = FIXTURES / "contract" / "maester" / "v2.1" / "MultiTenantReport-contract.json"
+
+
+def test_multi_tenant_report_imports_one_run_per_tenant(session: Session, data_dir: Path) -> None:
+    from adjudicator.importer import import_runs
+
+    data = MAESTER_MERGED.read_bytes()
+    outcomes = import_runs(session, tool="maester", data=data, data_dir=data_dir)
+    assert [o.created for o in outcomes] == [True, True]
+    assert {o.run.tenant.display_name for o in outcomes} == {
+        "Harbourline Dental Group (fictional)",
+        "Larchmont Legal LLP (fictional)",
+    }
+    # The file is stored once and both runs point at it.
+    assert session.scalar(select(func.count()).select_from(Artifact)) == 1
+    assert {o.run.artifact_sha256 for o in outcomes} == {hashlib.sha256(data).hexdigest()}
+    again = import_runs(session, tool="maester", data=data, data_dir=data_dir)
+    assert [o.created for o in again] == [False, False]
+    with pytest.raises(ImportRefused, match="runs for 2 tenants"):
+        import_run(session, tool="maester", data=data, data_dir=data_dir)
+
+
+def test_multi_tenant_report_into_one_tenant_takes_only_its_run(
+    session: Session, data_dir: Path
+) -> None:
+    from adjudicator.importer import import_runs
+
+    data = MAESTER_MERGED.read_bytes()
+    larchmont = Tenant(
+        display_name="Larchmont Legal LLP (fictional)",
+        tenant_guid="3c9e1f47-8b2d-4e6a-9f05-7d1a2b4c6e80",
+        primary_domain="larchmont.example",
+    )
+    other = Tenant(display_name="Someone else (fictional)", primary_domain="else.example")
+    other.tenant_guid = "11111111-2222-4333-8444-555555555555"
+    session.add_all([larchmont, other])
+    session.commit()
+    (outcome,) = import_runs(
+        session, tool="maester", data=data, data_dir=data_dir, tenant_id=larchmont.id
+    )
+    assert outcome.created and outcome.run.tenant_id == larchmont.id
+    assert "1 other tenant in the report were skipped" in outcome.message
+    assert session.scalar(select(func.count()).select_from(Tenant)) == 2
+    with pytest.raises(ImportRefused, match="none is Someone else"):
+        import_runs(session, tool="maester", data=data, data_dir=data_dir, tenant_id=other.id)
+
+
+def test_multi_tenant_upload_reports_every_run(client: TestClient) -> None:
+    response = _upload(client, "maester", MAESTER_MERGED)
+    assert response.status_code == 201, response.text
+    body = response.json()
+    assert len(body["runs"]) == 2
+    assert body["message"] == "Multi-tenant report: 2 of 2 tenant runs imported."
+    again = _upload(client, "maester", MAESTER_MERGED)
+    assert again.status_code == 200
+    assert "the rest were already present" in again.json()["message"]

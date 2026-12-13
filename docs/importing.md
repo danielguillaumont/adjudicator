@@ -8,6 +8,20 @@ Adjudicator doesn't run the tools. You run ScubaGear, Maester or Prowler as usua
 | Maester | `TestResults-<date>.json` written by `Invoke-Maester` (in `test-results/` by default) |
 | Prowler | `prowler-output-<...>.ocsf.json` written by `prowler m365 -M json-ocsf` (in `output/`) |
 
+## Supported versions
+
+These are the versions the parser contract tests cover (`fixtures/contract/`). Other versions usually work; a file the parser can't read is refused with the reason, never guessed at.
+
+<!-- supported-versions:start -->
+| Tool | Version tested | File | Parser |
+| --- | --- | --- | --- |
+| Maester | 1.3.0 | results file | `maester-1` |
+| Maester | 2.1.0 | multi-tenant report (Merge-MtMaesterResult), 2 tenants | `maester-1` |
+| Maester | 2.1.0 | results file | `maester-1` |
+| ScubaGear | 2.0.0 | results file | `scubagear-1` |
+| Prowler | 5.56.0 | results file | `prowler-ocsf-1` |
+<!-- supported-versions:end -->
+
 ## In the web app
 
 Open **Import results**, choose the tool and the file, and leave the tenant on **Detect from the file**. The tenant is matched by its Microsoft tenant ID; the first import for a tenant creates it.
@@ -47,6 +61,10 @@ curl.exe -H "X-Adjudicator-Client: script" -F tool=maester -F "file=@TestResults
 ```
 
 The response is `201` for a new run and `200` when the same file was already imported. Errors are `413` (over 50 MB), `422` (not the claimed tool's output, with the reason) and `409` (wrong tenant).
+
+## Maester multi-tenant reports
+
+A report from `Merge-MtMaesterResult` (Maester 2.1+) holds results for several tenants. Importing it creates **one run per tenant**, matched by each tenant's ID, from a single stored file (`docs/adr/0018-multi-tenant-reports.md`). If you choose a tenant when uploading, or upload with an ingest token, only that tenant's run is imported. A report where a tenant has no ID, or the same tenant appears twice, is refused.
 
 ## Prowler
 

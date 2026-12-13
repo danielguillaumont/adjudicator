@@ -30,6 +30,16 @@ def detect_tool(data: bytes) -> ToolName | None:
     return None
 
 
+def parse_runs_for_tool(tool: ToolName, data: bytes) -> tuple[ParsedRun, ...]:
+    """Every run in ``data``: several for a multi-tenant Maester report, else one."""
+    if tool == "maester":
+        try:
+            return maester.parse_merged(data)
+        except ParseError:
+            pass
+    return (parse_for_tool(tool, data),)
+
+
 def parse_for_tool(tool: ToolName, data: bytes) -> ParsedRun:
     """Parse ``data`` as ``tool`` output, naming the right tool when it is the other one."""
     try:
@@ -52,4 +62,5 @@ __all__ = [
     "ToolName",
     "detect_tool",
     "parse_for_tool",
+    "parse_runs_for_tool",
 ]

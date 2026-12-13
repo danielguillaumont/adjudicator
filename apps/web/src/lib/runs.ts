@@ -30,6 +30,8 @@ export type ImportResponse = {
   tenantCreated: boolean;
   message: string;
   run: RunSummary;
+  /** Every run from the file: one per tenant for a multi-tenant Maester report. */
+  runs?: RunSummary[];
 };
 
 export function listTenants(): Promise<Tenant[]> {
