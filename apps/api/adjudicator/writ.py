@@ -22,6 +22,8 @@ still verifies ``/1`` writs):
                                RFC 3161 timestamp record if there is one
     ledger/timestamp.tst       the timestamp token (only when timestamped)
     ledger/public-key.pem
+    oscal/assessment-results.json  the same evidence as OSCAL 1.2.3 Assessment Results
+    oscal/poam.json            OSCAL POA&M of open items and accepted risks (if any)
     raw/*.json                 only with include_raw (unredacted tool output)
     verify.py, verify.html, README.txt
 
@@ -45,7 +47,7 @@ from typing import Any, Final
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from adjudicator import __version__, checkpoints, merkle, writ_verify
+from adjudicator import __version__, checkpoints, merkle, oscal_export, writ_verify
 from adjudicator.artifacts import read_blob
 from adjudicator.branding import PRODUCT_NAME
 from adjudicator.checkpoints import Checkpoint
@@ -670,6 +672,10 @@ Or open verify.html (from this zip, or the copy on the project site) in a
 current browser and choose this zip. It runs the same checks on your machine
 and sends nothing anywhere.
 
+oscal/ holds the same evidence as OSCAL 1.2.3 Assessment Results and, when
+anything is open, a POA&M, for GRC tools that read OSCAL. They are covered
+by the signed manifest like every other file.
+
 The ledger entries in this writ carry Merkle inclusion proofs (RFC 9162) to
 the signed checkpoint in ledger/checkpoint.json. Entries for other tenants
 are not in the writ at all.
@@ -762,6 +768,10 @@ def package(
     }
     if content.timestamp_token:
         files[writ_verify.TIMESTAMP_FILE] = content.timestamp_token
+    files[oscal_export.AR_PATH] = _json_bytes(oscal_export.assessment_results(content))
+    plan = oscal_export.poam(content)
+    if plan is not None:
+        files[oscal_export.POAM_PATH] = _json_bytes(plan)
     files.update({path: _json_bytes(rows) for path, rows in content.results.items()})
     files.update(content.files)
 

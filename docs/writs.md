@@ -38,6 +38,7 @@ A period can't end in the future and covers at most 400 days. Every export is re
 | `ledger/public-key.pem` | The ledger's public key. The private key never leaves `data/keys`. |
 | `manifest.json` | Every file with its SHA-256 and size, the period, the checkpoint (sequence, tree size, root, hash) and the public key. Signed with the ledger key. Format `adjudicator-writ/2`. |
 | `verify.py`, `verify.html`, `README.txt` | The offline verifiers (Python, and the same checks in a browser) and how to run them. |
+| `oscal/assessment-results.json`, `oscal/poam.json` | The same evidence as OSCAL 1.2.3 Assessment Results and (when anything is open) a POA&M, for GRC tools. See [oscal.md](oscal.md). |
 | `raw/` | Raw tool output, **only** with `--include-raw` (or the checkbox). It is not redacted. |
 
 ## Redaction

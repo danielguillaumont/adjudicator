@@ -48,3 +48,13 @@ export function summaryPath(params: { framework: string; from: string; to: strin
   if (params.tenantId) query.set("tenantId", params.tenantId);
   return `/api/writs/summary?${query.toString()}`;
 }
+
+/** Unsigned OSCAL 1.2.3 export for the same settings (the signed copies are in the writ). */
+export function oscalPath(
+  kind: "assessment-results" | "poam",
+  params: { framework: string; from: string; to: string; tenantId?: string },
+): string {
+  const query = new URLSearchParams({ framework: params.framework, from: params.from, to: params.to, kind });
+  if (params.tenantId) query.set("tenantId", params.tenantId);
+  return `/api/writs/oscal?${query.toString()}`;
+}

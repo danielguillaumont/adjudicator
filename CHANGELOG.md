@@ -23,6 +23,10 @@
 - **Fixed:** `verify.py` split ledger lines on Unicode line separators as well as newlines, so an entry whose text contained U+2028 could fail to verify.
 - The sample writ is regenerated in the new format, timestamped by the demo's fictional TSA.
 
+### v3 M4: OSCAL out
+- **OSCAL 1.2.3 Assessment Results and POA&M:** every writ now carries `oscal/assessment-results.json` (a finding per control, observations per check and document, evidence hashes) and, when anything is open, `oscal/poam.json` (open risks, and active exceptions as approved deviations with deadlines). Also `adj export oscal`, `GET /api/writs/oscal` and links on the Writs screen (ADR 0026, `docs/oscal.md`).
+- Statuses map to OSCAL without overclaiming: only a current Satisfied is "satisfied". Every export is validated against the official OSCAL schemas in CI.
+
 ## v2.0.0 — "Many Witnesses" (released 2026-12-13)
 
 ### v2 M0: Roadmap mode

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import uuid
 from datetime import date
 from typing import Annotated
@@ -11,6 +12,7 @@ from fastapi.responses import HTMLResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from adjudicator import oscal_export
 from adjudicator.config import get_settings
 from adjudicator.database import get_session
 from adjudicator.dockets import DocketProblem, NotFound, get_framework, resolve_tenant
@@ -123,6 +125,57 @@ def preview_summary(
         headers={
             "Content-Security-Policy": SUMMARY_CSP,
             "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@router.get(
+    "/oscal",
+    responses={200: {"content": {"application/json": {}}, "description": "An OSCAL document."}},
+)
+def export_oscal(
+    session: SessionDep,
+    framework: Annotated[str, Query(min_length=1, max_length=60)],
+    period_from: Annotated[str, Query(alias="from")],
+    period_to: Annotated[str, Query(alias="to")],
+    kind: Annotated[str, Query(pattern="^(assessment-results|poam)$")] = "assessment-results",
+    tenant_id: Annotated[uuid.UUID | None, Query(alias="tenantId")] = None,
+) -> Response:
+    """OSCAL 1.2.3 Assessment Results or POA&M for these settings. Unsigned and records
+    nothing; the signed copies are inside an exported writ (oscal/)."""
+    tenant, fw = _resolve(session, tenant_id, framework)
+    now = utcnow()
+    try:
+        period = parse_period(period_from, period_to, today=now.date())
+        content = collect(
+            session,
+            data_dir=get_settings().data_dir,
+            tenant=tenant,
+            framework=fw,
+            period=period,
+            actor="OSCAL export",
+            now=now,
+        )
+    except WritRefused as error:
+        raise _refused(error) from None
+    document = (
+        oscal_export.assessment_results(content)
+        if kind == "assessment-results"
+        else oscal_export.poam(content)
+    )
+    if document is None:
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND,
+            "Nothing is open for this period (no Failing, Partial or Conflicting control and no "
+            "active exception), so there is no POA&M to export.",
+        )
+    name = f"oscal-{kind}-{tenant.primary_domain}-{fw.key}-{period.start}-to-{period.end}.json"
+    return Response(
+        json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True),
+        media_type="application/json",
+        headers={
+            "Content-Disposition": f'attachment; filename="{name}"',
             "Cache-Control": "no-store",
         },
     )

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { attachmentName, defaultPeriod, periodDays, periodProblem, summaryPath } from "../src/lib/writs-format.ts";
+import { attachmentName, defaultPeriod, periodDays, periodProblem, oscalPath, summaryPath } from "../src/lib/writs-format.ts";
 
 const today = new Date("2026-11-30T15:00:00Z");
 
@@ -30,5 +30,12 @@ test("the preview path carries the chosen settings", () => {
   assert.equal(
     summaryPath({ framework: "nist-csf-2", from: "2026-09-01", to: "2026-11-29" }),
     "/api/writs/summary?framework=nist-csf-2&from=2026-09-01&to=2026-11-29",
+  );
+});
+
+test("the OSCAL paths carry the settings and the model", () => {
+  assert.equal(
+    oscalPath("poam", { framework: "cisa-scuba", from: "2026-09-01", to: "2026-11-15", tenantId: "t1" }),
+    "/api/writs/oscal?framework=cisa-scuba&from=2026-09-01&to=2026-11-15&kind=poam&tenantId=t1",
   );
 });

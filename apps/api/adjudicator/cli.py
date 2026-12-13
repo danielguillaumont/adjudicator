@@ -411,6 +411,57 @@ def _find_tenant(session: Any, value: str | None) -> Any:
     return matches[0]
 
 
+def _cmd_export_oscal(args: argparse.Namespace) -> int:
+    import json
+
+    from adjudicator import oscal_export
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import DocketProblem, get_framework
+    from adjudicator.models import utcnow
+    from adjudicator.writ import WritRefused, collect, parse_period
+
+    settings = get_settings()
+    now = utcnow()
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+            framework = get_framework(session, args.framework)
+            period = parse_period(args.period_from, args.period_to, today=now.date())
+            content = collect(
+                session,
+                data_dir=settings.data_dir,
+                tenant=tenant,
+                framework=framework,
+                period=period,
+                actor="owner via CLI",
+                now=now,
+            )
+        except (DocketProblem, WritRefused) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+    if args.kind == "poam":
+        document = oscal_export.poam(content)
+        if document is None:
+            print(
+                "Nothing is open for this period (no Failing, Partial or Conflicting control "
+                "and no active exception), so there is no POA&M to export."
+            )
+            return 0
+    else:
+        document = oscal_export.assessment_results(content)
+    name = (
+        f"oscal-{args.kind}-{tenant.primary_domain}-{framework.key}-"
+        f"{period.start}-to-{period.end}.json"
+    )
+    out = Path(args.out) if args.out else Path.cwd() / name
+    if out.is_dir():
+        out = out / name
+    out.write_text(json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    print(f"Wrote {out} (OSCAL {oscal_export.OSCAL_VERSION} {args.kind}).")
+    print("It is unsigned. The signed copy is inside a writ (adj export writ), under oscal/.")
+    return 0
+
+
 def _cmd_export_writ(args: argparse.Namespace) -> int:
     from adjudicator.database import get_session_factory
     from adjudicator.dockets import DocketProblem, get_framework
@@ -1100,6 +1151,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="Also include raw tool output (NOT redacted). Off by default.",
     )
     writ.set_defaults(handler=_cmd_export_writ)
+
+    oscal = export_commands.add_parser(
+        "oscal",
+        help="Export OSCAL 1.2.3 Assessment Results or a POA&M for one framework and period.",
+    )
+    oscal.add_argument("--tenant", help="Tenant id or primary domain. Default: the only tenant.")
+    oscal.add_argument("--framework", required=True, help="Framework key, e.g. nist-csf-2.")
+    oscal.add_argument("--from", dest="period_from", required=True, help="First day, YYYY-MM-DD.")
+    oscal.add_argument("--to", dest="period_to", required=True, help="Last day, YYYY-MM-DD.")
+    oscal.add_argument(
+        "--kind",
+        choices=("assessment-results", "poam"),
+        default="assessment-results",
+        help="Which OSCAL model. Default: assessment-results.",
+    )
+    oscal.add_argument("--out", help="Output file or folder. Default: the current folder.")
+    oscal.set_defaults(handler=_cmd_export_oscal)
 
     verify_writ = commands.add_parser("verify", help="Verify a writ (evidence pack) offline.")
     verify_writ.add_argument("writ", type=Path, help="The writ .zip file.")
