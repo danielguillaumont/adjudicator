@@ -72,3 +72,16 @@ def redact_value(value: Any, salt: str) -> Any:
     if isinstance(value, dict):
         return {redact(str(k), salt): redact_value(v, salt) for k, v in value.items()}
     return value
+
+
+def scrub_title(text: str) -> str:
+    """Remove UPNs/emails and GUIDs from a check title before it's stored.
+
+    Check titles are shared by every tenant, so a per-tenant salted token doesn't fit:
+    identities are replaced with a plain placeholder. IP-like text is left alone,
+    because control IDs such as ``5.2.2.1`` look like addresses.
+    """
+    if not text:
+        return text
+    text = _EMAIL.sub("[user]", text)
+    return _GUID.sub("[id]", text)

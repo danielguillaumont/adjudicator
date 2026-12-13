@@ -115,7 +115,8 @@ test.describe("read-only demo", () => {
   test("the overview loads from recorded data, with no accessibility violations", async ({ page }) => {
     const seen = watch(page);
     await open(page, "/", "Security evidence for Microsoft 365");
-    await expect(page.getByText(TENANT).first()).toBeVisible();
+    // In the page itself: the tenant switcher's hidden <option>s also carry the name.
+    await expect(page.getByRole("main").getByText(TENANT).first()).toBeVisible();
     await noAxeViolations(page, "demo overview");
     clean(seen, "demo overview");
   });
@@ -134,7 +135,7 @@ test.describe("read-only demo", () => {
     test(`${name} works without a backend`, async ({ page }) => {
       const seen = watch(page);
       await open(page, path, heading);
-      await expect(page.getByText(text).first()).toBeVisible();
+      await expect(page.getByRole("main").getByText(text).first()).toBeVisible();
       clean(seen, name);
     });
   }

@@ -2,11 +2,12 @@ name: Pages
 
 # The website at https://danielguillaumont.github.io/adjudicator/: the explainer (site/),
 # the read-only demo (the real web app on recorded, fictional data) and the sample writ.
-# Pull requests build and check it; pushes to main also deploy it.
+# Pull requests and site-check/* branches build and check it; pushes to main also deploy it.
 
 on:
   push:
-    branches: [main]
+    # site-check/* branches build and check the site without deploying it.
+    branches: [main, 'site-check/**']
     paths:
       - 'site/**'
       - 'apps/**'
