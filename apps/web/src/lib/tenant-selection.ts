@@ -27,10 +27,14 @@ export function rememberTenant(tenantId: string | null): void {
   }
 }
 
-/** Switch tenant and reload, so every screen fetches the new tenant's data. */
-export function switchTenant(tenantId: string): void {
+/**
+ * Open a tenant (or all tenants, with null) at a path, the current page by default,
+ * with a full load so every screen fetches that tenant's data.
+ */
+export function openTenant(tenantId: string | null, path?: string): void {
   rememberTenant(tenantId);
-  const url = new URL(window.location.href);
-  url.searchParams.set(TENANT_URL_PARAM, tenantId);
+  const url = new URL(path ?? window.location.href, window.location.href);
+  url.searchParams.delete(TENANT_URL_PARAM);
+  if (isTenantId(tenantId)) url.searchParams.set(TENANT_URL_PARAM, tenantId);
   window.location.assign(url.toString());
 }

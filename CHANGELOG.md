@@ -21,6 +21,13 @@
 - A **Drift** page in the Evidence group. One check result per baselined resource type, with curated NIST CSF 2.0 mappings; TCM counts toward a control only for tenants that collect it.
 - The demo includes TCM collections.
 
+### v2 M4: Multi-tenant portfolio
+- A **Portfolio** screen: every tenant on one page, the ones that need attention first, with control counts per status, last collection per source, configuration drift, unreviewed privileged access and the last writ. No score (ADR 0020).
+- A **tenant switcher** in the top bar. Every screen follows it; "All tenants" lists runs and ledger entries across tenants. Choices can be shared as `?tenant=` links.
+- Requests without `tenantId` use the first tenant by name instead of failing when there are several tenants.
+- Tenant isolation is tested on every tenant-scoped read.
+- The demo has two more fictional tenants: Larchmont Legal LLP and Ostrander Precision Manufacturing.
+
 ## v1.1.1 — "Brand and live demo" (released 2026-11-30)
 
 A brand, a public website with a live read-only demo, and a tighter README. No change to how Adjudicator handles evidence.

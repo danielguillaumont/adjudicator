@@ -12,6 +12,7 @@ import { ageText } from "@/lib/overview-format";
 import { type Portfolio, type PortfolioRow, getPortfolio } from "@/lib/portfolio";
 import { TOOLS, formatUtc } from "@/lib/runs-format";
 import { TENANT_URL_PARAM } from "@/lib/tenant-scope";
+import { openTenant } from "@/lib/tenant-selection";
 
 type Load = { state: "loading" } | { state: "ready"; data: Portfolio } | { state: "error"; message: string };
 
@@ -35,7 +36,17 @@ function StatusCounts({ counts }: { counts: Record<string, number> | undefined }
   );
 }
 
-function TenantCard({ row, framework, at, quietDays }: { row: PortfolioRow; framework: string; at: string; quietDays: number }) {
+function TenantCard({
+  row,
+  framework,
+  at,
+  quietDays,
+}: {
+  row: PortfolioRow;
+  framework: string;
+  at: string;
+  quietDays: number;
+}) {
   const open = `/?${TENANT_URL_PARAM}=${row.tenant.id}`;
   return (
     <li className="rounded-[10px] border border-border-subtle bg-surface px-4 py-4 text-[13px]">
@@ -43,7 +54,14 @@ function TenantCard({ row, framework, at, quietDays }: { row: PortfolioRow; fram
         <h2 className="text-[15px] font-semibold text-text-primary">
           {row.tenant.displayName} <span className="font-normal text-text-muted">· {row.tenant.primaryDomain}</span>
         </h2>
-        <Link href={open} className="text-gold underline underline-offset-2">
+        <Link
+          href={open}
+          onClick={(event) => {
+            event.preventDefault();
+            openTenant(row.tenant.id, "/");
+          }}
+          className="text-gold underline underline-offset-2"
+        >
           Open this tenant
         </Link>
       </div>
@@ -149,7 +167,13 @@ export default function PortfolioPage() {
             </p>
             <ul className="space-y-4">
               {data.tenants.map((row) => (
-                <TenantCard key={row.tenant.id} row={row} framework={chosen} at={data.at} quietDays={data.quietDays} />
+                <TenantCard
+                  key={row.tenant.id}
+                  row={row}
+                  framework={chosen}
+                  at={data.at}
+                  quietDays={data.quietDays}
+                />
               ))}
             </ul>
           </>

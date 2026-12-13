@@ -123,6 +123,7 @@ function RunsScreen() {
   const tool: Tool | undefined = toolParam === "maester" || toolParam === "scubagear" || toolParam === "prowler" || toolParam === "tcm" ? toolParam : undefined;
 
   const [runs, setRuns] = useState<Load<RunSummary[]>>({ state: "loading" });
+  const manyTenants = runs.state === "ready" && new Set(runs.data.map((r) => r.tenantId)).size > 1;
   const [detail, setDetail] = useState<Load<RunDetail> | null>(null);
   const [diff, setDiff] = useState<Load<RunDiff> | null>(null);
 
@@ -214,7 +215,10 @@ function RunsScreen() {
                       <span className="font-technical text-[13px] text-text-primary">{formatUtc(run.executedAt)}</span>
                       <span className="text-[12px] text-text-muted">{toolLabel(run)}</span>
                     </span>
-                    <span className="block truncate text-[12px] text-text-secondary">{outcomeSummary(run.outcomeCounts)}</span>
+                    <span className="block truncate text-[12px] text-text-secondary">
+                      {manyTenants ? `${run.tenantName} · ` : ""}
+                      {outcomeSummary(run.outcomeCounts)}
+                    </span>
                   </button>
                 </li>
               ))}

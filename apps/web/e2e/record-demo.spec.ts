@@ -154,6 +154,49 @@ test("record the read-only demo's data", async ({ page }) => {
     await visit(page, `/access/campaigns/review?campaign=${enc(c.id)}`);
   }
 
+  // 7. Each tenant chosen in the switcher (v2 M4). Everything above is "All tenants"
+  // (no tenantId). Opening /?tenant= makes the app remember that tenant, so every
+  // request below carries its tenantId. Controls are recorded for NIST CSF 2.0 and CIS
+  // only, to keep the demo bundle small.
+  const tenants = await api<{ id: string; displayName: string }[]>(page, "/tenants");
+  for (const tenant of tenants) {
+    const scoped = (p: string) => `${p}${p.includes("?") ? "&" : "?"}tenantId=${enc(tenant.id)}`;
+    await visit(page, `/?tenant=${enc(tenant.id)}`);
+    for (const url of [
+      "/portfolio",
+      "/import",
+      "/runs",
+      "/runs?tool=maester",
+      "/runs?tool=prowler",
+      "/runs?tool=tcm",
+      "/dockets",
+      "/drift",
+      "/ledger",
+      "/writs",
+      "/access/snapshots",
+      "/access/campaigns",
+      "/collection",
+      "/alerts",
+    ]) {
+      await visit(page, url);
+    }
+    const tenantRuns = await api<{ id: string }[]>(page, scoped("/runs?limit=500"));
+    await fetchAll(page, tenantRuns.flatMap((r) => [scoped(`/runs/${enc(r.id)}`), scoped(`/runs/${enc(r.id)}/diff`)]));
+    for (const { key } of frameworks) {
+      await fetchAll(page, [scoped(`/dockets/${enc(key)}`)]);
+      await visit(page, `/dockets?framework=${enc(key)}`);
+      if (key !== "nist-csf-2" && key !== "cis-m365") continue;
+      const summary = await api<{ controls: { ref: string }[] }>(page, scoped(`/dockets/${enc(key)}`));
+      await fetchAll(
+        page,
+        summary.controls.flatMap((c) => [
+          scoped(`/dockets/${enc(key)}/controls/${enc(c.ref)}`),
+          scoped(`/dockets/${enc(key)}/controls/${enc(c.ref)}/timeline?${timeline}`),
+        ]),
+      );
+    }
+  }
+
   // Write the bundle: an index of keys and one file per response.
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(path.join(OUT, "d"), { recursive: true });

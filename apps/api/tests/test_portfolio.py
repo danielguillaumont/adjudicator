@@ -64,7 +64,7 @@ def test_attention_lines_are_plain_and_worst_first() -> None:
         "3 failing controls across frameworks",
         "1 active configuration drift",
         "3 unreviewed privileged grants",
-        f"No maester collection in over {QUIET_DAYS} days",
+        f"No Maester collection in over {QUIET_DAYS} days",
     ]
     # A source never used is not a reason for attention; dockets show No evidence instead.
     assert attention_lines(_row("B", sources=[SourceAge("scubagear", None, False)])) == []
@@ -125,17 +125,17 @@ def test_without_tenant_id_the_first_tenant_by_name_is_used(
 
 # Every tenant-scoped read, with what identifies the rows it returns.
 SCOPED_READS = [
-    ("/api/runs?limit=500", lambda body: {r["tenantId"] for r in body}),
-    ("/api/tcm/drifts", lambda body: {body["tenant"]["id"]}),
-    ("/api/ledger?limit=200", lambda body: {e["tenantId"] for e in body["entries"] if e["tenantId"]}),
-    ("/api/identity/snapshots", lambda body: {body["tenant"]["id"]} if body["tenant"] else set()),
-    ("/api/access/campaigns", lambda body: {body["tenant"]["id"]} if body.get("tenant") else set()),
-    ("/api/alerts", lambda body: {body["tenant"]["id"]}),
-    ("/api/overview", lambda body: {body["tenant"]["id"]}),
-    ("/api/dockets/nist-csf-2", lambda body: {body["tenantId"]}),
-    ("/api/dockets/nist-csf-2/controls/PR.AA-03", lambda body: {body["tenantId"]}),
-    ("/api/exceptions", lambda body: {body["tenantId"]}),
-    ("/api/writs", lambda body: {body["tenant"]["id"]} if body.get("tenant") else set()),
+    ("/api/runs?limit=500", lambda b: {r["tenantId"] for r in b}),
+    ("/api/tcm/drifts", lambda b: {b["tenant"]["id"]}),
+    ("/api/ledger?limit=200", lambda b: {e["tenantId"] for e in b["entries"] if e["tenantId"]}),
+    ("/api/identity/snapshots", lambda b: {b["tenant"]["id"]} if b["tenant"] else set()),
+    ("/api/access/campaigns", lambda b: {b["tenant"]["id"]} if b.get("tenant") else set()),
+    ("/api/alerts", lambda b: {b["tenant"]["id"]}),
+    ("/api/overview", lambda b: {b["tenant"]["id"]}),
+    ("/api/dockets/nist-csf-2", lambda b: {b["tenantId"]}),
+    ("/api/dockets/nist-csf-2/controls/PR.AA-03", lambda b: {b["tenantId"]}),
+    ("/api/exceptions", lambda b: {b["tenantId"]}),
+    ("/api/writs", lambda b: {b["tenant"]["id"]} if b.get("tenant") else set()),
 ]
 
 

@@ -12,7 +12,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo".
-- **Current version:** v2 "Many Witnesses" (`docs/roadmap/v2-plan.md`). M0–M3 merged. **Next:** v2 M4 (multi-tenant portfolio).
+- **Current version:** v2 "Many Witnesses" (`docs/roadmap/v2-plan.md`). M0–M4 merged. **Next:** v2 M5 (witness agreement).
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -535,3 +535,9 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 **Delivered:** `adj collect tcm` (read-only Graph collector for TCM monitors, baselines, monitoring results and drifts; certificate or device code; GET only, tested). Parser `tcm-1` (one result per baselined resource type). `config_drifts` and `tcm_monitors` tables (migration 0009) keep every drift after Microsoft deletes it, with ledger entries for drift opened, fixed, gone and baseline changed. `GET /api/tcm/drifts`; a Drift page in the Evidence group; 12 curated NIST CSF 2.0 mappings; TCM as an optional source. Fictional fixtures in `fixtures/harbourline-tcm/`, imported by the demo seed. ADR 0019, `docs/tcm.md`, a `docs/graph-permissions.md` row.
 
 **Known gaps:** collection is periodic, so a drift opened and fixed between collections is missed (documented). No CIS or SCuBA mappings for TCM resource types yet. Nothing run against a real tenant (Waiting on Daniel).
+
+### v2 M4: Multi-tenant portfolio (2026-12-13)
+
+**Delivered:** `GET /api/portfolio` and a Portfolio screen (attention lines, statuses per framework, source ages with a 7-day quiet flag, active drift, unreviewed privileged grants, last writ; unknown shown as unknown). A tenant switcher in the top bar with an "All tenants" option; `apiJson` adds the chosen `tenantId` to every tenant-scoped call; `?tenant=` links. API default without `tenantId` is the first tenant by name. Isolation test across 11 tenant-scoped reads. Two new fictional tenants (Larchmont Legal, Ostrander Precision) from `scripts/fixtures/generate_portfolio.py`, seeded by `adj demo seed`; the demo recorder records every tenant. One ledger chain kept (verify 0.8 s on the three-tenant demo). ADR 0020.
+
+**Known gaps:** no writ schedules, so the portfolio shows the last writ rather than the next one due. Per-tenant demo recordings cover controls for NIST CSF 2.0 and CIS only. Choosing a tenant is a browser preference, not a permission.

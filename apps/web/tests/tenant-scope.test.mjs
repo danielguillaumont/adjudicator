@@ -32,3 +32,4 @@ test("a ?tenant= link wins over the stored choice; junk is ignored", () => {
   assert.equal(chooseTenant("junk", B), B);
   assert.equal(chooseTenant("junk", "junk"), null);
 });
+

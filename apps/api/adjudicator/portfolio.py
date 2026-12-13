@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from adjudicator.dockets import framework_dockets
 from adjudicator.models import CollectionRun, ConfigDrift, Framework, LedgerEntry, Tenant
+from adjudicator.parsers import LABELS
 from adjudicator.status import STATUS_ORDER
 
 # A source with no collection for longer than this is called quiet on the portfolio.
@@ -75,7 +76,7 @@ def attention_lines(row: TenantRow) -> list[str]:
         lines.append(f"{_plural(row.privileged_unreviewed, 'unreviewed privileged grant')}")
     # A source never used isn't a reason: its controls show No evidence on the dockets.
     lines.extend(
-        f"No {source.tool} collection in over {QUIET_DAYS} days"
+        f"No {LABELS.get(source.tool, source.tool)} collection in over {QUIET_DAYS} days"  # type: ignore[call-overload]
         for source in row.sources
         if source.quiet
     )
