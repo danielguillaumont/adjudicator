@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pytest
-from sqlalchemy import Engine, select
+from sqlalchemy import Engine
 from sqlalchemy.orm import Session
 
 from adjudicator.graph_client import GraphClient
@@ -59,7 +59,7 @@ def test_replay_is_complete_with_pim(engine: Engine, data_dir: Path) -> None:
     counts = snapshot.counts
     assert counts["members"] + counts["guests"] >= 2000, counts
     assert counts["groups"] >= 280 and counts["servicePrincipals"] >= 150, counts
-    eligible = [g for g in raw["sections"]["roleEligibilitySchedules"]]  # type: ignore[index]
+    eligible = list(raw["sections"]["roleEligibilitySchedules"])  # type: ignore[index]
     assert eligible
     assert seconds < 60, f"storing the 2,000-identity snapshot took {seconds:.1f} s"
 
