@@ -15,7 +15,7 @@ Everything in it is fictional. Check details are redacted, and the raw tool outp
 
 ## Verify it in a browser
 
-Open [the in-browser verifier](https://danielguillaumont.github.io/adjudicator/verify/) (or `verify.html` from inside the zip), enter the key ID `c460c213f0d96aa9` and choose the zip. It runs on your machine and sends nothing anywhere.
+Open [the in-browser verifier](https://danielguillaumont.github.io/adjudicator/verify/) (or `verify.html` from inside the zip), enter the key ID `67894f135772fd0e` and choose the zip. It runs on your machine and sends nothing anywhere.
 
 ## Verify it with Python
 
@@ -25,21 +25,21 @@ You need Python 3.10 or later and the `cryptography` package. Use `verify.py` fr
 # PowerShell
 python -m pip install cryptography
 Expand-Archive .\writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip -DestinationPath .\writ
-python .\writ\verify.py .\writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip --key-id c460c213f0d96aa9
+python .\writ\verify.py .\writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip --key-id 67894f135772fd0e
 ```
 
 ```bash
 # bash
 python3 -m pip install cryptography
 unzip -o writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip verify.py
-python3 verify.py writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip --key-id c460c213f0d96aa9
+python3 verify.py writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip --key-id 67894f135772fd0e
 ```
 
 Expected output:
 
 ```
-Writ verified: 38 files match the signed manifest; 205 signed ledger entries are proven in checkpoint 281 (entries 1 to 280, root 293df8f382795fe5); key c460c213f0d96aa9.
-note: The checkpoint is timestamped by Adjudicator Demo TSA (fictional) at 2026-12-13T17:35:59+00:00. The token names the checkpoint's hash; check the TSA's signature with `openssl ts -verify` (see README.txt).
+Writ verified: 38 files match the signed manifest; 205 signed ledger entries are proven in checkpoint 281 (entries 1 to 280, root 5719a14659ba4b8a); key 67894f135772fd0e.
+note: The checkpoint is timestamped by Adjudicator Demo TSA (fictional) at 2026-12-13T17:43:05+00:00. The token names the checkpoint's hash; check the TSA's signature with `openssl ts -verify` (see README.txt).
 ```
 
 ## Check the timestamp with OpenSSL
@@ -49,7 +49,7 @@ The checkpoint's RFC 3161 token is `ledger/timestamp.tst` in the zip. It timesta
 ```bash
 unzip -o writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip ledger/timestamp.tst
 openssl ts -verify -token_in -in ledger/timestamp.tst \
-  -digest 29529b8f968bde19c98069eef500e1fa360a2a27d0aa46561f1505869b52929c \
+  -digest 9e69fca05d0d41c84d199ead5caa16f680d003b03ef0bc92c08842f8a61ae3b7 \
   -CAfile demo-tsa-root.pem
 # Verification: OK
 ```

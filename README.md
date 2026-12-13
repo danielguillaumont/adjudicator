@@ -85,7 +85,9 @@ Excommunicado's reviews now start with what matters, from the snapshots it alrea
 - **Risk-ranked reviews:** every item High, Elevated or Routine with its reasons; High first. Measured on a fictional 2,000-identity tenant: 98.8 % precision and 100 % recall against its labels ([what that shows](docs/risk.md)).
 - **Review-quality evidence:** pace, bulk use and a possible-rubber-stamp flag per reviewer, from the ledger, in the review's report and the writ.
 
-![Paths to tier 0 in the fictional demo: each holder with the route to the tier-0 role.](docs/screenshots/tier0.png)
+![The risk-ranked review queue in the fictional demo: a disabled Global Administrator first, marked High risk with each reason and its points, then Elevated items, with review quality below.](docs/screenshots/access-review-queue.png)
+
+*The demo's access review, High risk first: a disabled account still holding Global Administrator. Each reason shows its points; review quality is below. [Paths to tier 0 in the live demo](https://danielguillaumont.github.io/adjudicator/demo/access/tier0/).*
 
 ## Excommunicado (access reviews)
 
