@@ -75,6 +75,7 @@ thead th{font-size:12px;color:var(--muted);font-weight:600;border-top:0}
 white-space:nowrap;border:1px solid currentColor}
 .s-failing{color:var(--fail-t);background:var(--fail-b)}.s-partial{color:var(--part-t);
 background:var(--part-b)}
+.s-conflicting{color:var(--fail-t);background:var(--surface);border-style:dashed}
 .s-satisfied{color:var(--ok-t);background:var(--ok-b)}.s-no_evidence{color:var(--none-t);
 background:var(--none-b)}
 .s-excepted{color:var(--exc-t);background:var(--exc-b)}.s-stale{color:var(--part-t);

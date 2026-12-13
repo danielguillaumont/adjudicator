@@ -45,11 +45,13 @@ export function collectionLine(collected: number, windowDays: number): string {
 /** Controls needing attention first; satisfied last. A count, never a percentage. */
 export function postureLine(counts: Record<string, number>): string {
   const failing = counts.failing ?? 0;
+  const conflicting = counts.conflicting ?? 0;
   const partial = counts.partial ?? 0;
   const stale = counts.stale ?? 0;
   const noEvidence = counts.no_evidence ?? 0;
   const parts: string[] = [];
   if (failing) parts.push(`${failing} failing`);
+  if (conflicting) parts.push(`${conflicting} conflicting`);
   if (partial) parts.push(`${partial} partial`);
   if (stale) parts.push(`${stale} stale`);
   if (noEvidence) parts.push(`${noEvidence} without evidence`);

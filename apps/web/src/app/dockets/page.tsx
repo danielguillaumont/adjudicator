@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 
 import { TimelinePanel } from "@/components/dockets/timeline-panel";
+import { WitnessesPanel } from "@/components/dockets/witnesses-panel";
 import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/buttons";
 import { PageBody, PageHeader, SectionTitle } from "@/components/ui/page";
@@ -476,6 +477,7 @@ function DocketDetail({
         <SectionTitle aside={`Stale after ${docket.freshnessDays} days`}>Mapped checks</SectionTitle>
         <ChecksTable docket={docket} />
       </section>
+      <WitnessesPanel docket={docket} />
       <RulingPanel docket={docket} onDone={onDone} readOnly={readOnly} />
       <ExceptionPanel docket={docket} onDone={onDone} readOnly={readOnly} />
       <EvidencePanel docket={docket} onDone={onDone} readOnly={readOnly} />

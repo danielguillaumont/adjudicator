@@ -16,7 +16,7 @@ import { openTenant } from "@/lib/tenant-selection";
 
 type Load = { state: "loading" } | { state: "ready"; data: Portfolio } | { state: "error"; message: string };
 
-const STATUSES = ["failing", "partial", "stale", "no_evidence", "excepted", "satisfied"] as const;
+const STATUSES = ["failing", "conflicting", "partial", "stale", "no_evidence", "excepted", "satisfied"] as const;
 const tag = "inline-flex h-5 items-center gap-1 rounded-full border px-1.5 text-[11px] font-medium leading-none";
 const fieldClass = "mt-1.5 block h-9 rounded-[7px] border border-border bg-surface px-3 text-[13px] text-text-primary";
 

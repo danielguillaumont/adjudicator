@@ -8,6 +8,7 @@ export const destinations = {
   runs: { href: "/runs", label: "Runs", description: "Results and changes between runs" },
   portfolio: { href: "/portfolio", label: "Portfolio", description: "Every tenant, the ones needing attention first" },
   dockets: { href: "/dockets", label: "Dockets", description: "Controls and their evidence" },
+  witnesses: { href: "/witnesses", label: "Disagreements", description: "Where two tools disagree about the same setting" },
   drift: { href: "/drift", label: "Drift", description: "Configuration drift from Microsoft TCM, kept for good" },
   writs: { href: "/writs", label: "Writs", description: "Evidence packs, signed for auditors" },
   ledger: { href: "/ledger", label: "Ledger", description: "Evidence history, signed and hash-linked" },
@@ -21,7 +22,7 @@ export const destinations = {
 export type Destination = keyof typeof destinations;
 
 export const navigationGroups: { label: string; items: Destination[] }[] = [
-  { label: "Evidence", items: ["overview", "portfolio", "import", "runs", "dockets", "drift", "ledger", "writs"] },
+  { label: "Evidence", items: ["overview", "portfolio", "import", "runs", "dockets", "drift", "witnesses", "ledger", "writs"] },
   { label: "Excommunicado · Access reviews", items: ["campaigns", "snapshots"] },
   { label: "Setup", items: ["frameworks", "collection", "alerts"] },
 ];

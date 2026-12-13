@@ -101,7 +101,25 @@ export type ControlDocket = {
   ruling: RulingRow | null;
   earlierRulings: RulingRow[];
   exceptions: ExceptionRow[];
+  witnesses?: WitnessSource[];
+  disagreements?: DisagreementRow[];
 };
+
+/** A check that tests this control or the same setting from another tool (ADR 0021). */
+export type WitnessCheck = {
+  checkRef: string;
+  title: string;
+  outcome: Outcome | null;
+  executedAt: string | null;
+  runId: string | null;
+  fresh: boolean;
+  mapped: boolean;
+  group: string | null;
+};
+
+export type WitnessSource = { tool: string; label: string; latestAt: string | null; fresh: boolean; checks: WitnessCheck[] };
+
+export type DisagreementRow = { group: string; title: string; note: string | null; failing: WitnessCheck[]; passing: WitnessCheck[] };
 
 export type DocketWrite = { message: string; docket: ControlDocket };
 

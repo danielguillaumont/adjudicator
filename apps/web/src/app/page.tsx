@@ -17,7 +17,7 @@ import { OUTCOME_LABELS, TOOLS, formatUtc, outcomeSummary } from "@/lib/runs-for
 
 type Load = { state: "loading" } | { state: "ready"; data: Overview } | { state: "error"; message: string };
 
-const STATUSES: ControlStatus[] = ["failing", "partial", "no_evidence", "excepted", "satisfied"];
+const STATUSES: ControlStatus[] = ["failing", "conflicting", "partial", "no_evidence", "excepted", "satisfied"];
 const linkClass = "text-gold underline-offset-2 hover:underline";
 
 function Empty() {

@@ -27,7 +27,7 @@ test("every status has a label and an icon, and none is a percentage", () => {
     assert.ok(meta.label && meta.icon, key);
     assert.doesNotMatch(meta.label, /%/);
   }
-  assert.deepEqual(FILTER_ORDER.slice(0, 3), ["all", "failing", "partial"]);
+  assert.deepEqual(FILTER_ORDER.slice(0, 4), ["all", "failing", "conflicting", "partial"]);
 });
 
 test("the navigator filters by status, stale overlay and text", () => {
@@ -87,7 +87,7 @@ test("ruling, exception and document ledger entries read plainly", () => {
 test("dockets sit in the Evidence group before the ledger", () => {
   assert.equal(activeDestination("/dockets"), "dockets");
   assert.equal(activeDestination("/drift"), "drift");
-  assert.deepEqual(navigationGroups[0].items, ["overview", "portfolio", "import", "runs", "dockets", "drift", "ledger", "writs"]);
+  assert.deepEqual(navigationGroups[0].items, ["overview", "portfolio", "import", "runs", "dockets", "drift", "witnesses", "ledger", "writs"]);
 });
 
 test("asOf reads a past day or time and ignores the future and nonsense", () => {
