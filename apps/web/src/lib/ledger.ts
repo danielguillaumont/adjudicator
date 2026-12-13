@@ -1,4 +1,4 @@
-import { apiJson } from "@/lib/api";
+import { apiJson, writeHeaders } from "@/lib/api";
 import type { LedgerPayload } from "@/lib/ledger-format";
 
 export type LedgerRow = {
@@ -48,4 +48,16 @@ export function getLedger(query: LedgerQuery = {}): Promise<LedgerPage> {
 /** Full re-walk of the chain, signatures and artifact files; can take a few seconds. */
 export function verifyLedger(): Promise<LedgerVerifyResult> {
   return apiJson<LedgerVerifyResult>("/ledger/verify", {}, 60_000);
+}
+
+export type Checkpoint = { seq: number; treeSize: number; rootHash: string; createdAt: string; created: boolean };
+export type CheckpointList = { algorithm: string; checkpoints: Checkpoint[] };
+
+/** Signed Merkle tree heads over the ledger (ADR 0023). */
+export function getCheckpoints(): Promise<CheckpointList> {
+  return apiJson<CheckpointList>("/ledger/checkpoints");
+}
+
+export function createCheckpoint(): Promise<Checkpoint> {
+  return apiJson<Checkpoint>("/ledger/checkpoints", { method: "POST", headers: writeHeaders() });
 }

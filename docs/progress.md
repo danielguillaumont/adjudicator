@@ -560,3 +560,9 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 **Delivered:** `docs/roadmap/v3-plan.md` (weaknesses W0–W6, a competition re-check with sources, milestones M0–M6, bars). Maester parser `maester-2`: families (3.0 `ParentId`) and repeated IDs (2.x) roll up to one result with the worst outcome and every instance in the detail; `NotRun` rows don't count; `NotApplicable` skips are not applicable. A Maester 3.0 contract fixture from the 3.0.0 converter; supported-versions table regenerated. Check titles scrubbed of UPNs/emails and GUIDs on import. ADR 0022.
 
 **Known gaps:** runs imported before `maester-2` keep their old outcomes (re-import into a fresh database to correct them). Maester 3.0 native (non-Pester) rows are parsed like Pester rows; no fixture exercises one yet.
+
+### v3 M1: Merkle checkpoints (2026-12-13)
+
+**Delivered:** `merkle.py` (RFC 9162 §2.1 tree, inclusion and consistency proofs and their verification, pure), with exhaustive small-size and Hypothesis tamper tests. `checkpoints.py`: a checkpoint is a `ledger.checkpoint` entry with tree size and root; inclusion and consistency proofs from the database; `verify_entries` recomputes every checkpoint root (a validly signed but wrong checkpoint fails). CLI `adj ledger checkpoint|proof`, API routes, a Checkpoints panel on the Ledger screen, and the demo seed ends with a checkpoint. ADR 0023 (deviation: no automatic checkpoint per import; at writ export from M3 instead).
+
+**Known gaps:** checkpoints aren't independently timestamped yet (M2). Proof generation rebuilds the tree from the database each time (fast at this scale; measured in the v3 bars).
