@@ -215,6 +215,16 @@ def test_story_keeps_every_drift_after_microsoft_deletes_it(
     assert (
         monitor.baseline_changed_at is not None and monitor.baseline_changed_at.day == 9
     )  # Nov 9 = day 70
+    # The history is signed: the whole chain, and every raw collection on disk, verify.
+    from adjudicator.ledger import verify_database
+
+    report = verify_database(session, data_dir)
+    assert report.ok, report.message
+    assert report.artifacts_checked == len(DAYS)
+    opened = session.scalars(
+        select(LedgerEntry).where(LedgerEntry.entry_type == "tcm.drift_opened")
+    ).first()
+    assert opened is not None and opened.signature and opened.payload["driftId"] == mfa.drift_uid
 
 
 def test_check_results_are_stored_per_resource_type(session: Session, data_dir: Path) -> None:

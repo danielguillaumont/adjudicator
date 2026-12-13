@@ -24,7 +24,7 @@ Tamper-evident security evidence for Microsoft 365, and Entra access reviews wit
   <a href="https://github.com/danielguillaumont/adjudicator/releases/latest">Latest release</a>
 </p>
 
-Adjudicator turns your Maester and ScubaGear runs into a signed, hash-chained evidence history. It maps that history to NIST CSF, CISA SCuBA, CIS, ISO 27001 and SOC 2, and packs it into an evidence pack an auditor can verify offline. **Excommunicado** (access reviews) does Entra access reviews from Microsoft Graph, without an Entra ID P2 licence.
+Adjudicator turns your Maester, ScubaGear and Prowler runs, and Microsoft's own configuration drift records, into a signed, hash-chained evidence history. It maps that history to NIST CSF, CISA SCuBA, CIS, ISO 27001 and SOC 2, shows every tenant you look after on one screen, and packs the evidence into a pack an auditor can verify offline. **Excommunicado** (access reviews) does Entra access reviews from Microsoft Graph, without an Entra ID P2 licence.
 
 ![The PR.AA-03 docket on 2 October 2026 in the fictional demo. MFA has been off since the day before, so the control is Failing, and the attestation recorded on 25 September is marked Stale with the reason.](docs/screenshots/docket-drift.png)
 
@@ -36,20 +36,32 @@ Adjudicator runs on top of them; it doesn't replace them.
 
 - **They show today. Auditors ask about the period.** Adjudicator keeps every run and counts days without a run as unknown, never passing.
 - **A folder of HTML reports proves nothing.** Every import, decision and export goes into an append-only, signed, hash-chained ledger (evidence history). Edits show up.
-- **Checks aren't controls.** Dockets map results to framework controls, each with a named status and its reasons (Satisfied, Partial, Failing, No evidence, Stale, Excepted), not a score.
+- **Checks aren't controls.** Dockets map results to framework controls, each with a named status and its reasons (Satisfied, Partial, Failing, Conflicting, No evidence, Stale, Excepted), not a score.
+- **Scanners disagree.** When two tools test the same setting and their fresh results differ, the control says **Conflicting** and shows both, instead of quietly picking one.
+- **Microsoft forgets drift.** Tenant Configuration Management deletes a fixed drift after 30 days, and every drift when a baseline changes. Adjudicator keeps them, signed.
 - **Some things need a human.** Rulings (attestations) sit next to the automated evidence and go stale by themselves when that evidence changes.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  C["Collect<br/>Maester · ScubaGear · Graph"] --> L["Ledger<br/>(evidence history)<br/>signed, hash-chained"]
+  C["Collect<br/>Maester · ScubaGear · Prowler<br/>Microsoft TCM · Graph"] --> L["Ledger<br/>(evidence history)<br/>signed, hash-chained"]
   L --> D["Dockets<br/>(control and its evidence)<br/>named status, reasons"]
   D --> R["Rulings<br/>(attestations)<br/>and exceptions"]
   R --> W["Writ<br/>(evidence pack)<br/>verify.py, offline"]
 ```
 
 Every step is appended to the ledger. More detail: [what Adjudicator does](docs/features.md).
+
+## Many tenants, many witnesses (v2)
+
+For MSPs and anyone looking after more than one tenant: a **Portfolio** puts every tenant on one screen, the ones needing attention first (failing and conflicting controls, quiet collectors, active drift, unreviewed privileged access), and a tenant switcher scopes every other screen.
+
+![The Portfolio in the fictional demo: three fictional tenants, each with its control statuses, last collection per source, configuration drift and privileged access, sorted by what needs attention.](docs/screenshots/portfolio.png)
+
+![A Conflicting control in the fictional demo: Prowler says the admin MFA policy isn't enforced (it was switched to report-only), Maester's test still passes, and the Witnesses panel shows both runs.](docs/screenshots/docket-conflicting.png)
+
+*Ostrander Precision Manufacturing (fictional): the admin MFA policy drifted to report-only. Prowler counts only enforced policies and fails; Maester still passes. CIS 5.2.2.1 is Conflicting, with both results and their runs. Microsoft TCM recorded the drift too.*
 
 ## Excommunicado (access reviews)
 
@@ -98,23 +110,25 @@ Details: [frameworks](docs/frameworks.md).
 
 ## Measured, not claimed
 
-Counted from the repository at v1.1.1. The [website](https://danielguillaumont.github.io/adjudicator/#measured) recomputes them on every build, linked to the exact commit.
+Counted from the repository at v2.0.0. The [website](https://danielguillaumont.github.io/adjudicator/#measured) recomputes them on every build, linked to the exact commit.
 
 | Number | What | Source |
 | --- | --- | --- |
-| 545 | API tests (pytest), run on SQLite and PostgreSQL in CI | [`apps/api/tests`](apps/api/tests) |
-| 41 | end-to-end tests in a real browser, with axe accessibility checks on every screen | [`apps/web/e2e`](apps/web/e2e) |
-| 82 | web unit tests | [`apps/web/tests`](apps/web/tests) |
-| 17 | collector tests (Pester) on Windows PowerShell 5.1 | [`collectors/tests`](collectors/tests) |
+| 644 | API tests (pytest), run on SQLite and PostgreSQL in CI | [`apps/api/tests`](apps/api/tests) |
+| 49 | end-to-end tests in a real browser, with axe accessibility checks on every screen | [`apps/web/e2e`](apps/web/e2e) |
+| 89 | web unit tests | [`apps/web/tests`](apps/web/tests) |
+| 21 | collector tests (Pester) on Windows PowerShell 5.1 and PowerShell 7 | [`collectors/tests`](collectors/tests) |
 | 513 | framework controls catalogued: NIST CSF 106, SCuBA 109, CIS 144, ISO 27001 93, SOC 2 61 | [`catalogs/`](catalogs) |
+| 55 s | to import a year of daily runs for 3 tenants from 3 scanners (3,285 runs), then verify the whole ledger in 0.8 s (SQLite, 2-CPU runner) | [`docs/benchmarks.md`](docs/benchmarks.md) |
 | 378 ms | to verify the sample writ end to end with its own `verify.py`: 28 files, 185 signed ledger entries (median of 5, on a laptop) | [`docs/sample-writ`](docs/sample-writ/README.md), [`scripts/site/measure.py`](scripts/site/measure.py) |
 
 ## Roadmap
 
-- **v1.2 "Live":** a read-only MCP server, a lab tenant run end to end with the real tools, and a documentation site.
-- **v1.3 "Answer":** security questionnaire answering where every answer cites ledger evidence, or says "Unknown".
+- **v3 "Notarised":** OSCAL import and export, Merkle checkpoints with inclusion proofs, opt-in RFC 3161 timestamps, and a writ that verifies itself in the browser.
+- **v4 "Blood Oath":** Excommunicado grows into identity governance.
+- **v5 to v10:** your own checks as data, trust in the tool itself, an assistant with receipts, integrations, real-tenant field tests, and a public flagship release.
 
-The full plan is in [`BUILD_PLAN.md`](BUILD_PLAN.md); progress is in [`docs/progress.md`](docs/progress.md) and the [changelog](CHANGELOG.md).
+The plan is in [`docs/roadmap/ROADMAP.md`](docs/roadmap/ROADMAP.md); progress is in [`docs/progress.md`](docs/progress.md) and the [changelog](CHANGELOG.md).
 
 ## Origins
 

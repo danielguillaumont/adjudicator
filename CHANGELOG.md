@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: v2 "Many Witnesses"
+## v2.0.0 — "Many Witnesses" (released 2026-12-13)
 
 ### v2 M0: Roadmap mode
 - `docs/roadmap/ROADMAP.md` (v2-v10) and `docs/roadmap/v2-plan.md`. Phases 13-16 are folded into the roadmap.
@@ -33,6 +33,14 @@
 - Witness groups in `catalogs/witnesses/witnesses.yaml`: legacy authentication, MFA for all users and MFA for admins, across Maester, Prowler and ScubaGear, each with its sources.
 - A **Witnesses** panel on every docket, a **Disagreements** screen with a CSV download, and Conflicting counts on the overview, portfolio, timelines and writs.
 - Fixed: Prowler and TCM checks now count towards a control only once they have reported a result for the tenant, so TCM resource types nobody baselines no longer make controls Partial. TCM's older `microsoft.aad.*` spelling is read as `microsoft.entra.*`.
+
+### Release (v2 bars)
+- Hypothesis fuzzing for the Maester multi-tenant and TCM parsers, alongside the existing ScubaGear, Maester and Prowler fuzzing.
+- The TCM story test verifies the signed ledger and every stored collection after Microsoft deletes a drift.
+- A benchmark (`scripts/bench/import_year.py`, `docs/benchmarks.md`): a year of daily runs for 3 tenants from 3 scanners (3,285 runs) imports in 55 s on SQLite and 66 s on PostgreSQL on a 2-CPU runner; the whole ledger verifies in 0.8 s. Targets: 180 s, 5 s.
+- Screenshots of the portfolio, a Conflicting control, the Drift page and Disagreements; a Screenshots workflow regenerates them with the demo's clock.
+- Releases are published by a workflow from `docs/releases/<tag>.md`.
+- README, features, site and demo updated. Versions bumped to 2.0.0.
 
 ## v1.1.1 — "Brand and live demo" (released 2026-11-30)
 

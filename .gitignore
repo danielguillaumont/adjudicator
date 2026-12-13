@@ -87,3 +87,4 @@ writ-*.zip
 # GitHub Pages build (scripts/site/build_site.py) and its measurements
 /_pages/
 /_measure.json
+bench-results.json
