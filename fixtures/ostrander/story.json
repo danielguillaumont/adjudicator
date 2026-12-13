@@ -1,0 +1,466 @@
+{
+  "schema": "adjudicator.demo-story/1",
+  "tenant": {
+    "display_name": "Ostrander Precision Manufacturing (fictional)",
+    "primary_domain": "ostrander.example",
+    "tenant_guid": "93d72ec6-961b-55dc-8e27-e164119d03b7",
+    "operator": "collector@ostrander.example",
+    "break_glass": [
+      "breakglass-01@ostrander.example",
+      "breakglass-02@ostrander.example"
+    ],
+    "seats": 400,
+    "licence": "Microsoft 365 E5"
+  },
+  "period": {
+    "start": "2026-09-01",
+    "end": "2026-11-29"
+  },
+  "events": [
+    {
+      "day": 1,
+      "what": "Legacy authentication stays allowed for shop-floor scanners (MT.1009, MT.1033 and Prowler fail)."
+    },
+    {
+      "day": 40,
+      "what": "A privileged role assignment needs investigating (MT.1032)."
+    },
+    {
+      "day": 48,
+      "what": "MFA rollout finishes; Prowler's all-users MFA check passes."
+    },
+    {
+      "day": 84,
+      "what": "The admin MFA policy drifts to report-only (TCM drift, still active)."
+    }
+  ],
+  "files": [
+    {
+      "path": "maester/TestResults-2026-09-02-060825.json",
+      "tool": "maester",
+      "day": 2,
+      "executed_at": "2026-09-02T06:08:25Z",
+      "sha256": "6b2c50a7c44f5351baeccb62243b168f2416857ad5fff62b022b99cdc1174e33"
+    },
+    {
+      "path": "maester/TestResults-2026-09-04-061545.json",
+      "tool": "maester",
+      "day": 4,
+      "executed_at": "2026-09-04T06:15:45Z",
+      "sha256": "6d27fb24e8e18a8f51db45c5f92ef6683217b32b5020a210772711d1e0022f40"
+    },
+    {
+      "path": "maester/TestResults-2026-09-06-060722.json",
+      "tool": "maester",
+      "day": 6,
+      "executed_at": "2026-09-06T06:07:22Z",
+      "sha256": "1fa0ff7e16a7b4ce9ace0ad9d72cc5a70cf1b5ec1a0ba32de854926bd65248a0"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20260906081500.ocsf.json",
+      "tool": "prowler",
+      "day": 6,
+      "executed_at": "2026-09-06T08:15:00Z",
+      "sha256": "1f500d2b0e60d0d93b8e215263f20c762b7b166885f267b7b39da096279fe6fa"
+    },
+    {
+      "path": "maester/TestResults-2026-09-08-061749.json",
+      "tool": "maester",
+      "day": 8,
+      "executed_at": "2026-09-08T06:17:49Z",
+      "sha256": "ec79ec68b04f6fe67212bd8423fdf4dae1cd5184c394f947b6e255f9fb431677"
+    },
+    {
+      "path": "maester/TestResults-2026-09-10-060002.json",
+      "tool": "maester",
+      "day": 10,
+      "executed_at": "2026-09-10T06:00:02Z",
+      "sha256": "5260b8f928c7386006eea3773e66d0a7ca92d16d9af180aa546eb66230282662"
+    },
+    {
+      "path": "maester/TestResults-2026-09-12-061431.json",
+      "tool": "maester",
+      "day": 12,
+      "executed_at": "2026-09-12T06:14:31Z",
+      "sha256": "139bf434e27d2f3878a8f06c57073279cda2544fadc020fc1dcf7ea48848af08"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20260913081500.ocsf.json",
+      "tool": "prowler",
+      "day": 13,
+      "executed_at": "2026-09-13T08:15:00Z",
+      "sha256": "5d350f03799f59958e19c0978ebbdc679d54049cac9560a12ac33d15480e085a"
+    },
+    {
+      "path": "maester/TestResults-2026-09-14-060458.json",
+      "tool": "maester",
+      "day": 14,
+      "executed_at": "2026-09-14T06:04:58Z",
+      "sha256": "ff74182990186e1abec4af2ee9ea581e3fd19cb9ca95dc290feb1bfe0bdcb901"
+    },
+    {
+      "path": "maester/TestResults-2026-09-16-060423.json",
+      "tool": "maester",
+      "day": 16,
+      "executed_at": "2026-09-16T06:04:23Z",
+      "sha256": "5f0467f4e23f5aeb282a2bb2923bac7de1deb2539a94e3ea9bfb2c32ee038e01"
+    },
+    {
+      "path": "maester/TestResults-2026-09-18-061151.json",
+      "tool": "maester",
+      "day": 18,
+      "executed_at": "2026-09-18T06:11:51Z",
+      "sha256": "863040a6d0a21a8524951f2c017420a0811f49f67afd003122e51218aafcf323"
+    },
+    {
+      "path": "maester/TestResults-2026-09-20-060744.json",
+      "tool": "maester",
+      "day": 20,
+      "executed_at": "2026-09-20T06:07:44Z",
+      "sha256": "f7f88e291c6d64cfe6d8023533db406f4b66d5d34754e1a9927bb09050ce3846"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20260920081500.ocsf.json",
+      "tool": "prowler",
+      "day": 20,
+      "executed_at": "2026-09-20T08:15:00Z",
+      "sha256": "1f1bdcf177244e85a9b5a233c17c319ce0bcbec5ebc7d95855dc983ebd22d0bf"
+    },
+    {
+      "path": "maester/TestResults-2026-09-22-061907.json",
+      "tool": "maester",
+      "day": 22,
+      "executed_at": "2026-09-22T06:19:07Z",
+      "sha256": "c48c1f0f88a0ad2696bf7558983408d73321c3dc9585c79bd0699040522b0569"
+    },
+    {
+      "path": "maester/TestResults-2026-09-24-061947.json",
+      "tool": "maester",
+      "day": 24,
+      "executed_at": "2026-09-24T06:19:47Z",
+      "sha256": "aa47e63fd1962b1b324935b69022136ed3cad322957f6d890ed89517cbcd3ab1"
+    },
+    {
+      "path": "maester/TestResults-2026-09-26-060909.json",
+      "tool": "maester",
+      "day": 26,
+      "executed_at": "2026-09-26T06:09:09Z",
+      "sha256": "6b2df3e5fd05907394f128e607b3ded759acd15a2273482c332d230b935bd353"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20260927081500.ocsf.json",
+      "tool": "prowler",
+      "day": 27,
+      "executed_at": "2026-09-27T08:15:00Z",
+      "sha256": "c3e5dadd5a8b61da1fb698b9d2637056a2610ca8f728f70f1b43878c7a6c2d41"
+    },
+    {
+      "path": "maester/TestResults-2026-09-28-060107.json",
+      "tool": "maester",
+      "day": 28,
+      "executed_at": "2026-09-28T06:01:07Z",
+      "sha256": "b98848c950b294add0324ccb59f441929341e5629070cf8effd8e3c7bc83a73f"
+    },
+    {
+      "path": "maester/TestResults-2026-09-30-061606.json",
+      "tool": "maester",
+      "day": 30,
+      "executed_at": "2026-09-30T06:16:06Z",
+      "sha256": "0a47956981b0f5161dd4d008c20a12cb49d07855162037161b201563280c1805"
+    },
+    {
+      "path": "maester/TestResults-2026-10-02-060242.json",
+      "tool": "maester",
+      "day": 32,
+      "executed_at": "2026-10-02T06:02:42Z",
+      "sha256": "d31b6494554f908d2edff580704d23e5274f494f80db3ff571f13b813ab9f71f"
+    },
+    {
+      "path": "maester/TestResults-2026-10-04-061628.json",
+      "tool": "maester",
+      "day": 34,
+      "executed_at": "2026-10-04T06:16:28Z",
+      "sha256": "7c49cf0088ccd10af886b8e36166ac0a86740bc56148b4b026b29c6ce581a442"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20261004081500.ocsf.json",
+      "tool": "prowler",
+      "day": 34,
+      "executed_at": "2026-10-04T08:15:00Z",
+      "sha256": "9c66a506271670b6cdc5c6e3688fd05fe5e6b3604815165d55fc5dde6b4b2cc4"
+    },
+    {
+      "path": "maester/TestResults-2026-10-06-061808.json",
+      "tool": "maester",
+      "day": 36,
+      "executed_at": "2026-10-06T06:18:08Z",
+      "sha256": "040c15fe49f9944c8cd3263bdb948d6782f810df80b904694eccd199f01793df"
+    },
+    {
+      "path": "maester/TestResults-2026-10-08-060657.json",
+      "tool": "maester",
+      "day": 38,
+      "executed_at": "2026-10-08T06:06:57Z",
+      "sha256": "4528c382547e37a4630b10e051aa491a9bd49ee8e9cbab4cb82db99b3bd50cd0"
+    },
+    {
+      "path": "maester/TestResults-2026-10-10-060618.json",
+      "tool": "maester",
+      "day": 40,
+      "executed_at": "2026-10-10T06:06:18Z",
+      "sha256": "2973dd9c029792c99923a53a2475d7755894b01bd2e601db407271bdc4e5bf3b"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20261011081500.ocsf.json",
+      "tool": "prowler",
+      "day": 41,
+      "executed_at": "2026-10-11T08:15:00Z",
+      "sha256": "7952449d9c37c76b976e101a7d0f42e624286373a4e4c8f430cf5e2a0a6b626f"
+    },
+    {
+      "path": "maester/TestResults-2026-10-12-061924.json",
+      "tool": "maester",
+      "day": 42,
+      "executed_at": "2026-10-12T06:19:24Z",
+      "sha256": "0330bbf5ed43a08d054fe5d97b5b3a69ac044aa32b67889f446e5b0a86b5a2b0"
+    },
+    {
+      "path": "maester/TestResults-2026-10-14-060620.json",
+      "tool": "maester",
+      "day": 44,
+      "executed_at": "2026-10-14T06:06:20Z",
+      "sha256": "92fc7a7f9efe9013b2d5f0611bfe58fbb15dbfd613e8bc3e7f8c2d0ef5e6fd44"
+    },
+    {
+      "path": "maester/TestResults-2026-10-16-061821.json",
+      "tool": "maester",
+      "day": 46,
+      "executed_at": "2026-10-16T06:18:21Z",
+      "sha256": "743e6d160cf7df28a0d2fabf5e0853ec08887b6e473ebfe7639aa3b2d2a3398e"
+    },
+    {
+      "path": "maester/TestResults-2026-10-18-060623.json",
+      "tool": "maester",
+      "day": 48,
+      "executed_at": "2026-10-18T06:06:23Z",
+      "sha256": "b7257be87d07f70dfc6f4f3ff10272ca74452493320feb905c01e61588785c16"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20261018081500.ocsf.json",
+      "tool": "prowler",
+      "day": 48,
+      "executed_at": "2026-10-18T08:15:00Z",
+      "sha256": "e407268d276ccef0e4bc1b47f41736f3a5814923303a168a968f6c7181f10626"
+    },
+    {
+      "path": "maester/TestResults-2026-10-20-060307.json",
+      "tool": "maester",
+      "day": 50,
+      "executed_at": "2026-10-20T06:03:07Z",
+      "sha256": "f30eec1db6b3295ce7be63ee6d3c97f0034b86f49f3efbe3e0f3cd6a5ddef774"
+    },
+    {
+      "path": "maester/TestResults-2026-10-22-061315.json",
+      "tool": "maester",
+      "day": 52,
+      "executed_at": "2026-10-22T06:13:15Z",
+      "sha256": "b4b4bcef77320bf00d15423e5d8cfa976b68851ac57129d4b84101ffc3bbae41"
+    },
+    {
+      "path": "maester/TestResults-2026-10-24-060924.json",
+      "tool": "maester",
+      "day": 54,
+      "executed_at": "2026-10-24T06:09:24Z",
+      "sha256": "d009c79193ee3818046a4dd75feaaa8a8044c05be593ff52373138304106079e"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20261025081500.ocsf.json",
+      "tool": "prowler",
+      "day": 55,
+      "executed_at": "2026-10-25T08:15:00Z",
+      "sha256": "1c159a7cc3f99787cf9c841fa7f1b240dfdc75002355b7a371b7ded5f4a99584"
+    },
+    {
+      "path": "maester/TestResults-2026-10-26-060310.json",
+      "tool": "maester",
+      "day": 56,
+      "executed_at": "2026-10-26T06:03:10Z",
+      "sha256": "e92643cc955399a0d121f3efef5e0c68bdc36b79c7c81c5c93c7dcfc6f2a6ccd"
+    },
+    {
+      "path": "maester/TestResults-2026-10-28-061926.json",
+      "tool": "maester",
+      "day": 58,
+      "executed_at": "2026-10-28T06:19:26Z",
+      "sha256": "436b5f3e4ba7f8cd43c7f8bbd1d9079ed6439685ee5f9ab56179e8bd6e6c1078"
+    },
+    {
+      "path": "maester/TestResults-2026-10-30-061811.json",
+      "tool": "maester",
+      "day": 60,
+      "executed_at": "2026-10-30T06:18:11Z",
+      "sha256": "aa7fcf935670860774695563bc73f68abadb7b02333dd47871a462cf8f5cb585"
+    },
+    {
+      "path": "tcm/tcm-day-060.json",
+      "tool": "tcm",
+      "day": 60,
+      "executed_at": "2026-10-30T06:30:00Z",
+      "sha256": "6282794541f7a3782e81dd9ddf57aa3e36abc3a72c18f135e92556251e165211"
+    },
+    {
+      "path": "maester/TestResults-2026-11-01-061100.json",
+      "tool": "maester",
+      "day": 62,
+      "executed_at": "2026-11-01T06:11:00Z",
+      "sha256": "65e2a462a4a41a99483a8ce09e6b45759eaf74d66d8c75e3a2e1d194f11e618d"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20261101081500.ocsf.json",
+      "tool": "prowler",
+      "day": 62,
+      "executed_at": "2026-11-01T08:15:00Z",
+      "sha256": "9ba75c7732198d88f09a8701e5333cd1fb776ee6357acf8d1f885daa71760c77"
+    },
+    {
+      "path": "maester/TestResults-2026-11-03-061513.json",
+      "tool": "maester",
+      "day": 64,
+      "executed_at": "2026-11-03T06:15:13Z",
+      "sha256": "66ff508f01442df0f7741f00d6da0f344f5a9db03dee5b17a12f4abbda945144"
+    },
+    {
+      "path": "maester/TestResults-2026-11-05-061908.json",
+      "tool": "maester",
+      "day": 66,
+      "executed_at": "2026-11-05T06:19:08Z",
+      "sha256": "32d772ef55cea9aa4f6f2c437ccb4177a67df912c3d65e59f02fa043340141e5"
+    },
+    {
+      "path": "maester/TestResults-2026-11-07-061101.json",
+      "tool": "maester",
+      "day": 68,
+      "executed_at": "2026-11-07T06:11:01Z",
+      "sha256": "bb1247ba16d4c3290673c6388875094a3584c2572e693e9079cb04e67d898f76"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20261108081500.ocsf.json",
+      "tool": "prowler",
+      "day": 69,
+      "executed_at": "2026-11-08T08:15:00Z",
+      "sha256": "e573f82413d5cfd26534deacaa9d1b5f8cc79518008f3c628e8d9bcca10fa308"
+    },
+    {
+      "path": "maester/TestResults-2026-11-09-060311.json",
+      "tool": "maester",
+      "day": 70,
+      "executed_at": "2026-11-09T06:03:11Z",
+      "sha256": "f95beac4bfc0ccd722819758fae18d0ee29b052f585f5b374fa32c9e5bd9c311"
+    },
+    {
+      "path": "maester/TestResults-2026-11-11-061151.json",
+      "tool": "maester",
+      "day": 72,
+      "executed_at": "2026-11-11T06:11:51Z",
+      "sha256": "93f6b44f11add97f4c5604039a30c96596b891fa3cbd9bbeecc9fdf9c7b65b0e"
+    },
+    {
+      "path": "maester/TestResults-2026-11-13-061719.json",
+      "tool": "maester",
+      "day": 74,
+      "executed_at": "2026-11-13T06:17:19Z",
+      "sha256": "3c1e91dfd26dfe9a3df46dc18de9544557993ee3f4cd336a05f36d7e10b08f79"
+    },
+    {
+      "path": "tcm/tcm-day-075.json",
+      "tool": "tcm",
+      "day": 75,
+      "executed_at": "2026-11-14T06:30:00Z",
+      "sha256": "539e3be18f077858e72c758e555b554876029764d0ba039f674d073a27f97cb5"
+    },
+    {
+      "path": "maester/TestResults-2026-11-15-061919.json",
+      "tool": "maester",
+      "day": 76,
+      "executed_at": "2026-11-15T06:19:19Z",
+      "sha256": "b1c7eeb6e51ffbe2c7741f307486429e68b176b7db2a2f8d874e1b96b89cbd1a"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20261115081500.ocsf.json",
+      "tool": "prowler",
+      "day": 76,
+      "executed_at": "2026-11-15T08:15:00Z",
+      "sha256": "ac309b68d7089f90e9975aacdd8960bbdaf5dfc5e07777744fecc89645a8285e"
+    },
+    {
+      "path": "maester/TestResults-2026-11-17-060716.json",
+      "tool": "maester",
+      "day": 78,
+      "executed_at": "2026-11-17T06:07:16Z",
+      "sha256": "90de07bf22f763a2ab35eee22db8a92b7f8adea87e9980ff728acee9c22c2f2f"
+    },
+    {
+      "path": "maester/TestResults-2026-11-19-060516.json",
+      "tool": "maester",
+      "day": 80,
+      "executed_at": "2026-11-19T06:05:16Z",
+      "sha256": "cfb2b6eb3e6ccdd18b26438d961e3540e3f8dda2e211ba46473d85c4e58e327e"
+    },
+    {
+      "path": "maester/TestResults-2026-11-21-060630.json",
+      "tool": "maester",
+      "day": 82,
+      "executed_at": "2026-11-21T06:06:30Z",
+      "sha256": "e60a2c8e7d83d7d88010c2af5f95b55c091aca52a982179f2dbf9b26d3e8faf6"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20261122081500.ocsf.json",
+      "tool": "prowler",
+      "day": 83,
+      "executed_at": "2026-11-22T08:15:00Z",
+      "sha256": "77dc33dcff3b4843c57854a01f7098443ee0c3496f41668e765ef69cf374e9ad"
+    },
+    {
+      "path": "maester/TestResults-2026-11-23-061652.json",
+      "tool": "maester",
+      "day": 84,
+      "executed_at": "2026-11-23T06:16:52Z",
+      "sha256": "790c1270c8273d3cc1539aef7e830d3e098d761146654d71389933b8ba24066b"
+    },
+    {
+      "path": "maester/TestResults-2026-11-25-061239.json",
+      "tool": "maester",
+      "day": 86,
+      "executed_at": "2026-11-25T06:12:39Z",
+      "sha256": "cc9b77ddfdcb62f8e6c359ba62b5a7c4f65c26a2deab7380f89a5640aa92fdf1"
+    },
+    {
+      "path": "maester/TestResults-2026-11-27-061450.json",
+      "tool": "maester",
+      "day": 88,
+      "executed_at": "2026-11-27T06:14:50Z",
+      "sha256": "258a1d3d7d1c13b642d1cde708ec9ea9e7268d86a09a80dd1ba57a7affbde80c"
+    },
+    {
+      "path": "tcm/tcm-day-089.json",
+      "tool": "tcm",
+      "day": 89,
+      "executed_at": "2026-11-28T06:30:00Z",
+      "sha256": "602b1ebb5c366ff5e4a3858e8a3e1157e39f5ba6d44ea1fefc4a5b4181f6157c"
+    },
+    {
+      "path": "maester/TestResults-2026-11-29-060409.json",
+      "tool": "maester",
+      "day": 90,
+      "executed_at": "2026-11-29T06:04:09Z",
+      "sha256": "102bb3b6b6988068b2226ce2c5c3ca4d33d9d80575ddf6481088895c9638e5a4"
+    },
+    {
+      "path": "prowler/prowler-output-ostrander.example-20261129081500.ocsf.json",
+      "tool": "prowler",
+      "day": 90,
+      "executed_at": "2026-11-29T08:15:00Z",
+      "sha256": "092d6991a465b3af6ecaa8303ed7aca3b0d886438102dd202675233a2b7fbbbf"
+    }
+  ]
+}

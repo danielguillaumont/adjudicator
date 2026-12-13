@@ -235,13 +235,12 @@ function AccessReviews({ data }: { data: Overview }) {
 
 export default function OverviewPage() {
   const [load, setLoad] = useState<Load>({ state: "loading" });
-  const [tenantId, setTenantId] = useState<string | undefined>(undefined);
 
   const refresh = useCallback(() => {
-    getOverview(tenantId)
+    getOverview()
       .then((data) => setLoad({ state: "ready", data }))
       .catch((error: Error) => setLoad({ state: "error", message: error.message }));
-  }, [tenantId]);
+  }, []);
 
   useEffect(refresh, [refresh]);
 
@@ -260,21 +259,9 @@ export default function OverviewPage() {
           }
           actions={
             data && data.tenants.length > 1 ? (
-              <label className="text-[12px] text-text-secondary">
-                Tenant
-                <select
-                  value={data.tenant?.id ?? ""}
-                  onChange={(event) => {
-                    setLoad({ state: "loading" });
-                    setTenantId(event.target.value);
-                  }}
-                  className="mt-1.5 block h-9 rounded-[7px] border border-border bg-surface px-3 text-[13px] text-text-primary"
-                >
-                  {data.tenants.map((t) => (
-                    <option key={t.id} value={t.id}>{t.displayName}</option>
-                  ))}
-                </select>
-              </label>
+              <Link href="/portfolio" className="text-[13px] text-gold underline underline-offset-2">
+                All {data.tenants.length} tenants
+              </Link>
             ) : undefined
           }
         />

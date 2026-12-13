@@ -1,0 +1,108 @@
+{
+  "schema": "adjudicator.demo-story/1",
+  "tenant": {
+    "display_name": "Larchmont Legal LLP (fictional)",
+    "primary_domain": "larchmont.example",
+    "tenant_guid": "3c9e1f47-8b2d-4e6a-9f05-7d1a2b4c6e80",
+    "operator": "collector@larchmont.example",
+    "break_glass": [
+      "breakglass-01@larchmont.example",
+      "breakglass-02@larchmont.example"
+    ],
+    "seats": 40,
+    "licence": "Microsoft 365 Business Premium"
+  },
+  "period": {
+    "start": "2026-09-01",
+    "end": "2026-11-29"
+  },
+  "events": [
+    {
+      "day": 38,
+      "what": "A new Conditional Access policy forgets the break-glass exclusion (MT.1005 fails)."
+    },
+    {
+      "day": 73,
+      "what": "Last Maester run: the operator's laptop is retired and collection stops."
+    }
+  ],
+  "files": [
+    {
+      "path": "maester/TestResults-2026-09-03-061712.json",
+      "tool": "maester",
+      "day": 3,
+      "executed_at": "2026-09-03T06:17:12Z",
+      "sha256": "070b280d9c3e1c4da6372089d1b0bec5d291b24b22d681b3b65b19bdb3b99389"
+    },
+    {
+      "path": "maester/TestResults-2026-09-10-060720.json",
+      "tool": "maester",
+      "day": 10,
+      "executed_at": "2026-09-10T06:07:20Z",
+      "sha256": "ee99a4a697231f857a6ee23e91d58291549b56e8448e94b9736bb353669ec1b1"
+    },
+    {
+      "path": "maester/TestResults-2026-09-17-060605.json",
+      "tool": "maester",
+      "day": 17,
+      "executed_at": "2026-09-17T06:06:05Z",
+      "sha256": "679b8e87218cd7e32325ceeb58068faa030b1a548c8f929ebd1cbf352bed15f5"
+    },
+    {
+      "path": "maester/TestResults-2026-09-24-060900.json",
+      "tool": "maester",
+      "day": 24,
+      "executed_at": "2026-09-24T06:09:00Z",
+      "sha256": "ab1fa9fae0101d893e17c3bb1d6f35cdde7384d2a5526a7d39711f731a2f622c"
+    },
+    {
+      "path": "maester/TestResults-2026-10-01-061226.json",
+      "tool": "maester",
+      "day": 31,
+      "executed_at": "2026-10-01T06:12:26Z",
+      "sha256": "6bdc3458ddb480158a7ce13a9cc06a287ef038041fb5afff2bdf86f3159a1b4d"
+    },
+    {
+      "path": "maester/TestResults-2026-10-08-061621.json",
+      "tool": "maester",
+      "day": 38,
+      "executed_at": "2026-10-08T06:16:21Z",
+      "sha256": "1201b24ec6f614388ee291951f6da871c8cde09e5071927063948c060b3cd049"
+    },
+    {
+      "path": "maester/TestResults-2026-10-15-061258.json",
+      "tool": "maester",
+      "day": 45,
+      "executed_at": "2026-10-15T06:12:58Z",
+      "sha256": "e37c5ab1d3a6cc1b0edf3248762ed7b65cf23a388aaf2b5cd1955a8ac0cb2753"
+    },
+    {
+      "path": "maester/TestResults-2026-10-22-061039.json",
+      "tool": "maester",
+      "day": 52,
+      "executed_at": "2026-10-22T06:10:39Z",
+      "sha256": "9a9ca6549297e9b321e805dd06c723d45acb8be17e9b2d2ffb84face89cf65fb"
+    },
+    {
+      "path": "maester/TestResults-2026-10-29-061330.json",
+      "tool": "maester",
+      "day": 59,
+      "executed_at": "2026-10-29T06:13:30Z",
+      "sha256": "90248025a10e391ae3bf6e252a384116e5ee2827539b18f4c758042d00818917"
+    },
+    {
+      "path": "maester/TestResults-2026-11-05-060145.json",
+      "tool": "maester",
+      "day": 66,
+      "executed_at": "2026-11-05T06:01:45Z",
+      "sha256": "650bc379b8597ec5e955c98a2a794464b148df9ba761c7e1ab7c59c86084a501"
+    },
+    {
+      "path": "maester/TestResults-2026-11-12-061026.json",
+      "tool": "maester",
+      "day": 73,
+      "executed_at": "2026-11-12T06:10:26Z",
+      "sha256": "3448417c0b8c671b85c019c64ae842728d7be3048ca748ab48c8a36bab9e7813"
+    }
+  ]
+}

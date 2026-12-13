@@ -2,6 +2,8 @@ import { CSRF_HEADER, csrfFromCookie, loginHref } from "@/lib/auth-format";
 import { demoJson } from "@/lib/demo-data";
 import { DEMO_READ_ONLY, STATIC_DEMO } from "@/lib/demo-mode";
 import { ApiError, errorMessage, withTimeout } from "@/lib/request";
+import { withTenant } from "@/lib/tenant-scope";
+import { selectedTenant } from "@/lib/tenant-selection";
 
 /** Same-origin API path; the web server proxies it to the Adjudicator API. */
 export const API_PREFIX = "/api";
@@ -39,7 +41,9 @@ async function readBody(response: Response): Promise<unknown> {
   }
 }
 
-export async function apiJson<T>(path: string, init: RequestInit = {}, timeoutMs?: number): Promise<T> {
+export async function apiJson<T>(rawPath: string, init: RequestInit = {}, timeoutMs?: number): Promise<T> {
+  // Every tenant-scoped call carries the tenant the app is looking at (ADR 0020).
+  const path = withTenant(rawPath, selectedTenant());
   // The static demo has no API: it replays recorded responses and refuses writes.
   if (STATIC_DEMO) return withTimeout(() => demoJson<T>(path, init), timeoutMs);
   return withTimeout(async (signal) => {

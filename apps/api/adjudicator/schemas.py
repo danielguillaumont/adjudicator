@@ -1099,3 +1099,32 @@ class ConfigDriftList(ApiModel):
     monitors: list[TcmMonitorRead]
     drifts: list[ConfigDriftRead]
     counts: dict[str, int]
+
+
+class PortfolioSource(ApiModel):
+    tool: Tool
+    last_run_at: datetime | None
+    quiet: bool
+
+
+class PortfolioRow(ApiModel):
+    tenant: TenantRead
+    frameworks: dict[str, dict[str, int]]
+    sources: list[PortfolioSource]
+    active_drift: int | None
+    privileged_unreviewed: int | None
+    access_summary: str | None
+    last_writ_at: datetime | None
+    attention: list[str]
+
+
+class PortfolioFramework(ApiModel):
+    key: str
+    name: str
+
+
+class Portfolio(ApiModel):
+    at: datetime
+    quiet_days: int
+    frameworks: list[PortfolioFramework]
+    tenants: list[PortfolioRow]

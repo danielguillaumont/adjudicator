@@ -78,6 +78,7 @@ test("record the read-only demo's data", async ({ page }) => {
   // 1. Every screen as it first loads.
   for (const url of [
     "/",
+    "/portfolio",
     "/import",
     "/runs",
     "/runs?tool=maester",
