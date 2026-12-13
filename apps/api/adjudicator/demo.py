@@ -24,6 +24,7 @@ from adjudicator.models import ControlException, Ruling, Tenant
 
 FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline"
 IDENTITY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-identity"
+TCM_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-tcm"
 ACTOR = "demo seed"
 # Maester checks that get example suggestions against CISA SCuBA, so the mapping
 # review queue isn't empty in the demo. They come from the offline keyword
@@ -236,6 +237,31 @@ def seed_identity(
     return created
 
 
+def seed_tcm(
+    session: Session,
+    data_dir: Path,
+    fixture_dir: Path = FIXTURE_DIR,
+    tcm_dir: Path = TCM_FIXTURE_DIR,
+) -> int:
+    """Import the fictional Microsoft TCM collections, oldest first. Idempotent."""
+    if not tcm_dir.is_dir():
+        return 0
+    tenant = ensure_demo_tenant(session, load_story(fixture_dir), data_dir)
+    created = 0
+    for path in sorted(tcm_dir.glob("tcm-day-*.json")):
+        outcome = import_run(
+            session,
+            tool="tcm",
+            data=path.read_bytes(),
+            data_dir=data_dir,
+            tenant_id=tenant.id,
+            demo=True,
+            actor=ACTOR,
+        )
+        created += int(outcome.created)
+    return created
+
+
 # The demo access review: started on the day-45 snapshot, finished five days later.
 DEMO_CAMPAIGN = "Autumn access review"
 DEMO_CAMPAIGN_START = datetime(2026, 10, 15, 9, 0, tzinfo=UTC)
@@ -441,7 +467,7 @@ def seed_demo(*, apply: bool) -> int:
         f"{story['tenant']['display_name']}: {tools['maester']} Maester and "
         f"{tools['scubagear']} ScubaGear runs, "
         f"{story['period']['start']} to {story['period']['end']}, plus 3 identity "
-        "snapshots and a completed access review."
+        "snapshots, Microsoft TCM drift collections and a completed access review."
     )
     if not apply:
         print(f"Demo seed (dry run). Would import {plan}")
@@ -460,6 +486,7 @@ def seed_demo(*, apply: bool) -> int:
         ruled = seed_rulings(session, settings.data_dir)
         excepted = seed_exceptions(session, settings.data_dir)
         snapshots = seed_identity(session, settings.data_dir)
+        tcm_runs = seed_tcm(session, settings.data_dir)
         reviews = seed_access_review(session, settings.data_dir)
     print(synced.message())
     print(
@@ -468,6 +495,7 @@ def seed_demo(*, apply: bool) -> int:
         f"suggestions added for review; {ruled} ruling{'' if ruled == 1 else 's'} and "
         f"{excepted} exception{'' if excepted == 1 else 's'} recorded; "
         f"{snapshots} identity snapshot{'' if snapshots == 1 else 's'} stored; "
+        f"{tcm_runs} TCM collection{'' if tcm_runs == 1 else 's'} imported; "
         f"{reviews} completed access review{'' if reviews == 1 else 's'} added."
     )
     return 0

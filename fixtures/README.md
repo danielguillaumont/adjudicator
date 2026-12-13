@@ -54,6 +54,14 @@ Throughout the story:
 
 `story.json` lists the partner domains, the break-glass account and the events.
 
+## `harbourline-tcm/`: Microsoft TCM collections
+
+Fictional raw Microsoft TCM collections (`adjudicator.tcm-raw/1`) for Harbourline on days 30, 32, 34, 52, 70 and 88, plus `recording-day-032.json`, the recorded Graph responses the collector test replays. Two monitors: "Identity baseline" (MFA and legacy-auth Conditional Access policies, authentication methods) and "Exchange baseline" (accepted domain). Story: the MFA policy drifts on day 31 and is fixed on day 34 (Microsoft then deletes it after 30 days; Adjudicator keeps it); the legacy-auth exclusion drifts from day 52 and disappears when the baseline is changed on day 70. Regenerate with:
+
+```bash
+python scripts/fixtures/write_tcm_fixtures.py
+```
+
 ## `contract/`: parser contract fixtures
 
 | File | Source | Licence |

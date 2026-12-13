@@ -49,6 +49,7 @@ TOOL_LABELS: Final[dict[str, str]] = {
     "maester": "Maester",
     "scubagear": "ScubaGear",
     "prowler": "Prowler",
+    "tcm": "Microsoft TCM",
 }
 
 

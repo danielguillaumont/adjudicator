@@ -86,7 +86,8 @@ test("ruling, exception and document ledger entries read plainly", () => {
 
 test("dockets sit in the Evidence group before the ledger", () => {
   assert.equal(activeDestination("/dockets"), "dockets");
-  assert.deepEqual(navigationGroups[0].items, ["overview", "import", "runs", "dockets", "ledger", "writs"]);
+  assert.equal(activeDestination("/drift"), "drift");
+  assert.deepEqual(navigationGroups[0].items, ["overview", "import", "runs", "dockets", "drift", "ledger", "writs"]);
 });
 
 test("asOf reads a past day or time and ignores the future and nonsense", () => {

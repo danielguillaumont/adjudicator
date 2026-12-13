@@ -38,7 +38,7 @@ NO_RESULT: Final = frozenset({"skipped"})
 
 # Sources a tenant may not use. Their mapped checks count towards a control only once
 # the tenant has collected from that source (docs/statuses.md, "Optional sources").
-OPTIONAL_SOURCES: Final[dict[str, str]] = {"prowler:": "prowler"}
+OPTIONAL_SOURCES: Final[dict[str, str]] = {"prowler:": "prowler", "tcm:": "tcm"}
 
 
 def relevant_checks(check_refs: Sequence[str], collected_tools: Iterable[str]) -> list[str]:

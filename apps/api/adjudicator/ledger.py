@@ -63,6 +63,10 @@ ENTRY_TYPES: Final = {
     "ingest_token.revoked": "Ingest token revoked",
     "alert_channel.created": "Alert channel added",
     "alert_channel.removed": "Alert channel removed",
+    "tcm.drift_opened": "Configuration drift reported",
+    "tcm.drift_resolved": "Configuration drift fixed",
+    "tcm.drift_gone": "Configuration drift no longer reported",
+    "tcm.baseline_changed": "TCM baseline changed",
 }
 
 

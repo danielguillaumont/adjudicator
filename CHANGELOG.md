@@ -15,6 +15,12 @@
 - **Maester multi-tenant reports:** a `Merge-MtMaesterResult` file imports as one run per tenant, stored once (ADR 0018). Uploads into a chosen tenant, and ingest-token uploads, take only that tenant's run.
 - A **supported versions** table in `docs/importing.md`, generated from the parser contract fixtures and checked by a test. ScubaGear 2.0 (including Power BI and Power Platform) and Maester 1.x and 2.1 are covered.
 
+### v2 M3: Microsoft TCM collector
+- `adj collect tcm` reads Microsoft Tenant Configuration Management monitors, baselines and drifts, read-only, with `ConfigurationMonitoring.Read.All` (ADR 0019, `docs/tcm.md`).
+- Every drift is kept for good, after Microsoft deletes it: opened, fixed, and gone (with the reason, such as a baseline change) are ledger entries, as are baseline changes.
+- A **Drift** page in the Evidence group. One check result per baselined resource type, with curated NIST CSF 2.0 mappings; TCM counts toward a control only for tenants that collect it.
+- The demo includes TCM collections.
+
 ## v1.1.1 — "Brand and live demo" (released 2026-11-30)
 
 A brand, a public website with a live read-only demo, and a tighter README. No change to how Adjudicator handles evidence.

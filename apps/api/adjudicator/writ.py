@@ -405,7 +405,7 @@ def collect(
     # Collection coverage and check changes, inside the period.
     coverage = []
     present = {r.tool for r in runs}
-    for tool in ("maester", "scubagear", *(t for t in ("prowler",) if t in present)):
+    for tool in ("maester", "scubagear", *(t for t in ("prowler", "tcm") if t in present)):
         times = [_aware(r.executed_at) for r in runs if r.tool == tool]
         cov = day_coverage(times, end=status_at, days=(status_at.date() - period.start).days + 1)
         rhythm = cadence(

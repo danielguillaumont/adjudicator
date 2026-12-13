@@ -28,7 +28,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from adjudicator.database import Base
 
-TOOLS: Final = ("scubagear", "maester", "prowler", "manual")
+TOOLS: Final = ("scubagear", "maester", "prowler", "tcm", "manual")
 OUTCOMES: Final = ("pass", "fail", "warn", "manual", "skipped", "error", "not_applicable")
 RESULT_OVERRIDES: Final = ("omitted", "incorrect")
 EVIDENCE_KINDS: Final = ("check_result", "document", "screenshot", "note", "access_review")
@@ -687,6 +687,64 @@ class LedgerEntry(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
     __table_args__ = (CheckConstraint("seq > 0", name="ledger_seq_positive"),)
+
+
+CONFIG_DRIFT_STATUSES: Final = ("active", "fixed", "gone")
+
+
+class ConfigDrift(Base):
+    """A configuration drift reported by Microsoft TCM, kept after Microsoft deletes it.
+
+    One row per Microsoft drift ID per tenant, updated on each TCM collection: first and
+    last seen, and when it was resolved. ``gone`` means an active drift stopped being
+    reported (the monitor or its baseline changed, or Microsoft removed it).
+    """
+
+    __tablename__ = "config_drifts"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    drift_uid: Mapped[str] = mapped_column(String(64))
+    monitor_uid: Mapped[str] = mapped_column(String(64))
+    resource_type: Mapped[str] = mapped_column(String(120))
+    resource_name_redacted: Mapped[str] = mapped_column(String(300))
+    instance_redacted: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    properties_redacted: Mapped[list[Any]] = mapped_column(JSON, default=list)
+    first_reported_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    first_seen_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    last_seen_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    status: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    last_run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("collection_runs.id"))
+
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "drift_uid", name="uq_config_drift_tenant_uid"),
+        _one_of("status", CONFIG_DRIFT_STATUSES, "ck_config_drift_status"),
+    )
+
+
+class TcmMonitor(Base):
+    """A Microsoft TCM monitor as last collected, with its baseline's fingerprint."""
+
+    __tablename__ = "tcm_monitors"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    monitor_uid: Mapped[str] = mapped_column(String(64))
+    display_name: Mapped[str] = mapped_column(String(300))
+    status: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    baseline_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    baseline_changed_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    first_seen_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    last_seen_at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "monitor_uid", name="uq_tcm_monitor_tenant_uid"),
+    )
 
 
 # Append-only at the database level too (migration 0002 creates the same

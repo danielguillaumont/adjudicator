@@ -30,7 +30,7 @@ MAX_RATIONALE: Final = 300
 
 _KEY = re.compile(r"^[a-z0-9][a-z0-9-]{1,58}$")
 _REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.\-]{0,79}$")
-_CHECK = re.compile(r"^(maester|scuba|prowler):[A-Za-z0-9][A-Za-z0-9.\-_]{0,110}$")
+_CHECK = re.compile(r"^(maester|scuba|prowler|tcm):[A-Za-z0-9][A-Za-z0-9.\-_]{0,110}$")
 _URL = re.compile(r"^https://[^\s]+$")
 
 _CATALOG_KEYS: Final = {
@@ -61,7 +61,12 @@ _FAMILY_KEYS: Final = {"ref", "name", "text"}
 _MAPPING_FILE_KEYS: Final = {"schema", "framework", "origin", "mappings"}
 _MAPPING_KEYS: Final = {"check", "control", "rationale"}
 
-CHECK_TOOLS: Final = {"maester": "maester", "scuba": "scubagear", "prowler": "prowler"}
+CHECK_TOOLS: Final = {
+    "maester": "maester",
+    "scuba": "scubagear",
+    "prowler": "prowler",
+    "tcm": "tcm",
+}
 
 
 class CatalogError(ValueError):
@@ -335,7 +340,12 @@ def auto_mappings(catalog: Catalog) -> list[CuratedMapping]:
     if not catalog.auto_map_prefix:
         return []
     tool = check_tool(catalog.auto_map_prefix)
-    label = {"scubagear": "ScubaGear", "maester": "Maester", "prowler": "Prowler"}[tool]
+    label = {
+        "scubagear": "ScubaGear",
+        "maester": "Maester",
+        "prowler": "Prowler",
+        "tcm": "Microsoft TCM",
+    }[tool]
     return [
         CuratedMapping(
             check_ref=f"{catalog.auto_map_prefix}{control.ref}",

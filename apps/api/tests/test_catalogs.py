@@ -56,6 +56,7 @@ def test_every_shipped_catalog_and_mapping_file_validates() -> None:
         "maester-nist-csf-2.yaml",
         "prowler-cis-m365.yaml",
         "scubagear-nist-csf-2.yaml",
+        "tcm-nist-csf-2.yaml",
     }
 
 

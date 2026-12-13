@@ -4,9 +4,10 @@
  */
 export const destinations = {
   overview: { href: "/", label: "Overview", description: "Posture at a glance" },
-  import: { href: "/import", label: "Import results", description: "Add ScubaGear or Maester output" },
+  import: { href: "/import", label: "Import results", description: "Add ScubaGear, Maester or Prowler output" },
   runs: { href: "/runs", label: "Runs", description: "Results and changes between runs" },
   dockets: { href: "/dockets", label: "Dockets", description: "Controls and their evidence" },
+  drift: { href: "/drift", label: "Drift", description: "Configuration drift from Microsoft TCM, kept for good" },
   writs: { href: "/writs", label: "Writs", description: "Evidence packs, signed for auditors" },
   ledger: { href: "/ledger", label: "Ledger", description: "Evidence history, signed and hash-linked" },
   frameworks: { href: "/frameworks", label: "Frameworks", description: "Controls and check mappings" },
@@ -19,7 +20,7 @@ export const destinations = {
 export type Destination = keyof typeof destinations;
 
 export const navigationGroups: { label: string; items: Destination[] }[] = [
-  { label: "Evidence", items: ["overview", "import", "runs", "dockets", "ledger", "writs"] },
+  { label: "Evidence", items: ["overview", "import", "runs", "dockets", "drift", "ledger", "writs"] },
   { label: "Excommunicado · Access reviews", items: ["campaigns", "snapshots"] },
   { label: "Setup", items: ["frameworks", "collection", "alerts"] },
 ];
