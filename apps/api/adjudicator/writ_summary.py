@@ -414,6 +414,28 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
             "is in its controls' evidence.</p>"
         )
 
+    if content.conditional_access is not None:
+        ca = content.conditional_access
+        on = sum(1 for p in ca["policies"] if p["state"] == "enabled")
+        add('<h2 id="conditional-access">Conditional Access</h2>')
+        add(
+            f"<p>{len(ca['policies'])} policies at the end of the period ({on} on), from the "
+            f"snapshot of {escape(ca['snapshotTakenAt'][:10])}. "
+            f"{len(ca['changes'])} change{'s' if len(ca['changes']) != 1 else ''} seen during it"
+            + (":</p><ul>" if ca["changes"] else ".</p>")
+        )
+        for change in ca["changes"]:
+            add(
+                f"<li>{escape(change['seenAt'][:10])}: {escape(change['name'])}: "
+                f"{escape('; '.join(change['lines']))}</li>"
+            )
+        if ca["changes"]:
+            add("</ul>")
+        add(
+            "<p>Each policy in plain English: "
+            "<code>configuration/conditional-access.json</code>.</p>"
+        )
+
     if content.tier0 is not None:
         paths = content.tier0["paths"]
         direct = sum(1 for path in paths if path["direct"])

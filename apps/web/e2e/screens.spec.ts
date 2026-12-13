@@ -114,6 +114,14 @@ const SCREENS: Screen[] = [
     markers: ["Snapshot of", "Global Administrator"],
   },
   {
+    // v5: Conditional Access in plain English, with the 1 October change.
+    name: "conditional-access",
+    url: fixed("/conditional-access"),
+    path: "/conditional-access",
+    heading: "Conditional Access",
+    markers: ["Require MFA for all users", "On → Off", "Off → On"],
+  },
+  {
     // v4: toxic combinations from rules-as-data.
     name: "sod",
     url: fixed("/access/sod"),

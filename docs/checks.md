@@ -49,6 +49,7 @@ controls = { nist-csf-2 = ["PR.AA-05"] }
 | Target | Fields |
 | --- | --- |
 | `grants` (one per role, group membership or app permission) | `label`, `principal.kind` (member, guest, group, service_principal), `principal.enabled`, `principal.guest`, `principal.home_domain`, `principal.days_since_sign_in`, `principal.break_glass`, `principal.tier0`, `principal.owner_count`, `resource.kind` (directory_role, group, app_role, oauth_scope), `resource.name`, `resource.privileged`, `resource.tier0`, `assignment`, `scope` |
+| `ca_policies` (one per Conditional Access policy, from the latest snapshot; see [conditional-access.md](conditional-access.md)) | `label`, `name`, `state`, `enabled`, `report_only`, `users_include`, `users_exclude`, `apps_include`, `apps_exclude`, `client_apps`, `grant_controls`, `blocks`, `requires_mfa`, `authentication_strength`, `all_users`, `all_apps`, `legacy_clients`, `risk_based`, `sign_in_risk`, `user_risk` |
 | `principals` (one per user, guest, group or app) | `label`, `kind`, `enabled`, `guest`, `home_domain`, `days_since_sign_in`, `break_glass`, `tier0`, `owner_count`, `roles` (directory-scope role names), `groups` (direct group names), `permissions` (application permission values) |
 
 A field the snapshot doesn't know (sign-in without the licence, for example) is left out. A condition on it is **unknown**: the check reports which records it couldn't decide, and the result is imported as Skipped, never as Pass.

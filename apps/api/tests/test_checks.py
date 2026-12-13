@@ -94,7 +94,13 @@ def test_forbid_require_and_min_count() -> None:
 
 def test_built_in_checks_load_and_their_cases_hold() -> None:
     checks = load_checks([BUILT_IN])
-    assert [c.id for c in checks] == ["CHK-ENTRA-01", "CHK-ENTRA-02", "CHK-ENTRA-03"]
+    assert [c.id for c in checks] == [
+        "CHK-CA-01",
+        "CHK-CA-02",
+        "CHK-ENTRA-01",
+        "CHK-ENTRA-02",
+        "CHK-ENTRA-03",
+    ]
     assert check_cases(checks) == []
     assert all({c.expect for c in ch.cases} >= {"pass", "fail"} for ch in checks)
 
@@ -183,6 +189,8 @@ def test_run_document_parses_as_the_checks_tool() -> None:
     outcomes = {r.check_ref: r.outcome for r in run.results}
     # No break-glass records at all: fewer than two meet the rule, so it fails.
     assert outcomes == {
+        "custom:CHK-CA-01": "fail",  # no policy at all
+        "custom:CHK-CA-02": "fail",
         "custom:CHK-ENTRA-01": "fail",
         "custom:CHK-ENTRA-02": "pass",
         "custom:CHK-ENTRA-03": "pass",
@@ -242,7 +250,7 @@ controls = { nist-csf-2 = ["PR.AA-05"] }
     out = capsys.readouterr().out
     assert "CHK-OURS-01" in out and "Mapped 1 of your own check(s)" in out
     run = session.scalars(select(CollectionRun).where(CollectionRun.tool == "checks")).one()
-    assert len(run.results) == 4
+    assert len(run.results) == 6  # five built-in (CA ones unknown: no CA snapshot) and ours
     mapping = session.scalars(
         select(Mapping).where(Mapping.check_ref == "custom:CHK-OURS-01")
     ).one()

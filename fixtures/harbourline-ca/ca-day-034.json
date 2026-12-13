@@ -1,0 +1,340 @@
+{
+ "missing": [],
+ "namedLocations": [
+  {
+   "@odata.type": "#microsoft.graph.countryNamedLocation",
+   "countriesAndRegions": [
+    "CA"
+   ],
+   "displayName": "Canada (fictional location)",
+   "id": "435de8c1-7f55-5b68-aaf4-e6dba8cd4b94",
+   "includeUnknownCountriesAndRegions": false
+  },
+  {
+   "@odata.type": "#microsoft.graph.ipNamedLocation",
+   "displayName": "Head office (fictional)",
+   "id": "b5672325-935a-5cb7-8197-a664f0ef496b",
+   "ipRanges": [
+    {
+     "@odata.type": "#microsoft.graph.iPv4CidrRange",
+     "cidrAddress": "192.0.2.0/24"
+    }
+   ],
+   "isTrusted": true
+  }
+ ],
+ "policies": [
+  {
+   "conditions": {
+    "applications": {
+     "excludeApplications": [],
+     "includeApplications": [
+      "All"
+     ],
+     "includeUserActions": []
+    },
+    "clientAppTypes": [
+     "all"
+    ],
+    "locations": null,
+    "platforms": null,
+    "signInRiskLevels": [],
+    "userRiskLevels": [],
+    "users": {
+     "excludeGroups": [
+      "65e471e0-d6c9-4003-ac43-16dfc8663eb4"
+     ],
+     "excludeRoles": [],
+     "excludeUsers": [],
+     "includeGroups": [],
+     "includeRoles": [],
+     "includeUsers": [
+      "All"
+     ]
+    }
+   },
+   "createdDateTime": "2025-02-03T10:00:00Z",
+   "displayName": "Require MFA for all users",
+   "grantControls": {
+    "builtInControls": [
+     "mfa"
+    ],
+    "customAuthenticationFactors": [],
+    "operator": "OR",
+    "termsOfUse": []
+   },
+   "id": "02447fa7-7980-5338-a3aa-12091e956913",
+   "modifiedDateTime": "2026-06-12T14:20:00Z",
+   "sessionControls": null,
+   "state": "enabled"
+  },
+  {
+   "conditions": {
+    "applications": {
+     "excludeApplications": [],
+     "includeApplications": [
+      "All"
+     ],
+     "includeUserActions": []
+    },
+    "clientAppTypes": [
+     "exchangeActiveSync",
+     "other"
+    ],
+    "locations": null,
+    "platforms": null,
+    "signInRiskLevels": [],
+    "userRiskLevels": [],
+    "users": {
+     "excludeGroups": [
+      "65e471e0-d6c9-4003-ac43-16dfc8663eb4"
+     ],
+     "excludeRoles": [],
+     "excludeUsers": [],
+     "includeGroups": [],
+     "includeRoles": [],
+     "includeUsers": [
+      "All"
+     ]
+    }
+   },
+   "createdDateTime": "2025-02-03T10:00:00Z",
+   "displayName": "Block legacy authentication",
+   "grantControls": {
+    "builtInControls": [
+     "block"
+    ],
+    "customAuthenticationFactors": [],
+    "operator": "OR",
+    "termsOfUse": []
+   },
+   "id": "1123a51b-82fe-59fa-984e-5ac38cc5a4c8",
+   "modifiedDateTime": "2026-06-12T14:20:00Z",
+   "sessionControls": null,
+   "state": "enabled"
+  },
+  {
+   "conditions": {
+    "applications": {
+     "excludeApplications": [],
+     "includeApplications": [
+      "All"
+     ],
+     "includeUserActions": []
+    },
+    "clientAppTypes": [
+     "all"
+    ],
+    "locations": null,
+    "platforms": null,
+    "signInRiskLevels": [],
+    "userRiskLevels": [],
+    "users": {
+     "excludeGroups": [],
+     "excludeRoles": [],
+     "excludeUsers": [
+      "895a456c-ad7f-4846-b9ed-461e8184ca63",
+      "518f47a5-985c-4482-8a85-21704f0d50d2"
+     ],
+     "includeGroups": [],
+     "includeRoles": [
+      "62e90394-69f5-4237-9190-012177145e10",
+      "e8611ab8-c189-46e8-94e1-60213ab1f814",
+      "194ae4cb-b126-40b2-bd5b-6091b380977d"
+     ],
+     "includeUsers": []
+    }
+   },
+   "createdDateTime": "2025-02-03T10:00:00Z",
+   "displayName": "Phishing-resistant MFA for administrators",
+   "grantControls": {
+    "authenticationStrength": {
+     "displayName": "Phishing-resistant MFA",
+     "id": "00000000-0000-0000-0000-000000000004"
+    },
+    "builtInControls": [],
+    "customAuthenticationFactors": [],
+    "operator": "OR",
+    "termsOfUse": []
+   },
+   "id": "d6d3d6ad-407e-51df-86a2-c1c4d67351b1",
+   "modifiedDateTime": "2026-06-12T14:20:00Z",
+   "sessionControls": {
+    "applicationEnforcedRestrictions": null,
+    "cloudAppSecurity": null,
+    "disableResilienceDefaults": null,
+    "persistentBrowser": null,
+    "signInFrequency": {
+     "authenticationType": "primaryAndSecondaryAuthentication",
+     "frequencyInterval": "timeBased",
+     "isEnabled": true,
+     "type": "hours",
+     "value": 8
+    }
+   },
+   "state": "enabled"
+  },
+  {
+   "conditions": {
+    "applications": {
+     "excludeApplications": [],
+     "includeApplications": [
+      "All"
+     ],
+     "includeUserActions": []
+    },
+    "clientAppTypes": [
+     "all"
+    ],
+    "locations": {
+     "excludeLocations": [
+      "435de8c1-7f55-5b68-aaf4-e6dba8cd4b94"
+     ],
+     "includeLocations": [
+      "All"
+     ]
+    },
+    "platforms": null,
+    "signInRiskLevels": [],
+    "userRiskLevels": [],
+    "users": {
+     "excludeGroups": [
+      "65e471e0-d6c9-4003-ac43-16dfc8663eb4"
+     ],
+     "excludeRoles": [],
+     "excludeUsers": [],
+     "includeGroups": [],
+     "includeRoles": [],
+     "includeUsers": [
+      "All"
+     ]
+    }
+   },
+   "createdDateTime": "2025-02-03T10:00:00Z",
+   "displayName": "Block sign-ins from outside Canada",
+   "grantControls": {
+    "builtInControls": [
+     "block"
+    ],
+    "customAuthenticationFactors": [],
+    "operator": "OR",
+    "termsOfUse": []
+   },
+   "id": "d36e8fe5-8c94-5b18-9629-8685f10d69a1",
+   "modifiedDateTime": "2026-06-12T14:20:00Z",
+   "sessionControls": null,
+   "state": "enabledForReportingButNotEnforced"
+  },
+  {
+   "conditions": {
+    "applications": {
+     "excludeApplications": [],
+     "includeApplications": [
+      "Office365"
+     ],
+     "includeUserActions": []
+    },
+    "clientAppTypes": [
+     "all"
+    ],
+    "locations": null,
+    "platforms": {
+     "excludePlatforms": [],
+     "includePlatforms": [
+      "windows",
+      "macOS"
+     ]
+    },
+    "signInRiskLevels": [],
+    "userRiskLevels": [],
+    "users": {
+     "excludeGroups": [],
+     "excludeRoles": [],
+     "excludeUsers": [],
+     "includeGroups": [
+      "ce5c962a-86d4-5f3b-8d6e-ebcd98886f92"
+     ],
+     "includeRoles": [],
+     "includeUsers": []
+    }
+   },
+   "createdDateTime": "2025-02-03T10:00:00Z",
+   "displayName": "Compliant or hybrid-joined device for Finance",
+   "grantControls": {
+    "builtInControls": [
+     "compliantDevice",
+     "domainJoinedDevice"
+    ],
+    "customAuthenticationFactors": [],
+    "operator": "OR",
+    "termsOfUse": []
+   },
+   "id": "680e4496-6e66-58b5-9693-e575973ae768",
+   "modifiedDateTime": "2026-06-12T14:20:00Z",
+   "sessionControls": null,
+   "state": "enabled"
+  },
+  {
+   "conditions": {
+    "applications": {
+     "excludeApplications": [],
+     "includeApplications": [
+      "All"
+     ],
+     "includeUserActions": []
+    },
+    "clientAppTypes": [
+     "all"
+    ],
+    "locations": null,
+    "platforms": null,
+    "signInRiskLevels": [
+     "high",
+     "medium"
+    ],
+    "userRiskLevels": [],
+    "users": {
+     "excludeGroups": [
+      "65e471e0-d6c9-4003-ac43-16dfc8663eb4"
+     ],
+     "excludeRoles": [],
+     "excludeUsers": [],
+     "includeGroups": [],
+     "includeRoles": [],
+     "includeUsers": [
+      "All"
+     ]
+    }
+   },
+   "createdDateTime": "2025-02-03T10:00:00Z",
+   "displayName": "MFA for risky sign-ins",
+   "grantControls": {
+    "builtInControls": [
+     "mfa"
+    ],
+    "customAuthenticationFactors": [],
+    "operator": "OR",
+    "termsOfUse": []
+   },
+   "id": "25ca8dcf-e8ff-5173-b6dc-60791842470b",
+   "modifiedDateTime": "2026-06-12T14:20:00Z",
+   "sessionControls": {
+    "applicationEnforcedRestrictions": null,
+    "cloudAppSecurity": null,
+    "disableResilienceDefaults": null,
+    "persistentBrowser": null,
+    "signInFrequency": {
+     "authenticationType": "primaryAndSecondaryAuthentication",
+     "frequencyInterval": "everyTime",
+     "isEnabled": true,
+     "type": null,
+     "value": null
+    }
+   },
+   "state": "enabled"
+  }
+ ],
+ "schema": "adjudicator.ca-raw/1",
+ "takenAt": "2026-10-04T05:30:00Z",
+ "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+}

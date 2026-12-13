@@ -386,6 +386,148 @@ def _cmd_requests_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def _graph_provider(args: argparse.Namespace, tenant: Any, scope: str) -> Any:
+    """A Graph token provider from --device-code or a certificate (never a client secret)."""
+    from adjudicator.graph_auth import certificate_token_provider, device_code_token_provider
+
+    settings = get_settings()
+    client_id = args.client_id or settings.graph_client_id
+    if not client_id:
+        raise ValueError("no app (client) ID. Pass --client-id or set ADJ_GRAPH_CLIENT_ID.")
+    if args.device_code:
+        return device_code_token_provider(
+            tenant=tenant.tenant_guid,
+            client_id=client_id,
+            scopes=(f"https://graph.microsoft.com/{scope}",),
+        )
+    certificate = args.certificate or settings.graph_certificate
+    if certificate is None:
+        raise ValueError(
+            "pass --certificate PATH (a PEM with the private key and certificate) or "
+            "--device-code. Client secrets are not supported."
+        )
+    return certificate_token_provider(
+        tenant=tenant.tenant_guid, client_id=client_id, certificate=Path(certificate)
+    )
+
+
+def _store_ca(session: Any, tenant: Any, raw: dict[str, Any], actor: str) -> int:
+    from adjudicator.ca_store import content, latest, store
+    from adjudicator.conditional_access import diff
+
+    before = latest(session, tenant)
+    snapshot, created = store(
+        session, tenant=tenant, raw=raw, data_dir=get_settings().data_dir, actor=actor
+    )
+    if not created:
+        print("No change since the last Conditional Access snapshot; nothing stored.")
+        return 0
+    print(f"Stored a Conditional Access snapshot with {snapshot.policy_count} policies (ledgered).")
+    if before is not None:
+        data_dir = get_settings().data_dir
+        changes = diff(
+            content(session, data_dir, before)["policies"],
+            content(session, data_dir, snapshot)["policies"],
+        )
+        for change in changes:
+            for line in change["lines"]:
+                print(f"  {change['name']}: {line}")
+        if not changes:
+            print("  Only timestamps changed.")
+    return 0
+
+
+def _cmd_collect_ca(args: argparse.Namespace) -> int:
+    import json
+
+    from adjudicator.ca_collect import PERMISSION, collect
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.graph_auth import SignInProblem
+    from adjudicator.graph_client import GraphClient, GraphError
+
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        if not tenant.tenant_guid or tenant.is_demo:
+            print(
+                "error: this tenant has no Microsoft tenant ID yet (or is the fictional demo).",
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            with GraphClient(_graph_provider(args, tenant, PERMISSION)) as client:
+                raw = collect(client, tenant_guid=str(tenant.tenant_guid))
+        except ValueError as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        except (SignInProblem, GraphError) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        if args.save:
+            Path(args.save).write_text(json.dumps(raw, indent=1), encoding="utf-8")
+            print(f"Saved the raw collection (NOT redacted) to {args.save}.")
+        for item in raw.get("missing") or []:
+            print(f"missing  {item.get('section')}: {item.get('reason')}", file=sys.stderr)
+        return _store_ca(session, tenant, raw, "owner via CLI")
+
+
+def _cmd_ca_import(args: argparse.Namespace) -> int:
+    from adjudicator.ca_collect import RAW_SCHEMA
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.parsers.common import ParseError, decode_json
+
+    try:
+        raw = decode_json(Path(args.file).read_bytes(), tool_label="Conditional Access")
+    except (OSError, ParseError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    if not isinstance(raw, dict) or raw.get("schema") != RAW_SCHEMA or "takenAt" not in raw:
+        print(
+            f"error: this isn't a collection saved by adj collect ca ({RAW_SCHEMA}).",
+            file=sys.stderr,
+        )
+        return 1
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        if (
+            tenant.tenant_guid
+            and str(raw.get("tenantId")).lower() != str(tenant.tenant_guid).lower()
+        ):
+            print("error: this collection is from a different Microsoft tenant.", file=sys.stderr)
+            return 1
+        return _store_ca(session, tenant, raw, "owner via CLI")
+
+
+def _cmd_ca_show(args: argparse.Namespace) -> int:
+    from adjudicator.ca_store import content, latest, view
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        snapshot = latest(session, tenant)
+        if snapshot is None:
+            print("No Conditional Access snapshot yet. Run `adj collect ca`.")
+            return 0
+        print(f"Conditional Access on {snapshot.taken_at:%Y-%m-%d %H:%M} UTC:")
+        for policy in view(content(session, get_settings().data_dir, snapshot)):
+            print(f"  [{policy['stateLabel']}] {policy['name']}: {policy['text']}")
+    return 0
+
+
 def _cmd_checks_list(args: argparse.Namespace) -> int:
     from adjudicator.checks import CheckProblem
     from adjudicator.checks_store import checks_for
@@ -455,7 +597,7 @@ def _cmd_checks_run(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
             return 1
-        results = run_checks(session, snapshot, tenant, checks)
+        results = run_checks(session, snapshot, tenant, checks, settings.data_dir)
         document = run_document(
             results,
             executed_at=datetime.now(UTC),
@@ -1467,6 +1609,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     identity.add_argument("--save", help="Also save the raw snapshot (NOT redacted) to this file.")
     identity.set_defaults(handler=_cmd_collect_identity)
+    ca_collect = collect_commands.add_parser(
+        "ca",
+        help="Collect Conditional Access policies and named locations (read-only).",
+        description="Read-only (Policy.Read.All). Stored resolved and redacted; each change "
+        "is shown in plain English. See docs/conditional-access.md.",
+    )
+    ca_collect.add_argument("--tenant", help="Tenant id or primary domain. Default: the only one.")
+    ca_collect.add_argument("--client-id", help="App (client) ID. Default: ADJ_GRAPH_CLIENT_ID.")
+    ca_sign_in = ca_collect.add_mutually_exclusive_group()
+    ca_sign_in.add_argument(
+        "--certificate",
+        help="PEM with private key and certificate. Default: ADJ_GRAPH_CERTIFICATE.",
+    )
+    ca_sign_in.add_argument(
+        "--device-code", action="store_true", help="Sign in with your own account in a browser."
+    )
+    ca_collect.add_argument("--save", help="Also save the raw collection (NOT redacted) here.")
+    ca_collect.set_defaults(handler=_cmd_collect_ca)
     tcm_collect = collect_commands.add_parser(
         "tcm",
         help="Collect Microsoft TCM monitors, baselines and configuration drifts.",
@@ -1587,6 +1747,22 @@ def build_parser() -> argparse.ArgumentParser:
     requests_export.add_argument("--format", choices=("csv", "xlsx"), default="xlsx")
     requests_export.add_argument("--out", help="Output file.")
     requests_export.set_defaults(handler=_cmd_requests_export)
+
+    ca_cmd = commands.add_parser(
+        "ca", help="Conditional Access snapshots (docs/conditional-access.md)."
+    )
+    ca_commands = ca_cmd.add_subparsers(dest="ca_command", required=True, metavar="ACTION")
+    ca_import = ca_commands.add_parser(
+        "import", help="Store a collection saved by adj collect ca --save."
+    )
+    ca_import.add_argument("file", metavar="FILE")
+    ca_import.add_argument(
+        "--tenant", help="Tenant id or primary domain. Default: the only tenant."
+    )
+    ca_import.set_defaults(handler=_cmd_ca_import)
+    ca_show = ca_commands.add_parser("show", help="The latest policies, in plain English.")
+    ca_show.add_argument("--tenant", help="Tenant id or primary domain. Default: the only tenant.")
+    ca_show.set_defaults(handler=_cmd_ca_show)
 
     checks_cmd = commands.add_parser("checks", help="Custom checks as data (docs/checks.md).")
     checks_commands = checks_cmd.add_subparsers(

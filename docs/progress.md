@@ -12,11 +12,13 @@ Items below are blocked on something only Daniel can do. Everything else continu
 4. **NIST's CSF 2.0 ↔ SP 800-53 crosswalk (v3 M5, optional).** The crosswalk importer reads the OSCAL mapping model; NIST publishes this crosswalk only as a spreadsheet on csrc.nist.gov, which this build environment can't reach. Either allow `csrc.nist.gov` for these sessions (claude.ai → Settings → Capabilities), or download "CSF 2.0 Informative References" (https://www.nist.gov/cyberframework/informative-references → Download English (xlsx)) and commit it under `fixtures/oscal/nist-crosswalk/`; the next session will check its layout and add a converter.
 5. **Social preview image.** Uploaded once by Daniel. A redesigned image was made on 2026-11-30; if it isn't in the repo's Settings → General → Social preview yet, upload `docs/brand/social-preview.png` (GitHub has no API for it).
 
+6b. **Grant `Policy.Read.All` (v5 M1, when you're ready).** Conditional Access collection (`adj collect ca`) needs this read-only permission on the reader app (docs/graph-permissions.md). Everything is built and tested on fictional recorded responses; nothing has been run against any tenant.
+
 ## Where we are
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" is complete on `main`** (commit c825091); its tag and GitHub release are waiting on Daniel (see "Waiting on Daniel").
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **v4.0.0 "Blood Oath" is complete on `main`**; its tag waits on Daniel (3c). **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **Next:** M1 Conditional Access snapshots and diffs.
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **v4.0.0 "Blood Oath" is complete on `main`**; its tag waits on Daniel (3c). **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **Next:** M2 authentication methods policy and Secure Score history.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -657,3 +659,9 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 **Delivered:** `checks.py` (pure: TOML loading with specific errors, a closed operator set, select/forbid/require/min_count with unknowns, mandatory cases, the run document), `checks_store.py` (grant and principal records from a snapshot, including break-glass and tier-0 facts; owner mappings for the tenant's own checks), `parsers/checks.py` and the tool `checks` (migration 0012; labels in the API and web), built-in checks `catalogs/checks/entra.toml` (CHK-ENTRA-01 to 03) syncing as curated mappings, `adj checks list|test|run`. ADR 0034, `docs/checks.md`.
 
 **Known gaps:** checks run from the CLI only (no screen yet; results show on Runs and dockets); targets are identity records until M1 adds Conditional Access.
+
+### v5 M1: Conditional Access snapshots and diffs (2026-12-13)
+
+**Delivered:** `ca_collect.py` (read-only; `Policy.Read.All`), `conditional_access.py` (pure: normalise from the documented schema, render in plain English, diff), `ca_store.py` (resolve IDs through the latest identity snapshot, redact, dedupe, ledger `ca.snapshot`), migration 0013 (`ca_snapshots`), `adj collect ca`, `adj ca import|show`, `GET /api/ca`, the Conditional Access screen, the `ca_policies` check target with CHK-CA-01/02, the writ file and summary section, a fictional fixture (`fixtures/harbourline-ca`, `scripts/fixtures/write_ca_fixtures.py`) seeded in the demo, and the permission documented and pinned. ADR 0035, `docs/conditional-access.md`. The compose CI's ledger range widened to 190–229 entries for the new demo entries.
+
+**Known gaps:** named locations and authentication strengths aren't diffed on their own (only as policies refer to them); the authentication strength's name relies on Graph returning it inline (assumption, ADR 0035).
