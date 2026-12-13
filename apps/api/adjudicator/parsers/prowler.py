@@ -55,8 +55,18 @@ CHECK_PREFIX: Final = "prowler:"
 MAX_FINDINGS: Final = 200_000
 MAX_DETAIL_LINES: Final = 5
 
-_STATUS: Final[dict[str, Outcome]] = {"pass": "pass", "fail": "fail", "manual": "manual"}
-_RANK: Final[dict[Outcome, int]] = {"fail": 4, "manual": 3, "pass": 2, "error": 1}
+# Outcome names, not secrets.
+_STATUS: Final[dict[str, Outcome]] = {
+    "pass": "pass",  # nosec B105
+    "fail": "fail",
+    "manual": "manual",
+}
+_RANK: Final[dict[Outcome, int]] = {
+    "fail": 4,
+    "manual": 3,
+    "pass": 2,  # nosec B105
+    "error": 1,
+}
 _CHECK_ID = re.compile(r"^[A-Za-z0-9_.\-]{1,120}$")
 _GUID = re.compile(r"^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$")
 _SEVERITY: Final = {"informational", "low", "medium", "high", "critical", "fatal", "other"}
@@ -147,7 +157,7 @@ class _Check:
     service: str = ""
     compliance: dict[str, set[str]] = field(default_factory=dict)
     counts: dict[str, int] = field(
-        default_factory=lambda: {"pass": 0, "fail": 0, "manual": 0, "error": 0, "muted": 0}
+        default_factory=lambda: dict.fromkeys(("pass", "fail", "manual", "error", "muted"), 0)
     )
     best: Outcome | None = None
     muted_best: Outcome | None = None
