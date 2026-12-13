@@ -169,12 +169,11 @@ def parse_merged(data: bytes) -> tuple[ParsedRun, ...]:
 
 
 def _parse_document(document: object, *, fallback_version: object = None) -> ParsedRun:
-    if not looks_like_maester(document):
+    if not looks_like_maester(document) or not isinstance(document, dict):
         raise ParseError(
             "This file doesn't look like Maester output: it needs Tests and ExecutedAt. "
             "Pick the TestResults-*.json file that Invoke-Maester writes."
         )
-    assert isinstance(document, dict)
     tests = document["Tests"]
     if len(tests) > MAX_RESULTS:
         raise ParseError(f"The file has more than {MAX_RESULTS} tests.")
