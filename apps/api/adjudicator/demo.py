@@ -520,9 +520,10 @@ def seed_demo(*, apply: bool) -> int:
         others = seed_portfolio(session, settings.data_dir)
         from adjudicator import checkpoints
 
+        reviews = seed_access_review(session, settings.data_dir)
+        # Last: a checkpoint over everything, timestamped by the fictional TSA.
         head = checkpoints.create(session, data_dir=settings.data_dir, actor=ACTOR)
         stamp = seed_timestamp(session, settings.data_dir)
-        reviews = seed_access_review(session, settings.data_dir)
     print(synced.message())
     print(
         f"Demo seed applied for {report.tenant}: {report.imported} runs imported, "
@@ -540,6 +541,6 @@ def seed_demo(*, apply: bool) -> int:
         )
     print(
         f"Ledger checkpoint {head.seq} covers entries 1 to {head.tree_size}; timestamped by "
-        f"{stamp.tsa} (fictional, in-process)."
+        f"{stamp.tsa}, in-process."
     )
     return 0
