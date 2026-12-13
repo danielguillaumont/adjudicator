@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import secrets
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any, Final
 
 from sqlalchemy import (
@@ -13,6 +13,7 @@ from sqlalchemy import (
     JSON,
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Dialect,
     ForeignKey,
@@ -290,6 +291,82 @@ class CrosswalkPair(Base):
             "target_control_id",
             "relationship",
             name="uq_crosswalk_pair",
+        ),
+    )
+
+
+class RequestList(Base):
+    """An auditor's evidence request list for one tenant (v3 M6)."""
+
+    __tablename__ = "request_lists"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    title: Mapped[str] = mapped_column(String(200))
+    auditor_redacted: Mapped[str | None] = mapped_column(String(200))
+    framework_key: Mapped[str | None] = mapped_column(String(60))
+    source_file: Mapped[str] = mapped_column(String(300))
+    source_sha256: Mapped[str] = mapped_column(String(64))
+    created_by: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    requests: Mapped[list[EvidenceRequest]] = relationship(
+        back_populates="request_list", order_by="EvidenceRequest.position"
+    )
+
+
+class EvidenceRequest(Base):
+    __tablename__ = "evidence_requests"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    list_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("request_lists.id", ondelete="RESTRICT"))
+    position: Mapped[int] = mapped_column(Integer)
+    ref: Mapped[str] = mapped_column(String(80))
+    text_redacted: Mapped[str] = mapped_column(Text)
+    hint_redacted: Mapped[str | None] = mapped_column(Text)
+    due_on: Mapped[date | None] = mapped_column(Date)
+
+    request_list: Mapped[RequestList] = relationship(back_populates="requests")
+    links: Mapped[list[RequestLink]] = relationship(
+        back_populates="request", order_by="RequestLink.created_at"
+    )
+
+    __table_args__ = (UniqueConstraint("list_id", "position", name="uq_evidence_request_position"),)
+
+
+class RequestLink(Base):
+    """A control or document offered as the answer to one request."""
+
+    __tablename__ = "request_links"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    request_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("evidence_requests.id", ondelete="RESTRICT"), index=True
+    )
+    control_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("controls.id", ondelete="CASCADE")
+    )
+    evidence_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("evidence_items.id", ondelete="RESTRICT")
+    )
+    origin: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    status: Mapped[str] = mapped_column(String(ENUM_LENGTH))
+    reason: Mapped[str] = mapped_column(Text, default="")
+    decided_by: Mapped[str | None] = mapped_column(String(200))
+    decided_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    request: Mapped[EvidenceRequest] = relationship(back_populates="links")
+    control: Mapped[Control | None] = relationship()
+    evidence: Mapped[EvidenceItem | None] = relationship()
+
+    __table_args__ = (
+        _one_of("origin", ("suggested", "owner"), "ck_request_link_origin"),
+        _one_of("status", MAPPING_STATUSES, "ck_request_link_status"),
+        CheckConstraint(
+            "(control_id IS NULL) <> (evidence_id IS NULL)", name="ck_request_link_target"
         ),
     )
 

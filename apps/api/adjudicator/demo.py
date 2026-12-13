@@ -24,6 +24,7 @@ from adjudicator.models import ControlException, Ruling, Tenant
 
 FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline"
 IDENTITY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-identity"
+REQUESTS_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-requests"
 TCM_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-tcm"
 # The portfolio's other fictional tenants (v2 M4), each with its own story.json.
 PORTFOLIO_FIXTURE_DIRS = (ROOT_DIR / "fixtures" / "larchmont", ROOT_DIR / "fixtures" / "ostrander")
@@ -487,6 +488,59 @@ def _resources(session: Session, snapshot_id: Any) -> list[Any]:
     return list(session.scalars(select(Resource).where(Resource.snapshot_id == snapshot_id)))
 
 
+REQUEST_LIST_TITLE = "Quarterly IT controls review (fictional)"
+
+
+def seed_requests(
+    session: Session, data_dir: Path, fixture_dir: Path = REQUESTS_FIXTURE_DIR
+) -> int:
+    """An auditor's request list with some suggestions confirmed, so the Requests screen
+    shows Provided, Partial and Missing. Idempotent."""
+    from adjudicator.models import RequestList
+    from adjudicator.request_lists import add_link, decide_link, import_list
+
+    path = fixture_dir / "sample-request-list.csv"
+    if not path.is_file():
+        return 0
+    # The same tenant the other seeds use, found by GUID (an upload before seeding may
+    # have created it, so it isn't necessarily flagged as the demo tenant).
+    tenant = ensure_demo_tenant(session, load_story(FIXTURE_DIR), data_dir)
+    if session.scalar(
+        select(RequestList).where(
+            RequestList.tenant_id == tenant.id, RequestList.title == REQUEST_LIST_TITLE
+        )
+    ):
+        return 0
+    request_list = import_list(
+        session,
+        tenant=tenant,
+        title=REQUEST_LIST_TITLE,
+        data=path.read_bytes(),
+        filename=path.name,
+        actor=ACTOR,
+        data_dir=data_dir,
+        auditor="Marlowe & Pike Assurance (fictional)",
+        framework_key="nist-csf-2",
+    )
+    requests = {r.ref: r for r in request_list.requests}
+    for ref in ("REQ-01", "REQ-02", "REQ-04"):
+        for link in list(requests[ref].links):
+            decide_link(
+                session, link.id, tenant=tenant, decision="approve", actor=ACTOR, data_dir=data_dir
+            )
+    # REQ-02 also needs a control nothing is collected for yet: partial.
+    add_link(
+        session,
+        requests["REQ-02"].id,
+        tenant=tenant,
+        actor=ACTOR,
+        data_dir=data_dir,
+        framework_key="nist-csf-2",
+        control_ref="GV.OC-01",
+    )
+    return 1
+
+
 def seed_demo(*, apply: bool) -> int:
     story = load_story()
     files = story["files"]
@@ -521,6 +575,7 @@ def seed_demo(*, apply: bool) -> int:
         from adjudicator import checkpoints
 
         reviews = seed_access_review(session, settings.data_dir)
+        request_lists = seed_requests(session, settings.data_dir)
         # Last: a checkpoint over everything, timestamped by the fictional TSA.
         head = checkpoints.create(session, data_dir=settings.data_dir, actor=ACTOR)
         stamp = seed_timestamp(session, settings.data_dir)
@@ -532,7 +587,8 @@ def seed_demo(*, apply: bool) -> int:
         f"{excepted} exception{'' if excepted == 1 else 's'} recorded; "
         f"{snapshots} identity snapshot{'' if snapshots == 1 else 's'} stored; "
         f"{tcm_runs} TCM collection{'' if tcm_runs == 1 else 's'} imported; "
-        f"{reviews} completed access review{'' if reviews == 1 else 's'} added."
+        f"{reviews} completed access review{'' if reviews == 1 else 's'} added; "
+        f"{request_lists} evidence request list{'' if request_lists == 1 else 's'} added."
     )
     for other in others:
         print(

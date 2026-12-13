@@ -14,7 +14,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" is complete on `main`** (commit c825091); its tag and GitHub release are waiting on Daniel (see "Waiting on Daniel").
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). M0–M5 done. **Next:** M6 auditor evidence request lists.
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). M0–M6 done. **Next:** the v3 bars and the v3.0.0 release.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -591,3 +591,9 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 **Delivered:** `oscal_import.py` (pure: OSCAL catalog → framework, profile selection, mapping collection → pairs) and `oscal_store.py` (store a catalog as a framework with a `catalog.imported` entry; store crosswalk pairs; derive mappings). Migration 0010: mapping origin `derived` and `crosswalk_pairs`. Derived mappings are recomputed after crosswalk imports, mapping decisions, owner mappings and catalog syncs; one hop; a person's decision on a derived mapping sticks. CLI `adj catalog import-oscal|import-crosswalk|derive`; the web shows "Derived (crosswalk)". Fixtures: NIST's CSF 2.0 OSCAL catalog (oscal-content f0de6d8) and fictional example catalog/profile/mapping, all schema-valid. Checked by hand against NIST's SP 800-53 rev5.2.0: 1,014 controls; baselines 149/287/370/96. Fixed RC.RP-06's "incident- related" in the shipped CSF catalog and the extractor. ADR 0027.
 
 **Known gaps:** no API or web screen for importing catalogs or crosswalks yet (CLI only). NIST's CSF↔800-53 crosswalk isn't shipped or converted (see "Waiting on Daniel" item 4).
+
+### v3 M6: Evidence request lists (2026-12-13)
+
+**Delivered:** migration 0011 (`request_lists`, `evidence_requests`, `request_links`); `request_lists.py` (parse CSV/XLSX with header detection and Excel dates via the shared hardened reader `review_sheets.read_table`; deterministic suggestions; decisions and owner links, ledgered as `requests.imported`/`request.decided`; Provided/Partial/Missing computed at a moment; CSV/XLSX export via new `write_table_csv`/`write_table_xlsx`). API `/api/requests` (list, import, detail with `?at=`, decide, link, export). CLI `adj requests import|show|export`. Web **Requests** screen (import form, list picker, per-request status and approve/reject), recorded in the static demo and checked on the site. Writs carry answered lists (`requests/`, `requests.json`) and a summary section. Demo `seed_requests` (fictional list in `fixtures/harbourline-requests/`): 2 provided, 1 partial, 3 missing at the demo's date. Compose CI ledger range widened for the extra entries. ADR 0028, `docs/requests.md`.
+
+**Known gaps:** linking a non-suggested control or document is API/CLI only. No due-date reminders.

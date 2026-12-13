@@ -46,6 +46,8 @@ ENTRY_TYPES: Final = {
     "catalog.imported": "Catalog imported (OSCAL)",
     "crosswalk.imported": "Crosswalk imported (OSCAL)",
     "mappings.derived": "Derived mappings updated",
+    "requests.imported": "Evidence request list imported",
+    "request.decided": "Evidence request answered",
     "writ.exported": "Writ exported",
     "identity.snapshot": "Identity snapshot stored",
     "access.settings_changed": "Access review settings changed",

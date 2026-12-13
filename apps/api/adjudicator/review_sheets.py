@@ -266,6 +266,48 @@ def write_csv(rows: Sequence[SheetRow]) -> bytes:
     return ("﻿" + buffer.getvalue()).encode("utf-8")
 
 
+def write_table_csv(table: Sequence[Sequence[str]]) -> bytes:
+    """Any table as UTF-8 CSV with a BOM, formula-like cells quoted (CSV injection)."""
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\r\n")
+    for row in table:
+        writer.writerow([_csv_cell(cell) for cell in row])
+    return ("\ufeff" + buffer.getvalue()).encode("utf-8")
+
+
+def write_table_xlsx(
+    table: Sequence[Sequence[str]],
+    *,
+    sheet: str,
+    widths: Sequence[int],
+    about: Sequence[Sequence[str]],
+) -> bytes:
+    """Any table as a two-sheet .xlsx: the table (bold header) and an "About" sheet."""
+    workbook = (
+        f'{_XML_HEAD}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+        f'xmlns:r="{_DOC_REL}">'
+        f'<sheets><sheet name="{_xml_text(sheet[:31]).replace(chr(34), "&quot;")}" '
+        'sheetId="1" r:id="rId1"/>'
+        '<sheet name="About" sheetId="2" r:id="rId2"/></sheets></workbook>'
+    )
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        parts = {
+            "[Content_Types].xml": _CONTENT_TYPES,
+            "_rels/.rels": _ROOT_RELS,
+            "xl/workbook.xml": workbook,
+            "xl/_rels/workbook.xml.rels": _WORKBOOK_RELS,
+            "xl/styles.xml": _STYLES,
+            "xl/worksheets/sheet1.xml": _sheet_xml(table, widths, None),
+            "xl/worksheets/sheet2.xml": _sheet_xml(about, (100,), None),
+        }
+        for name, text in parts.items():
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, text.encode("utf-8"))
+    return buffer.getvalue()
+
+
 # --------------------------------------------------------------- reading
 
 
@@ -300,12 +342,12 @@ def _open_zip(data: bytes) -> zipfile.ZipFile:
         raise SheetRefused("The .xlsx file is damaged and can't be opened.") from None
     infos = archive.infolist()
     if len(infos) > MAX_MEMBERS:
-        raise SheetRefused("The .xlsx file has too many parts to be a reviewer sheet.")
+        raise SheetRefused("The .xlsx file has too many parts to be a plain sheet.")
     total = sum(i.file_size for i in infos)
     if total > MAX_UNCOMPRESSED or any(
         i.compress_size and i.file_size / i.compress_size > MAX_RATIO for i in infos
     ):
-        raise SheetRefused("The .xlsx file expands to more data than a reviewer sheet can hold.")
+        raise SheetRefused("The .xlsx file expands to more data than a sheet can hold.")
     return archive
 
 
@@ -317,7 +359,7 @@ def _member(archive: zipfile.ZipFile, name: str) -> bytes | None:
     with archive.open(info) as handle:
         data = handle.read(MAX_UNCOMPRESSED + 1)
     if len(data) > MAX_UNCOMPRESSED:
-        raise SheetRefused("The .xlsx file expands to more data than a reviewer sheet can hold.")
+        raise SheetRefused("The .xlsx file expands to more data than a sheet can hold.")
     return data
 
 
@@ -427,19 +469,24 @@ def _csv_table(data: bytes) -> list[list[str]]:
     return table
 
 
-def read_sheet(data: bytes, filename: str) -> list[ParsedRow]:
-    """Rows of an uploaded sheet, by column key. Refuses anything that isn't one."""
+def read_table(data: bytes, filename: str, *, what: str = "sheet") -> list[list[str]]:
+    """The cells of an uploaded .xlsx (its "Review" sheet, else the first) or .csv, as
+    rows of strings, with the same limits and safe parsing as reviewer sheets."""
     if not data:
         raise SheetRefused("The file is empty.")
     if len(data) > MAX_SHEET_BYTES:
         raise SheetRefused(f"The file is larger than {MAX_SHEET_BYTES // (1024 * 1024)} MB.")
     lower = filename.lower()
     if lower.endswith(".xlsx"):
-        table = _xlsx_table(data)
-    elif lower.endswith(".csv"):
-        table = _csv_table(data)
-    else:
-        raise SheetRefused("Upload the reviewer sheet as .xlsx or .csv.")
+        return _xlsx_table(data)
+    if lower.endswith(".csv"):
+        return _csv_table(data)
+    raise SheetRefused(f"Upload the {what} as .xlsx or .csv.")
+
+
+def read_sheet(data: bytes, filename: str) -> list[ParsedRow]:
+    """Rows of an uploaded sheet, by column key. Refuses anything that isn't one."""
+    table = read_table(data, filename, what="reviewer sheet")
     if not table:
         raise SheetRefused("The sheet is empty.")
     header = [HEADERS.get(cell.strip().lower()) for cell in table[0]]

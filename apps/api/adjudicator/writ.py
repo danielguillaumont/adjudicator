@@ -191,6 +191,8 @@ class WritContent:
     coverage: list[ToolCoverage]
     drift: list[DriftView]
     files: dict[str, bytes] = field(default_factory=dict)  # evidence and raw files
+    # Answered evidence request lists for the tenant, as of status_at (v3 M6).
+    request_lists: list[Any] = field(default_factory=list)
 
     @property
     def omitted_count(self) -> int:
@@ -335,6 +337,14 @@ def _proven_entries(
         _entry_json(stamp) if stamp else None,
         token,
     )
+
+
+def _request_lists(session: Session, tenant: Tenant, at: datetime) -> list[Any]:
+    from adjudicator.request_lists import answer, lists_for
+
+    return [
+        answer(session, rl, at) for rl in lists_for(session, tenant) if _aware(rl.created_at) <= at
+    ]
 
 
 def collect(
@@ -545,6 +555,7 @@ def collect(
         checkpoint_entry=proven.checkpoint_entry,
         timestamp_entry=proven.timestamp_entry,
         timestamp_token=proven.timestamp_token,
+        request_lists=_request_lists(session, tenant, status_at),
         controls=controls,
         results=results,
         runs=run_rows,
@@ -769,6 +780,27 @@ def package(
     if content.timestamp_token:
         files[writ_verify.TIMESTAMP_FILE] = content.timestamp_token
     files[oscal_export.AR_PATH] = _json_bytes(oscal_export.assessment_results(content))
+    if content.request_lists:
+        from adjudicator.request_lists import answered_table
+        from adjudicator.review_sheets import write_table_csv
+
+        index = []
+        used_names: set[str] = set()
+        for view in content.request_lists:
+            path = f"requests/{_folder(_slug(view.title), used_names)}.csv"
+            files[path] = write_table_csv(answered_table(view))
+            index.append(
+                {
+                    "listId": view.id,
+                    "title": view.title,
+                    "sourceFile": view.source_file,
+                    "sourceSha256": view.source_sha256,
+                    "statusAt": _iso(view.at),
+                    "counts": view.counts,
+                    "path": path,
+                }
+            )
+        files["requests.json"] = _json_bytes(index)
     plan = oscal_export.poam(content)
     if plan is not None:
         files[oscal_export.POAM_PATH] = _json_bytes(plan)
