@@ -105,7 +105,7 @@ class CheckEvidence:
 def check_tool(check_ref: str) -> str:
     """The collection tool a check comes from, by its prefix."""
     prefix = check_ref.split(":", 1)[0]
-    return "scubagear" if prefix == "scuba" else prefix
+    return {"scuba": "scubagear", "custom": "checks"}.get(prefix, prefix)
 
 
 TOOL_NAMES: Final[dict[str, str]] = {
@@ -113,6 +113,7 @@ TOOL_NAMES: Final[dict[str, str]] = {
     "scubagear": "ScubaGear",
     "prowler": "Prowler",
     "tcm": "Microsoft TCM",
+    "checks": "Custom checks",
 }
 
 

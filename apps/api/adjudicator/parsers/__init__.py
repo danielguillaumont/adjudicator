@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from adjudicator.parsers import maester, prowler, scubagear, tcm
+from adjudicator.parsers import checks, maester, prowler, scubagear, tcm
 from adjudicator.parsers.common import ParsedRun, ParseError, ToolName, decode_json
 
 PARSERS: dict[ToolName, Callable[[bytes], ParsedRun]] = {
@@ -12,12 +12,14 @@ PARSERS: dict[ToolName, Callable[[bytes], ParsedRun]] = {
     "maester": maester.parse,
     "prowler": prowler.parse,
     "tcm": tcm.parse,
+    "checks": checks.parse,
 }
 LABELS: dict[ToolName, str] = {
     "scubagear": "ScubaGear",
     "maester": "Maester",
     "prowler": "Prowler",
     "tcm": "Microsoft TCM",
+    "checks": "Custom checks",
 }
 
 
@@ -35,6 +37,8 @@ def detect_tool(data: bytes) -> ToolName | None:
         return "prowler"
     if tcm.looks_like_tcm(document):
         return "tcm"
+    if checks.looks_like_checks(document):
+        return "checks"
     return None
 
 

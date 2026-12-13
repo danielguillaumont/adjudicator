@@ -1,0 +1,89 @@
+# Built-in custom checks for Microsoft Entra ID (v5 M0, ADR 0034). Written for Adjudicator.
+# Each check selects records from an identity snapshot with fixed operators and says what
+# must hold. Add your own in <data dir>/checks/ (docs/checks.md). Framework references are IDs only.
+
+[[check]]
+id = "CHK-ENTRA-01"
+title = "Two or more break-glass accounts hold Global Administrator"
+why = """Emergency access accounts are how you get back in when Conditional Access or MFA \
+locks everyone out; Microsoft recommends two or more, permanently assigned Global \
+Administrator. Mark them in Access settings so this check can find them."""
+target = "principals"
+select = [{ field = "break_glass", op = "is_true" }]
+require = [{ field = "roles", op = "contains", value = "Global Administrator" }]
+min_count = 2
+controls = { nist-csf-2 = ["PR.AA-05"], iso-27001-2022 = ["5.18"] }
+
+  [[check.case]]
+  name = "two marked accounts with Global Administrator"
+  expect = "pass"
+  records = [
+    { label = "bg-1", break_glass = true, roles = ["Global Administrator"] },
+    { label = "bg-2", break_glass = true, roles = ["Global Administrator"] },
+    { label = "ann", break_glass = false, roles = [] },
+  ]
+
+  [[check.case]]
+  name = "a marked account without the role"
+  expect = "fail"
+  records = [
+    { label = "bg-1", break_glass = true, roles = ["Global Administrator"] },
+    { label = "bg-2", break_glass = true, roles = [] },
+  ]
+
+  [[check.case]]
+  name = "nothing marked"
+  expect = "fail"
+  records = [{ label = "ann", break_glass = false, roles = ["Global Administrator"] }]
+
+[[check]]
+id = "CHK-ENTRA-02"
+title = "No guest holds a directory role"
+why = """A guest's account is managed by another organisation: its password, MFA and \
+offboarding are outside your control, so it shouldn't administer your directory."""
+target = "grants"
+select = [
+  { field = "principal.guest", op = "is_true" },
+  { field = "resource.kind", op = "equals", value = "directory_role" },
+]
+forbid = true
+controls = { nist-csf-2 = ["PR.AA-05"], soc2-tsc-2017 = ["CC6.3"], iso-27001-2022 = ["5.18"] }
+
+  [[check.case]]
+  name = "guests only in groups"
+  expect = "pass"
+  records = [
+    { label = "g1", "principal.guest" = true, "resource.kind" = "group" },
+    { label = "m1", "principal.guest" = false, "resource.kind" = "directory_role" },
+  ]
+
+  [[check.case]]
+  name = "a guest with a role"
+  expect = "fail"
+  records = [{ label = "g1", "principal.guest" = true, "resource.kind" = "directory_role" }]
+
+[[check]]
+id = "CHK-ENTRA-03"
+title = "Every app that can reach tier 0 has an owner"
+why = """An app with a permission as good as Global Administrator needs someone who answers \
+for it: who rotates its credentials, who notices when it's no longer needed."""
+target = "principals"
+select = [
+  { field = "kind", op = "equals", value = "service_principal" },
+  { field = "tier0", op = "is_true" },
+]
+require = [{ field = "owner_count", op = "at_least", value = 1 }]
+controls = { nist-csf-2 = ["PR.AA-05"], iso-27001-2022 = ["5.18"] }
+
+  [[check.case]]
+  name = "owned tier-0 app"
+  expect = "pass"
+  records = [
+    { label = "sync", kind = "service_principal", tier0 = true, owner_count = 1 },
+    { label = "intranet", kind = "service_principal", tier0 = false, owner_count = 0 },
+  ]
+
+  [[check.case]]
+  name = "ownerless tier-0 app"
+  expect = "fail"
+  records = [{ label = "runner", kind = "service_principal", tier0 = true, owner_count = 0 }]

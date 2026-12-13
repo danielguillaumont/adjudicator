@@ -13,7 +13,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pydantic.alias_generators import to_camel
 
-Tool = Literal["scubagear", "maester", "prowler", "tcm", "manual"]
+Tool = Literal["scubagear", "maester", "prowler", "tcm", "checks", "manual"]
 Outcome = Literal["pass", "fail", "warn", "manual", "skipped", "error", "not_applicable"]
 MappingOrigin = Literal["curated", "ai_suggested", "owner", "derived"]
 MappingStatus = Literal["pending", "approved", "rejected"]
@@ -466,7 +466,7 @@ class FrameworkPostureRow(ApiModel):
 
 
 class ToolPostureRow(ApiModel):
-    tool: Literal["scubagear", "maester", "prowler", "tcm"]
+    tool: Literal["scubagear", "maester", "prowler", "tcm", "checks"]
     latest_run_id: uuid.UUID | None
     latest_executed_at: datetime | None
     tool_version: str | None
@@ -479,7 +479,7 @@ class ToolPostureRow(ApiModel):
 class DriftRow(ApiModel):
     check_ref: str
     title: str
-    tool: Literal["scubagear", "maester", "prowler", "tcm"]
+    tool: Literal["scubagear", "maester", "prowler", "tcm", "checks"]
     before: Outcome
     after: Outcome
     regression: bool

@@ -57,6 +57,10 @@ def test_every_shipped_catalog_and_mapping_file_validates() -> None:
         "prowler-cis-m365.yaml",
         "scubagear-nist-csf-2.yaml",
         "tcm-nist-csf-2.yaml",
+        # Built-in custom checks (v5 M0) declare their controls; one entry per framework.
+        "../checks/entra.toml#iso-27001-2022",
+        "../checks/entra.toml#nist-csf-2",
+        "../checks/entra.toml#soc2-tsc-2017",
     }
 
 

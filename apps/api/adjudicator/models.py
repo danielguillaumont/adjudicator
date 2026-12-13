@@ -29,7 +29,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from adjudicator.database import Base
 
-TOOLS: Final = ("scubagear", "maester", "prowler", "tcm", "manual")
+TOOLS: Final = ("scubagear", "maester", "prowler", "tcm", "checks", "manual")
 OUTCOMES: Final = ("pass", "fail", "warn", "manual", "skipped", "error", "not_applicable")
 RESULT_OVERRIDES: Final = ("omitted", "incorrect")
 EVIDENCE_KINDS: Final = ("check_result", "document", "screenshot", "note", "access_review")
