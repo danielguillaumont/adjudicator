@@ -269,6 +269,8 @@ All of v1.1 must be demonstrable on fixtures. Graph is mocked in tests with reco
 
 **Release v1.1.0.** Release notes lead with Excommunicado; demo GIF of a campaign, from new Global Admin alert to verified revocation.
 
+> **Superseded (2026-12-12):** Phases 13–16 below are folded into the roadmap. Phase 13 (MCP) and Phase 16 (questionnaires) move to v7 "Charon"; Phase 14 (lab tenant) moves to v9 "Field Test"; Phase 15 (launch polish) was largely delivered in Phase 12B, and the rest moves to v10. See `docs/roadmap/ROADMAP.md`.
+
 ### v1.2 "Live"
 
 #### Phase 13: Read-only MCP server

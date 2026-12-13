@@ -1,5 +1,7 @@
 # CLAUDE.md: operating rules for building Adjudicator + Excommunicado
 
+> **Roadmap mode (since v1.1.1).** The phase plan in `BUILD_PLAN.md` is complete through Phase 12B; Phases 13–16 are folded into the roadmap (v7 and v9). New work follows `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`, under the rules in "Roadmap mode" and "Machine rules" below. Where this file mentions phases, read "milestones".
+
 You are rebuilding this repository (formerly The Continental) into **Adjudicator**, with its access-review module **Excommunicado**, from `BUILD_PLAN.md`, autonomously. Read `BUILD_PLAN.md` fully before starting. It is the source of truth; if you must deviate, write an ADR in `docs/adr/` explaining why, then continue.
 
 Daniel builds on **native Windows PowerShell**. Commands in docs and scripts must work there; CI runs on Linux. Provide both where they differ.
@@ -19,6 +21,20 @@ Daniel builds on **native Windows PowerShell**. Commands in docs and scripts mus
   - you'd need to delete or reset any Docker volume, database or file you didn't create in this rebuild (especially `continental_postgres_data`);
   - CI has failed 3 times on the same issue;
   - a framework text's licence is unclear.
+
+## Roadmap mode
+- **Plan first.** Before the first milestone of version N, commit `docs/roadmap/vN-plan.md` in its own PR: a "Where v(N-1) is weak" table, a competition re-check with sources and dates, milestones, bars, and out of scope.
+- **Branches and PRs:** `vN-mK-short-name`, PR title `vN MK: <name>`. The PR body lists every acceptance criterion and bar with the test or command that proves it. One milestone per PR; squash-merge when CI is green.
+- **Releases:** `vN.0.0` after the last milestone of version N and its bars; `vN.0.x` for fixes. Each release updates CHANGELOG, README (only what changed), the site, the static demo and the release screenshots.
+- **Verify external facts** (API shapes, file formats, permissions, licences) against official documentation before building on them, and cite the source and date in the ADR or plan. Build parsers from documented examples and mark any assumption.
+- **Data leaving the machine is opt-in**, documented, and limited to what's stated (hashes for timestamping, redacted data for AI, configured outputs for Sentinel and webhooks).
+- **New collectors are read-only.** Anything that needs tenant or Azure setup (TCM service principal, app permissions, Key Vault, Sentinel workspace) is Daniel's step: write the script and docs, add it to "Waiting on Daniel" in `docs/progress.md`, build and test against fictional recorded responses, and continue.
+
+## Machine rules
+- Daniel's laptop: Windows 11, 16 GB RAM. When running there, run the local check **sequentially**, never the web build and Playwright at the same time, use only the `adjudicator-test-pg` container, and stop containers you started when a milestone ends. Never stop, remove or use the ports of containers you didn't start (Jackal, Firedoor, Case Zero, Intelliguard and others).
+- In a cloud session, use a local PostgreSQL on port 55440 (`ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:x@127.0.0.1:55440/adj_test`) and the repo's `.venv`; the same check applies.
+- Keep benchmarks laptop-sized by default, with an env var for bigger runs.
+- Before the context fills, update `docs/progress.md` so a fresh session can resume from it alone.
 
 ## Local check (must pass before every push)
 PowerShell: `./scripts/check.ps1` · bash: `./scripts/check.sh`. Phase 0 creates these scripts and the tooling they call; until then use the existing `pytest` and `npm run test:*` commands. Once Phase 0 lands, the check runs:

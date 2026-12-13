@@ -5,16 +5,17 @@
 Items below are blocked on something only Daniel can do. Everything else continues.
 
 1. **Microsoft Graph app registration (Phase 14, when you're ready).** Everything for identity snapshots runs on recorded fictional responses. To collect from your tenant, follow `docs/graph-permissions.md`: create a certificate, register a read-only app, grant the listed permissions with admin consent, then run `adj collect identity`. Nothing has been run against any tenant. The **remediation app** for direct execution is optional and separate (same doc, "The remediation app"). The default path needs no write app: you run the generated script yourself.
-2. **Social preview image.** GitHub has no API for it: upload `docs/brand/social-preview.png` in the repository's Settings → General → Social preview.
+2. **Social preview image.** Uploaded once by Daniel. A redesigned image was made on 2026-11-30; if it isn't in the repo's Settings → General → Social preview yet, upload `docs/brand/social-preview.png` (GitHub has no API for it).
 
 ## Where we are
 
-- **Current phase:** none. **v1.1.1 "Brand and live demo" is released** (Phase 12B, PR #50, plus the CodeQL fix PR #51; tag `v1.1.1`).
-- **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`). It is deployed by `.github/workflows/pages.yml` on pushes to `main`.
-- **Next:** Phase 13 (read-only MCP server), the start of v1.2 "Live". Phase 14 needs Daniel (a lab tenant); see "Waiting on Daniel".
-- **Local test database:** `adjudicator-test-pg` container (created in this rebuild, safe to remove) on `127.0.0.1:55440`; run PostgreSQL tests with `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
+- **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
+- **Released:** v1.1.1 "Brand and live demo".
+- **Current version:** v2 "Many Witnesses" (`docs/roadmap/v2-plan.md`). **Next:** v2 M1 (Prowler importer).
+- **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
+- **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
-A fresh session can resume from this file alone: read `CLAUDE.md`, `BUILD_PLAN.md`, then the latest entry below.
+A fresh session can resume from this file alone: read `CLAUDE.md`, `docs/roadmap/ROADMAP.md`, the current `vN-plan.md`, then the latest entry below.
 
 ## Pre-flight (2026-11-30)
 
@@ -504,3 +505,14 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 - CHANGELOG `v1.1.1`, with versions bumped to 1.1.1 (API, web, branding) and the screenshots regenerated.
 - Tagged `v1.1.1` and published the GitHub release, with the social preview and the sample writ attached.
 - **Waiting on Daniel:** upload `docs/brand/social-preview.png` in Settings → General → Social preview. GitHub has no API for it.
+
+## Roadmap log
+
+### v2 M0: Roadmap mode (2026-12-12)
+
+**Delivered**
+- `docs/roadmap/ROADMAP.md` (v2–v10 outlines, competitive landscape checked 2026-12-12, roadmap and machine rules) and `docs/roadmap/v2-plan.md`.
+- `CLAUDE.md`: roadmap mode and machine rules. `BUILD_PLAN.md`: Phases 13–16 marked as folded into the roadmap.
+
+**Baseline before v2:** API 535 passed / 10 skipped (SQLite) and 536 passed / 9 skipped (PostgreSQL); web 82 passed.
+
