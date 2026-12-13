@@ -29,13 +29,13 @@ ADJ_BENCH_DATABASE_URL=postgresql+psycopg://postgres:x@127.0.0.1:55440/adj_bench
 ```powershell
 python scripts/bench/identity_2k.py
 $env:ADJ_BENCH_DUMP_REVIEW = "review.json"; python scripts/bench/identity_2k.py
-cd apps/web; $env:ADJ_BENCH_REVIEW_JSON = "..\..\review.json"; npx playwright test --project=e2e e2e/bench-review.spec.ts
+cd apps/web; $env:ADJ_BENCH_REVIEW_JSON = "..\..\review.json"; npm run bench:review
 ```
 
 ```bash
 python scripts/bench/identity_2k.py
 ADJ_BENCH_DUMP_REVIEW=review.json python scripts/bench/identity_2k.py
-cd apps/web && ADJ_BENCH_REVIEW_JSON=../../review.json npx playwright test --project=e2e e2e/bench-review.spec.ts
+cd apps/web && ADJ_BENCH_REVIEW_JSON=../../review.json npm run bench:review
 ```
 
 Measured 2026-12-13 on a 2-CPU Linux x86_64 cloud runner, Python 3.12.13:

@@ -11,11 +11,11 @@ adj export writ --tenant harbourline.example --framework nist-csf-2 --from 2026-
 - [`oscal-assessment-results.json`](oscal-assessment-results.json) and [`oscal-poam.json`](oscal-poam.json): the writ's OSCAL 1.2.3 documents, copied out of the zip (see [`docs/oscal.md`](../oscal.md)).
 - [`demo-tsa-root.pem`](demo-tsa-root.pem): the root certificate of the demo's **fictional** timestamp authority, for the OpenSSL check below. (It is only a public certificate.)
 
-Everything in it is fictional. Check details are redacted, and the raw tool output is not included. The pack carries only the demo ledger's **public** key. The demo ledger holds three fictional tenants; this writ carries Harbourline's 205 entries, each with a Merkle proof, and leaves the other tenants' 75 entries out entirely. It also carries the demo's answered evidence request list (`requests/`).
+Everything in it is fictional. Check details are redacted, and the raw tool output is not included. The pack carries only the demo ledger's **public** key. The demo ledger holds three fictional tenants; this writ carries Harbourline's 205 entries, each with a Merkle proof, and leaves the other tenants' 75 entries out entirely. It also carries the demo's answered evidence request list (`requests/`) and, since v4, the identity analysis of the last snapshot in the period: workload identities, paths to tier 0 and separation of duties (`identity/`), with the completed access review's quality summary.
 
 ## Verify it in a browser
 
-Open [the in-browser verifier](https://danielguillaumont.github.io/adjudicator/verify/) (or `verify.html` from inside the zip), enter the key ID `c5c6462857bb30c6` and choose the zip. It runs on your machine and sends nothing anywhere.
+Open [the in-browser verifier](https://danielguillaumont.github.io/adjudicator/verify/) (or `verify.html` from inside the zip), enter the key ID `c460c213f0d96aa9` and choose the zip. It runs on your machine and sends nothing anywhere.
 
 ## Verify it with Python
 
@@ -25,21 +25,21 @@ You need Python 3.10 or later and the `cryptography` package. Use `verify.py` fr
 # PowerShell
 python -m pip install cryptography
 Expand-Archive .\writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip -DestinationPath .\writ
-python .\writ\verify.py .\writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip --key-id c5c6462857bb30c6
+python .\writ\verify.py .\writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip --key-id c460c213f0d96aa9
 ```
 
 ```bash
 # bash
 python3 -m pip install cryptography
 unzip -o writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip verify.py
-python3 verify.py writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip --key-id c5c6462857bb30c6
+python3 verify.py writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip --key-id c460c213f0d96aa9
 ```
 
 Expected output:
 
 ```
-Writ verified: 35 files match the signed manifest; 205 signed ledger entries are proven in checkpoint 281 (entries 1 to 280, root c99294a0277e4e53); key c5c6462857bb30c6.
-note: The checkpoint is timestamped by Adjudicator Demo TSA (fictional) at 2026-12-13T09:07:44+00:00. The token names the checkpoint's hash; check the TSA's signature with `openssl ts -verify` (see README.txt).
+Writ verified: 38 files match the signed manifest; 205 signed ledger entries are proven in checkpoint 281 (entries 1 to 280, root 293df8f382795fe5); key c460c213f0d96aa9.
+note: The checkpoint is timestamped by Adjudicator Demo TSA (fictional) at 2026-12-13T17:35:59+00:00. The token names the checkpoint's hash; check the TSA's signature with `openssl ts -verify` (see README.txt).
 ```
 
 ## Check the timestamp with OpenSSL
@@ -49,7 +49,7 @@ The checkpoint's RFC 3161 token is `ledger/timestamp.tst` in the zip. It timesta
 ```bash
 unzip -o writ-harbourline.example-nist-csf-2-2026-09-01-to-2026-11-29.zip ledger/timestamp.tst
 openssl ts -verify -token_in -in ledger/timestamp.tst \
-  -digest 7c084e9e888f3be1d788db44e331a3ee478d918a4020bb7a43519b15385cf1ee \
+  -digest 29529b8f968bde19c98069eef500e1fa360a2a27d0aa46561f1505869b52929c \
   -CAfile demo-tsa-root.pem
 # Verification: OK
 ```

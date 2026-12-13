@@ -42,6 +42,14 @@ A tour of the features, with links to the detail. The [README](../README.md) has
 - **Excommunication (approved revocations).** Adjudicator **generates** a reviewed PowerShell script (with `-WhatIf`) and never changes your tenant by default. Guardrails in code: it never removes the last Global Admin, never touches break-glass accounts or your own account, never deletes anyone, and stops at the first unexpected error. The next snapshot **verifies** each revocation. Direct execution is an opt-in CLI feature with a separate app registration, a dry run and the tenant's domain typed back. See [remediation](remediation.md).
 - **Continuous collection and alerts.** A [collector script](collection.md) for Windows Scheduled Tasks uploads Maester, ScubaGear and (since v2) Prowler results with a revocable, upload-only ingest token. [Alerts](alerts.md) go to Microsoft Teams or a webhook for new privileged access, drift, stale rulings, overdue reviews and expiring app credentials. Payloads are redacted.
 
+## Identity governance (since v4.0)
+
+- **Paths to tier 0.** Everyone who holds Global Administrator, Privileged Role or Privileged Authentication Administrator (directory scope, active or eligible), or a Graph application permission as good as one, and everyone who can obtain one through nested groups, ownership of a role-assignable group, owning an app, or controlling apps as an Application or Cloud Application Administrator. The shortest route for each, JSON and CSV. See [tier 0](tier0.md).
+- **Separation of duties as data.** TOML rules with a why, sources, framework IDs and an `expect` block checked by `adj sod test`; built-in Entra rules plus your own in the data folder. Matches appear on their own screen, on both grants in a review, and in writs. See [separation of duties](sod.md).
+- **Workload identities.** Every app and service principal gets a named level with reasons; usage is unknown, never guessed. See [workloads](workloads.md).
+- **Risk-ranked reviews.** Every item High, Elevated or Routine with each reason and its points, High first; precision and recall measured on a labelled 2,000-identity fixture. See [risk](risk.md).
+- **Review-quality evidence.** Pace, bulk use, named flags and a possible-rubber-stamp flag per reviewer from the ledger; keep streaks; delegation and reminders, ledgered. In the review's report and every writ. See [review quality](review-quality.md).
+
 ## Security model in full
 
 1. **Local first.** Every service binds to `127.0.0.1`, and writes need a client header. To let collectors on other machines in, turn on owner sign-in first: Argon2id, strict cookies, CSRF tokens, rate-limited. `adj serve` refuses to listen elsewhere without it. Ingest tokens can only upload. See [collection](collection.md).

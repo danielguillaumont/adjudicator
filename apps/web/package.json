@@ -1,6 +1,6 @@
 {
   "name": "adjudicator-web",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -10,6 +10,7 @@
     "lint": "eslint",
     "test": "node --experimental-strip-types --test \"tests/**/*.test.mjs\"",
     "test:e2e": "playwright test --project=e2e",
+    "bench:review": "playwright test --project=bench",
     "screenshots": "playwright test --project=capture",
     "release-gif": "playwright test --project=release-gif",
     "record-demo": "playwright test --project=record-demo",

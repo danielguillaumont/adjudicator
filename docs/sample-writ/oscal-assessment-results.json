@@ -5,7 +5,7 @@
         {
           "description": "There is no OSCAL assessment plan. Results come from Microsoft 365 configuration scanners (Maester, ScubaGear, and optionally Prowler and Microsoft's Tenant Configuration Management) imported into Adjudicator's ledger, and from manual evidence attached by the tenant owner.",
           "title": "Adjudicator automated collection",
-          "uuid": "29714c75-0a36-56bf-bd80-82daa472e983"
+          "uuid": "37e76061-53f7-5b00-84bf-e6cea4007c5a"
         },
         {
           "rlinks": [
@@ -13,7 +13,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "647557b54e40e145809239ad4aa35e64e3e34ac6b3d47c95cabd2a3eb6f2929d"
+                  "value": "8c8141271a6bc09d6623720f6ab5dc29b7fd02b4bf71d911b135bcdef1ba4221"
                 }
               ],
               "href": "controls/PR.AA-01/results.json",
@@ -21,7 +21,7 @@
             }
           ],
           "title": "Redacted check results for PR.AA-01",
-          "uuid": "1f0faced-fd39-5372-ad73-a7f2d3fde598"
+          "uuid": "a0b6dcf4-e927-5a49-b4e9-b46a4184056a"
         },
         {
           "rlinks": [
@@ -29,7 +29,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9168f51c01dbb212c77828faa47692a5fade894a665ceca688c5acec55111c43"
+                  "value": "eb200ae9457c22d59c2384f801abbf469809f9a4407f9445453dda09b64247fe"
                 }
               ],
               "href": "controls/PR.AA-02/results.json",
@@ -37,7 +37,7 @@
             }
           ],
           "title": "Redacted check results for PR.AA-02",
-          "uuid": "7fa87ee7-a876-5f8f-9977-9858361ffc69"
+          "uuid": "bfec732a-e08d-5f76-8db6-bf4338636ab9"
         },
         {
           "rlinks": [
@@ -45,7 +45,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "58deee4e2dc3494497f3c2767527be02752382a74f486a58d6795a5c7a6b018c"
+                  "value": "241c69e155885b14fb695d4685e2194352726741555fc22f098c5b9676fc5bda"
                 }
               ],
               "href": "controls/PR.AA-03/results.json",
@@ -53,7 +53,7 @@
             }
           ],
           "title": "Redacted check results for PR.AA-03",
-          "uuid": "f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+          "uuid": "00d41eec-86a5-557f-9674-44ebd28ba84a"
         },
         {
           "rlinks": [
@@ -61,7 +61,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "6b173f4d1d87aecbc62c460a98d96e269ebc773b7621c63bbe509220f68a3e55"
+                  "value": "ca8a388148002fdb3d5e1999e82b1975f8ca557575f827048bc22587e09b6c38"
                 }
               ],
               "href": "controls/PR.AA-05/results.json",
@@ -69,7 +69,7 @@
             }
           ],
           "title": "Redacted check results for PR.AA-05",
-          "uuid": "e26012cc-4252-5a79-90fd-ed438845a883"
+          "uuid": "45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
         },
         {
           "rlinks": [
@@ -77,7 +77,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "867627a1f0d8dfcec2e76481950eb5a21b3811f69b19686a2c3f6a9af361cfcf"
+                  "value": "85e7b856433d0d6ca149df95324b3093a15fae858a80ce8c75e85e7c0a25a5f0"
                 }
               ],
               "href": "controls/PR.AT-01/results.json",
@@ -85,7 +85,7 @@
             }
           ],
           "title": "Redacted check results for PR.AT-01",
-          "uuid": "a6e2ad0b-9a35-5326-9aba-0557d66f54fb"
+          "uuid": "3ffd37ce-81ef-5216-922a-e63284745fc5"
         },
         {
           "rlinks": [
@@ -93,7 +93,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "83c8de344bdb2071e0bd74aea7583a40f7c7c958250593eed94a46084d3d34cb"
+                  "value": "26eef2ed6cd4044b7389b0b855e8f867f5d16255f424bcbce7b6ce653907dc34"
                 }
               ],
               "href": "controls/PR.DS-01/results.json",
@@ -101,7 +101,7 @@
             }
           ],
           "title": "Redacted check results for PR.DS-01",
-          "uuid": "a4918916-9221-5c34-9b4b-2b56877f4f40"
+          "uuid": "c389209c-35c1-5862-aa07-c3ea8e6999dc"
         },
         {
           "rlinks": [
@@ -109,7 +109,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "a43300e53029ccc4d3bdacf0cfe4453ae471c9a19af557f8c02757ce1412ec19"
+                  "value": "217b200df5609ac4fcd0f299fdae0637fa86b374db8191a2517b0e8fee6560d2"
                 }
               ],
               "href": "controls/PR.DS-02/results.json",
@@ -117,7 +117,7 @@
             }
           ],
           "title": "Redacted check results for PR.DS-02",
-          "uuid": "87c7fb7f-d661-521c-9e54-999192a9314d"
+          "uuid": "d2c6abfd-86c9-5f54-932a-283fe91e4d1b"
         },
         {
           "rlinks": [
@@ -125,7 +125,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "bb908a28578fee4afefcc1aa699b72895014a5f1f98927f5da5e181f22903517"
+                  "value": "c5fb5de28b9398e85d9eb871925e57f2233b4433ce9e1945bef82be1e944187b"
                 }
               ],
               "href": "controls/PR.DS-10/results.json",
@@ -133,7 +133,7 @@
             }
           ],
           "title": "Redacted check results for PR.DS-10",
-          "uuid": "f367e40b-c105-52a1-84c5-e145d8f3fd8c"
+          "uuid": "2f28d3af-6fcd-5c50-b8f2-e465e7f2dc2d"
         },
         {
           "rlinks": [
@@ -141,7 +141,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "aa437aa04934ebf0ec9e490d729aa41f3d8ec3c6e47bd9e9925392b6d102059c"
+                  "value": "331f92e12078d8b1a02e6c4c4c02487b37f30c394cb8517e4a570c8fee2ea1d5"
                 }
               ],
               "href": "controls/PR.PS-01/results.json",
@@ -149,7 +149,7 @@
             }
           ],
           "title": "Redacted check results for PR.PS-01",
-          "uuid": "ecd5d4d1-c06f-5001-8c61-3c73e8559dc4"
+          "uuid": "7d8140b5-5862-5ed1-a4a4-97d2180e94a3"
         },
         {
           "rlinks": [
@@ -157,7 +157,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "567407dbfff641ce0e86ebeeef9e2443e26bda8af9388149f8abb8ef741f0f09"
+                  "value": "89a62a91f41b45714f086fb0d84a56e0e7cbac4527cbb949d1bd6daf391aed63"
                 }
               ],
               "href": "controls/PR.PS-04/results.json",
@@ -165,7 +165,7 @@
             }
           ],
           "title": "Redacted check results for PR.PS-04",
-          "uuid": "22a759f7-058a-565e-ac8e-6b14a6c6a5a3"
+          "uuid": "822526c5-3b2f-58fe-b543-431edefac356"
         },
         {
           "rlinks": [
@@ -173,7 +173,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "235ae454b5c9a33087b60be44107bbe14aedd0b382eb04aecc6b240120edccc4"
+                  "value": "26235ee23a111d611acb9d806d14186ac1877655f8c66a95de3dfc9ff58adbab"
                 }
               ],
               "href": "controls/PR.PS-05/results.json",
@@ -181,7 +181,7 @@
             }
           ],
           "title": "Redacted check results for PR.PS-05",
-          "uuid": "0ba994cc-e416-52ba-b4a6-888f15e3ee61"
+          "uuid": "c2188a39-006d-5cb4-a019-1451e599a6aa"
         },
         {
           "rlinks": [
@@ -189,7 +189,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "d1114a79740b639b0786a874f0966a51398fa99213cf9e00746027a52f2a6977"
+                  "value": "bef8805137f81b2dc1af02030ebeb8119d51aeb5abe252e9b03292221d8a0b90"
                 }
               ],
               "href": "controls/PR.IR-01/results.json",
@@ -197,7 +197,7 @@
             }
           ],
           "title": "Redacted check results for PR.IR-01",
-          "uuid": "ce41c00a-8259-5c43-8efe-1729365f4842"
+          "uuid": "55fc8a58-14bf-5f68-b691-54691356f5fb"
         },
         {
           "rlinks": [
@@ -205,7 +205,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "7c5a42b23201169c92d1b7ffd3eaa210dcb98bdaf1b71b419c7080f096c5535b"
+                  "value": "a8494ef63108998e590167627db1ea5f839bb0ef4fa5d7ab4aeb0a512a06a767"
                 }
               ],
               "href": "controls/PR.IR-03/results.json",
@@ -213,7 +213,7 @@
             }
           ],
           "title": "Redacted check results for PR.IR-03",
-          "uuid": "4fbd0b71-7201-53ad-a8c9-a16fb3882020"
+          "uuid": "ed6ded4b-7853-5cb8-ad8d-5602b273dedb"
         },
         {
           "rlinks": [
@@ -221,7 +221,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "38bce1af2b33b54dca68594b7f31a485c684466c1aa5d9c67837356774b3610d"
+                  "value": "62f8ff7be2c2aabf819fedbaf3b559e1abcba8fe93a6678c687baed2919c15fc"
                 }
               ],
               "href": "controls/DE.CM-01/results.json",
@@ -229,7 +229,7 @@
             }
           ],
           "title": "Redacted check results for DE.CM-01",
-          "uuid": "70068acc-83f1-5730-8ef3-8985372bd99f"
+          "uuid": "ebfd87f3-93fa-5043-9a51-794b43b1a384"
         },
         {
           "rlinks": [
@@ -237,7 +237,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "dfd1dd057f48e22e14714c8d9bc111bbaa4dd7d558e41317c8d5f2d6ce8cce8c"
+                  "value": "4fed1b99cd2cf799b917b24a4749c42e372beccb4f3dceeb5113bc2863741b70"
                 }
               ],
               "href": "controls/DE.CM-03/results.json",
@@ -245,7 +245,7 @@
             }
           ],
           "title": "Redacted check results for DE.CM-03",
-          "uuid": "d86ca780-ea2c-59c4-9393-18606e04d000"
+          "uuid": "78985199-43c4-5a8a-b456-4c838268169c"
         },
         {
           "rlinks": [
@@ -253,7 +253,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "87c6d32b4076dcfa18bbd94905fc30aa54715e564d62b650f2691612bc2c40bb"
+                  "value": "e717e94f97bb1cd6350a3fcdc7d538201a336df5950159dc67dc67f5874021f6"
                 }
               ],
               "href": "controls/DE.CM-09/results.json",
@@ -261,7 +261,7 @@
             }
           ],
           "title": "Redacted check results for DE.CM-09",
-          "uuid": "49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+          "uuid": "aca1aa51-241d-56d8-96ba-1454afd48990"
         },
         {
           "rlinks": [
@@ -269,7 +269,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "282710009302ea9a718045f1d800fe52946140988b43cccbae90f8fed9276e01"
+                  "value": "1aa0a46f1251d19f11008e4fe663a6f3841f29d2bae3049fb4d89d17e93d994b"
                 }
               ],
               "href": "controls/DE.AE-06/results.json",
@@ -277,7 +277,7 @@
             }
           ],
           "title": "Redacted check results for DE.AE-06",
-          "uuid": "3b6ba280-f077-5247-9b2e-7adbbcd546b6"
+          "uuid": "a08223bc-807c-5628-83b5-3d8efcd3184a"
         },
         {
           "rlinks": [
@@ -285,24 +285,24 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "a6a08c97bcd052e58518f0bf7c3e339f5a3b12fa91b4c2daffb3f2f8573407bf"
+                  "value": "636fc9d705472c59da89ed594533b48598e6032e5e47e5b1bc8b5de51ddfff2a"
                 }
               ],
-              "href": "controls/PR.AA-05/evidence/a6a08c97bcd0-access-review-autumn-access-review-completed-20-oct-2026.json",
+              "href": "controls/PR.AA-05/evidence/636fc9d70547-access-review-autumn-access-review-completed-20-oct-2026.json",
               "media-type": "application/json"
             }
           ],
           "title": "Access review “Autumn access review”, completed 20 Oct 2026",
-          "uuid": "4b8b014c-0b00-5e11-ae0e-8f0c8fb72368"
+          "uuid": "be2f8fc6-b543-53e9-b2d1-bc08dbc96623"
         }
       ]
     },
     "import-ap": {
-      "href": "#29714c75-0a36-56bf-bd80-82daa472e983",
+      "href": "#37e76061-53f7-5b00-84bf-e6cea4007c5a",
       "remarks": "No OSCAL assessment plan exists; this points at how results were collected."
     },
     "metadata": {
-      "last-modified": "2026-12-13T09:07:44.989101+00:00",
+      "last-modified": "2026-12-13T17:36:05.451668+00:00",
       "oscal-version": "1.2.3",
       "props": [
         {
@@ -326,9 +326,9 @@
           "value": "owner via CLI"
         }
       ],
-      "remarks": "Generated by Adjudicator 3.0.0 from its tamper-evident ledger. Check details, notes and names are redacted. Statuses are Adjudicator's named statuses mapped to OSCAL objective status; see the adjudicator properties.",
+      "remarks": "Generated by Adjudicator 4.0.0 from its tamper-evident ledger. Check details, notes and names are redacted. Statuses are Adjudicator's named statuses mapped to OSCAL objective status; see the adjudicator properties.",
       "title": "Assessment results: NIST Cybersecurity Framework, 2026-09-01 to 2026-11-29",
-      "version": "3.0.0"
+      "version": "4.0.0"
     },
     "results": [
       {
@@ -359,7 +359,7 @@
               "type": "objective-id"
             },
             "title": "GV.OC-01: No evidence",
-            "uuid": "7de713c1-3bb2-5423-92da-90183ab345dc"
+            "uuid": "df8430fa-620c-57a8-84aa-a2acea3f2dcb"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -385,7 +385,7 @@
               "type": "objective-id"
             },
             "title": "GV.OC-02: No evidence",
-            "uuid": "0cc370de-2d51-50a5-a722-2606ef56f3c6"
+            "uuid": "bb3d6635-752e-5022-bfdc-a8a19b56f70c"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -411,7 +411,7 @@
               "type": "objective-id"
             },
             "title": "GV.OC-03: No evidence",
-            "uuid": "72647639-a8cf-5666-bcbf-ebd2604643ca"
+            "uuid": "b1e5c93f-b1ff-5cc7-a195-4df671ad0b6b"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -437,7 +437,7 @@
               "type": "objective-id"
             },
             "title": "GV.OC-04: No evidence",
-            "uuid": "48061f8d-cac5-570b-adb5-ed6bef17b6b4"
+            "uuid": "eef5bf8b-d37f-55f3-8499-b971cc892a82"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -463,7 +463,7 @@
               "type": "objective-id"
             },
             "title": "GV.OC-05: No evidence",
-            "uuid": "777e8b69-5c96-5308-afb9-10c6761054ec"
+            "uuid": "6215e1f4-2bb8-5c1f-8f64-14f14ac35ad2"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -489,7 +489,7 @@
               "type": "objective-id"
             },
             "title": "GV.RM-01: No evidence",
-            "uuid": "0f6947b6-1876-5ac5-9b08-74b50a5ffa30"
+            "uuid": "a0740033-f825-5dd5-b79a-70571cc5885d"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -515,7 +515,7 @@
               "type": "objective-id"
             },
             "title": "GV.RM-02: No evidence",
-            "uuid": "60c3ddad-96e6-5391-b9f7-fbe2c87453e6"
+            "uuid": "47458ecd-76ae-5864-856c-0580550ca25e"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -541,7 +541,7 @@
               "type": "objective-id"
             },
             "title": "GV.RM-03: No evidence",
-            "uuid": "4651617f-4499-5f76-848d-1c42a6f7d6ff"
+            "uuid": "5c6d1600-4e4a-5d4f-82b0-6a94eadf610d"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -567,7 +567,7 @@
               "type": "objective-id"
             },
             "title": "GV.RM-04: No evidence",
-            "uuid": "d0a68a34-0937-5b40-9c93-f895abc20c7b"
+            "uuid": "412ca63b-643a-5780-b230-b7aa12641a16"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -593,7 +593,7 @@
               "type": "objective-id"
             },
             "title": "GV.RM-05: No evidence",
-            "uuid": "636ac024-17ad-583e-a419-daeeb5a8d8c4"
+            "uuid": "434f5c4c-c2dd-569a-aed6-726c4aa9ded3"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -619,7 +619,7 @@
               "type": "objective-id"
             },
             "title": "GV.RM-06: No evidence",
-            "uuid": "80165aa6-6557-5a6a-8beb-cb9a78ca22fe"
+            "uuid": "7089464d-e6d5-50a6-b925-7ed5bde6e758"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -645,7 +645,7 @@
               "type": "objective-id"
             },
             "title": "GV.RM-07: No evidence",
-            "uuid": "d8a314a0-2f4f-56e7-8df4-8aaab7386a3c"
+            "uuid": "7da09a5a-64a5-5680-8b52-88f782d3af64"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -671,7 +671,7 @@
               "type": "objective-id"
             },
             "title": "GV.RR-01: No evidence",
-            "uuid": "8609a0d2-0b7a-5717-8ee2-d5a42dac6870"
+            "uuid": "da4e62f3-d925-5fb0-a276-31c1c6dabd09"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -697,7 +697,7 @@
               "type": "objective-id"
             },
             "title": "GV.RR-02: No evidence",
-            "uuid": "f1637e93-fcf8-59a6-9af2-4e014ebafd6b"
+            "uuid": "aac5502f-07f8-52f9-98c0-923eafbd3c2a"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -723,7 +723,7 @@
               "type": "objective-id"
             },
             "title": "GV.RR-03: No evidence",
-            "uuid": "bfe4a417-35b7-5bc5-bf59-7ec909c95945"
+            "uuid": "3b5ffe82-910b-55d1-b5ff-b2926990f684"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -749,7 +749,7 @@
               "type": "objective-id"
             },
             "title": "GV.RR-04: No evidence",
-            "uuid": "ca794eeb-2f7c-589d-9a3b-c4e0cc8e258b"
+            "uuid": "db7b5be4-cd94-53ff-9477-3f385668372c"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -775,7 +775,7 @@
               "type": "objective-id"
             },
             "title": "GV.PO-01: No evidence",
-            "uuid": "ea1aed23-3431-5c99-9ddb-84636e3dff27"
+            "uuid": "e29d1075-458e-592c-947c-6b1bd2c74bed"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -801,7 +801,7 @@
               "type": "objective-id"
             },
             "title": "GV.PO-02: No evidence",
-            "uuid": "f0fd8edd-dc3e-5c2b-afc8-7c8e8ff36b87"
+            "uuid": "472ebc6e-be50-56f0-9fb7-071647c292ed"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -827,7 +827,7 @@
               "type": "objective-id"
             },
             "title": "GV.OV-01: No evidence",
-            "uuid": "99da7996-2a29-5699-905f-8063fa83196e"
+            "uuid": "c508db6e-efb2-5c5d-b40a-9e83d0dc873c"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -853,7 +853,7 @@
               "type": "objective-id"
             },
             "title": "GV.OV-02: No evidence",
-            "uuid": "6ca63460-e11f-5bd6-80af-60554d0df3c8"
+            "uuid": "8e932a72-633b-5462-8146-5bccf12f402a"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -879,7 +879,7 @@
               "type": "objective-id"
             },
             "title": "GV.OV-03: No evidence",
-            "uuid": "8993a2e1-4b92-5866-8c01-9e9a37c6bc1a"
+            "uuid": "91750b14-7570-5123-9281-d7a4b8ca3183"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -905,7 +905,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-01: No evidence",
-            "uuid": "b05df91b-4942-5e49-96f2-965bcc3c3185"
+            "uuid": "c826582d-d1c7-58fe-8a10-bd2354676c98"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -931,7 +931,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-02: No evidence",
-            "uuid": "3d37755d-a895-5439-80fb-720727172321"
+            "uuid": "4be206aa-a190-52bd-9542-e1a786bd0409"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -957,7 +957,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-03: No evidence",
-            "uuid": "bf325d6e-be80-5f40-a49b-b4319ff2a69e"
+            "uuid": "3f968c84-b1a4-5ef2-aa53-21a20254cd18"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -983,7 +983,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-04: No evidence",
-            "uuid": "cbdf98df-aad3-50df-9bdc-a644a2f586e7"
+            "uuid": "41004161-bdf2-5f76-b06d-90c3838b41ff"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1009,7 +1009,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-05: No evidence",
-            "uuid": "f89b1de6-30bd-5700-85b3-6f02c4a80801"
+            "uuid": "125e1363-f3ad-5d66-89ae-8241c430bd98"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1035,7 +1035,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-06: No evidence",
-            "uuid": "0edb23c8-0aaa-587e-8f33-079e57054a69"
+            "uuid": "91c64419-9eeb-58d1-9dd9-873e19f6ddbe"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1061,7 +1061,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-07: No evidence",
-            "uuid": "0cc3ad98-5374-50c4-b544-28ee336e7eef"
+            "uuid": "cca5dcd1-d01a-5fdb-a408-ef502f536678"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1087,7 +1087,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-08: No evidence",
-            "uuid": "e59980cc-9957-56f8-94e9-33a2309e9a3a"
+            "uuid": "d617e969-db02-5983-bb6a-9fe427920fc6"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1113,7 +1113,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-09: No evidence",
-            "uuid": "9f2c3f23-cbef-526b-ac9b-721242d68984"
+            "uuid": "1e445661-ca24-5a41-acac-cd0b9cdafc29"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1139,7 +1139,7 @@
               "type": "objective-id"
             },
             "title": "GV.SC-10: No evidence",
-            "uuid": "04a3110d-c6e3-5c82-9e66-3536b9abb2d1"
+            "uuid": "608f899d-a13e-526c-8590-7e640e32b380"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1165,7 +1165,7 @@
               "type": "objective-id"
             },
             "title": "ID.AM-01: No evidence",
-            "uuid": "278e9345-b151-510d-8790-4272d5b665bc"
+            "uuid": "ed5f9df4-f6a1-5c16-9af6-7640f274f4f9"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1191,7 +1191,7 @@
               "type": "objective-id"
             },
             "title": "ID.AM-02: No evidence",
-            "uuid": "7617d5ab-f37c-57bd-a89b-4f935eccb1cd"
+            "uuid": "6b663090-58a0-56b6-bbd1-5cadbc549ffc"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1217,7 +1217,7 @@
               "type": "objective-id"
             },
             "title": "ID.AM-03: No evidence",
-            "uuid": "3a88c33f-7e9c-5414-b1de-046105a2dd56"
+            "uuid": "c69a0ad2-2863-518c-ae80-fb682a50b5d8"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1243,7 +1243,7 @@
               "type": "objective-id"
             },
             "title": "ID.AM-04: No evidence",
-            "uuid": "a54daecf-42e0-55fe-b406-709e35be5614"
+            "uuid": "1b2aed73-392e-5a20-aa8e-eb590ead3b31"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1269,7 +1269,7 @@
               "type": "objective-id"
             },
             "title": "ID.AM-05: No evidence",
-            "uuid": "84c5cd7f-e5da-5fc7-9b01-48bb01df8549"
+            "uuid": "615ab422-7e3c-5e4d-9922-f3c423180aff"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1295,7 +1295,7 @@
               "type": "objective-id"
             },
             "title": "ID.AM-07: No evidence",
-            "uuid": "0680d576-8ed9-50a7-93a8-051f318573ff"
+            "uuid": "7ba41407-ef9d-5d1c-b795-0227d12561fe"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1321,7 +1321,7 @@
               "type": "objective-id"
             },
             "title": "ID.AM-08: No evidence",
-            "uuid": "c592ff90-d243-5557-acd4-14bda9167368"
+            "uuid": "7a431a51-693d-59b2-a357-efc2cc927c6c"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1347,7 +1347,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-01: No evidence",
-            "uuid": "2856baa1-2534-567c-b1ad-4a232fa4b139"
+            "uuid": "6cec92a3-90c4-5be9-8d40-01e4fb0294b1"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1373,7 +1373,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-02: No evidence",
-            "uuid": "68e31ed9-3770-5df3-8464-ba0c6b9ad13e"
+            "uuid": "62480262-2929-5d61-9cb4-69d9144fb159"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1399,7 +1399,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-03: No evidence",
-            "uuid": "9d2b6cdc-bf60-5788-a8f6-65516f05f5d8"
+            "uuid": "aeb257d7-f905-54b9-8612-310f78c9e850"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1425,7 +1425,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-04: No evidence",
-            "uuid": "e8e393ed-640a-55be-aadf-1887df857433"
+            "uuid": "8c4bc023-c184-5bbb-8223-c15f84d3777e"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1451,7 +1451,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-05: No evidence",
-            "uuid": "49c9eebb-0c8e-5c12-9bf9-98c36f0a3e3f"
+            "uuid": "952258f3-896f-5ef7-80f7-96618a47bb7a"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1477,7 +1477,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-06: No evidence",
-            "uuid": "3a89434e-8b45-50d0-8d9e-016b455d6f24"
+            "uuid": "5669b576-f87b-51c6-a64d-a8b0319002a2"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1503,7 +1503,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-07: No evidence",
-            "uuid": "65ae8622-663e-5741-b0fb-29550c48aee0"
+            "uuid": "7b1044a3-5c16-5ef4-b4c3-85911a39775a"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1529,7 +1529,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-08: No evidence",
-            "uuid": "2e3161e2-7372-577b-bd93-eb99ae1e6f79"
+            "uuid": "07c832cd-5197-5ac2-8c90-fae5d71ec03a"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1555,7 +1555,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-09: No evidence",
-            "uuid": "737b511e-9214-55fd-9a2a-fd3fe3b30c4f"
+            "uuid": "ccfc414e-1214-5639-9c10-dbd5e586893c"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1581,7 +1581,7 @@
               "type": "objective-id"
             },
             "title": "ID.RA-10: No evidence",
-            "uuid": "8c7652cb-4e8e-5df1-810f-e46a687096c3"
+            "uuid": "71ab19fc-51ca-5884-b096-c554c51974c9"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1607,7 +1607,7 @@
               "type": "objective-id"
             },
             "title": "ID.IM-01: No evidence",
-            "uuid": "a47e454c-7986-5396-bd21-74ed9831a32a"
+            "uuid": "91561804-75b4-57c4-9601-d1f80f503905"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1633,7 +1633,7 @@
               "type": "objective-id"
             },
             "title": "ID.IM-02: No evidence",
-            "uuid": "9df8636d-1166-5f69-8113-d750e4802a69"
+            "uuid": "d55cfdd3-cf79-5130-99ae-5b7b00cd7c7b"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1659,7 +1659,7 @@
               "type": "objective-id"
             },
             "title": "ID.IM-03: No evidence",
-            "uuid": "2fbf74f0-ab1d-5e67-b50e-0fcfdb244465"
+            "uuid": "1ca18af0-e53d-5f82-8ec9-c9106178bb1d"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1685,34 +1685,34 @@
               "type": "objective-id"
             },
             "title": "ID.IM-04: No evidence",
-            "uuid": "9eecdccc-2206-5a86-812a-e68a30091a62"
+            "uuid": "1a62c504-9520-59f6-80cd-caaa3c81035b"
           },
           {
             "description": "MT.1057 failed in the run on 2026-11-29.",
             "related-observations": [
               {
-                "observation-uuid": "db79be2a-ec70-5d1b-bbbc-fba4c80409f1"
+                "observation-uuid": "a6a02083-b062-5e77-bcc4-2c7051034312"
               },
               {
-                "observation-uuid": "a6ec5706-3f84-5588-a72d-85a0be9af1d4"
+                "observation-uuid": "15858f3b-3b9d-5e4f-a4d4-5f82db61c44d"
               },
               {
-                "observation-uuid": "f90c3688-f41d-5ec9-9972-ab5448954593"
+                "observation-uuid": "dd5ce2b1-8127-5fc1-a99c-19b054fd950c"
               },
               {
-                "observation-uuid": "84a043bb-28a3-570b-811f-800d542b4048"
+                "observation-uuid": "4b8c4dc5-4c38-53c6-9141-78d967a268cc"
               },
               {
-                "observation-uuid": "db1490e5-9490-57ab-8d1d-cd8bced50d82"
+                "observation-uuid": "e372be67-e65c-5fd8-8b93-9443bb0c3f02"
               },
               {
-                "observation-uuid": "91a33ead-c6c6-5b72-b065-d3632f6a92e8"
+                "observation-uuid": "39b15ba9-aa97-5f02-a233-7f317e375ac5"
               },
               {
-                "observation-uuid": "fd8c21aa-3300-5b7d-863a-63c4c3b5c364"
+                "observation-uuid": "312aa7d8-c315-543a-8aca-93990f121a85"
               },
               {
-                "observation-uuid": "dbe7e5cb-59ca-5438-a1c6-c1461709cebb"
+                "observation-uuid": "cca61c00-6908-50ed-910a-937e7f301410"
               }
             ],
             "target": {
@@ -1737,16 +1737,16 @@
               "type": "objective-id"
             },
             "title": "PR.AA-01: Failing",
-            "uuid": "7bddb81a-a5ed-5740-87f9-30ed33753a6a"
+            "uuid": "f42a9d50-6162-534f-b235-3d68e8efd990"
           },
           {
             "description": "All 2 mapped checks passed or were not applicable.",
             "related-observations": [
               {
-                "observation-uuid": "2ee7d340-55ff-5715-9a43-e2d06c42420c"
+                "observation-uuid": "fb815dbc-68ca-5673-8b01-9c5ffede083b"
               },
               {
-                "observation-uuid": "0af8ba8a-bced-5416-91d6-881a0d1ff8af"
+                "observation-uuid": "4eb9d105-417c-527c-8726-ba01f280612a"
               }
             ],
             "target": {
@@ -1771,97 +1771,97 @@
               "type": "objective-id"
             },
             "title": "PR.AA-02: Satisfied",
-            "uuid": "8a81a5e1-c568-558d-9aad-9bd3b2697498"
+            "uuid": "cf65a325-95c8-5625-ac9b-240a422bb379"
           },
           {
             "description": "MT.1009 failed in the run on 2026-11-29. MT.1033 failed in the run on 2026-11-29. MS.AAD.1.1v1 failed in the run on 2026-11-28.",
             "related-observations": [
               {
-                "observation-uuid": "2d4c0308-e19e-5ba7-9860-340677bfa35c"
+                "observation-uuid": "eba9324d-6a9b-5225-aa3f-928732b10012"
               },
               {
-                "observation-uuid": "0e98fd09-2834-567e-8ba8-0ebe8b910da6"
+                "observation-uuid": "81035dcb-663e-5247-b298-fc6351f9f16f"
               },
               {
-                "observation-uuid": "f7f46275-a80d-5955-bfa6-b9f09f524567"
+                "observation-uuid": "e5b54a7a-88a0-5694-b887-6c42dea75327"
               },
               {
-                "observation-uuid": "b1fcc963-7937-55a8-a08b-c7f9ed115e52"
+                "observation-uuid": "a74a4ed8-0372-536c-a1c2-b06030d42e4f"
               },
               {
-                "observation-uuid": "f05e543f-89ed-565e-9045-722950b3a9f6"
+                "observation-uuid": "3d22968c-1d37-5b61-8be7-9fada86887e0"
               },
               {
-                "observation-uuid": "55cdfe46-e6da-5eb0-a779-df8bf3e7fc59"
+                "observation-uuid": "8a93b28e-453e-5623-9683-13fc4e9cc2d5"
               },
               {
-                "observation-uuid": "f9068a89-25fc-5363-b72f-5a49707d206c"
+                "observation-uuid": "358c6579-94a6-56bb-bcc5-deedc2a47464"
               },
               {
-                "observation-uuid": "d603896d-46f0-50c7-a018-8b6cd99bbe6d"
+                "observation-uuid": "a514d647-7960-5767-9665-b34a35f41885"
               },
               {
-                "observation-uuid": "3fa2916a-cc42-5071-bee3-c920885b7044"
+                "observation-uuid": "184634be-04c5-541f-90f5-41c9bbe35a43"
               },
               {
-                "observation-uuid": "0946fb80-eae5-5e22-b68b-6bb20a0c4024"
+                "observation-uuid": "6d4fd3e9-2b16-593f-b7eb-f693d90e4a8b"
               },
               {
-                "observation-uuid": "fc60709a-923e-5fc3-8ba8-32b5e1a919e8"
+                "observation-uuid": "6e46cc17-8422-53fb-96b4-acb971a61f06"
               },
               {
-                "observation-uuid": "7751f5b5-2830-5917-9a27-8441607e2278"
+                "observation-uuid": "bfa65c3f-9e55-5fba-a534-22436761f8ad"
               },
               {
-                "observation-uuid": "a27702a3-006d-5208-949f-5167a250eb0a"
+                "observation-uuid": "670b8dff-609c-5809-9886-353f99a429e6"
               },
               {
-                "observation-uuid": "0b40daa9-351f-53fb-a45f-c0b7b911098d"
+                "observation-uuid": "212cfbaf-204c-55ad-8465-f457e0006119"
               },
               {
-                "observation-uuid": "b5552be7-2680-5512-b3c7-1786ede2612b"
+                "observation-uuid": "ca6a66af-40d6-5cb4-82f7-2aedd4b12842"
               },
               {
-                "observation-uuid": "cc8e034b-3ed6-5d3a-9ebf-68280ba163e6"
+                "observation-uuid": "dd5d46f1-b0e5-52e4-b7c3-7425093c0f35"
               },
               {
-                "observation-uuid": "ae955fe4-a139-55ad-b9d1-5127b8521fde"
+                "observation-uuid": "6dcf75ef-1fad-5d43-894c-47ee1ba8e53c"
               },
               {
-                "observation-uuid": "c8f63960-3e16-5f74-b63e-e8d439b29368"
+                "observation-uuid": "26f2d2b9-80cf-5094-803c-5e976708c011"
               },
               {
-                "observation-uuid": "5097db5e-5beb-541c-b3f9-7a46e928e1f9"
+                "observation-uuid": "54736cdd-56cc-558c-a292-b54eabc3aed7"
               },
               {
-                "observation-uuid": "c5009847-dac6-5e97-a422-c746453d6d0c"
+                "observation-uuid": "d2e9bbe5-2aaa-5c47-9639-9f875866c247"
               },
               {
-                "observation-uuid": "8b72c051-b19c-5140-8a89-7fb1a11a76a3"
+                "observation-uuid": "1629fef0-fed2-5ed4-bd3b-4fc1d1032b1b"
               },
               {
-                "observation-uuid": "f4ce5264-b596-5d74-951d-9b54b8b149e5"
+                "observation-uuid": "d8fae223-12cb-5b50-9e25-ee63f41282a1"
               },
               {
-                "observation-uuid": "2b61e250-b380-5418-b207-1c252d9e491e"
+                "observation-uuid": "f43b80df-0b63-524e-9a30-7869f5dfa42b"
               },
               {
-                "observation-uuid": "da44cb57-87c6-55f4-bedf-3f4d6e3ba61a"
+                "observation-uuid": "7af91562-570f-5f91-a593-5d26473597fd"
               },
               {
-                "observation-uuid": "1dec821a-9167-532e-b62f-73b137fe9ed2"
+                "observation-uuid": "277e67a4-d36a-55cb-b5ca-954589756d0a"
               },
               {
-                "observation-uuid": "6c736b8e-5f6b-5fc9-8bd4-e9fc81127b5d"
+                "observation-uuid": "de9a0827-2d8d-5822-b2b8-ac80fb080f62"
               },
               {
-                "observation-uuid": "aa2d7a9a-b3e8-53b1-93e7-ccc6479f122d"
+                "observation-uuid": "6d53fc11-7ebb-5794-8ca4-fc56e80187e5"
               },
               {
-                "observation-uuid": "fc145e92-8d77-5050-8f5d-f9bf9986d40d"
+                "observation-uuid": "b587ed6c-ac6b-53d2-a80e-4bbd55b5e895"
               },
               {
-                "observation-uuid": "3582112e-c668-574c-bf92-8fbfda351602"
+                "observation-uuid": "7997f923-7030-50f9-84af-b12b5b5a3a6c"
               }
             ],
             "remarks": "Owner ruling: effective (stale) from 2026-09-25.",
@@ -1887,7 +1887,7 @@
               "type": "objective-id"
             },
             "title": "PR.AA-03: Failing",
-            "uuid": "d00c5905-4601-5117-a944-cef1390423a7"
+            "uuid": "1ee6ec2e-f11c-5079-a9c8-61728c2d4952"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -1913,124 +1913,124 @@
               "type": "objective-id"
             },
             "title": "PR.AA-04: No evidence",
-            "uuid": "feb288a0-cdfd-5229-a62a-01cbebefaf1f"
+            "uuid": "26133d6e-6309-551c-b3d3-6e0a76d50958"
           },
           {
             "description": "MS.SHAREPOINT.3.1v1 failed in the run on 2026-11-28.",
             "related-observations": [
               {
-                "observation-uuid": "ec57dd34-0098-5d35-a99c-d15d4c019a32"
+                "observation-uuid": "b3be31b1-e29b-5d7f-b7ab-b39e2823d34a"
               },
               {
-                "observation-uuid": "c9d2a222-61fb-5782-9147-bef2d6d37f9e"
+                "observation-uuid": "042f6182-1d09-59c9-9043-5d8327846f9b"
               },
               {
-                "observation-uuid": "c224407c-1795-507d-9691-43bcd8bc43ed"
+                "observation-uuid": "1e7e60df-2274-5299-b610-ef49a251d903"
               },
               {
-                "observation-uuid": "f4d16370-b668-5d53-9426-6e21a14e1cc8"
+                "observation-uuid": "78dcbebf-7cd1-5021-bd2e-a741e35e2901"
               },
               {
-                "observation-uuid": "7fb41b79-d416-57a1-9007-6126d4b76178"
+                "observation-uuid": "a9d16c4c-b17a-5b99-9b6a-2fbb05f5572c"
               },
               {
-                "observation-uuid": "f9b9a0f9-2aee-5761-8018-ae2ecddc5a4b"
+                "observation-uuid": "3f068338-8ca7-53fd-8c68-159cf114fc40"
               },
               {
-                "observation-uuid": "125b0399-5781-5caf-835a-a4d63d505a06"
+                "observation-uuid": "38bae78e-1fd3-589e-826f-4a8dcc699aad"
               },
               {
-                "observation-uuid": "224a3481-0c46-5f2c-8e26-d405eb5c1fac"
+                "observation-uuid": "aada98da-3b96-5f4d-8627-9b38e5935b40"
               },
               {
-                "observation-uuid": "4b61c116-c7c6-5ee5-9ba9-a08b8e6ab128"
+                "observation-uuid": "14f937a8-2af6-5833-a740-3bd9922cad1b"
               },
               {
-                "observation-uuid": "9a212d4f-2c2c-5f40-b764-07346c6ca9d4"
+                "observation-uuid": "23ca71b0-4a39-55d3-bdfb-249ab4294000"
               },
               {
-                "observation-uuid": "53a290ae-3972-50aa-b3b0-1a3b656a5ba7"
+                "observation-uuid": "f4557828-df84-5e24-a7b4-6068d98a4285"
               },
               {
-                "observation-uuid": "b406740e-4b64-5fa4-8536-000e5494dcec"
+                "observation-uuid": "62a57354-f89e-54c0-b564-42fb454c23ae"
               },
               {
-                "observation-uuid": "453e45c6-c8db-5e96-8075-ba6113ab5036"
+                "observation-uuid": "1024c021-6496-5c9e-960e-080b61619942"
               },
               {
-                "observation-uuid": "883a4a72-0996-54a0-8ab4-9cf7498074d1"
+                "observation-uuid": "36cc9048-3e8f-5901-9b68-20f8f8f377f4"
               },
               {
-                "observation-uuid": "29e68d97-b77e-5370-a971-1f493ce70c9b"
+                "observation-uuid": "9dd6141d-5a92-53ba-85ba-dd5833b0ff0e"
               },
               {
-                "observation-uuid": "fb1be034-a819-54b4-8c3d-06c24fb02fd2"
+                "observation-uuid": "30633d68-cb17-52b7-929e-012e8f69c682"
               },
               {
-                "observation-uuid": "a97c4ae2-35b9-58c8-8bbb-1652a03fbc33"
+                "observation-uuid": "b7b76793-04f3-59b4-835f-7e81d572f920"
               },
               {
-                "observation-uuid": "89faa86e-c7f6-5f3c-9869-be8ebf7398ef"
+                "observation-uuid": "019bc039-5ead-56ee-9c4c-ad6d23d2f541"
               },
               {
-                "observation-uuid": "ef546e2d-d710-54de-a1b6-4dd01053a290"
+                "observation-uuid": "35677f5f-26ff-5fd2-aeb9-d2bb2ea379b4"
               },
               {
-                "observation-uuid": "43a3e5f9-9bae-579b-a54f-f5a662eeb9bf"
+                "observation-uuid": "b3b36adc-38b8-53d7-aad0-48618cd6615b"
               },
               {
-                "observation-uuid": "3f45adc6-5cdd-5bcb-bf8f-0fac37b6d91e"
+                "observation-uuid": "acf6702b-a5c3-5c01-b323-d9b3bef8ce81"
               },
               {
-                "observation-uuid": "c4e73575-1156-5925-b4b7-603f57467046"
+                "observation-uuid": "6c16625d-7f94-5cfd-8f1d-0307f6017ad1"
               },
               {
-                "observation-uuid": "1dc1936d-bdd0-5480-aa95-ea9050dc6c8f"
+                "observation-uuid": "a0900564-f985-5c9c-89e8-404b752d378b"
               },
               {
-                "observation-uuid": "f17805eb-ec52-5665-a796-e53970d30eb4"
+                "observation-uuid": "2754641f-9f8f-5768-b011-06d0a5a59aa3"
               },
               {
-                "observation-uuid": "8c30c95b-0286-56e2-bc2f-83c7f3f9e054"
+                "observation-uuid": "5a992b6a-73bc-5033-afed-ebfdb809916e"
               },
               {
-                "observation-uuid": "66d87318-e0f3-56db-a465-a75c47bdaf04"
+                "observation-uuid": "7b920826-6e05-5e05-9098-35c707c23c1a"
               },
               {
-                "observation-uuid": "26e13e0d-cfb6-53d0-9ae8-a6613b919a70"
+                "observation-uuid": "4db94ecd-e83a-54e5-9038-2fe05dffa33e"
               },
               {
-                "observation-uuid": "1674c4cb-8022-528b-9d51-39ef4e7aad7d"
+                "observation-uuid": "3037ec3d-6cdb-5cbb-8f3a-4935263a2f06"
               },
               {
-                "observation-uuid": "49e572d3-1569-506b-b8c2-0e974b3c5c3e"
+                "observation-uuid": "250e17df-7d53-58e5-beaa-7ec1892935e2"
               },
               {
-                "observation-uuid": "21090ee2-3cac-51fa-83f5-0270a611e548"
+                "observation-uuid": "76848aa9-c991-51d7-96ee-8f054a96f4db"
               },
               {
-                "observation-uuid": "2913a111-cd0d-5687-913f-e68953ec2176"
+                "observation-uuid": "73d8fed5-1090-51dd-a66a-bd794bb8f189"
               },
               {
-                "observation-uuid": "926010f6-3644-58f1-aa2b-c5d6f09b82d7"
+                "observation-uuid": "b7161dc2-30c7-5f49-af95-e810f1e32e24"
               },
               {
-                "observation-uuid": "32f4b197-9901-538d-b36f-6be3903b4e0e"
+                "observation-uuid": "88c0e709-7b05-53d6-911e-8bbba31032c7"
               },
               {
-                "observation-uuid": "0897e6ae-2401-551b-9767-563f19d93f44"
+                "observation-uuid": "e3853b06-6d78-55dd-96ca-b8529d4a237e"
               },
               {
-                "observation-uuid": "3ab02613-adf0-5140-801b-7eddbb3c2cb2"
+                "observation-uuid": "9e3cc3e3-e8d0-5d1d-9d52-1805f2a06ae3"
               },
               {
-                "observation-uuid": "72f0ec53-e71e-5ec6-96d1-46d4ff5891e8"
+                "observation-uuid": "0b3498b5-f858-5e0c-a04f-a6ccfa9d1134"
               },
               {
-                "observation-uuid": "e03b5b27-18c2-5d03-98d6-ef3de500539d"
+                "observation-uuid": "969e1b4a-8b95-5443-872d-a7cf6748218b"
               },
               {
-                "observation-uuid": "f387bd48-fae0-5197-a584-ef0e1da420c7"
+                "observation-uuid": "1e99e860-ff1e-52ad-82eb-8bc962faa075"
               }
             ],
             "target": {
@@ -2055,7 +2055,7 @@
               "type": "objective-id"
             },
             "title": "PR.AA-05: Failing",
-            "uuid": "5482e75c-f7e0-525d-9fa1-7c748012f03c"
+            "uuid": "4bc6d2ee-b21e-518e-910d-d7d85ff6c2d1"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2081,22 +2081,22 @@
               "type": "objective-id"
             },
             "title": "PR.AA-06: No evidence",
-            "uuid": "cd6d5879-0994-5939-af2f-6ebb8472d6b5"
+            "uuid": "2db089c1-107e-5b62-96c6-b3873eed84b7"
           },
           {
             "description": "All 4 mapped checks passed or were not applicable.",
             "related-observations": [
               {
-                "observation-uuid": "04ef28db-ba9a-5cec-b507-1d3789582fd6"
+                "observation-uuid": "3386b749-af55-55e3-a0be-b41eb870d429"
               },
               {
-                "observation-uuid": "e88694b1-0dc3-554f-8719-c84b00309b9e"
+                "observation-uuid": "5d71b35f-fe74-5e78-b96a-7452210549cb"
               },
               {
-                "observation-uuid": "9ebadf4f-db66-5bb5-aeff-cb5eee8da896"
+                "observation-uuid": "3c76163a-8e41-5324-852b-c8e71903f0db"
               },
               {
-                "observation-uuid": "857bc3eb-61ec-57f8-ae32-0f625a5680fc"
+                "observation-uuid": "ac97255b-e3cc-5ecb-8111-580ecd5fb83a"
               }
             ],
             "target": {
@@ -2121,7 +2121,7 @@
               "type": "objective-id"
             },
             "title": "PR.AT-01: Satisfied",
-            "uuid": "6bb1e23a-cbb7-59d9-989e-3d1fb9a6a107"
+            "uuid": "53fa7a58-57fa-54e9-918b-3b9396ee4076"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2147,40 +2147,40 @@
               "type": "objective-id"
             },
             "title": "PR.AT-02: No evidence",
-            "uuid": "ee3547e9-3e5d-5403-9535-f132e9139f29"
+            "uuid": "310bc9ca-ebed-50f7-9e95-3e68a285df5f"
           },
           {
             "description": "All 10 mapped checks passed or were not applicable.",
             "related-observations": [
               {
-                "observation-uuid": "8efc2dee-4487-576c-8a9a-c0ba8f05a951"
+                "observation-uuid": "991e13d8-e0d2-51d5-96d7-234050441b48"
               },
               {
-                "observation-uuid": "82cb8fc5-01bb-51d5-be7c-62151117fbba"
+                "observation-uuid": "2fb848ea-8254-503f-b1eb-5a32a7e481c4"
               },
               {
-                "observation-uuid": "be119fe9-c093-5c29-a43a-ffa685cb3d42"
+                "observation-uuid": "4c9a7482-38ed-5524-bef1-9d2d8426403c"
               },
               {
-                "observation-uuid": "acc30270-9fc1-5f39-ac3f-9a8402689828"
+                "observation-uuid": "c5ca0a70-7f6d-5740-9d5d-55e488aa0a0a"
               },
               {
-                "observation-uuid": "08695b91-9ea1-5497-affd-c4550f2a346b"
+                "observation-uuid": "3625db16-58cc-5593-ae3c-9a3da376485e"
               },
               {
-                "observation-uuid": "649d90d6-ea40-53bf-90a4-48b57627d1fb"
+                "observation-uuid": "3c9ab89b-23f4-5158-81d0-717d60ef0b5f"
               },
               {
-                "observation-uuid": "d4d3fe74-cbd1-5ead-b713-077b82686a99"
+                "observation-uuid": "0815c2d5-dcd3-5dba-a63d-24353a90d2a1"
               },
               {
-                "observation-uuid": "f41a534d-eb20-5dfc-8df1-984915025a3c"
+                "observation-uuid": "912ff9ff-a081-5ef5-b3ec-e7275b57690a"
               },
               {
-                "observation-uuid": "b67f2f27-fafb-5ce8-86cb-62c1daf4566f"
+                "observation-uuid": "8aba0fbd-96c2-5a37-a013-9043501afa28"
               },
               {
-                "observation-uuid": "f550f580-e7c8-5d03-a8d8-86247f3f7b8d"
+                "observation-uuid": "b0cb5d22-bc06-5005-a411-80d726ab5d1e"
               }
             ],
             "target": {
@@ -2205,25 +2205,25 @@
               "type": "objective-id"
             },
             "title": "PR.DS-01: Satisfied",
-            "uuid": "835351d3-bd92-5be6-bbf6-2b790d989f07"
+            "uuid": "c2da3bff-92e3-5475-8585-f7ca94b07138"
           },
           {
             "description": "All 5 mapped checks passed or were not applicable.",
             "related-observations": [
               {
-                "observation-uuid": "f97d77e8-cd55-5a51-b819-8b4c817a1ea1"
+                "observation-uuid": "8483f929-384e-57b2-a105-e5bf492ab3cb"
               },
               {
-                "observation-uuid": "9e1191a0-fea0-5523-b8b9-8d76e1691535"
+                "observation-uuid": "45fab05e-bbda-5c42-a252-1201bac86207"
               },
               {
-                "observation-uuid": "836b566f-2919-521d-a7c1-4a0cc9dccb1a"
+                "observation-uuid": "945c2395-68e9-571b-9b4a-424dac20cc8e"
               },
               {
-                "observation-uuid": "b00597e3-6b17-5e2f-963a-11e592784eec"
+                "observation-uuid": "3ace0601-3775-5137-bfcd-4c8f65de1449"
               },
               {
-                "observation-uuid": "3d80b9a3-ea2d-552a-ae6c-8aec08b09dc3"
+                "observation-uuid": "2431daf0-af37-55a0-8404-f773681d9869"
               }
             ],
             "target": {
@@ -2248,13 +2248,13 @@
               "type": "objective-id"
             },
             "title": "PR.DS-02: Satisfied",
-            "uuid": "d0e2354e-b8cd-557a-a466-153b5d46e5e8"
+            "uuid": "a601c3b7-232a-5d0e-8e6c-d823b73bb871"
           },
           {
             "description": "MS.SECURITYSUITE.3.5v1 needs a manual check on 2026-11-28.",
             "related-observations": [
               {
-                "observation-uuid": "1e9e32d8-43fa-5377-9965-dc09a506ac9b"
+                "observation-uuid": "30ba33b7-d9dd-58bc-8e43-aaad5e216de6"
               }
             ],
             "target": {
@@ -2279,7 +2279,7 @@
               "type": "objective-id"
             },
             "title": "PR.DS-10: Partial",
-            "uuid": "282903e9-1104-5634-becc-517051a5eea3"
+            "uuid": "f0becc19-256d-534e-96f3-db18da3f6199"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2305,31 +2305,31 @@
               "type": "objective-id"
             },
             "title": "PR.DS-11: No evidence",
-            "uuid": "7cd0e267-790f-5b50-9eaf-efa88d4e8316"
+            "uuid": "fb8a834d-1a58-53a3-93e7-6cc60b563d1e"
           },
           {
             "description": "MS.POWERPLATFORM.4.1v1 needs a manual check on 2026-11-28.",
             "related-observations": [
               {
-                "observation-uuid": "8e905bc3-d209-57ed-af47-f4696c83aeb8"
+                "observation-uuid": "4e2e3a97-4cfb-56db-8798-275062c75939"
               },
               {
-                "observation-uuid": "89f5d175-8f27-54b4-be95-453d85b00d14"
+                "observation-uuid": "465541d9-4049-5e1c-98bd-224fa42b488e"
               },
               {
-                "observation-uuid": "bde3b863-ebd2-5172-a50c-ab4151dae0c2"
+                "observation-uuid": "cc0c904d-f812-54c8-8366-2cc7ecfdde25"
               },
               {
-                "observation-uuid": "42ed2cab-b596-5a42-85b2-3b7c4c5fd979"
+                "observation-uuid": "d08a8106-7418-539c-acf9-c49e15fd3ad3"
               },
               {
-                "observation-uuid": "14540fa3-ac6b-5adc-be29-5edba8595ce4"
+                "observation-uuid": "2f5a1ad6-76b0-534a-a636-8b06fcb7c9b9"
               },
               {
-                "observation-uuid": "f165067c-803f-581f-b955-92c66d9a1bf6"
+                "observation-uuid": "1a812381-f6b2-526c-8113-0d79dd488460"
               },
               {
-                "observation-uuid": "fb7a56f2-57e4-53d3-b028-fcb0fced19f1"
+                "observation-uuid": "5979b75c-be34-5206-9419-36811df2ffec"
               }
             ],
             "target": {
@@ -2354,7 +2354,7 @@
               "type": "objective-id"
             },
             "title": "PR.PS-01: Partial",
-            "uuid": "c8406565-96e0-5e7e-b4f2-12103e768266"
+            "uuid": "a048f711-eb9b-5064-a6e8-5b7489e4a4aa"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2380,7 +2380,7 @@
               "type": "objective-id"
             },
             "title": "PR.PS-02: No evidence",
-            "uuid": "6b2eca03-251d-5a99-82f5-99b8f9338963"
+            "uuid": "9859194e-66bb-58b3-9b82-c0035df37372"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2406,22 +2406,22 @@
               "type": "objective-id"
             },
             "title": "PR.PS-03: No evidence",
-            "uuid": "ed060f35-d549-5723-a8e1-6d0eabd6103a"
+            "uuid": "e517ae68-7622-5c14-bdb4-94e588f156ef"
           },
           {
             "description": "MS.AAD.4.1v1 needs a manual check on 2026-11-28. MS.SECURITYSUITE.5.2v1 needs a manual check on 2026-11-28.",
             "related-observations": [
               {
-                "observation-uuid": "b80c665b-b044-5b69-b653-93423550f852"
+                "observation-uuid": "e952fdc8-0e65-5acf-a4b7-8e40da8733c9"
               },
               {
-                "observation-uuid": "cbcbf975-f9d4-503f-8cc0-3aba67dd4018"
+                "observation-uuid": "1aab6650-a0f5-538f-84f0-af5bb6cb11e3"
               },
               {
-                "observation-uuid": "2f6d68d5-7115-529b-8c5f-94cc18126cc7"
+                "observation-uuid": "6bdae25d-5ca3-5798-aaba-c3f9bd057f77"
               },
               {
-                "observation-uuid": "f5032e2b-9756-5cf0-97f9-2e312c91475f"
+                "observation-uuid": "cc356245-73b8-56a5-92cc-dbea722d3659"
               }
             ],
             "target": {
@@ -2446,28 +2446,28 @@
               "type": "objective-id"
             },
             "title": "PR.PS-04: Partial",
-            "uuid": "201c7925-e60b-58a8-a60a-54b8be09ed19"
+            "uuid": "e04bc801-a130-520b-afe1-01640d0c1843"
           },
           {
             "description": "MT.1041 failed in the run on 2026-11-29.",
             "related-observations": [
               {
-                "observation-uuid": "8264e4b1-46ce-5c6d-aa09-b619bcfd48c3"
+                "observation-uuid": "a9e6b2d4-b23f-50db-a9ec-ae8ae94fd175"
               },
               {
-                "observation-uuid": "a5331b4d-ea58-58cf-8eeb-0165350f82ee"
+                "observation-uuid": "6bb34149-ee8b-54d2-b904-50dbb5e07e77"
               },
               {
-                "observation-uuid": "e7e79ab2-f740-534c-9264-53ccce3aa286"
+                "observation-uuid": "de0a6408-0457-5296-8f12-ad942bdef68e"
               },
               {
-                "observation-uuid": "877e6c2e-0d61-57e5-b20c-371311ae2857"
+                "observation-uuid": "a22de2b7-9d14-5c5f-b0f6-acd65a37c413"
               },
               {
-                "observation-uuid": "211602d8-4324-55f6-ae2c-5e41b0cded51"
+                "observation-uuid": "e7ec4ebd-8bb4-5686-9da2-c9b67f831bd4"
               },
               {
-                "observation-uuid": "45e0f2b1-ce40-5059-a1e7-ca5469548b3e"
+                "observation-uuid": "cf01d21d-6bad-52d6-bd47-a27e95632637"
               }
             ],
             "target": {
@@ -2492,7 +2492,7 @@
               "type": "objective-id"
             },
             "title": "PR.PS-05: Failing",
-            "uuid": "15346247-ccac-5d4d-a915-9dcb1343fc79"
+            "uuid": "89a8e0d0-6cbb-5e27-9aed-878f85545198"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2518,28 +2518,28 @@
               "type": "objective-id"
             },
             "title": "PR.PS-06: No evidence",
-            "uuid": "8ea00039-8dd4-5add-b93c-99681d44ae92"
+            "uuid": "24de19e6-d36c-5aab-9156-38e9c6ea90a1"
           },
           {
             "description": "MS.POWERPLATFORM.3.2v1 needs a manual check on 2026-11-28.",
             "related-observations": [
               {
-                "observation-uuid": "61edb4cc-2d47-5be8-87ad-121d9f787926"
+                "observation-uuid": "e23cedfd-7e3e-5ced-80b6-ea1bf6d23b4a"
               },
               {
-                "observation-uuid": "b67ee60b-8472-5342-8aac-fdc9f46e999c"
+                "observation-uuid": "89b83e43-c84b-5890-b04e-12df0bc967b1"
               },
               {
-                "observation-uuid": "6a066890-44a3-59d6-a84b-21eacc672498"
+                "observation-uuid": "22f59575-97ab-549e-a822-a145c6708722"
               },
               {
-                "observation-uuid": "d428727f-949d-5c64-8711-c915d630f44c"
+                "observation-uuid": "6c4ee559-ef49-51fe-bfeb-156bd907c97d"
               },
               {
-                "observation-uuid": "5089f202-d3ae-57ea-9b92-d396d32968a8"
+                "observation-uuid": "c9d5445f-a237-50a2-9a45-9af340dc4dc1"
               },
               {
-                "observation-uuid": "993d5e5e-5e94-5373-be3a-bf58060b0920"
+                "observation-uuid": "0414464e-5d1b-563a-9b7c-8d7eea57ae55"
               }
             ],
             "target": {
@@ -2564,7 +2564,7 @@
               "type": "objective-id"
             },
             "title": "PR.IR-01: Partial",
-            "uuid": "861a34a7-e8b0-5237-aee9-4526e40d6972"
+            "uuid": "f9d33a4c-ebdf-5c61-a74a-1b6127d156b5"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2590,16 +2590,16 @@
               "type": "objective-id"
             },
             "title": "PR.IR-02: No evidence",
-            "uuid": "ec476d6b-d29d-5f00-b105-4d502e2aebfd"
+            "uuid": "7dc96ac6-d221-5e62-90b1-ae1af88ac350"
           },
           {
             "description": "All 2 mapped checks passed or were not applicable.",
             "related-observations": [
               {
-                "observation-uuid": "84138a9c-198d-512c-88bb-b4f213ab7078"
+                "observation-uuid": "43247f7b-927e-5c33-ad0a-dd83c4f1190f"
               },
               {
-                "observation-uuid": "179fbc15-54ad-51fb-be61-036fe4e94ee8"
+                "observation-uuid": "5c4d63a1-0db1-5eaa-9c40-d1e80e7d262f"
               }
             ],
             "target": {
@@ -2624,7 +2624,7 @@
               "type": "objective-id"
             },
             "title": "PR.IR-03: Satisfied",
-            "uuid": "3e8afc78-d4df-521a-955a-4d203bc300db"
+            "uuid": "987e0ce7-ba72-59e7-bb98-091e03667c4c"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2650,16 +2650,16 @@
               "type": "objective-id"
             },
             "title": "PR.IR-04: No evidence",
-            "uuid": "025a0e8c-2fb4-55bb-ad20-dd3396063898"
+            "uuid": "baef04da-ecaa-52b3-95c8-0b3471b0e32e"
           },
           {
             "description": "All 2 mapped checks passed or were not applicable.",
             "related-observations": [
               {
-                "observation-uuid": "17cf6380-b783-55c1-afac-ab8ab6a7f0b3"
+                "observation-uuid": "eaf44eb7-8ddb-563f-8a1b-45c4269f53f8"
               },
               {
-                "observation-uuid": "0ac8a300-7cb6-5acc-afc8-c4ff47732c29"
+                "observation-uuid": "47e5179d-80a1-5519-a95f-34a358f19519"
               }
             ],
             "target": {
@@ -2684,7 +2684,7 @@
               "type": "objective-id"
             },
             "title": "DE.CM-01: Satisfied",
-            "uuid": "a8e50793-e23d-581c-83cc-5b5d38b01008"
+            "uuid": "544cc344-f5aa-53bf-a082-86888f7aa4d4"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2710,22 +2710,22 @@
               "type": "objective-id"
             },
             "title": "DE.CM-02: No evidence",
-            "uuid": "e70d1b6d-26de-5a50-a6db-07fdc5b75e6c"
+            "uuid": "1c768c14-d57f-55d1-a7ab-4e870cf0b577"
           },
           {
             "description": "MS.AAD.7.9v1 raised a warning on 2026-11-28.",
             "related-observations": [
               {
-                "observation-uuid": "f7e48e85-062e-5185-b365-5e514ab777a0"
+                "observation-uuid": "6036bf4d-5836-5984-9dd7-adff80099b97"
               },
               {
-                "observation-uuid": "a3961b82-d4f1-5857-acec-e3d197a509a4"
+                "observation-uuid": "946f9348-5a50-5a42-a5a7-2a852cd50cb7"
               },
               {
-                "observation-uuid": "3c718e56-3fdd-5449-8390-4bbaf64781a0"
+                "observation-uuid": "61879b1a-bcdf-5eb2-b8a9-039a1860f8a6"
               },
               {
-                "observation-uuid": "1db870f1-4595-5b69-bdb9-851858c66b8b"
+                "observation-uuid": "6654b3b9-1009-54e9-b97d-328b80ff4446"
               }
             ],
             "target": {
@@ -2750,7 +2750,7 @@
               "type": "objective-id"
             },
             "title": "DE.CM-03: Partial",
-            "uuid": "6fb4f935-90a1-562f-9be0-23857bde7c4d"
+            "uuid": "ac8cdc2c-bbb3-5281-b0fc-1f3989cf7c75"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2776,37 +2776,37 @@
               "type": "objective-id"
             },
             "title": "DE.CM-06: No evidence",
-            "uuid": "26caefdc-726c-5e4e-bd4e-3baabd6f3882"
+            "uuid": "dc948d7c-1be2-53aa-ba80-9836db3fd55a"
           },
           {
             "description": "All 9 mapped checks passed or were not applicable.",
             "related-observations": [
               {
-                "observation-uuid": "7804c7b7-c33b-50aa-8a1d-ffda8059fdfb"
+                "observation-uuid": "92378996-23c7-572f-a822-b4f09f2d88b2"
               },
               {
-                "observation-uuid": "60ca206c-027f-5a53-bb79-17886bebe902"
+                "observation-uuid": "b5f78c89-8922-5ef9-b8cf-17abeffa36b1"
               },
               {
-                "observation-uuid": "f6198ab2-5e20-5dce-9389-0ba9d0ce81fc"
+                "observation-uuid": "6b0c27cc-2932-53b5-8210-fe202ea3b071"
               },
               {
-                "observation-uuid": "5974351e-7e00-5b51-833e-b8f521de1163"
+                "observation-uuid": "c78f68ca-ef21-5978-bd0b-8bb7cb75362d"
               },
               {
-                "observation-uuid": "7f925643-9b85-517b-bb24-d7dd4be55cd3"
+                "observation-uuid": "e24159a0-43c7-5281-a28a-d08682da9b79"
               },
               {
-                "observation-uuid": "471469f9-119c-5e15-bd51-bcfc78d19854"
+                "observation-uuid": "3aea5d16-f702-5526-8db5-2d9a3d94e32a"
               },
               {
-                "observation-uuid": "418d0fd7-3a20-50aa-8f50-b0b8b3beefda"
+                "observation-uuid": "b63252cd-9488-5f1c-9a52-94932b19323e"
               },
               {
-                "observation-uuid": "be2419b8-b130-54f7-a28f-042db1774f71"
+                "observation-uuid": "b9ea083b-f62f-5763-8c7d-ac6c066bc756"
               },
               {
-                "observation-uuid": "6348ae81-8fa9-5210-b71a-ffcaa594cfe7"
+                "observation-uuid": "eb8795d5-8b66-5933-892e-56e1a408ed39"
               }
             ],
             "target": {
@@ -2831,7 +2831,7 @@
               "type": "objective-id"
             },
             "title": "DE.CM-09: Satisfied",
-            "uuid": "6be3e078-4c3f-551e-b86e-c76f7ba75dbe"
+            "uuid": "029ab293-6b97-5545-8e04-6b5a50863c9c"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2857,7 +2857,7 @@
               "type": "objective-id"
             },
             "title": "DE.AE-02: No evidence",
-            "uuid": "63f201e2-f85b-5dc5-9d42-7f9e3d88322f"
+            "uuid": "5e21f10f-8cf6-5932-aada-fdd9252f8e4b"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2883,7 +2883,7 @@
               "type": "objective-id"
             },
             "title": "DE.AE-03: No evidence",
-            "uuid": "e30dc8e7-022f-5a56-9160-1c5be61eea96"
+            "uuid": "941dc6e2-ed2c-59b2-a657-d637c8b3ebc5"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2909,19 +2909,19 @@
               "type": "objective-id"
             },
             "title": "DE.AE-04: No evidence",
-            "uuid": "d19d62e3-cdb5-5a9e-8516-bda2c3d0c8f3"
+            "uuid": "6c2e9318-a161-59ca-8bf0-7abf566a4475"
           },
           {
             "description": "MS.AAD.2.2v1 needs a manual check on 2026-11-28. MS.SECURITYSUITE.4.2v1 needs a manual check on 2026-11-28.",
             "related-observations": [
               {
-                "observation-uuid": "8bc9f1e2-fa9a-5ae0-8178-95e52b038290"
+                "observation-uuid": "0ab32b4b-aa24-5f10-856d-b32809b7026f"
               },
               {
-                "observation-uuid": "483a2fa8-1661-5bd1-a8aa-391ea3bc0caa"
+                "observation-uuid": "392c938a-0ec0-5087-8980-15ad30d40c1a"
               },
               {
-                "observation-uuid": "9624de0c-9c17-5f24-9326-3fe012ca3a82"
+                "observation-uuid": "9ddb1af3-4ec9-5589-9944-0025b20637f3"
               }
             ],
             "target": {
@@ -2946,7 +2946,7 @@
               "type": "objective-id"
             },
             "title": "DE.AE-06: Partial",
-            "uuid": "b44b25da-2f8a-5fad-8194-e5be1521a36c"
+            "uuid": "68db50a8-05e7-540a-8ce1-7e87544bae61"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2972,7 +2972,7 @@
               "type": "objective-id"
             },
             "title": "DE.AE-07: No evidence",
-            "uuid": "b7c61534-b36c-51d6-819b-42b79a9b9f6d"
+            "uuid": "88412bc9-08c6-59ef-a81e-ebe21b160bd9"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -2998,7 +2998,7 @@
               "type": "objective-id"
             },
             "title": "DE.AE-08: No evidence",
-            "uuid": "c38439b3-c41b-5c84-b210-58d87a3f6888"
+            "uuid": "5b77a978-8bac-563d-8627-a54d8b375ba5"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3024,7 +3024,7 @@
               "type": "objective-id"
             },
             "title": "RS.MA-01: No evidence",
-            "uuid": "12da9911-f468-5728-ae5f-1cb20ba1c878"
+            "uuid": "91430fd4-537a-5d65-a12b-f2feb8c99acb"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3050,7 +3050,7 @@
               "type": "objective-id"
             },
             "title": "RS.MA-02: No evidence",
-            "uuid": "b9021298-8494-5430-b7e1-5ef86deefc39"
+            "uuid": "1fa47fe6-124c-5711-bf8c-2e9a66946b42"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3076,7 +3076,7 @@
               "type": "objective-id"
             },
             "title": "RS.MA-03: No evidence",
-            "uuid": "82d50d9a-5351-5525-9277-745cc1c3e895"
+            "uuid": "e5298d63-9d5a-522b-9e51-43d017130ada"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3102,7 +3102,7 @@
               "type": "objective-id"
             },
             "title": "RS.MA-04: No evidence",
-            "uuid": "e1cbb28d-e54b-5f4d-8fcf-5f7f845f548b"
+            "uuid": "fcfbefce-d1ef-521d-a50e-f77a7dad805d"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3128,7 +3128,7 @@
               "type": "objective-id"
             },
             "title": "RS.MA-05: No evidence",
-            "uuid": "680f3d6b-a4a2-5a4e-899c-aaa7852ee800"
+            "uuid": "ee47430d-bd70-569c-97e5-c8c504b1f397"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3154,7 +3154,7 @@
               "type": "objective-id"
             },
             "title": "RS.AN-03: No evidence",
-            "uuid": "bfb20470-903c-5b02-b973-784384513b2e"
+            "uuid": "7eb3b176-cc03-54db-9624-20bd6dd57925"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3180,7 +3180,7 @@
               "type": "objective-id"
             },
             "title": "RS.AN-06: No evidence",
-            "uuid": "daff66b4-5ba7-557d-9fcf-fdc0b6b0a8bc"
+            "uuid": "5ff9bf8e-29ab-5298-b89a-546ebffec618"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3206,7 +3206,7 @@
               "type": "objective-id"
             },
             "title": "RS.AN-07: No evidence",
-            "uuid": "0c868b91-6190-5f7b-b4f7-027c2ab56a16"
+            "uuid": "37443148-a824-5159-abf0-0240867d74b2"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3232,7 +3232,7 @@
               "type": "objective-id"
             },
             "title": "RS.AN-08: No evidence",
-            "uuid": "fa24ff72-8a08-500f-83ae-5f25a9053b64"
+            "uuid": "8c88ead3-6e71-5e57-b284-6167cd3f00fe"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3258,7 +3258,7 @@
               "type": "objective-id"
             },
             "title": "RS.CO-02: No evidence",
-            "uuid": "d7c5ba85-9ceb-5399-b48c-f3ba3f33c44d"
+            "uuid": "12a5877e-bc86-56f4-9de0-4bb1908b8c4a"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3284,7 +3284,7 @@
               "type": "objective-id"
             },
             "title": "RS.CO-03: No evidence",
-            "uuid": "ae9250e2-75e2-58af-8b5c-3ee5e840a3ee"
+            "uuid": "3ac149e0-cdac-50bb-b415-8e8d1f9cba99"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3310,7 +3310,7 @@
               "type": "objective-id"
             },
             "title": "RS.MI-01: No evidence",
-            "uuid": "140e910a-a763-57cc-b963-d4e65ce74313"
+            "uuid": "89e0bc7f-2a46-5054-b349-67d858f56b2a"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3336,7 +3336,7 @@
               "type": "objective-id"
             },
             "title": "RS.MI-02: No evidence",
-            "uuid": "ee1c9b69-a7dc-528e-9fdd-2fe99bd0b069"
+            "uuid": "f34e4436-1006-53b9-81b6-bf6d1facf1b3"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3362,7 +3362,7 @@
               "type": "objective-id"
             },
             "title": "RC.RP-01: No evidence",
-            "uuid": "1970bc2c-ec51-5bc6-ad3e-8e3bc9f69282"
+            "uuid": "af0dbb90-1022-5057-bf48-f094c8a3ef09"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3388,7 +3388,7 @@
               "type": "objective-id"
             },
             "title": "RC.RP-02: No evidence",
-            "uuid": "a5f28b51-d690-5adf-9adb-8f0cf66f3d08"
+            "uuid": "e79d82e4-f5b3-5636-b23f-ae4504a28d64"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3414,7 +3414,7 @@
               "type": "objective-id"
             },
             "title": "RC.RP-03: No evidence",
-            "uuid": "1f62202e-5f21-5559-a8a3-8eb9d3c628f2"
+            "uuid": "0bcbc70c-24b3-52e4-849c-cc2757d9ac3a"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3440,7 +3440,7 @@
               "type": "objective-id"
             },
             "title": "RC.RP-04: No evidence",
-            "uuid": "8974dc30-9498-5811-98f0-a1ccf7880750"
+            "uuid": "711da453-731a-5b46-940e-abcd84421a3c"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3466,7 +3466,7 @@
               "type": "objective-id"
             },
             "title": "RC.RP-05: No evidence",
-            "uuid": "a838c962-60ec-5370-9551-adb4efa12685"
+            "uuid": "bd88de0e-2dd6-5323-8d0d-5f98ccec1998"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3492,7 +3492,7 @@
               "type": "objective-id"
             },
             "title": "RC.RP-06: No evidence",
-            "uuid": "87657a9b-87fd-5f6f-a90c-e20ad3d787b1"
+            "uuid": "11213f6f-165d-5201-bbdc-5ea80a2813d9"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3518,7 +3518,7 @@
               "type": "objective-id"
             },
             "title": "RC.CO-03: No evidence",
-            "uuid": "ab3cc105-15e2-525b-9a36-32197b8651f1"
+            "uuid": "dc853681-f512-58da-9f1f-e0615b65ddb4"
           },
           {
             "description": "No approved check mapping and no manual evidence.",
@@ -3544,7 +3544,7 @@
               "type": "objective-id"
             },
             "title": "RC.CO-04: No evidence",
-            "uuid": "12cced29-3ada-5476-b19f-c7172a5f0425"
+            "uuid": "f83ed769-ad7c-58f2-b96b-72053c7bbd6d"
           }
         ],
         "observations": [
@@ -3574,14 +3574,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#1f0faced-fd39-5372-ad73-a7f2d3fde598"
+                "href": "#a0b6dcf4-e927-5a49-b4e9-b46a4184056a"
               }
             ],
             "title": "At least one Conditional Access policy is configured to require new password when user risk is high.",
             "types": [
               "control-objective"
             ],
-            "uuid": "db79be2a-ec70-5d1b-bbbc-fba4c80409f1"
+            "uuid": "a6a02083-b062-5e77-bcc4-2c7051034312"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -3609,14 +3609,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#1f0faced-fd39-5372-ad73-a7f2d3fde598"
+                "href": "#a0b6dcf4-e927-5a49-b4e9-b46a4184056a"
               }
             ],
             "title": "App registrations should no longer use secrets.",
             "types": [
               "control-objective"
             ],
-            "uuid": "a6ec5706-3f84-5588-a72d-85a0be9af1d4"
+            "uuid": "15858f3b-3b9d-5e4f-a4d4-5f82db61c44d"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -3644,14 +3644,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#1f0faced-fd39-5372-ad73-a7f2d3fde598"
+                "href": "#a0b6dcf4-e927-5a49-b4e9-b46a4184056a"
               }
             ],
             "title": "The \"Authentication methods manage migration\" feature SHALL be set to \"Migration complete.\"",
             "types": [
               "control-objective"
             ],
-            "uuid": "f90c3688-f41d-5ec9-9972-ab5448954593"
+            "uuid": "dd5ce2b1-8127-5fc1-a99c-19b054fd950c"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -3679,14 +3679,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#1f0faced-fd39-5372-ad73-a7f2d3fde598"
+                "href": "#a0b6dcf4-e927-5a49-b4e9-b46a4184056a"
               }
             ],
             "title": "Application password addition SHOULD be blocked.",
             "types": [
               "control-objective"
             ],
-            "uuid": "84a043bb-28a3-570b-811f-800d542b4048"
+            "uuid": "4b8c4dc5-4c38-53c6-9141-78d967a268cc"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -3714,14 +3714,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#1f0faced-fd39-5372-ad73-a7f2d3fde598"
+                "href": "#a0b6dcf4-e927-5a49-b4e9-b46a4184056a"
               }
             ],
             "title": "Application password lifetime SHOULD be restricted to 180 days or less.",
             "types": [
               "control-objective"
             ],
-            "uuid": "db1490e5-9490-57ab-8d1d-cd8bced50d82"
+            "uuid": "e372be67-e65c-5fd8-8b93-9443bb0c3f02"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -3749,14 +3749,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#1f0faced-fd39-5372-ad73-a7f2d3fde598"
+                "href": "#a0b6dcf4-e927-5a49-b4e9-b46a4184056a"
               }
             ],
             "title": "Application certificate lifetime SHOULD be restricted to 365 days or less.",
             "types": [
               "control-objective"
             ],
-            "uuid": "91a33ead-c6c6-5b72-b065-d3632f6a92e8"
+            "uuid": "39b15ba9-aa97-5f02-a233-7f317e375ac5"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -3784,14 +3784,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#1f0faced-fd39-5372-ad73-a7f2d3fde598"
+                "href": "#a0b6dcf4-e927-5a49-b4e9-b46a4184056a"
               }
             ],
             "title": "User passwords SHALL NOT expire.",
             "types": [
               "control-objective"
             ],
-            "uuid": "fd8c21aa-3300-5b7d-863a-63c4c3b5c364"
+            "uuid": "312aa7d8-c315-543a-8aca-93990f121a85"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -3819,14 +3819,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#1f0faced-fd39-5372-ad73-a7f2d3fde598"
+                "href": "#a0b6dcf4-e927-5a49-b4e9-b46a4184056a"
               }
             ],
             "title": "Privileged users SHALL be provisioned cloud-only accounts separate from an on-premises directory or other federated identity providers.",
             "types": [
               "control-objective"
             ],
-            "uuid": "dbe7e5cb-59ca-5438-a1c6-c1461709cebb"
+            "uuid": "cca61c00-6908-50ed-910a-937e7f301410"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -3854,14 +3854,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#7fa87ee7-a876-5f8f-9977-9858361ffc69"
+                "href": "#bfec732a-e08d-5f76-8db6-bf4338636ab9"
               }
             ],
             "title": "At least one Conditional Access policy is configured to secure security info registration only from a trusted location.",
             "types": [
               "control-objective"
             ],
-            "uuid": "2ee7d340-55ff-5715-9a43-e2d06c42420c"
+            "uuid": "fb815dbc-68ca-5673-8b01-9c5ffede083b"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -3889,14 +3889,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#7fa87ee7-a876-5f8f-9977-9858361ffc69"
+                "href": "#bfec732a-e08d-5f76-8db6-bf4338636ab9"
               }
             ],
             "title": "Managed devices SHOULD be required to register MFA.",
             "types": [
               "control-objective"
             ],
-            "uuid": "0af8ba8a-bced-5416-91d6-881a0d1ff8af"
+            "uuid": "4eb9d105-417c-527c-8726-ba01f280612a"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -3924,14 +3924,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "At least one Conditional Access policy is configured with device compliance.",
             "types": [
               "control-objective"
             ],
-            "uuid": "2d4c0308-e19e-5ba7-9860-340677bfa35c"
+            "uuid": "eba9324d-6a9b-5225-aa3f-928732b10012"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -3959,14 +3959,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "At least one Conditional Access policy is configured to require MFA for admins.",
             "types": [
               "control-objective"
             ],
-            "uuid": "0e98fd09-2834-567e-8ba8-0ebe8b910da6"
+            "uuid": "81035dcb-663e-5247-b298-fc6351f9f16f"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -3994,14 +3994,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "At least one Conditional Access policy is configured to require MFA for all users.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f7f46275-a80d-5955-bfa6-b9f09f524567"
+            "uuid": "e5b54a7a-88a0-5694-b887-6c42dea75327"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4029,14 +4029,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "At least one Conditional Access policy is configured to require MFA for Azure management.",
             "types": [
               "control-objective"
             ],
-            "uuid": "b1fcc963-7937-55a8-a08b-c7f9ed115e52"
+            "uuid": "a74a4ed8-0372-536c-a1c2-b06030d42e4f"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4064,14 +4064,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "At least one Conditional Access policy is configured to block other legacy authentication.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f05e543f-89ed-565e-9045-722950b3a9f6"
+            "uuid": "3d22968c-1d37-5b61-8be7-9fada86887e0"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4099,14 +4099,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "At least one Conditional Access policy is configured to block legacy authentication for Exchange ActiveSync.",
             "types": [
               "control-objective"
             ],
-            "uuid": "55cdfe46-e6da-5eb0-a779-df8bf3e7fc59"
+            "uuid": "8a93b28e-453e-5623-9683-13fc4e9cc2d5"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4134,14 +4134,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "At least one Conditional Access policy is configured to require MFA for risky sign-ins.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f9068a89-25fc-5363-b72f-5a49707d206c"
+            "uuid": "358c6579-94a6-56bb-bcc5-deedc2a47464"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4169,14 +4169,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "At least one Conditional Access policy is configured to require MFA for guest access.",
             "types": [
               "control-objective"
             ],
-            "uuid": "d603896d-46f0-50c7-a018-8b6cd99bbe6d"
+            "uuid": "a514d647-7960-5767-9665-b34a35f41885"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4204,14 +4204,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Users should be blocked from using legacy authentication.",
             "types": [
               "control-objective"
             ],
-            "uuid": "3fa2916a-cc42-5071-bee3-c920885b7044"
+            "uuid": "184634be-04c5-541f-90f5-41c9bbe35a43"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4239,14 +4239,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "At least one Conditional Access policy is targeting the Device Code authentication flow.",
             "types": [
               "control-objective"
             ],
-            "uuid": "0946fb80-eae5-5e22-b68b-6bb20a0c4024"
+            "uuid": "6d4fd3e9-2b16-593f-b7eb-f693d90e4a8b"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4274,14 +4274,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Ensure Direct Send is set to be rejected",
             "types": [
               "control-objective"
             ],
-            "uuid": "fc60709a-923e-5fc3-8ba8-32b5e1a919e8"
+            "uuid": "6e46cc17-8422-53fb-96b4-acb971a61f06"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4309,14 +4309,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Legacy authentication SHALL be blocked.",
             "types": [
               "control-objective"
             ],
-            "uuid": "7751f5b5-2830-5917-9a27-8441607e2278"
+            "uuid": "bfa65c3f-9e55-5fba-a534-22436761f8ad"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4344,14 +4344,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Users detected as high risk SHALL be blocked.",
             "types": [
               "control-objective"
             ],
-            "uuid": "a27702a3-006d-5208-949f-5167a250eb0a"
+            "uuid": "670b8dff-609c-5809-9886-353f99a429e6"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4379,14 +4379,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Sign-ins detected as high-risk SHALL be blocked.",
             "types": [
               "control-objective"
             ],
-            "uuid": "0b40daa9-351f-53fb-a45f-c0b7b911098d"
+            "uuid": "212cfbaf-204c-55ad-8465-f457e0006119"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4414,14 +4414,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Phishing-resistant MFA SHALL be enforced for all users.",
             "types": [
               "control-objective"
             ],
-            "uuid": "b5552be7-2680-5512-b3c7-1786ede2612b"
+            "uuid": "ca6a66af-40d6-5cb4-82f7-2aedd4b12842"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4449,14 +4449,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "MFA SHALL be enforced for all users.",
             "types": [
               "control-objective"
             ],
-            "uuid": "cc8e034b-3ed6-5d3a-9ebf-68280ba163e6"
+            "uuid": "dd5d46f1-b0e5-52e4-b7c3-7425093c0f35"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4484,14 +4484,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "If Microsoft Authenticator is enabled, it SHALL be configured to show login context information.",
             "types": [
               "control-objective"
             ],
-            "uuid": "ae955fe4-a139-55ad-b9d1-5127b8521fde"
+            "uuid": "6dcf75ef-1fad-5d43-894c-47ee1ba8e53c"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4519,14 +4519,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "The authentication methods of short message service (SMS), voice call, and email one-time passcode (OTP) SHALL be disabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "c8f63960-3e16-5f74-b63e-e8d439b29368"
+            "uuid": "26f2d2b9-80cf-5094-803c-5e976708c011"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4554,14 +4554,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Phishing-resistant MFA SHALL be required for highly privileged roles.",
             "types": [
               "control-objective"
             ],
-            "uuid": "5097db5e-5beb-541c-b3f9-7a46e928e1f9"
+            "uuid": "54736cdd-56cc-558c-a292-b54eabc3aed7"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4589,14 +4589,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Managed devices SHOULD be required for authentication.",
             "types": [
               "control-objective"
             ],
-            "uuid": "c5009847-dac6-5e97-a422-c746453d6d0c"
+            "uuid": "d2e9bbe5-2aaa-5c47-9639-9f875866c247"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4624,14 +4624,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Device code authentication SHOULD be blocked.",
             "types": [
               "control-objective"
             ],
-            "uuid": "8b72c051-b19c-5140-8a89-7fb1a11a76a3"
+            "uuid": "1629fef0-fed2-5ed4-bd3b-4fc1d1032b1b"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4659,14 +4659,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "An SPF policy SHALL be published for each domain that fails all non-approved senders.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f4ce5264-b596-5d74-951d-9b54b8b149e5"
+            "uuid": "d8fae223-12cb-5b50-9e25-ee63f41282a1"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4694,14 +4694,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "DKIM SHOULD be enabled for all domains.",
             "types": [
               "control-objective"
             ],
-            "uuid": "2b61e250-b380-5418-b207-1c252d9e491e"
+            "uuid": "f43b80df-0b63-524e-9a30-7869f5dfa42b"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4729,14 +4729,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "A DMARC policy SHALL be published for every second-level domain.",
             "types": [
               "control-objective"
             ],
-            "uuid": "da44cb57-87c6-55f4-bedf-3f4d6e3ba61a"
+            "uuid": "7af91562-570f-5f91-a593-5d26473597fd"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4764,14 +4764,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "The DMARC message rejection option SHALL be p=reject.",
             "types": [
               "control-objective"
             ],
-            "uuid": "1dec821a-9167-532e-b62f-73b137fe9ed2"
+            "uuid": "277e67a4-d36a-55cb-b5ca-954589756d0a"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4799,14 +4799,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "SMTP AUTH SHALL be disabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "6c736b8e-5f6b-5fc9-8bd4-e9fc81127b5d"
+            "uuid": "de9a0827-2d8d-5822-b2b8-ac80fb080f62"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4834,14 +4834,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "ResourceKey-based authentication SHOULD be blocked unless a specific use case (e.g., streaming and/or \"push\" datasets) merits its use.",
             "types": [
               "control-objective"
             ],
-            "uuid": "aa2d7a9a-b3e8-53b1-93e7-ccc6479f122d"
+            "uuid": "6d53fc11-7ebb-5794-8ca4-fc56e80187e5"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -4869,14 +4869,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "Reauthentication days for people who use a verification code SHALL be set to 30 days or less.",
             "types": [
               "control-objective"
             ],
-            "uuid": "fc145e92-8d77-5050-8f5d-f9bf9986d40d"
+            "uuid": "b587ed6c-ac6b-53d2-a80e-4bbd55b5e895"
           },
           {
             "collected": "2026-11-27T06:30:00+00:00",
@@ -4904,14 +4904,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f144c1a3-ba5d-5d56-981c-0420bdbe7185"
+                "href": "#00d41eec-86a5-557f-9674-44ebd28ba84a"
               }
             ],
             "title": "No drift in microsoft.entra.authenticationmethodpolicy",
             "types": [
               "control-objective"
             ],
-            "uuid": "3582112e-c668-574c-bf92-8fbfda351602"
+            "uuid": "7997f923-7030-50f9-84af-b12b5b5a3a6c"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4939,14 +4939,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "At least one Conditional Access policy is configured with All Apps.",
             "types": [
               "control-objective"
             ],
-            "uuid": "ec57dd34-0098-5d35-a99c-d15d4c019a32"
+            "uuid": "b3be31b1-e29b-5d7f-b7ab-b39e2823d34a"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -4974,14 +4974,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "At least one Conditional Access policy is configured with All Apps and All Users.",
             "types": [
               "control-objective"
             ],
-            "uuid": "c9d2a222-61fb-5782-9147-bef2d6d37f9e"
+            "uuid": "042f6182-1d09-59c9-9043-5d8327846f9b"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -5009,14 +5009,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Stale accounts are not assigned to privileged roles.",
             "types": [
               "control-objective"
             ],
-            "uuid": "c224407c-1795-507d-9691-43bcd8bc43ed"
+            "uuid": "1e7e60df-2274-5299-b610-ef49a251d903"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -5044,14 +5044,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Limited number of Global Admins are assigned.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f4d16370-b668-5d53-9426-6e21a14e1cc8"
+            "uuid": "78dcbebf-7cd1-5021-bd2e-a741e35e2901"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -5079,14 +5079,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Restrict dial-in users from bypassing a meeting lobby",
             "types": [
               "control-objective"
             ],
-            "uuid": "7fb41b79-d416-57a1-9007-6126d4b76178"
+            "uuid": "a9d16c4c-b17a-5b99-9b6a-2fbb05f5572c"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -5114,14 +5114,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Restrict anonymous users from joining meetings",
             "types": [
               "control-objective"
             ],
-            "uuid": "f9b9a0f9-2aee-5761-8018-ae2ecddc5a4b"
+            "uuid": "3f068338-8ca7-53fd-8c68-159cf114fc40"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -5149,14 +5149,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Restrict non-admin users from creating tenants.",
             "types": [
               "control-objective"
             ],
-            "uuid": "125b0399-5781-5caf-835a-a4d63d505a06"
+            "uuid": "38bae78e-1fd3-589e-826f-4a8dcc699aad"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5184,14 +5184,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Only administrators SHALL be allowed to register applications.",
             "types": [
               "control-objective"
             ],
-            "uuid": "224a3481-0c46-5f2c-8e26-d405eb5c1fac"
+            "uuid": "aada98da-3b96-5f4d-8627-9b38e5935b40"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5219,14 +5219,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "User consent to applications SHALL be restricted.",
             "types": [
               "control-objective"
             ],
-            "uuid": "4b61c116-c7c6-5ee5-9ba9-a08b8e6ab128"
+            "uuid": "14f937a8-2af6-5833-a740-3bd9922cad1b"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5254,14 +5254,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "An administrative consent workflow SHALL be configured for applications.",
             "types": [
               "control-objective"
             ],
-            "uuid": "9a212d4f-2c2c-5f40-b764-07346c6ca9d4"
+            "uuid": "23ca71b0-4a39-55d3-bdfb-249ab4294000"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5289,14 +5289,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "A minimum of two users and a maximum of eight users SHALL be provisioned with the Global Administrator role.",
             "types": [
               "control-objective"
             ],
-            "uuid": "53a290ae-3972-50aa-b3b0-1a3b656a5ba7"
+            "uuid": "f4557828-df84-5e24-a7b4-6068d98a4285"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5324,14 +5324,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Privileged users SHALL be provisioned with finer-grained roles instead of the Global Administrator role.",
             "types": [
               "control-objective"
             ],
-            "uuid": "b406740e-4b64-5fa4-8536-000e5494dcec"
+            "uuid": "62a57354-f89e-54c0-b564-42fb454c23ae"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5359,14 +5359,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Permanent active role assignments SHALL NOT be allowed for highly privileged roles.",
             "types": [
               "control-objective"
             ],
-            "uuid": "453e45c6-c8db-5e96-8075-ba6113ab5036"
+            "uuid": "1024c021-6496-5c9e-960e-080b61619942"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5394,14 +5394,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Provisioning users to highly privileged roles SHALL NOT occur outside of a PAM system.",
             "types": [
               "control-objective"
             ],
-            "uuid": "883a4a72-0996-54a0-8ab4-9cf7498074d1"
+            "uuid": "36cc9048-3e8f-5901-9b68-20f8f8f377f4"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5429,14 +5429,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Activation of the Global Administrator role SHALL require approval.",
             "types": [
               "control-objective"
             ],
-            "uuid": "29e68d97-b77e-5370-a971-1f493ce70c9b"
+            "uuid": "9dd6141d-5a92-53ba-85ba-dd5833b0ff0e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5464,14 +5464,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Guest users SHOULD have limited or restricted access to Microsoft Entra ID directory objects.",
             "types": [
               "control-objective"
             ],
-            "uuid": "fb1be034-a819-54b4-8c3d-06c24fb02fd2"
+            "uuid": "30633d68-cb17-52b7-929e-012e8f69c682"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5499,14 +5499,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Only users with the \"Guest Inviter\" role SHOULD be able to invite guest users.",
             "types": [
               "control-objective"
             ],
-            "uuid": "a97c4ae2-35b9-58c8-8bbb-1652a03fbc33"
+            "uuid": "b7b76793-04f3-59b4-835f-7e81d572f920"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5534,14 +5534,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Guest invites SHOULD only be allowed to be sent to specific external domains that have been authorized by the agency for legitimate business purposes.",
             "types": [
               "control-objective"
             ],
-            "uuid": "89faa86e-c7f6-5f3c-9869-be8ebf7398ef"
+            "uuid": "019bc039-5ead-56ee-9c4c-ad6d23d2f541"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5569,14 +5569,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Risky AI agents SHALL be blocked.",
             "types": [
               "control-objective"
             ],
-            "uuid": "ef546e2d-d710-54de-a1b6-4dd01053a290"
+            "uuid": "35677f5f-26ff-5fd2-aeb9-d2bb2ea379b4"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5604,14 +5604,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Guest user access to the Power BI tenant SHOULD be disabled unless the agency mission requires the capability.",
             "types": [
               "control-objective"
             ],
-            "uuid": "43a3e5f9-9bae-579b-a54f-f5a662eeb9bf"
+            "uuid": "b3b36adc-38b8-53d7-aad0-48618cd6615b"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5639,14 +5639,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "The \"Invite external users to your organization\" feature SHOULD be disabled unless agency mission requires the capability.",
             "types": [
               "control-objective"
             ],
-            "uuid": "3f45adc6-5cdd-5bcb-bf8f-0fac37b6d91e"
+            "uuid": "acf6702b-a5c3-5c01-b323-d9b3bef8ce81"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5674,14 +5674,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Service principals with access to APIs SHOULD be restricted to specific security groups.",
             "types": [
               "control-objective"
             ],
-            "uuid": "c4e73575-1156-5925-b4b7-603f57467046"
+            "uuid": "6c16625d-7f94-5cfd-8f1d-0307f6017ad1"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5709,14 +5709,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Service principals' ability to create and use profiles SHOULD be restricted to specific security groups.",
             "types": [
               "control-objective"
             ],
-            "uuid": "1dc1936d-bdd0-5480-aa95-ea9050dc6c8f"
+            "uuid": "a0900564-f985-5c9c-89e8-404b752d378b"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5744,14 +5744,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "The ability to create production and sandbox environments SHALL be restricted to administrators.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f17805eb-ec52-5665-a796-e53970d30eb4"
+            "uuid": "2754641f-9f8f-5768-b011-06d0a5a59aa3"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5779,14 +5779,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "The ability to create trial environments SHALL be restricted to administrators.",
             "types": [
               "control-objective"
             ],
-            "uuid": "8c30c95b-0286-56e2-bc2f-83c7f3f9e054"
+            "uuid": "5a992b6a-73bc-5033-afed-ebfdb809916e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5814,14 +5814,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "The ability to create Power Pages sites SHOULD be restricted to administrators.",
             "types": [
               "control-objective"
             ],
-            "uuid": "66d87318-e0f3-56db-a465-a75c47bdaf04"
+            "uuid": "7b920826-6e05-5e05-9098-35c707c23c1a"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5849,14 +5849,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "The \"Share with everyone\" feature SHOULD be disabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "26e13e0d-cfb6-53d0-9ae8-a6613b919a70"
+            "uuid": "4db94ecd-e83a-54e5-9038-2fe05dffa33e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5884,14 +5884,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "External sharing for SharePoint SHALL be limited to \"Existing guests\" or \"Only people in your organization.\"",
             "types": [
               "control-objective"
             ],
-            "uuid": "1674c4cb-8022-528b-9d51-39ef4e7aad7d"
+            "uuid": "3037ec3d-6cdb-5cbb-8f3a-4935263a2f06"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5919,14 +5919,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "External sharing for OneDrive SHALL be limited to \"Existing guests\" or \"Only people in your organization.\"",
             "types": [
               "control-objective"
             ],
-            "uuid": "49e572d3-1569-506b-b8c2-0e974b3c5c3e"
+            "uuid": "250e17df-7d53-58e5-beaa-7ec1892935e2"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5954,14 +5954,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "External sharing SHALL be restricted to approved external domains and/or users in approved security groups per interagency collaboration needs.",
             "types": [
               "control-objective"
             ],
-            "uuid": "21090ee2-3cac-51fa-83f5-0270a611e548"
+            "uuid": "76848aa9-c991-51d7-96ee-8f054a96f4db"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -5989,14 +5989,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Expiration days for \"Anyone\" links SHALL be set to 30 days or less.",
             "types": [
               "control-objective"
             ],
-            "uuid": "2913a111-cd0d-5687-913f-e68953ec2176"
+            "uuid": "73d8fed5-1090-51dd-a66a-bd794bb8f189"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6024,14 +6024,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "External meeting participants SHOULD NOT be enabled to request control of shared desktops or windows.",
             "types": [
               "control-objective"
             ],
-            "uuid": "926010f6-3644-58f1-aa2b-c5d6f09b82d7"
+            "uuid": "b7161dc2-30c7-5f49-af95-e810f1e32e24"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6059,14 +6059,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Anonymous users SHALL NOT be enabled to start Microsoft Teams meetings.",
             "types": [
               "control-objective"
             ],
-            "uuid": "32f4b197-9901-538d-b36f-6be3903b4e0e"
+            "uuid": "88c0e709-7b05-53d6-911e-8bbba31032c7"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6094,14 +6094,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Anonymous users and dial-in callers SHOULD NOT be admitted automatically.",
             "types": [
               "control-objective"
             ],
-            "uuid": "0897e6ae-2401-551b-9767-563f19d93f44"
+            "uuid": "e3853b06-6d78-55dd-96ca-b8529d4a237e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6129,14 +6129,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Internal users SHOULD be admitted to Microsoft Teams meetings automatically.",
             "types": [
               "control-objective"
             ],
-            "uuid": "3ab02613-adf0-5140-801b-7eddbb3c2cb2"
+            "uuid": "9e3cc3e3-e8d0-5d1d-9d52-1805f2a06ae3"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6164,14 +6164,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "Dial-in users SHOULD NOT be enabled to bypass the lobby.",
             "types": [
               "control-objective"
             ],
-            "uuid": "72f0ec53-e71e-5ec6-96d1-46d4ff5891e8"
+            "uuid": "0b3498b5-f858-5e0c-a04f-a6ccfa9d1134"
           },
           {
             "collected": "2026-11-27T06:30:00+00:00",
@@ -6199,14 +6199,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#e26012cc-4252-5a79-90fd-ed438845a883"
+                "href": "#45504d44-cdbc-5e56-83f0-2b12df5bf1fc"
               }
             ],
             "title": "No drift in microsoft.entra.conditionalaccesspolicy",
             "types": [
               "control-objective"
             ],
-            "uuid": "e03b5b27-18c2-5d03-98d6-ef3de500539d"
+            "uuid": "969e1b4a-8b95-5443-872d-a7cf6748218b"
           },
           {
             "collected": "2026-10-20T16:00:00+00:00",
@@ -6217,14 +6217,14 @@
             "relevant-evidence": [
               {
                 "description": "The attached file.",
-                "href": "#4b8b014c-0b00-5e11-ae0e-8f0c8fb72368"
+                "href": "#be2f8fc6-b543-53e9-b2d1-bc08dbc96623"
               }
             ],
             "title": "Access review “Autumn access review”, completed 20 Oct 2026",
             "types": [
               "control-objective"
             ],
-            "uuid": "f387bd48-fae0-5197-a584-ef0e1da420c7"
+            "uuid": "1e99e860-ff1e-52ad-82eb-8bc962faa075"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -6252,14 +6252,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a6e2ad0b-9a35-5326-9aba-0557d66f54fb"
+                "href": "#3ffd37ce-81ef-5216-922a-e63284745fc5"
               }
             ],
             "title": "Ensure MailTips are enabled for end users",
             "types": [
               "control-objective"
             ],
-            "uuid": "04ef28db-ba9a-5cec-b507-1d3789582fd6"
+            "uuid": "3386b749-af55-55e3-a0be-b41eb870d429"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6287,14 +6287,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a6e2ad0b-9a35-5326-9aba-0557d66f54fb"
+                "href": "#3ffd37ce-81ef-5216-922a-e63284745fc5"
               }
             ],
             "title": "External sender warnings SHALL be implemented.",
             "types": [
               "control-objective"
             ],
-            "uuid": "e88694b1-0dc3-554f-8719-c84b00309b9e"
+            "uuid": "5d71b35f-fe74-5e78-b96a-7452210549cb"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6322,14 +6322,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a6e2ad0b-9a35-5326-9aba-0557d66f54fb"
+                "href": "#3ffd37ce-81ef-5216-922a-e63284745fc5"
               }
             ],
             "title": "User warnings, comparable to the user safety tips included with EOP, SHOULD be displayed.",
             "types": [
               "control-objective"
             ],
-            "uuid": "9ebadf4f-db66-5bb5-aeff-cb5eee8da896"
+            "uuid": "3c76163a-8e41-5324-852b-c8e71903f0db"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6357,14 +6357,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a6e2ad0b-9a35-5326-9aba-0557d66f54fb"
+                "href": "#3ffd37ce-81ef-5216-922a-e63284745fc5"
               }
             ],
             "title": "Notifications to inform users and help educate them on the proper use of sensitive information SHOULD be enabled in the DLP policy.",
             "types": [
               "control-objective"
             ],
-            "uuid": "857bc3eb-61ec-57f8-ae32-0f625a5680fc"
+            "uuid": "ac97255b-e3cc-5ecb-8111-580ecd5fb83a"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6392,14 +6392,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "Contact folders SHALL NOT be shared with all domains.",
             "types": [
               "control-objective"
             ],
-            "uuid": "8efc2dee-4487-576c-8a9a-c0ba8f05a951"
+            "uuid": "991e13d8-e0d2-51d5-96d7-234050441b48"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6427,14 +6427,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "Calendar details SHALL NOT be shared with all domains.",
             "types": [
               "control-objective"
             ],
-            "uuid": "82cb8fc5-01bb-51d5-be7c-62151117fbba"
+            "uuid": "2fb848ea-8254-503f-b1eb-5a32a7e481c4"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6462,14 +6462,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "The \"Publish to Web\" feature SHOULD be disabled unless the agency mission requires the capability.",
             "types": [
               "control-objective"
             ],
-            "uuid": "be119fe9-c093-5c29-a43a-ffa685cb3d42"
+            "uuid": "4c9a7482-38ed-5524-bef1-9d2d8426403c"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6497,14 +6497,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "Sensitivity labels SHOULD be enabled for Power BI and employed for sensitive data per enterprise data protection policies.",
             "types": [
               "control-objective"
             ],
-            "uuid": "acc30270-9fc1-5f39-ac3f-9a8402689828"
+            "uuid": "c5ca0a70-7f6d-5740-9d5d-55e488aa0a0a"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6532,14 +6532,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "A DLP policy SHALL be configured to protect PII and sensitive information, as defined by the agency, blocking at a minimum: credit card numbers, U.S. Individual Taxpayer Identification Numbers (ITIN), and U.S. Social Security numbers (SSN).",
             "types": [
               "control-objective"
             ],
-            "uuid": "08695b91-9ea1-5497-affd-c4550f2a346b"
+            "uuid": "3625db16-58cc-5593-ae3c-9a3da376485e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6567,14 +6567,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "File and folder default sharing scope SHALL be set to \"Specific people (only the people the user specifies).\"",
             "types": [
               "control-objective"
             ],
-            "uuid": "649d90d6-ea40-53bf-90a4-48b57627d1fb"
+            "uuid": "3c9ab89b-23f4-5158-81d0-717d60ef0b5f"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6602,14 +6602,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "File and folder default sharing permissions SHALL be set to view only.",
             "types": [
               "control-objective"
             ],
-            "uuid": "d4d3fe74-cbd1-5ead-b713-077b82686a99"
+            "uuid": "0815c2d5-dcd3-5dba-a63d-24353a90d2a1"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6637,14 +6637,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "The allowable file and folder permissions for links SHALL be set to view only.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f41a534d-eb20-5dfc-8df1-984915025a3c"
+            "uuid": "912ff9ff-a081-5ef5-b3ec-e7275b57690a"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6672,14 +6672,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "Meeting recording SHOULD be disabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "b67f2f27-fafb-5ce8-86cb-62c1daf4566f"
+            "uuid": "8aba0fbd-96c2-5a37-a013-9043501afa28"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6707,14 +6707,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#a4918916-9221-5c34-9b4b-2b56877f4f40"
+                "href": "#c389209c-35c1-5862-aa07-c3ea8e6999dc"
               }
             ],
             "title": "\"Record an event\" SHOULD NOT be set to \"Always record.\"",
             "types": [
               "control-objective"
             ],
-            "uuid": "f550f580-e7c8-5d03-a8d8-86247f3f7b8d"
+            "uuid": "b0cb5d22-bc06-5005-a411-80d726ab5d1e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6742,14 +6742,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#87c7fb7f-d661-521c-9e54-999192a9314d"
+                "href": "#d2c6abfd-86c9-5f54-932a-283fe91e4d1b"
               }
             ],
             "title": "Automatic forwarding to external domains SHALL be disabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f97d77e8-cd55-5a51-b819-8b4c817a1ea1"
+            "uuid": "8483f929-384e-57b2-a105-e5bf492ab3cb"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6777,14 +6777,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#87c7fb7f-d661-521c-9e54-999192a9314d"
+                "href": "#d2c6abfd-86c9-5f54-932a-283fe91e4d1b"
               }
             ],
             "title": "A DLP policy SHALL be created to restrict connector access in the default Power Platform environment.",
             "types": [
               "control-objective"
             ],
-            "uuid": "9e1191a0-fea0-5523-b8b9-8d76e1691535"
+            "uuid": "45fab05e-bbda-5c42-a252-1201bac86207"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6812,14 +6812,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#87c7fb7f-d661-521c-9e54-999192a9314d"
+                "href": "#d2c6abfd-86c9-5f54-932a-283fe91e4d1b"
               }
             ],
             "title": "Non-default environments SHOULD have at least one DLP policy.",
             "types": [
               "control-objective"
             ],
-            "uuid": "836b566f-2919-521d-a7c1-4a0cc9dccb1a"
+            "uuid": "945c2395-68e9-571b-9b4a-424dac20cc8e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6847,14 +6847,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#87c7fb7f-d661-521c-9e54-999192a9314d"
+                "href": "#d2c6abfd-86c9-5f54-932a-283fe91e4d1b"
               }
             ],
             "title": "The DLP policy SHOULD be applied to Exchange, OneDrive, SharePoint, Teams chat, and Devices.",
             "types": [
               "control-objective"
             ],
-            "uuid": "b00597e3-6b17-5e2f-963a-11e592784eec"
+            "uuid": "3ace0601-3775-5137-bfcd-4c8f65de1449"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6882,14 +6882,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#87c7fb7f-d661-521c-9e54-999192a9314d"
+                "href": "#d2c6abfd-86c9-5f54-932a-283fe91e4d1b"
               }
             ],
             "title": "The action for the DLP policy SHOULD be set to block sharing sensitive information with everyone.",
             "types": [
               "control-objective"
             ],
-            "uuid": "3d80b9a3-ea2d-552a-ae6c-8aec08b09dc3"
+            "uuid": "2431daf0-af37-55a0-8404-f773681d9869"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6917,14 +6917,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#f367e40b-c105-52a1-84c5-e145d8f3fd8c"
+                "href": "#2f28d3af-6fcd-5c50-b8f2-e465e7f2dc2d"
               }
             ],
             "title": "The DLP policy SHOULD include an action to block access to sensitive information by restricted applications and unwanted Bluetooth applications.",
             "types": [
               "control-objective"
             ],
-            "uuid": "1e9e32d8-43fa-5377-9965-dc09a506ac9b"
+            "uuid": "30ba33b7-d9dd-58bc-8e43-aaad5e216de6"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6952,14 +6952,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ecd5d4d1-c06f-5001-8c61-3c73e8559dc4"
+                "href": "#7d8140b5-5862-5ed1-a4a4-97d2180e94a3"
               }
             ],
             "title": "Content Security Policy (CSP) SHALL be enforced for model-driven and canvas Power Apps.",
             "types": [
               "control-objective"
             ],
-            "uuid": "8e905bc3-d209-57ed-af47-f4696c83aeb8"
+            "uuid": "4e2e3a97-4cfb-56db-8798-275062c75939"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -6987,14 +6987,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ecd5d4d1-c06f-5001-8c61-3c73e8559dc4"
+                "href": "#7d8140b5-5862-5ed1-a4a4-97d2180e94a3"
               }
             ],
             "title": "Allowed domains SHALL NOT be added to inbound anti-spam protection policies.",
             "types": [
               "control-objective"
             ],
-            "uuid": "89f5d175-8f27-54b4-be95-453d85b00d14"
+            "uuid": "465541d9-4049-5e1c-98bd-224fa42b488e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7022,14 +7022,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ecd5d4d1-c06f-5001-8c61-3c73e8559dc4"
+                "href": "#7d8140b5-5862-5ed1-a4a4-97d2180e94a3"
               }
             ],
             "title": "IP allow lists SHOULD NOT be created.",
             "types": [
               "control-objective"
             ],
-            "uuid": "bde3b863-ebd2-5172-a50c-ab4151dae0c2"
+            "uuid": "cc0c904d-f812-54c8-8366-2cc7ecfdde25"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7057,14 +7057,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ecd5d4d1-c06f-5001-8c61-3c73e8559dc4"
+                "href": "#7d8140b5-5862-5ed1-a4a4-97d2180e94a3"
               }
             ],
             "title": "Safe lists SHOULD NOT be enabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "42ed2cab-b596-5a42-85b2-3b7c4c5fd979"
+            "uuid": "d08a8106-7418-539c-acf9-c49e15fd3ad3"
           },
           {
             "collected": "2026-11-27T06:30:00+00:00",
@@ -7092,14 +7092,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ecd5d4d1-c06f-5001-8c61-3c73e8559dc4"
+                "href": "#7d8140b5-5862-5ed1-a4a4-97d2180e94a3"
               }
             ],
             "title": "No drift in microsoft.entra.authenticationmethodpolicy",
             "types": [
               "control-objective"
             ],
-            "uuid": "14540fa3-ac6b-5adc-be29-5edba8595ce4"
+            "uuid": "2f5a1ad6-76b0-534a-a636-8b06fcb7c9b9"
           },
           {
             "collected": "2026-11-27T06:30:00+00:00",
@@ -7127,14 +7127,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ecd5d4d1-c06f-5001-8c61-3c73e8559dc4"
+                "href": "#7d8140b5-5862-5ed1-a4a4-97d2180e94a3"
               }
             ],
             "title": "No drift in microsoft.entra.conditionalaccesspolicy",
             "types": [
               "control-objective"
             ],
-            "uuid": "f165067c-803f-581f-b955-92c66d9a1bf6"
+            "uuid": "1a812381-f6b2-526c-8113-0d79dd488460"
           },
           {
             "collected": "2026-11-27T06:30:00+00:00",
@@ -7162,14 +7162,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ecd5d4d1-c06f-5001-8c61-3c73e8559dc4"
+                "href": "#7d8140b5-5862-5ed1-a4a4-97d2180e94a3"
               }
             ],
             "title": "No drift in microsoft.exchange.accepteddomain",
             "types": [
               "control-objective"
             ],
-            "uuid": "fb7a56f2-57e4-53d3-b028-fcb0fced19f1"
+            "uuid": "5979b75c-be34-5206-9419-36811df2ffec"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7197,14 +7197,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#22a759f7-058a-565e-ac8e-6b14a6c6a5a3"
+                "href": "#822526c5-3b2f-58fe-b543-431edefac356"
               }
             ],
             "title": "Security logs SHALL be sent to the agency's security operations center for monitoring.",
             "types": [
               "control-objective"
             ],
-            "uuid": "b80c665b-b044-5b69-b653-93423550f852"
+            "uuid": "e952fdc8-0e65-5acf-a4b7-8e40da8733c9"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7232,14 +7232,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#22a759f7-058a-565e-ac8e-6b14a6c6a5a3"
+                "href": "#822526c5-3b2f-58fe-b543-431edefac356"
               }
             ],
             "title": "Mailbox auditing SHALL be enabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "cbcbf975-f9d4-503f-8cc0-3aba67dd4018"
+            "uuid": "1aab6650-a0f5-538f-84f0-af5bb6cb11e3"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7267,14 +7267,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#22a759f7-058a-565e-ac8e-6b14a6c6a5a3"
+                "href": "#822526c5-3b2f-58fe-b543-431edefac356"
               }
             ],
             "title": "Unified audit logging SHALL be enabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "2f6d68d5-7115-529b-8c5f-94cc18126cc7"
+            "uuid": "6bdae25d-5ca3-5798-aaba-c3f9bd057f77"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7302,14 +7302,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#22a759f7-058a-565e-ac8e-6b14a6c6a5a3"
+                "href": "#822526c5-3b2f-58fe-b543-431edefac356"
               }
             ],
             "title": "Audit logs SHALL be retained and searchable for a minimum of 3 months and retrievable for a minimum of 12 months.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f5032e2b-9756-5cf0-97f9-2e312c91475f"
+            "uuid": "cc356245-73b8-56a5-92cc-dbea722d3659"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -7337,14 +7337,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#0ba994cc-e416-52ba-b4a6-888f15e3ee61"
+                "href": "#c2188a39-006d-5cb4-a019-1451e599a6aa"
               }
             ],
             "title": "Ensure users installing Outlook add-ins is not allowed",
             "types": [
               "control-objective"
             ],
-            "uuid": "8264e4b1-46ce-5c6d-aa09-b619bcfd48c3"
+            "uuid": "a9e6b2d4-b23f-50db-a9ec-ae8ae94fd175"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7372,14 +7372,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#0ba994cc-e416-52ba-b4a6-888f15e3ee61"
+                "href": "#c2188a39-006d-5cb4-a019-1451e599a6aa"
               }
             ],
             "title": "Python and R interactions SHOULD be disabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "a5331b4d-ea58-58cf-8eeb-0165350f82ee"
+            "uuid": "6bb34149-ee8b-54d2-b904-50dbb5e07e77"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7407,14 +7407,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#0ba994cc-e416-52ba-b4a6-888f15e3ee61"
+                "href": "#c2188a39-006d-5cb4-a019-1451e599a6aa"
               }
             ],
             "title": "Emails with click-to-run file attachments SHALL be blocked including, at a minimum, .exe, .cmd, and .vbe files.",
             "types": [
               "control-objective"
             ],
-            "uuid": "e7e79ab2-f740-534c-9264-53ccce3aa286"
+            "uuid": "de0a6408-0457-5296-8f12-ad942bdef68e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7442,14 +7442,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#0ba994cc-e416-52ba-b4a6-888f15e3ee61"
+                "href": "#c2188a39-006d-5cb4-a019-1451e599a6aa"
               }
             ],
             "title": "Agencies SHOULD only allow installation of Microsoft applications approved by the agency.",
             "types": [
               "control-objective"
             ],
-            "uuid": "877e6c2e-0d61-57e5-b20c-371311ae2857"
+            "uuid": "a22de2b7-9d14-5c5f-b0f6-acd65a37c413"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7477,14 +7477,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#0ba994cc-e416-52ba-b4a6-888f15e3ee61"
+                "href": "#c2188a39-006d-5cb4-a019-1451e599a6aa"
               }
             ],
             "title": "Agencies SHOULD only allow installation of third-party applications approved by the agency.",
             "types": [
               "control-objective"
             ],
-            "uuid": "211602d8-4324-55f6-ae2c-5e41b0cded51"
+            "uuid": "e7ec4ebd-8bb4-5686-9da2-c9b67f831bd4"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7512,14 +7512,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#0ba994cc-e416-52ba-b4a6-888f15e3ee61"
+                "href": "#c2188a39-006d-5cb4-a019-1451e599a6aa"
               }
             ],
             "title": "Agencies SHOULD only allow installation of custom applications approved by the agency.",
             "types": [
               "control-objective"
             ],
-            "uuid": "45e0f2b1-ce40-5059-a1e7-ca5469548b3e"
+            "uuid": "cf01d21d-6bad-52d6-bd47-a27e95632637"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7547,14 +7547,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ce41c00a-8259-5c43-8efe-1729365f4842"
+                "href": "#55fc8a58-14bf-5f68-b691-54691356f5fb"
               }
             ],
             "title": "Power Platform tenant isolation SHALL be enabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "61edb4cc-2d47-5be8-87ad-121d9f787926"
+            "uuid": "e23cedfd-7e3e-5ced-80b6-ea1bf6d23b4a"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7582,14 +7582,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ce41c00a-8259-5c43-8efe-1729365f4842"
+                "href": "#55fc8a58-14bf-5f68-b691-54691356f5fb"
               }
             ],
             "title": "An inbound/outbound connection allowlist SHOULD be configured.",
             "types": [
               "control-objective"
             ],
-            "uuid": "b67ee60b-8472-5342-8aac-fdc9f46e999c"
+            "uuid": "89b83e43-c84b-5890-b04e-12df0bc967b1"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7617,14 +7617,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ce41c00a-8259-5c43-8efe-1729365f4842"
+                "href": "#55fc8a58-14bf-5f68-b691-54691356f5fb"
               }
             ],
             "title": "External access for users SHALL only be enabled on a per-domain basis.",
             "types": [
               "control-objective"
             ],
-            "uuid": "6a066890-44a3-59d6-a84b-21eacc672498"
+            "uuid": "22f59575-97ab-549e-a822-a145c6708722"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7652,14 +7652,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ce41c00a-8259-5c43-8efe-1729365f4842"
+                "href": "#55fc8a58-14bf-5f68-b691-54691356f5fb"
               }
             ],
             "title": "Unmanaged users SHALL NOT be enabled to initiate contact with internal users.",
             "types": [
               "control-objective"
             ],
-            "uuid": "d428727f-949d-5c64-8711-c915d630f44c"
+            "uuid": "6c4ee559-ef49-51fe-bfeb-156bd907c97d"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7687,14 +7687,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ce41c00a-8259-5c43-8efe-1729365f4842"
+                "href": "#55fc8a58-14bf-5f68-b691-54691356f5fb"
               }
             ],
             "title": "Internal users SHOULD NOT be enabled to initiate contact with unmanaged users.",
             "types": [
               "control-objective"
             ],
-            "uuid": "5089f202-d3ae-57ea-9b92-d396d32968a8"
+            "uuid": "c9d5445f-a237-50a2-9a45-9af340dc4dc1"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7722,14 +7722,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#ce41c00a-8259-5c43-8efe-1729365f4842"
+                "href": "#55fc8a58-14bf-5f68-b691-54691356f5fb"
               }
             ],
             "title": "Microsoft Teams email integration SHALL be disabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "993d5e5e-5e94-5373-be3a-bf58060b0920"
+            "uuid": "0414464e-5d1b-563a-9b7c-8d7eea57ae55"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -7757,14 +7757,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#4fbd0b71-7201-53ad-a8c9-a16fb3882020"
+                "href": "#ed6ded4b-7853-5cb8-ad8d-5602b273dedb"
               }
             ],
             "title": "All Conditional Access policies are configured to exclude at least one emergency/break glass account or group.",
             "types": [
               "control-objective"
             ],
-            "uuid": "84138a9c-198d-512c-88bb-b4f213ab7078"
+            "uuid": "43247f7b-927e-5c33-ad0a-dd83c4f1190f"
           },
           {
             "collected": "2026-11-29T06:03:12+00:00",
@@ -7792,14 +7792,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#4fbd0b71-7201-53ad-a8c9-a16fb3882020"
+                "href": "#ed6ded4b-7853-5cb8-ad8d-5602b273dedb"
               }
             ],
             "title": "Emergency access users should not be blocked.",
             "types": [
               "control-objective"
             ],
-            "uuid": "179fbc15-54ad-51fb-be61-036fe4e94ee8"
+            "uuid": "5c4d63a1-0db1-5eaa-9c40-d1e80e7d262f"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7827,14 +7827,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#70068acc-83f1-5730-8ef3-8985372bd99f"
+                "href": "#ebfd87f3-93fa-5043-9a51-794b43b1a384"
               }
             ],
             "title": "The DMARC point of contact for aggregate reports SHALL include `[user]`.",
             "types": [
               "control-objective"
             ],
-            "uuid": "17cf6380-b783-55c1-afac-ab8ab6a7f0b3"
+            "uuid": "eaf44eb7-8ddb-563f-8a1b-45c4269f53f8"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7862,14 +7862,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#70068acc-83f1-5730-8ef3-8985372bd99f"
+                "href": "#ebfd87f3-93fa-5043-9a51-794b43b1a384"
               }
             ],
             "title": "An agency point of contact SHOULD be included for aggregate and failure reports.",
             "types": [
               "control-objective"
             ],
-            "uuid": "0ac8a300-7cb6-5acc-afc8-c4ff47732c29"
+            "uuid": "47e5179d-80a1-5519-a95f-34a358f19519"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7897,14 +7897,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#d86ca780-ea2c-59c4-9393-18606e04d000"
+                "href": "#78985199-43c4-5a8a-b456-4c838268169c"
               }
             ],
             "title": "Eligible and active highly privileged role assignments SHALL trigger an alert.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f7e48e85-062e-5185-b365-5e514ab777a0"
+            "uuid": "6036bf4d-5836-5984-9dd7-adff80099b97"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7932,14 +7932,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#d86ca780-ea2c-59c4-9393-18606e04d000"
+                "href": "#78985199-43c4-5a8a-b456-4c838268169c"
               }
             ],
             "title": "User activation of the Global Administrator role SHALL trigger an alert.",
             "types": [
               "control-objective"
             ],
-            "uuid": "a3961b82-d4f1-5857-acec-e3d197a509a4"
+            "uuid": "946f9348-5a50-5a42-a5a7-2a852cd50cb7"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -7967,14 +7967,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#d86ca780-ea2c-59c4-9393-18606e04d000"
+                "href": "#78985199-43c4-5a8a-b456-4c838268169c"
               }
             ],
             "title": "User activation of other highly privileged roles SHOULD trigger an alert.",
             "types": [
               "control-objective"
             ],
-            "uuid": "3c718e56-3fdd-5449-8390-4bbaf64781a0"
+            "uuid": "61879b1a-bcdf-5eb2-b8a9-039a1860f8a6"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8002,14 +8002,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#d86ca780-ea2c-59c4-9393-18606e04d000"
+                "href": "#78985199-43c4-5a8a-b456-4c838268169c"
               }
             ],
             "title": "User click tracking SHOULD be enabled.",
             "types": [
               "control-objective"
             ],
-            "uuid": "1db870f1-4595-5b69-bdb9-851858c66b8b"
+            "uuid": "6654b3b9-1009-54e9-b97d-328b80ff4446"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8037,14 +8037,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+                "href": "#aca1aa51-241d-56d8-96ba-1454afd48990"
               }
             ],
             "title": "Email scanning SHALL be capable of reviewing emails after delivery.",
             "types": [
               "control-objective"
             ],
-            "uuid": "7804c7b7-c33b-50aa-8a1d-ffda8059fdfb"
+            "uuid": "92378996-23c7-572f-a822-b4f09f2d88b2"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8072,14 +8072,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+                "href": "#aca1aa51-241d-56d8-96ba-1454afd48990"
               }
             ],
             "title": "Emails identified as containing malware SHALL be quarantined or dropped.",
             "types": [
               "control-objective"
             ],
-            "uuid": "60ca206c-027f-5a53-bb79-17886bebe902"
+            "uuid": "b5f78c89-8922-5ef9-b8cf-17abeffa36b1"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8107,14 +8107,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+                "href": "#aca1aa51-241d-56d8-96ba-1454afd48990"
               }
             ],
             "title": "SharePoint, OneDrive, and Teams message attachments SHOULD be scanned for malware.",
             "types": [
               "control-objective"
             ],
-            "uuid": "f6198ab2-5e20-5dce-9389-0ba9d0ce81fc"
+            "uuid": "6b0c27cc-2932-53b5-8210-fe202ea3b071"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8142,14 +8142,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+                "href": "#aca1aa51-241d-56d8-96ba-1454afd48990"
               }
             ],
             "title": "User impersonation protection SHOULD be enabled for sensitive accounts.",
             "types": [
               "control-objective"
             ],
-            "uuid": "5974351e-7e00-5b51-833e-b8f521de1163"
+            "uuid": "c78f68ca-ef21-5978-bd0b-8bb7cb75362d"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8177,14 +8177,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+                "href": "#aca1aa51-241d-56d8-96ba-1454afd48990"
               }
             ],
             "title": "Domain impersonation protection SHOULD be enabled for domains owned by the agency.",
             "types": [
               "control-objective"
             ],
-            "uuid": "7f925643-9b85-517b-bb24-d7dd4be55cd3"
+            "uuid": "e24159a0-43c7-5281-a28a-d08682da9b79"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8212,14 +8212,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+                "href": "#aca1aa51-241d-56d8-96ba-1454afd48990"
               }
             ],
             "title": "Domain impersonation protection SHOULD be added for key suppliers and partners.",
             "types": [
               "control-objective"
             ],
-            "uuid": "471469f9-119c-5e15-bd51-bcfc78d19854"
+            "uuid": "3aea5d16-f702-5526-8db5-2d9a3d94e32a"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8247,14 +8247,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+                "href": "#aca1aa51-241d-56d8-96ba-1454afd48990"
               }
             ],
             "title": "Emails detected as spam and phishing SHALL NOT be delivered to the user's inbox.",
             "types": [
               "control-objective"
             ],
-            "uuid": "418d0fd7-3a20-50aa-8f50-b0b8b3beefda"
+            "uuid": "b63252cd-9488-5f1c-9a52-94932b19323e"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8282,14 +8282,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+                "href": "#aca1aa51-241d-56d8-96ba-1454afd48990"
               }
             ],
             "title": "URL comparison with a block-list SHOULD be enabled for URLs in emails, Teams messages, and Office documents.",
             "types": [
               "control-objective"
             ],
-            "uuid": "be2419b8-b130-54f7-a28f-042db1774f71"
+            "uuid": "b9ea083b-f62f-5763-8c7d-ac6c066bc756"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8317,14 +8317,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#49ffedd1-6c39-5be8-b19f-ed0fd88ead2e"
+                "href": "#aca1aa51-241d-56d8-96ba-1454afd48990"
               }
             ],
             "title": "Direct download links SHOULD be scanned for malware.",
             "types": [
               "control-objective"
             ],
-            "uuid": "6348ae81-8fa9-5210-b71a-ffcaa594cfe7"
+            "uuid": "eb8795d5-8b66-5933-892e-56e1a408ed39"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8352,14 +8352,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#3b6ba280-f077-5247-9b2e-7adbbcd546b6"
+                "href": "#a08223bc-807c-5628-83b5-3d8efcd3184a"
               }
             ],
             "title": "A notification SHOULD be sent to the administrator when high-risk users are detected.",
             "types": [
               "control-objective"
             ],
-            "uuid": "8bc9f1e2-fa9a-5ae0-8178-95e52b038290"
+            "uuid": "0ab32b4b-aa24-5f10-856d-b32809b7026f"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8387,14 +8387,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#3b6ba280-f077-5247-9b2e-7adbbcd546b6"
+                "href": "#a08223bc-807c-5628-83b5-3d8efcd3184a"
               }
             ],
             "title": "At a minimum, the following alerts SHALL be enabled: a. Suspicious email sending patterns detected. b. Suspicious Connector Activity. c. Suspicious Email Forwarding Activity. d. Messages have been delayed. e. Tenant restricted from sending unprovisioned email. f. Tenant restricted from sending email. g. A potentially malicious URL click was detected.",
             "types": [
               "control-objective"
             ],
-            "uuid": "483a2fa8-1661-5bd1-a8aa-391ea3bc0caa"
+            "uuid": "392c938a-0ec0-5087-8980-15ad30d40c1a"
           },
           {
             "collected": "2026-11-28T07:06:40.482000+00:00",
@@ -8422,14 +8422,14 @@
             "relevant-evidence": [
               {
                 "description": "The check's redacted results in the writ.",
-                "href": "#3b6ba280-f077-5247-9b2e-7adbbcd546b6"
+                "href": "#a08223bc-807c-5628-83b5-3d8efcd3184a"
               }
             ],
             "title": "The alerts SHOULD be sent to a monitored address or incorporated into a Security Information and Event Management (SIEM).",
             "types": [
               "control-objective"
             ],
-            "uuid": "9624de0c-9c17-5f24-9326-3fe012ca3a82"
+            "uuid": "9ddb1af3-4ec9-5589-9944-0025b20637f3"
           }
         ],
         "props": [
@@ -8767,9 +8767,9 @@
         },
         "start": "2026-09-01T00:00:00+00:00",
         "title": "NIST Cybersecurity Framework: 2026-09-01 to 2026-11-29",
-        "uuid": "5adf5319-f373-5eed-9a7b-15545e3614d2"
+        "uuid": "3f5bc30a-f70a-5d27-8e9c-eb78fc381351"
       }
     ],
-    "uuid": "0802e920-c428-581d-b98c-cee9d3529949"
+    "uuid": "a13d3a3b-d5b5-59b2-9cbb-2fe12c216e94"
   }
 }

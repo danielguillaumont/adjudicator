@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased: v4 "Blood Oath"
+## v4.0.0 — "Blood Oath" (released 2026-12-13)
+
+Excommunicado grows from access reviews into identity governance: who can become a Global Administrator and how, toxic combinations as rules with sources, apps rated as identities, a review queue ranked by risk with its accuracy measured, and evidence of how each review was done.
 
 ### v4 M0: Plan and a 2,000-identity test tenant
 - `docs/roadmap/v4-plan.md`, and a deterministic fictional tenant (Pemberton Logistics, about 2,000 identities, 291 groups, 151 service principals, PIM) with its planted tier-0 routes and separation-of-duties cases written down.
