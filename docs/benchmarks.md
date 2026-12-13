@@ -1,0 +1,41 @@
+# Benchmarks
+
+Laptop-sized by default. The script generates fictional output in memory, imports it through the real importer into a fresh database in a temporary folder, and never touches your data directory.
+
+```powershell
+# PowerShell (from the repo root, with the API's virtual environment active)
+python scripts/bench/import_year.py
+$env:ADJ_BENCH_DAYS = "30"; python scripts/bench/import_year.py      # a quicker run
+```
+
+```bash
+# bash
+python scripts/bench/import_year.py
+ADJ_BENCH_DAYS=30 python scripts/bench/import_year.py
+ADJ_BENCH_DATABASE_URL=postgresql+psycopg://postgres:x@127.0.0.1:55440/adj_bench python scripts/bench/import_year.py
+```
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `ADJ_BENCH_DAYS` | 365 | Days of daily runs per tenant and scanner |
+| `ADJ_BENCH_TENANTS` | 3 | Tenants (1 to 3, all fictional) |
+| `ADJ_BENCH_DATABASE_URL` | SQLite in the temp folder | Use an empty PostgreSQL database instead (its tables are dropped first) |
+| `ADJ_BENCH_OUT` | `bench-results.json` | Where the JSON result goes |
+
+## v2 bar: a year of daily runs, 3 tenants, 3 scanners
+
+3,285 imports (Maester, ScubaGear and Prowler, every day for 365 days, for Harbourline, Larchmont and Ostrander), then a full ledger verification (every entry's hash and signature, and every stored artifact's SHA-256), the portfolio and one tenant's NIST CSF 2.0 dockets.
+
+Measured 2026-12-13 on a 2-CPU Linux x86_64 cloud runner, Python 3.12.13:
+
+| Measure | SQLite | PostgreSQL 16 | Target |
+| --- | --- | --- | --- |
+| Import 3,285 runs | 54.7 s (60 runs/s) | 65.8 s (50 runs/s) | **≤ 180 s** |
+| of which ScubaGear / Maester / Prowler | 32.4 / 12.3 / 8.6 s | 38.8 / 14.6 / 10.9 s | |
+| `adj ledger verify` (3,289 entries, 3,285 artifacts) | 0.8 s | 1.45 s | **≤ 5 s** |
+| Portfolio (3 tenants, 5 frameworks) | 0.78 s | 0.55 s | **≤ 2 s** |
+| NIST CSF 2.0 dockets (106 controls, one tenant) | 0.12 s | 0.04 s | ≤ 1 s |
+
+The demo data (three tenants, 271 ledger entries) verifies in 0.8 s, inside the v2 bar of 5 s.
+
+Targets leave about three times the measured time, for slower laptops (Daniel's is a 16 GB Windows 11 machine) and background load. ScubaGear dominates import time because each report holds every product's controls. A run that misses a target is a regression to investigate before release, not a test failure: timing tests in CI would be flaky.
