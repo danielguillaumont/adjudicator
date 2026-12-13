@@ -1,6 +1,6 @@
 -r requirements.txt
 respx==0.23.1
-pytest==9.0.2
+pytest==9.0.3
 ruff==0.17.6
 mypy==2.4.1
 bandit==1.9.4
@@ -8,3 +8,8 @@ pip-audit==2.10.1
 hypothesis==6.170.24
 types-pyyaml==6.0.12.20261122
 types-defusedxml==0.7.0.20260504
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1
+attrs==26.1.0

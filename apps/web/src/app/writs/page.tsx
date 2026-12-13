@@ -13,7 +13,7 @@ import { listFrameworks } from "@/lib/frameworks";
 import type { FrameworkSummary } from "@/lib/frameworks-format";
 import { formatUtc, shortHash } from "@/lib/runs-format";
 import { type WritList, exportWrit, listWrits } from "@/lib/writs";
-import { defaultPeriod, periodDays, periodProblem, summaryPath } from "@/lib/writs-format";
+import { defaultPeriod, periodDays, periodProblem, oscalPath, summaryPath } from "@/lib/writs-format";
 import { now } from "@/lib/clock";
 import { WriteGate } from "@/components/ui/write-gate";
 import { SAMPLE_WRIT_URL, STATIC_DEMO } from "@/lib/demo-mode";
@@ -155,6 +155,26 @@ function ExportForm({ frameworks, list, onExported }: { frameworks: FrameworkSum
           >
             {STATIC_DEMO ? "See a published sample writ (opens a new tab)" : "Preview the summary (opens a new tab)"}
           </a>
+        )}
+        {!problem && framework && !STATIC_DEMO && (
+          <span className="text-[13px] text-text-muted">
+            OSCAL:{" "}
+            <a
+              href={oscalPath("assessment-results", { framework, from: period.from, to: period.to, tenantId })}
+              download
+              className="text-gold underline underline-offset-2"
+            >
+              Assessment Results
+            </a>
+            {" · "}
+            <a
+              href={oscalPath("poam", { framework, from: period.from, to: period.to, tenantId })}
+              download
+              className="text-gold underline underline-offset-2"
+            >
+              POA&amp;M
+            </a>
+          </span>
         )}
       </div>
       {submit.state === "done" && (
