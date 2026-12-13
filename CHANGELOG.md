@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased: v3 "Notarised"
+## v3.0.0 — "Notarised" (released 2026-12-13)
+
+Proof that doesn't depend on trusting the owner: Merkle checkpoints, independent timestamps, writs that verify themselves in a browser, OSCAL in and out, and auditors' request lists answered from the ledger.
 
 ### v3 M0: Plan and Maester 3.0
 - `docs/roadmap/v3-plan.md`: where v2 is weak, a competition re-check, milestones and bars.
@@ -36,6 +38,11 @@
 - **Requests screen:** import an auditor's evidence request list (.csv or .xlsx), confirm the controls and documents Adjudicator suggests for each request, and see each one as **Provided**, **Partial** or **Missing**, with each control's own status beside it (ADR 0028, `docs/requests.md`).
 - Export the answered list as .xlsx or .csv; every writ carries the answered lists too. Imports and decisions are ledgered; request text is redacted.
 - `adj requests import|show|export`. The demo includes a fictional request list.
+
+### v3 bars and release
+- The year benchmark now measures checkpoints, proofs, timestamps and a 90-day writ: a checkpoint over 3,289 entries takes 12 ms, one inclusion proof 9 ms, and the whole ledger verifies in 0.8 s (`docs/benchmarks.md`).
+- Writs include every evidence request list for the tenant, answered as of the end of the period (auditors usually send theirs after it).
+- README, site ("Verify in your browser"), features, screenshots and the sample writ show v3. Versions 3.0.0.
 
 ## v2.0.0 — "Many Witnesses" (released 2026-12-13)
 

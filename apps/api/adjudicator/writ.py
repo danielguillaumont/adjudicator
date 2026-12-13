@@ -342,9 +342,9 @@ def _proven_entries(
 def _request_lists(session: Session, tenant: Tenant, at: datetime) -> list[Any]:
     from adjudicator.request_lists import answer, lists_for
 
-    return [
-        answer(session, rl, at) for rl in lists_for(session, tenant) if _aware(rl.created_at) <= at
-    ]
+    # Auditors usually send their list after the period ends, so every list is included,
+    # answered with the evidence as it stood at the end of the period.
+    return [answer(session, rl, at) for rl in lists_for(session, tenant)]
 
 
 def collect(

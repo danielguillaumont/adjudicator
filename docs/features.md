@@ -27,6 +27,14 @@ A tour of the features, with links to the detail. The [README](../README.md) has
 - **Witness agreement:** when two tools test the same setting and their fresh results disagree, the control is **Conflicting**, with both results and their runs. A Witnesses panel on every docket and a **Disagreements** screen with CSV ([statuses.md](statuses.md), [ADR 0021](adr/0021-witness-agreement.md)).
 - **Benchmarked:** a year of daily runs for three tenants from three scanners imports in under a minute ([benchmarks.md](benchmarks.md)).
 
+## Notarised evidence (since v3.0)
+
+- **Merkle checkpoints** (RFC 9162) over the ledger: prove one entry with a short inclusion proof, and prove a later checkpoint extends an earlier one. See [ledger.md](ledger.md).
+- **Independent RFC 3161 timestamps**, opt-in, from a TSA you choose; only a 32-byte hash is sent. See [timestamps.md](timestamps.md).
+- **Writs that verify themselves** (`adjudicator-writ/2`): every entry carries its proof, other tenants' entries are left out, and `verify.html` checks the pack in a browser. See [writs.md](writs.md).
+- **OSCAL out:** Assessment Results and a POA&M in every writ, validated against NIST's schemas. **OSCAL in:** any catalog or baseline as a framework, and crosswalks that derive mappings across frameworks. See [oscal.md](oscal.md).
+- **Evidence request lists:** import an auditor's list and answer each request Provided, Partial or Missing from the ledger. See [requests.md](requests.md).
+
 ## Excommunicado: access reviews (since v1.1)
 
 - **Identity snapshots** (`adj collect identity`): users, guests, roles, groups and app permissions, collected **read-only** with a certificate or device-code sign-in (no client secrets). Data your licence doesn't provide, such as sign-in activity or PIM, shows as **unknown**, never as "never signed in". See [identity](identity.md) and [Graph permissions](graph-permissions.md).

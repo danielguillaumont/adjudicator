@@ -355,16 +355,17 @@ def test_answered_lists_travel_in_the_writ(story: Session, data_dir: Path, tmp_p
     from adjudicator.writ_verify import verify_writ
 
     request_list = _import(story, data_dir)
-    # The list was imported "now"; a writ whose period ends later than now includes it.
-    today = datetime.now(UTC).date()
+    # The list arrives after the period (as audit lists do) and is still included,
+    # answered as of the period's end.
     writ = export_writ(
         story,
         data_dir=data_dir,
         tenant=_tenant(story),
         framework=get_framework(story, "nist-csf-2"),
-        period=parse_period("2026-09-01", today.isoformat(), today=today),
+        period=parse_period("2026-09-01", "2026-11-29", today=NOW.date()),
         include_raw=False,
         actor="tests",
+        now=NOW,
     )
     with zipfile.ZipFile(io.BytesIO(writ.data)) as archive:
         names = set(archive.namelist())

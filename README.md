@@ -122,17 +122,17 @@ Details: [frameworks](docs/frameworks.md).
 
 ## Measured, not claimed
 
-Counted from the repository at v2.0.0. The [website](https://danielguillaumont.github.io/adjudicator/#measured) recomputes them on every build, linked to the exact commit.
+Counted from the repository at v3.0.0. The [website](https://danielguillaumont.github.io/adjudicator/#measured) recomputes them on every build, linked to the exact commit.
 
 | Number | What | Source |
 | --- | --- | --- |
-| 644 | API tests (pytest), run on SQLite and PostgreSQL in CI | [`apps/api/tests`](apps/api/tests) |
-| 49 | end-to-end tests in a real browser, with axe accessibility checks on every screen | [`apps/web/e2e`](apps/web/e2e) |
-| 89 | web unit tests | [`apps/web/tests`](apps/web/tests) |
+| 869 | API tests (pytest), run on SQLite and PostgreSQL in CI | [`apps/api/tests`](apps/api/tests) |
+| 51 | end-to-end tests in a real browser, with axe accessibility checks on every screen | [`apps/web/e2e`](apps/web/e2e) |
+| 94 | web unit tests | [`apps/web/tests`](apps/web/tests) |
 | 21 | collector tests (Pester) on Windows PowerShell 5.1 and PowerShell 7 | [`collectors/tests`](collectors/tests) |
 | 513 | framework controls catalogued: NIST CSF 106, SCuBA 109, CIS 144, ISO 27001 93, SOC 2 61 | [`catalogs/`](catalogs) |
-| 55 s | to import a year of daily runs for 3 tenants from 3 scanners (3,285 runs), then verify the whole ledger in 0.8 s (SQLite, 2-CPU runner) | [`docs/benchmarks.md`](docs/benchmarks.md) |
-| 378 ms | to verify the sample writ end to end with its own `verify.py`: 28 files, 185 signed ledger entries (median of 5, on a laptop) | [`docs/sample-writ`](docs/sample-writ/README.md), [`scripts/site/measure.py`](scripts/site/measure.py) |
+| 60 s | to import a year of daily runs for 3 tenants from 3 scanners (3,285 runs); then a checkpoint over all 3,289 entries takes 12 ms, one inclusion proof 9 ms, and verifying the whole ledger 0.8 s (SQLite, 2-CPU runner) | [`docs/benchmarks.md`](docs/benchmarks.md) |
+| 159 ms | to verify the sample writ end to end with its own `verify.py`: 35 files, 205 signed ledger entries with Merkle proofs and a timestamped checkpoint (median of 5, 2-CPU runner) | [`docs/sample-writ`](docs/sample-writ/README.md), [`scripts/site/measure.py`](scripts/site/measure.py) |
 
 ## Roadmap
 
