@@ -25,6 +25,7 @@ STORY = json.loads((STORY_DIR / "story.json").read_text(encoding="utf-8"))
 MAESTER_21 = FIXTURES / "contract" / "maester" / "v2.1" / "TestResults-contract.json"
 MAESTER_1X = FIXTURES / "contract" / "maester" / "v1.x" / "TestResults-contract.json"
 SCUBA_SAMPLE = FIXTURES / "contract" / "scubagear" / "v2.0.0" / "ScubaResults_sample.json"
+PROWLER = FIXTURES / "contract" / "prowler" / "v5.56" / "prowler-output-harbourline.ocsf.json"
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 PUBLIC_ADDRESSES = {"reports@dmarc.cyber.dhs.gov"}
@@ -72,6 +73,37 @@ def test_import_creates_tenant_run_results_and_artifact(session: Session, data_d
     assert result and result.outcome == "fail"
     assert session.get(Check, "maester:MT.1007").title.startswith("At least one Conditional Access")  # type: ignore[union-attr]
     assert "Imported the Maester run from 2026-10-01" in outcome.message
+
+
+def test_prowler_import_rolls_up_and_redacts(session: Session, data_dir: Path) -> None:
+    outcome = import_run(session, tool="prowler", data=PROWLER.read_bytes(), data_dir=data_dir)
+    assert outcome.created and outcome.tenant_created
+    run = outcome.run
+    assert (run.tool, run.parser_version, run.tool_version) == (
+        "prowler",
+        "prowler-ocsf-1",
+        "5.56.0",
+    )
+    tenant = session.scalars(select(Tenant)).one()
+    assert tenant.tenant_guid == STORY["tenant"]["tenant_guid"]
+    groups = session.scalar(
+        select(CheckResult).where(
+            CheckResult.check_ref == "prowler:admincenter_groups_not_public_visibility"
+        )
+    )
+    assert groups is not None and groups.outcome == "fail"
+    assert "ops-lead@" not in groups.details_redacted
+    assert re.search(r"user-[0-9a-f]{12}", groups.details_redacted)
+    muted = session.scalar(
+        select(CheckResult).where(
+            CheckResult.check_ref == "prowler:admincenter_external_calendar_sharing_disabled"
+        )
+    )
+    assert muted is not None
+    assert (muted.outcome, muted.original_outcome, muted.override) == ("skipped", "fail", "omitted")
+    check = session.get(Check, "prowler:entra_admin_users_cloud_only")
+    assert check is not None and check.tool == "prowler"
+    assert "Imported the Prowler run" in outcome.message
 
 
 def test_same_file_twice_is_idempotent(session: Session, data_dir: Path) -> None:
@@ -264,6 +296,7 @@ def test_no_upn_email_or_ip_from_fixtures_in_any_api_response(
         (MAESTER_21, "maester"),
         (MAESTER_1X, "maester"),
         (SCUBA_SAMPLE, "scubagear"),
+        (PROWLER, "prowler"),
     ):
         response = _upload(client, tool, path)
         assert response.status_code == 201, response.text
@@ -273,7 +306,7 @@ def test_no_upn_email_or_ip_from_fixtures_in_any_api_response(
     )
     bodies = [client.get("/api/health").text, client.get("/api/tenants").text]
     runs = client.get("/api/runs", params={"limit": 500}).json()
-    assert len(runs) == len(STORY["files"]) + 3
+    assert len(runs) == len(STORY["files"]) + 4
     bodies.append(json.dumps(runs))
     bodies.extend(client.get(f"/api/runs/{run['id']}").text for run in runs)
     for body in bodies:

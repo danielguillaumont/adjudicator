@@ -1,0 +1,742 @@
+[
+  {
+    "message": "User admin-01@harbourline.example is cloud-only.",
+    "metadata": {
+      "event_code": "entra_admin_users_cloud_only",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User admin-01@harbourline.example is cloud-only.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "1.1.1"
+        ]
+      },
+      "scan_id": "0198d6a0-0000-7000-8000-00000000c0de",
+      "provider_uid": "harbourline.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1795939200,
+      "created_time_dt": "2026-11-29T08:00:00.000000Z",
+      "desc": "Admin accounts are cloud-only (fictional fixture).",
+      "title": "Admin accounts are cloud-only",
+      "uid": "prowler-m365-entra_admin_users_cloud_only-harbourline.example-0",
+      "name": "admin-01",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "admin-01",
+        "type": "M365Resource",
+        "uid": "entra/admin-01",
+        "group": {
+          "name": "entra"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "harbourline.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "harbourline.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Harbourline Dental Group (fictional)",
+        "uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: admin accounts are cloud-only.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/entra_admin_users_cloud_only"
+      ]
+    },
+    "risk_details": "",
+    "time": 1795939200,
+    "time_dt": "2026-11-29T08:00:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "User admin-02@harbourline.example is cloud-only.",
+    "metadata": {
+      "event_code": "entra_admin_users_cloud_only",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User admin-02@harbourline.example is cloud-only.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "1.1.1"
+        ]
+      },
+      "scan_id": "0198d6a0-0000-7000-8000-00000000c0de",
+      "provider_uid": "harbourline.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1795939200,
+      "created_time_dt": "2026-11-29T08:00:00.000000Z",
+      "desc": "Admin accounts are cloud-only (fictional fixture).",
+      "title": "Admin accounts are cloud-only",
+      "uid": "prowler-m365-entra_admin_users_cloud_only-harbourline.example-1",
+      "name": "admin-02",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "admin-02",
+        "type": "M365Resource",
+        "uid": "entra/admin-02",
+        "group": {
+          "name": "entra"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "harbourline.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "harbourline.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Harbourline Dental Group (fictional)",
+        "uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: admin accounts are cloud-only.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/entra_admin_users_cloud_only"
+      ]
+    },
+    "risk_details": "",
+    "time": 1795939200,
+    "time_dt": "2026-11-29T08:00:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "User breakglass-01@harbourline.example is cloud-only.",
+    "metadata": {
+      "event_code": "entra_admin_users_cloud_only",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User breakglass-01@harbourline.example is cloud-only.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "1.1.1"
+        ]
+      },
+      "scan_id": "0198d6a0-0000-7000-8000-00000000c0de",
+      "provider_uid": "harbourline.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1795939200,
+      "created_time_dt": "2026-11-29T08:00:00.000000Z",
+      "desc": "Admin accounts are cloud-only (fictional fixture).",
+      "title": "Admin accounts are cloud-only",
+      "uid": "prowler-m365-entra_admin_users_cloud_only-harbourline.example-2",
+      "name": "breakglass-01",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "breakglass-01",
+        "type": "M365Resource",
+        "uid": "entra/breakglass-01",
+        "group": {
+          "name": "entra"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "harbourline.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "harbourline.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Harbourline Dental Group (fictional)",
+        "uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: admin accounts are cloud-only.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/entra_admin_users_cloud_only"
+      ]
+    },
+    "risk_details": "",
+    "time": 1795939200,
+    "time_dt": "2026-11-29T08:00:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "There are 6 Global Administrators.",
+    "metadata": {
+      "event_code": "admincenter_users_between_two_and_four_global_admins",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "There are 6 Global Administrators.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "1.1.3"
+        ]
+      },
+      "scan_id": "0198d6a0-0000-7000-8000-00000000c0de",
+      "provider_uid": "harbourline.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1795939200,
+      "created_time_dt": "2026-11-29T08:00:00.000000Z",
+      "desc": "Between two and four Global Administrators (fictional fixture).",
+      "title": "Between two and four Global Administrators",
+      "uid": "prowler-m365-admincenter_users_between_two_and_four_global_admins-harbourline.example-0",
+      "name": "Global Administrator",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "Global Administrator",
+        "type": "M365Resource",
+        "uid": "admincenter/Global Administrator",
+        "group": {
+          "name": "admincenter"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "harbourline.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "harbourline.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Harbourline Dental Group (fictional)",
+        "uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: between two and four global administrators.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/admincenter_users_between_two_and_four_global_admins"
+      ]
+    },
+    "risk_details": "",
+    "time": 1795939200,
+    "time_dt": "2026-11-29T08:00:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Group Front Desk is private.",
+    "metadata": {
+      "event_code": "admincenter_groups_not_public_visibility",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Group Front Desk is private.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "1.2.1"
+        ]
+      },
+      "scan_id": "0198d6a0-0000-7000-8000-00000000c0de",
+      "provider_uid": "harbourline.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1795939200,
+      "created_time_dt": "2026-11-29T08:00:00.000000Z",
+      "desc": "Microsoft 365 groups are not public (fictional fixture).",
+      "title": "Microsoft 365 groups are not public",
+      "uid": "prowler-m365-admincenter_groups_not_public_visibility-harbourline.example-0",
+      "name": "Front Desk",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "Front Desk",
+        "type": "M365Resource",
+        "uid": "admincenter/Front Desk",
+        "group": {
+          "name": "admincenter"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "harbourline.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "harbourline.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Harbourline Dental Group (fictional)",
+        "uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: microsoft 365 groups are not public.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/admincenter_groups_not_public_visibility"
+      ]
+    },
+    "risk_details": "",
+    "time": 1795939200,
+    "time_dt": "2026-11-29T08:00:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Group Clinic Social is public (owner ops-lead@harbourline.example).",
+    "metadata": {
+      "event_code": "admincenter_groups_not_public_visibility",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Group Clinic Social is public (owner ops-lead@harbourline.example).",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "1.2.1"
+        ]
+      },
+      "scan_id": "0198d6a0-0000-7000-8000-00000000c0de",
+      "provider_uid": "harbourline.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1795939200,
+      "created_time_dt": "2026-11-29T08:00:00.000000Z",
+      "desc": "Microsoft 365 groups are not public (fictional fixture).",
+      "title": "Microsoft 365 groups are not public",
+      "uid": "prowler-m365-admincenter_groups_not_public_visibility-harbourline.example-1",
+      "name": "Clinic Social",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "Clinic Social",
+        "type": "M365Resource",
+        "uid": "admincenter/Clinic Social",
+        "group": {
+          "name": "admincenter"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "harbourline.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "harbourline.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Harbourline Dental Group (fictional)",
+        "uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: microsoft 365 groups are not public.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/admincenter_groups_not_public_visibility"
+      ]
+    },
+    "risk_details": "",
+    "time": 1795939200,
+    "time_dt": "2026-11-29T08:00:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Review the anti-phishing policy by hand.",
+    "metadata": {
+      "event_code": "defender_antiphishing_policy_configured",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "MANUAL",
+    "status_detail": "Review the anti-phishing policy by hand.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {},
+      "scan_id": "0198d6a0-0000-7000-8000-00000000c0de",
+      "provider_uid": "harbourline.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1795939200,
+      "created_time_dt": "2026-11-29T08:00:00.000000Z",
+      "desc": "Anti-phishing policy is configured (fictional fixture).",
+      "title": "Anti-phishing policy is configured",
+      "uid": "prowler-m365-defender_antiphishing_policy_configured-harbourline.example-0",
+      "name": "Default",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "Default",
+        "type": "M365Resource",
+        "uid": "defender/Default",
+        "group": {
+          "name": "defender"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "harbourline.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "harbourline.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Harbourline Dental Group (fictional)",
+        "uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: anti-phishing policy is configured.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/defender_antiphishing_policy_configured"
+      ]
+    },
+    "risk_details": "",
+    "time": 1795939200,
+    "time_dt": "2026-11-29T08:00:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "External calendar sharing is enabled.",
+    "metadata": {
+      "event_code": "admincenter_external_calendar_sharing_disabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.56.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+      "version": "1.5.0"
+    },
+    "severity_id": 2,
+    "severity": "Low",
+    "status": "Suppressed",
+    "status_code": "FAIL",
+    "status_detail": "External calendar sharing is enabled.",
+    "status_id": 3,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "compliance": {
+        "CIS-7.0": [
+          "1.3.3"
+        ]
+      },
+      "scan_id": "0198d6a0-0000-7000-8000-00000000c0de",
+      "provider_uid": "harbourline.example",
+      "provider": "m365"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "created_time": 1795939200,
+      "created_time_dt": "2026-11-29T08:00:00.000000Z",
+      "desc": "External calendar sharing is disabled (fictional fixture).",
+      "title": "External calendar sharing is disabled",
+      "uid": "prowler-m365-admincenter_external_calendar_sharing_disabled-harbourline.example-0",
+      "name": "Default Sharing Policy",
+      "types": []
+    },
+    "resources": [
+      {
+        "labels": [],
+        "name": "Default Sharing Policy",
+        "type": "M365Resource",
+        "uid": "admincenter/Default Sharing Policy",
+        "group": {
+          "name": "admincenter"
+        },
+        "region": "global",
+        "data": {
+          "details": "",
+          "metadata": {}
+        }
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "harbourline.example",
+        "type": "M365 Tenant",
+        "type_id": 99,
+        "uid": "harbourline.example",
+        "labels": []
+      },
+      "org": {
+        "name": "Harbourline Dental Group (fictional)",
+        "uid": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+      },
+      "provider": "m365",
+      "region": "global"
+    },
+    "remediation": {
+      "desc": "Fix: external calendar sharing is disabled.",
+      "references": [
+        "https://docs.prowler.com/checks/m365/admincenter_external_calendar_sharing_disabled"
+      ]
+    },
+    "risk_details": "",
+    "time": 1795939200,
+    "time_dt": "2026-11-29T08:00:00.000000Z",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  }
+]

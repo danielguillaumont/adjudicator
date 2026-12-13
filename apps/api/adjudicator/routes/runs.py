@@ -41,7 +41,7 @@ from adjudicator.security import CLIENT_HEADER, actor_for
 
 router = APIRouter(prefix="/api", tags=["Runs"])
 SessionDep = Annotated[Session, Depends(get_session)]
-UploadTool = Literal["scubagear", "maester"]
+UploadTool = Literal["scubagear", "maester", "prowler"]
 
 _RUN_FIELDS = (
     "id",

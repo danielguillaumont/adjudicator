@@ -120,7 +120,7 @@ function RunsScreen() {
   const runId = params.get("run");
   const against = params.get("against") ?? undefined;
   const toolParam = params.get("tool");
-  const tool: Tool | undefined = toolParam === "maester" || toolParam === "scubagear" ? toolParam : undefined;
+  const tool: Tool | undefined = toolParam === "maester" || toolParam === "scubagear" || toolParam === "prowler" ? toolParam : undefined;
 
   const [runs, setRuns] = useState<Load<RunSummary[]>>({ state: "loading" });
   const [detail, setDetail] = useState<Load<RunDetail> | null>(null);
@@ -172,7 +172,7 @@ function RunsScreen() {
       <PageHeader
         eyebrow="Evidence · Runs"
         title="Runs"
-        description="Every imported ScubaGear and Maester run, and what changed between any two runs of the same tool."
+        description="Every imported ScubaGear, Maester and Prowler run, and what changed between any two runs of the same tool."
         actions={<LinkButton href="/import">Import results</LinkButton>}
       />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)]">
@@ -190,13 +190,14 @@ function RunsScreen() {
             <option value="">All tools</option>
             <option value="maester">Maester</option>
             <option value="scubagear">ScubaGear</option>
+            <option value="prowler">Prowler</option>
           </select>
           {runs.state === "loading" && <LoadingRows label="Loading runs" />}
           {runs.state === "error" && (
             <ErrorState title="Can't load runs" message={runs.message} action={<Button onClick={loadRuns}>Try again</Button>} />
           )}
           {runs.state === "ready" && runs.data.length === 0 && (
-            <p className="mt-3 text-[13px] text-text-secondary">No runs yet. Import a ScubaGear or Maester results file.</p>
+            <p className="mt-3 text-[13px] text-text-secondary">No runs yet. Import a ScubaGear, Maester or Prowler results file.</p>
           )}
           {runs.state === "ready" && runs.data.length > 0 && (
             <ul className="mt-3 max-h-[70vh] divide-y divide-border-subtle overflow-y-auto rounded-[10px] border border-border-subtle">

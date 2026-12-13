@@ -824,6 +824,7 @@ def build_parser() -> argparse.ArgumentParser:
     for tool, label in (
         ("scubagear", "ScubaGear ScubaResults_*.json"),
         ("maester", "Maester TestResults-*.json"),
+        ("prowler", "Prowler *.ocsf.json (prowler m365 -M json-ocsf)"),
     ):
         tool_parser = import_tools.add_parser(tool, help=f"Import {label} files.")
         tool_parser.add_argument(

@@ -20,7 +20,7 @@ from adjudicator.timeline import COVERAGE_ORDER, DAY_LABELS
 if TYPE_CHECKING:
     from adjudicator.writ import ControlView, StatusView, WritContent
 
-TOOL_LABELS: Final = {"maester": "Maester", "scubagear": "ScubaGear"}
+TOOL_LABELS: Final = {"maester": "Maester", "scubagear": "ScubaGear", "prowler": "Prowler"}
 OUTCOME_LABELS: Final = {
     "pass": "Pass",  # nosec B105 - an outcome label, not a password
     "fail": "Fail",

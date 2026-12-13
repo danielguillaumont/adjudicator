@@ -44,7 +44,11 @@ DAY_LABELS: Final[dict[str, str]] = {
     "no_evidence": "No evidence",
     "unknown": "Unknown",
 }
-TOOL_LABELS: Final[dict[str, str]] = {"maester": "Maester", "scubagear": "ScubaGear"}
+TOOL_LABELS: Final[dict[str, str]] = {
+    "maester": "Maester",
+    "scubagear": "ScubaGear",
+    "prowler": "Prowler",
+}
 
 
 def check_tool(check_ref: str) -> str:
