@@ -1,0 +1,41 @@
+name: Release
+
+# Publishes the GitHub release for a pushed version tag (vX.Y.Z), with the notes in
+# docs/releases/<tag>.md, or the tag's section of CHANGELOG.md when there is no notes file.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Notes
+        id: notes
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          notes="docs/releases/${tag}.md"
+          if [ -f "$notes" ]; then
+            title="$(head -n 1 "$notes" | sed 's/^# *//')"
+            tail -n +2 "$notes" > release-notes.md
+          else
+            version="${tag#v}"
+            title="$tag"
+            awk -v v="## v${version}" 'index($0, v) == 1 {on=1; next} on && /^## v/ {exit} on {print}' CHANGELOG.md > release-notes.md
+          fi
+          test -s release-notes.md
+          echo "title=${title}" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "${{ steps.notes.outputs.title }}" --notes-file release-notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" --title "${{ steps.notes.outputs.title }}" --notes-file release-notes.md --verify-tag --latest
+          fi
