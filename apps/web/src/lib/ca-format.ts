@@ -13,3 +13,10 @@ export function stateCounts(labels: string[]): string {
   const parts = [`${count("On")} on`, `${count("Report-only")} report-only`, `${count("Off")} off`];
   return `${labels.length} ${labels.length === 1 ? "policy" : "policies"}: ${parts.join(", ")}.`;
 }
+
+/** "150 days kept, 3 Jul 2026 to 29 Nov 2026 (Microsoft keeps 90)." */
+export function daysKept(days: { day: string }[]): string {
+  if (days.length === 0) return "No Secure Score days yet.";
+  const label = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return `${days.length} day${days.length === 1 ? "" : "s"} kept, ${label(days[0].day)} to ${label(days[days.length - 1].day)} (Microsoft keeps 90).`;
+}

@@ -200,6 +200,7 @@ class WritContent:
     sod: dict[str, Any] | None = None
     review_quality: list[dict[str, Any]] = field(default_factory=list)
     conditional_access: dict[str, Any] | None = None
+    posture: dict[str, Any] | None = None
 
     @property
     def omitted_count(self) -> int:
@@ -434,6 +435,63 @@ def _conditional_access(
         "snapshotArtifactSha256": last.artifact_sha256,
         "policies": view(content(session, data_dir, last)),
         "changes": changes,
+    }
+
+
+def _posture(
+    session: Session, data_dir: Path, tenant: Tenant, start: datetime, end: datetime
+) -> dict[str, Any] | None:
+    """Authentication methods at the end of the period with its changes, and Secure Score days."""
+    from adjudicator.models import AuthMethodsSnapshot, SecureScoreDay
+    from adjudicator.posture import diff_methods, render_method, score_text
+    from adjudicator.posture_store import auth_content
+
+    snapshots = list(
+        session.scalars(
+            select(AuthMethodsSnapshot)
+            .where(AuthMethodsSnapshot.tenant_id == tenant.id, AuthMethodsSnapshot.taken_at <= end)
+            .order_by(AuthMethodsSnapshot.taken_at)
+        )
+    )
+    first, last = start.date().isoformat(), end.date().isoformat()
+    days = list(
+        session.scalars(
+            select(SecureScoreDay)
+            .where(
+                SecureScoreDay.tenant_id == tenant.id,
+                SecureScoreDay.day >= first,
+                SecureScoreDay.day <= last,
+            )
+            .order_by(SecureScoreDay.day)
+        )
+    )
+    if not snapshots and not days:
+        return None
+    methods: dict[str, Any] | None = None
+    if snapshots:
+        changes: list[dict[str, Any]] = []
+        previous: dict[str, Any] | None = None
+        for snapshot in snapshots:
+            document = auth_content(session, data_dir, snapshot)
+            if previous is not None and _aware(snapshot.taken_at) >= start:
+                lines = diff_methods(previous, document)
+                if lines:
+                    changes.append({"seenAt": _iso(snapshot.taken_at), "lines": lines})
+            previous = document
+        if previous is None:  # snapshots is non-empty, so this can't happen
+            raise LookupError("No authentication methods snapshot to report.")
+        methods = {
+            "snapshotTakenAt": _iso(snapshots[-1].taken_at),
+            "methods": [render_method(m) for m in previous["methods"]],
+            "changes": changes,
+        }
+    return {
+        "authenticationMethods": methods,
+        "secureScore": {
+            "note": "Microsoft's own score, as reported; not an Adjudicator status.",
+            "days": [{"day": d.day, "current": d.current_score, "max": d.max_score} for d in days],
+            "latest": score_text(days[-1].current_score, days[-1].max_score) if days else None,
+        },
     }
 
 
@@ -698,6 +756,7 @@ def collect(
         tier0=_tier0(session, tenant, status_at),
         sod=_sod(session, tenant, status_at),
         review_quality=_review_quality(session, data_dir, tenant, period.start_at, status_at),
+        posture=_posture(session, data_dir, tenant, period.start_at, status_at),
         conditional_access=_conditional_access(
             session, data_dir, tenant, period.start_at, status_at
         ),
@@ -933,6 +992,8 @@ def package(
         files["identity/sod.json"] = _json_bytes(content.sod)
     if content.conditional_access is not None:
         files["configuration/conditional-access.json"] = _json_bytes(content.conditional_access)
+    if content.posture is not None:
+        files["configuration/authentication-and-secure-score.json"] = _json_bytes(content.posture)
     if content.request_lists:
         from adjudicator.request_lists import answered_table
         from adjudicator.review_sheets import write_table_csv

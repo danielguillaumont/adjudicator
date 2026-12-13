@@ -1,0 +1,84 @@
+{
+ "policy": {
+  "authenticationMethodConfigurations": [
+   {
+    "@odata.type": "#microsoft.graph.microsoftAuthenticatorAuthenticationMethodConfiguration",
+    "excludeTargets": [],
+    "id": "MicrosoftAuthenticator",
+    "includeTargets": [
+     {
+      "id": "all_users",
+      "isRegistrationRequired": false,
+      "targetType": "group"
+     }
+    ],
+    "state": "enabled"
+   },
+   {
+    "@odata.type": "#microsoft.graph.fido2AuthenticationMethodConfiguration",
+    "excludeTargets": [],
+    "id": "Fido2",
+    "includeTargets": [
+     {
+      "id": "all_users",
+      "isRegistrationRequired": false,
+      "targetType": "group"
+     }
+    ],
+    "state": "enabled"
+   },
+   {
+    "@odata.type": "#microsoft.graph.smsAuthenticationMethodConfiguration",
+    "excludeTargets": [
+     {
+      "id": "65e471e0-d6c9-4003-ac43-16dfc8663eb4",
+      "targetType": "group"
+     }
+    ],
+    "id": "Sms",
+    "includeTargets": [
+     {
+      "id": "all_users",
+      "isRegistrationRequired": false,
+      "targetType": "group"
+     }
+    ],
+    "state": "disabled"
+   },
+   {
+    "@odata.type": "#microsoft.graph.voiceAuthenticationMethodConfiguration",
+    "excludeTargets": [],
+    "id": "Voice",
+    "includeTargets": [
+     {
+      "id": "all_users",
+      "isRegistrationRequired": false,
+      "targetType": "group"
+     }
+    ],
+    "state": "disabled"
+   },
+   {
+    "@odata.type": "#microsoft.graph.temporaryAccessPassAuthenticationMethodConfiguration",
+    "excludeTargets": [],
+    "id": "TemporaryAccessPass",
+    "includeTargets": [
+     {
+      "id": "4c67da06-2549-5b74-9ba7-56f8942a7194",
+      "isRegistrationRequired": false,
+      "targetType": "group"
+     }
+    ],
+    "state": "enabled"
+   }
+  ],
+  "displayName": "Authentication Methods Policy",
+  "id": "authenticationMethodsPolicy",
+  "lastModifiedDateTime": "2026-10-30T09:12:00Z",
+  "policyMigrationState": "migrationComplete",
+  "policyVersion": "1.5"
+ },
+ "schema": "adjudicator.auth-methods-raw/1",
+ "takenAt": "2026-10-31T05:40:00Z",
+ "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+}

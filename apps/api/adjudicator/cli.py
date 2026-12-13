@@ -528,6 +528,115 @@ def _cmd_ca_show(args: argparse.Namespace) -> int:
     return 0
 
 
+def _store_posture(session: Any, tenant: Any, raw: dict[str, Any], actor: str) -> int:
+    from adjudicator.posture_collect import AUTH_METHODS_SCHEMA, SECURE_SCORE_SCHEMA
+    from adjudicator.posture_store import record_scores, store_auth_methods
+
+    data_dir = get_settings().data_dir
+    if raw.get("schema") == AUTH_METHODS_SCHEMA:
+        _snap, created, changes = store_auth_methods(
+            session, tenant=tenant, raw=raw, data_dir=data_dir, actor=actor
+        )
+        if not created:
+            print("No change since the last authentication methods snapshot; nothing stored.")
+        else:
+            print("Stored the authentication methods policy (ledgered).")
+            for line in changes:
+                print(f"  {line}")
+        return 0
+    if raw.get("schema") == SECURE_SCORE_SCHEMA:
+        added = record_scores(session, tenant=tenant, raw=raw, data_dir=data_dir, actor=actor)
+        print(
+            f"Kept {added} new day(s) of Microsoft Secure Score (ledgered)."
+            if added
+            else "No new Secure Score days."
+        )
+        return 0
+    print(
+        "error: this isn't an authentication-methods or Secure Score collection.", file=sys.stderr
+    )
+    return 1
+
+
+def _collect_posture(args: argparse.Namespace, which: str) -> int:
+    import json
+
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.graph_auth import SignInProblem
+    from adjudicator.graph_client import GraphClient, GraphError
+    from adjudicator.posture_collect import (
+        AUTH_METHODS_PERMISSION,
+        SECURE_SCORE_PERMISSION,
+        collect_auth_methods,
+        collect_secure_scores,
+    )
+
+    permission = AUTH_METHODS_PERMISSION if which == "auth" else SECURE_SCORE_PERMISSION
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        if not tenant.tenant_guid or tenant.is_demo:
+            print(
+                "error: this tenant has no Microsoft tenant ID yet (or is the fictional demo).",
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            with GraphClient(_graph_provider(args, tenant, permission)) as client:
+                collect = collect_auth_methods if which == "auth" else collect_secure_scores
+                raw = collect(client, tenant_guid=str(tenant.tenant_guid))
+        except ValueError as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        except (SignInProblem, GraphError) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        if args.save:
+            Path(args.save).write_text(json.dumps(raw, indent=1), encoding="utf-8")
+            print(f"Saved the raw collection (NOT redacted) to {args.save}.")
+        return _store_posture(session, tenant, raw, "owner via CLI")
+
+
+def _cmd_collect_auth_methods(args: argparse.Namespace) -> int:
+    return _collect_posture(args, "auth")
+
+
+def _cmd_collect_secure_score(args: argparse.Namespace) -> int:
+    return _collect_posture(args, "score")
+
+
+def _cmd_posture_import(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.parsers.common import ParseError, decode_json
+
+    try:
+        raw = decode_json(Path(args.file).read_bytes(), tool_label="collection")
+    except (OSError, ParseError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    if not isinstance(raw, dict) or "takenAt" not in raw:
+        print("error: this isn't a collection saved by adj collect.", file=sys.stderr)
+        return 1
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        if (
+            tenant.tenant_guid
+            and str(raw.get("tenantId")).lower() != str(tenant.tenant_guid).lower()
+        ):
+            print("error: this collection is from a different Microsoft tenant.", file=sys.stderr)
+            return 1
+        return _store_posture(session, tenant, raw, "owner via CLI")
+
+
 def _cmd_checks_list(args: argparse.Namespace) -> int:
     from adjudicator.checks import CheckProblem
     from adjudicator.checks_store import checks_for
@@ -1627,6 +1736,38 @@ def build_parser() -> argparse.ArgumentParser:
     )
     ca_collect.add_argument("--save", help="Also save the raw collection (NOT redacted) here.")
     ca_collect.set_defaults(handler=_cmd_collect_ca)
+    auth_methods = collect_commands.add_parser(
+        "auth-methods",
+        help="Collect the authentication methods policy (read-only).",
+        description="Read-only (Policy.Read.AuthenticationMethod). See docs/posture.md.",
+    )
+    auth_methods.add_argument(
+        "--tenant", help="Tenant id or primary domain. Default: the only one."
+    )
+    auth_methods.add_argument("--client-id", help="App (client) ID. Default: ADJ_GRAPH_CLIENT_ID.")
+    auth_methods_sign_in = auth_methods.add_mutually_exclusive_group()
+    auth_methods_sign_in.add_argument("--certificate", help="PEM with private key and certificate.")
+    auth_methods_sign_in.add_argument(
+        "--device-code", action="store_true", help="Sign in with your own account in a browser."
+    )
+    auth_methods.add_argument("--save", help="Also save the raw collection (NOT redacted) here.")
+    auth_methods.set_defaults(handler=_cmd_collect_auth_methods)
+    secure_score = collect_commands.add_parser(
+        "secure-score",
+        help="Collect Microsoft Secure Score history (read-only; Microsoft keeps 90 days).",
+        description="Read-only (SecurityEvents.Read.All). See docs/posture.md.",
+    )
+    secure_score.add_argument(
+        "--tenant", help="Tenant id or primary domain. Default: the only one."
+    )
+    secure_score.add_argument("--client-id", help="App (client) ID. Default: ADJ_GRAPH_CLIENT_ID.")
+    secure_score_sign_in = secure_score.add_mutually_exclusive_group()
+    secure_score_sign_in.add_argument("--certificate", help="PEM with private key and certificate.")
+    secure_score_sign_in.add_argument(
+        "--device-code", action="store_true", help="Sign in with your own account in a browser."
+    )
+    secure_score.add_argument("--save", help="Also save the raw collection (NOT redacted) here.")
+    secure_score.set_defaults(handler=_cmd_collect_secure_score)
     tcm_collect = collect_commands.add_parser(
         "tcm",
         help="Collect Microsoft TCM monitors, baselines and configuration drifts.",
@@ -1763,6 +1904,21 @@ def build_parser() -> argparse.ArgumentParser:
     ca_show = ca_commands.add_parser("show", help="The latest policies, in plain English.")
     ca_show.add_argument("--tenant", help="Tenant id or primary domain. Default: the only tenant.")
     ca_show.set_defaults(handler=_cmd_ca_show)
+
+    posture_cmd = commands.add_parser(
+        "posture", help="Authentication methods and Secure Score (docs/posture.md)."
+    )
+    posture_commands = posture_cmd.add_subparsers(
+        dest="posture_command", required=True, metavar="ACTION"
+    )
+    posture_import = posture_commands.add_parser(
+        "import", help="Store a collection saved by adj collect auth-methods|secure-score --save."
+    )
+    posture_import.add_argument("file", metavar="FILE")
+    posture_import.add_argument(
+        "--tenant", help="Tenant id or primary domain. Default: the only tenant."
+    )
+    posture_import.set_defaults(handler=_cmd_posture_import)
 
     checks_cmd = commands.add_parser("checks", help="Custom checks as data (docs/checks.md).")
     checks_commands = checks_cmd.add_subparsers(

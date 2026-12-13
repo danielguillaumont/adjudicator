@@ -24,7 +24,7 @@ from typing import Any, Final, Literal
 
 CHECK_ID = re.compile(r"^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$")
 CHECK_PREFIX: Final = "custom"
-TARGETS: Final = ("grants", "principals", "ca_policies")
+TARGETS: Final = ("grants", "principals", "ca_policies", "auth_methods")
 MAX_FILE_BYTES: Final = 256 * 1024
 MAX_FAILING_SHOWN: Final = 20
 

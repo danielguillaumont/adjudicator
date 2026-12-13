@@ -88,7 +88,7 @@ test("dockets sit in the Evidence group before the ledger", () => {
   assert.equal(activeDestination("/dockets"), "dockets");
   assert.equal(activeDestination("/drift"), "drift");
   assert.equal(activeDestination("/conditional-access"), "ca");
-  assert.deepEqual(navigationGroups[0].items, ["overview", "portfolio", "import", "runs", "dockets", "ca", "drift", "witnesses", "ledger", "writs", "requests"]);
+  assert.deepEqual(navigationGroups[0].items, ["overview", "portfolio", "import", "runs", "dockets", "ca", "posture", "drift", "witnesses", "ledger", "writs", "requests"]);
 });
 
 test("asOf reads a past day or time and ignores the future and nonsense", () => {

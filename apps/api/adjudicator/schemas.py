@@ -1485,3 +1485,35 @@ class CaOverview(ApiModel):
     current: CaSnapshotRead | None
     policies: list[CaPolicyRead]
     changes: list[CaChange]
+
+
+# ------------------------------------------- authentication methods and Secure Score (v5 M2)
+
+
+class AuthMethodRead(ApiModel):
+    name: str
+    enabled: bool
+    weak: bool
+    text: str
+
+
+class AuthMethodsChange(ApiModel):
+    at: datetime
+    lines: list[str]
+
+
+class SecureScoreDayRead(ApiModel):
+    day: str
+    current: str  # Microsoft's number, as reported; never a status or percentage
+    max: str
+
+
+class PostureOverview(ApiModel):
+    tenant: TenantRead | None
+    methods_taken_at: datetime | None
+    migration: str | None
+    methods: list[AuthMethodRead]
+    method_changes: list[AuthMethodsChange]
+    score: str | None
+    days: list[SecureScoreDayRead]
+    score_changes: list[str]

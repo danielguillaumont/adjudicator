@@ -143,3 +143,27 @@ controls = { nist-csf-2 = ["PR.AA-03"], iso-27001-2022 = ["8.5"], soc2-tsc-2017 
   name = "MFA policy switched off"
   expect = "fail"
   records = [{ label = "MFA", enabled = false, requires_mfa = true, all_users = true, all_apps = true, risk_based = false }]
+
+[[check]]
+id = "CHK-AM-01"
+title = "SMS and voice call sign-in are switched off"
+why = """Codes by text message or phone call can be intercepted or socially engineered \
+(SIM swaps, call forwarding). Use the Authenticator app, passkeys or other stronger methods."""
+target = "auth_methods"
+select = [{ field = "weak", op = "is_true" }, { field = "enabled", op = "is_true" }]
+forbid = true
+controls = { nist-csf-2 = ["PR.AA-03"], iso-27001-2022 = ["8.5"] }
+
+  [[check.case]]
+  name = "both off"
+  expect = "pass"
+  records = [
+    { label = "SMS", weak = true, enabled = false },
+    { label = "Voice call", weak = true, enabled = false },
+    { label = "Microsoft Authenticator", weak = false, enabled = true },
+  ]
+
+  [[check.case]]
+  name = "SMS on"
+  expect = "fail"
+  records = [{ label = "SMS", weak = true, enabled = true }]

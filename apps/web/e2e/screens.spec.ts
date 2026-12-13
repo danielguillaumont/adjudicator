@@ -114,6 +114,14 @@ const SCREENS: Screen[] = [
     markers: ["Snapshot of", "Global Administrator"],
   },
   {
+    // v5: sign-in methods and Microsoft's Secure Score, kept past 90 days.
+    name: "posture",
+    url: fixed("/posture"),
+    path: "/posture",
+    heading: "Sign-in methods and Secure Score",
+    markers: ["SMS: off.", "SMS: on → off", "Microsoft Secure Score: 405.25 of 612 points", "150 days kept"],
+  },
+  {
     // v5: Conditional Access in plain English, with the 1 October change.
     name: "conditional-access",
     url: fixed("/conditional-access"),

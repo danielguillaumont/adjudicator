@@ -27,6 +27,7 @@ IDENTITY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-identity"
 REQUESTS_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-requests"
 TCM_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-tcm"
 CA_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-ca"
+POSTURE_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-posture"
 # The portfolio's other fictional tenants (v2 M4), each with its own story.json.
 PORTFOLIO_FIXTURE_DIRS = (ROOT_DIR / "fixtures" / "larchmont", ROOT_DIR / "fixtures" / "ostrander")
 ACTOR = "demo seed"
@@ -280,6 +281,25 @@ def seed_ca(session: Session, data_dir: Path, ca_dir: Path = CA_FIXTURE_DIR) -> 
         _snapshot, new = store(session, tenant=tenant, raw=raw, data_dir=data_dir, actor=ACTOR)
         created += int(new)
     return created
+
+
+def seed_posture(session: Session, data_dir: Path, posture_dir: Path = POSTURE_FIXTURE_DIR) -> int:
+    """Fictional authentication-methods snapshots and Secure Score days (v5 M2)."""
+    from adjudicator.posture_store import record_scores, store_auth_methods
+
+    if not posture_dir.is_dir():
+        return 0
+    tenant = ensure_demo_tenant(session, load_story(FIXTURE_DIR), data_dir)
+    stored = 0
+    for path in sorted(posture_dir.glob("auth-methods-day-*.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        stored += int(
+            store_auth_methods(session, tenant=tenant, raw=raw, data_dir=data_dir, actor=ACTOR)[1]
+        )
+    for path in sorted(posture_dir.glob("securescore-day-*.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        stored += record_scores(session, tenant=tenant, raw=raw, data_dir=data_dir, actor=ACTOR)
+    return stored
 
 
 def seed_tcm(
@@ -595,6 +615,7 @@ def seed_demo(*, apply: bool) -> int:
         snapshots = seed_identity(session, settings.data_dir)
         tcm_runs = seed_tcm(session, settings.data_dir)
         seed_ca(session, settings.data_dir)
+        seed_posture(session, settings.data_dir)
         others = seed_portfolio(session, settings.data_dir)
         from adjudicator import checkpoints
 
