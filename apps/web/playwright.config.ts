@@ -32,7 +32,9 @@ export default defineConfig({
   },
   projects: [
     // Every end-to-end test, including axe checks and identity-verified screen loads.
-    { name: "e2e", testIgnore: /(release-gif|record-demo)\.spec\.ts/ },
+    { name: "e2e", testIgnore: /(release-gif|record-demo|bench-review)\.spec\.ts/ },
+    // `npm run bench:review`: times the review screen with a saved 2,000-identity review (docs/benchmarks.md).
+    { name: "bench", testMatch: /bench-review\.spec\.ts/ },
     // `npm run screenshots`: the same screen checks, also saving docs/screenshots/*.png.
     { name: "capture", testMatch: /screens\.spec\.ts/ },
     // `npm run release-gif`: frames for docs/excommunicado.gif (adds a fictional later snapshot).

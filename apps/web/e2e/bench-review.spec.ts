@@ -5,7 +5,8 @@ import { expect, test } from "@playwright/test";
 /**
  * Times the access-review screen with the 2,000-identity Pemberton tenant's full review
  * (6,611 items). Skipped unless ADJ_BENCH_REVIEW_JSON points at the API response saved by
- * `ADJ_BENCH_DUMP_REVIEW=… python scripts/bench/identity_2k.py` (docs/benchmarks.md).
+ * `ADJ_BENCH_DUMP_REVIEW=… python scripts/bench/identity_2k.py`; run with `npm run bench:review`
+ * (docs/benchmarks.md).
  */
 const source = process.env.ADJ_BENCH_REVIEW_JSON;
 
