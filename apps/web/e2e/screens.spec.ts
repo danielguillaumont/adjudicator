@@ -110,7 +110,7 @@ const SCREENS: Screen[] = [
     url: fixed("/access/workloads"),
     path: "/access/workloads",
     heading: "Workload identities",
-    markers: ["Snapshot of", "Filter by level"],
+    markers: ["Snapshot of", "Whether an app is still used is unknown"],
   },
   {
     // v3: an auditor's evidence request list, answered from the ledger.
