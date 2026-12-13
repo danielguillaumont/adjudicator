@@ -455,7 +455,8 @@ def _cmd_export_writ(args: argparse.Namespace) -> int:
     ledger = writ.manifest["ledger"]
     print(f"Wrote {out} ({len(writ.data):,} bytes, {len(writ.manifest['files']) + 1} files).")
     print(
-        f"Covers ledger entries 1 to {ledger['headSeq']}; recorded as ledger entry "
+        f"Proves {ledger['entries']} ledger entries in checkpoint {ledger['checkpointSeq']} "
+        f"(entries 1 to {ledger['treeSize']}); recorded as ledger entry "
         f"{writ.ledger_seq}. Key ID {writ.manifest['publicKey']['keyId']}."
     )
     print(f"Verify it: adj verify {out.name}")

@@ -17,9 +17,16 @@ What it checks, stopping at the first problem and naming the file:
    tenant owner (``adj ledger key``), not from the writ itself.
 3. Every file is listed in the manifest with its SHA-256, and nothing else is in
    the zip.
-4. ``ledger/entries.jsonl`` is an unbroken, signed hash chain from entry 1 to the
-   head recorded in the manifest. Entries for other tenants are sealed: their
-   hash and signature are checked, but their contents are not included.
+4. The ledger entries are genuine. In a ``adjudicator-writ/2`` writ,
+   ``ledger/checkpoint.json`` holds a signed checkpoint (a Merkle tree head over
+   entries 1..N, RFC 9162), and every entry in ``ledger/entries.jsonl`` is
+   signed, hashes to what it says, and carries an inclusion proof to that
+   root. Other tenants' entries aren't in the writ at all. If the checkpoint
+   was timestamped (RFC 3161), the token in ``ledger/timestamp.tst`` must name
+   the checkpoint's hash; check the TSA's signature on it with
+   ``openssl ts -verify`` (the README has the command). In an older
+   ``adjudicator-writ/1`` writ, the entries are instead an unbroken, signed
+   hash chain from entry 1 with other tenants' entries sealed.
 5. Every run, document, ruling and exception in the writ matches the ledger
    entry that recorded it.
 
@@ -41,9 +48,15 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-FORMAT = "adjudicator-writ/1"
+FORMAT = "adjudicator-writ/2"
+FORMAT_V1 = "adjudicator-writ/1"
+FORMATS = (FORMAT_V1, FORMAT)
 MANIFEST = "manifest.json"
 ENTRIES = "ledger/entries.jsonl"
+CHECKPOINT = "ledger/checkpoint.json"
+TIMESTAMP_FILE = "ledger/timestamp.tst"
+MERKLE_ALGORITHM = "RFC 9162 SHA-256"
+MAX_PROOF = 64
 PUBLIC_KEY = "ledger/public-key.pem"
 INDEXES = ("runs.json", "documents.json", "rulings.json", "exceptions.json")
 GENESIS_HASH = "0" * 64
@@ -125,8 +138,10 @@ def _read(archive: zipfile.ZipFile, info: zipfile.ZipInfo) -> bytes:
 
 
 def _check_manifest(manifest: Any) -> tuple[dict[str, Any], Ed25519PublicKey]:
-    if not isinstance(manifest, dict) or manifest.get("format") != FORMAT:
-        raise WritProblem(f"{MANIFEST}: not an Adjudicator writ manifest (format {FORMAT}).")
+    if not isinstance(manifest, dict) or manifest.get("format") not in FORMATS:
+        raise WritProblem(
+            f"{MANIFEST}: not an Adjudicator writ manifest (format {' or '.join(FORMATS)})."
+        )
     public = manifest.get("publicKey")
     if not isinstance(public, dict) or not isinstance(public.get("pem"), str):
         raise WritProblem(f"{MANIFEST}: the public key is missing.")
@@ -196,7 +211,7 @@ def _check_ledger(
         raise WritProblem(f"{MANIFEST}: the ledger range is missing.")
     full: dict[int, dict[str, Any]] = {}
     expected_seq, expected_prev = 1, GENESIS_HASH
-    for number, line in enumerate(data.decode("utf-8").splitlines(), start=1):
+    for number, line in enumerate(data.decode("utf-8").split("\n"), start=1):
         if not line.strip():
             continue
         entry = _json(f"{ENTRIES} line {number}", line.encode("utf-8"))
@@ -227,6 +242,208 @@ def _check_ledger(
             f"{ENTRIES}: the chain ends at entry {head_seq}, not at the head the manifest records "
             f"(entry {ledger.get('headSeq')})."
         )
+    return full
+
+
+def _leaf(entry_hash: str) -> bytes:
+    return hashlib.sha256(b"\x00" + bytes.fromhex(entry_hash)).digest()
+
+
+def _node(left: bytes, right: bytes) -> bytes:
+    return hashlib.sha256(b"\x01" + left + right).digest()
+
+
+def inclusion_ok(index: int, size: int, leaf: bytes, proof: list[bytes], root: bytes) -> bool:
+    """RFC 9162 section 2.1.3.2: verify an inclusion proof for leaf ``index`` of ``size``."""
+    if not 0 <= index < size:
+        return False
+    fn, sn, r = index, size - 1, leaf
+    for p in proof:
+        if sn == 0:
+            return False
+        if fn & 1 or fn == sn:
+            r = _node(p, r)
+            if not fn & 1:
+                while fn and not fn & 1:
+                    fn >>= 1
+                    sn >>= 1
+        else:
+            r = _node(r, p)
+        fn >>= 1
+        sn >>= 1
+    return sn == 0 and r == root
+
+
+def _full_entry(entry: Any, where: str, key: Ed25519PublicKey) -> dict[str, Any]:
+    """Check one unsealed entry: payload hash, entry hash and signature."""
+    if not isinstance(entry, dict):
+        raise WritProblem(f"{where}: not a ledger entry.")
+    try:
+        if sha256_hex(canonical_bytes(entry["payload"])) != entry["payloadSha256"]:
+            raise WritProblem(f"{where}: the payload was changed after it was recorded.")
+        if _entry_hash(entry) != entry.get("entryHash"):
+            raise WritProblem(f"{where}: the entry hash doesn't match its contents.")
+    except (KeyError, TypeError, AttributeError, ValueError):
+        raise WritProblem(f"{where}: the entry is incomplete.") from None
+    if not signature_ok(key, entry.get("signature"), entry["entryHash"].encode("ascii")):
+        raise WritProblem(f"{where}: the signature is invalid (not made by this key).")
+    return entry
+
+
+def _der(data: bytes, pos: int) -> tuple[int, int, int]:
+    """One DER header at ``pos``: (tag, start of contents, end of contents)."""
+    if pos + 2 > len(data):
+        raise ValueError("truncated")
+    tag, length = data[pos], data[pos + 1]
+    pos += 2
+    if length & 0x80:
+        count = length & 0x7F
+        if not 1 <= count <= 4 or pos + count > len(data):
+            raise ValueError("bad length")
+        length = int.from_bytes(data[pos : pos + count], "big")
+        pos += count
+    if pos + length > len(data):
+        raise ValueError("truncated")
+    return tag, pos, pos + length
+
+
+def _children(data: bytes, start: int, end: int) -> list[tuple[int, int, int]]:
+    out: list[tuple[int, int, int]] = []
+    while start < end:
+        tag, inner, stop = _der(data, start)
+        out.append((tag, inner, stop))
+        start = stop
+    return out
+
+
+def token_imprint(token: bytes) -> bytes:
+    """The message-imprint hash inside an RFC 3161 token (CMS ContentInfo).
+
+    Only finds the hash. The TSA's signature is checked with ``openssl ts -verify``.
+    """
+    _, start, end = _der(token, 0)  # ContentInfo
+    content = _children(token, start, end)[1]  # [0] EXPLICIT SignedData
+    signed = _children(token, content[1], content[2])[0]
+    encap = _children(token, signed[1], signed[2])[2]  # encapContentInfo
+    explicit = _children(token, encap[1], encap[2])[1]
+    octets = _children(token, explicit[1], explicit[2])[0]
+    tst = token[octets[1] : octets[2]]
+    _, start, end = _der(tst, 0)  # TSTInfo
+    imprint = _children(tst, start, end)[2]
+    hashed = _children(tst, imprint[1], imprint[2])[1]
+    return tst[hashed[1] : hashed[2]]
+
+
+def _check_checkpoint(
+    contents: dict[str, bytes], manifest: dict[str, Any], key: Ed25519PublicKey
+) -> tuple[dict[str, Any], list[str]]:
+    ledger = manifest.get("ledger")
+    if not isinstance(ledger, dict):
+        raise WritProblem(f"{MANIFEST}: the ledger section is missing.")
+    if CHECKPOINT not in contents:
+        raise WritProblem(f"{CHECKPOINT}: missing from the writ.")
+    doc = _json(CHECKPOINT, contents[CHECKPOINT])
+    if not isinstance(doc, dict):
+        raise WritProblem(f"{CHECKPOINT}: malformed.")
+    checkpoint = _full_entry(doc.get("checkpoint"), f"{CHECKPOINT}: the checkpoint", key)
+    payload = checkpoint["payload"]
+    if (
+        checkpoint.get("type") != "ledger.checkpoint"
+        or checkpoint.get("tenantId") is not None
+        or not isinstance(payload, dict)
+        or payload.get("algorithm") != MERKLE_ALGORITHM
+    ):
+        raise WritProblem(f"{CHECKPOINT}: not a ledger checkpoint entry.")
+    size, root = payload.get("treeSize"), payload.get("rootHash")
+    if (
+        not isinstance(size, int)
+        or isinstance(size, bool)
+        or not 0 < size < checkpoint["seq"]
+        or ledger.get("treeSize") != size
+        or ledger.get("rootHash") != root
+        or ledger.get("checkpointSeq") != checkpoint["seq"]
+        or ledger.get("checkpointHash") != checkpoint["entryHash"]
+    ):
+        raise WritProblem(f"{CHECKPOINT}: doesn't match the checkpoint the manifest records.")
+
+    notes: list[str] = []
+    stamp = doc.get("timestamp")
+    if stamp is None:
+        if ledger.get("timestamped") or TIMESTAMP_FILE in contents:
+            raise WritProblem(f"{CHECKPOINT}: the timestamp record is missing.")
+        notes.append("The checkpoint has no RFC 3161 timestamp.")
+        return checkpoint, notes
+    where = f"{CHECKPOINT}: the timestamp"
+    stamp = _full_entry(stamp, where, key)
+    sp = stamp["payload"]
+    if (
+        stamp.get("type") != "ledger.timestamped"
+        or not isinstance(sp, dict)
+        or sp.get("checkpointSeq") != checkpoint["seq"]
+        or sp.get("checkpointHash") != checkpoint["entryHash"]
+        or not ledger.get("timestamped")
+    ):
+        raise WritProblem(f"{where}: doesn't name this checkpoint.")
+    token = contents.get(TIMESTAMP_FILE)
+    if token is None or doc.get("timestampToken") != TIMESTAMP_FILE:
+        raise WritProblem(f"{TIMESTAMP_FILE}: missing from the writ.")
+    if sha256_hex(token) != sp.get("artifactSha256"):
+        raise WritProblem(f"{TIMESTAMP_FILE}: doesn't match the hash recorded in the ledger.")
+    try:
+        imprint = token_imprint(token)
+    except (ValueError, IndexError):
+        raise WritProblem(f"{TIMESTAMP_FILE}: not an RFC 3161 timestamp token.") from None
+    if imprint.hex() != checkpoint["entryHash"]:
+        raise WritProblem(f"{TIMESTAMP_FILE}: timestamps a different hash, not this checkpoint.")
+    notes.append(
+        f"The checkpoint is timestamped by {sp.get('tsa')} at {sp.get('genTime')}. The token "
+        "names the checkpoint's hash; check the TSA's signature with `openssl ts -verify` "
+        "(see README.txt)."
+    )
+    return checkpoint, notes
+
+
+def _check_proven(
+    data: bytes, checkpoint: dict[str, Any], key: Ed25519PublicKey, tenant_id: object
+) -> dict[int, dict[str, Any]]:
+    """Each entry is genuine and in the checkpoint's tree; return them by seq."""
+    size = checkpoint["payload"]["treeSize"]
+    root = bytes.fromhex(checkpoint["payload"]["rootHash"])
+    full: dict[int, dict[str, Any]] = {}
+    previous: dict[str, Any] | None = None
+    for number, line in enumerate(data.decode("utf-8").split("\n"), start=1):
+        if not line.strip():
+            continue
+        entry = _json(f"{ENTRIES} line {number}", line.encode("utf-8"))
+        seq = entry.get("seq") if isinstance(entry, dict) else None
+        if not isinstance(seq, int) or isinstance(seq, bool) or not 0 < seq <= size:
+            raise WritProblem(f"{ENTRIES}: line {number} isn't an entry in the checkpoint.")
+        where = f"{ENTRIES}: entry {seq}"
+        if previous is not None and seq <= previous["seq"]:
+            raise WritProblem(f"{where}: out of order.")
+        _full_entry(entry, where, key)
+        if entry.get("tenantId") not in (None, tenant_id):
+            raise WritProblem(f"{where}: belongs to another tenant.")
+        if (
+            previous is not None
+            and seq == previous["seq"] + 1
+            and entry.get("prevHash") != previous["entryHash"]
+        ):
+            raise WritProblem(f"{where}: its link to the previous entry is broken.")
+        proof = entry.get("proof")
+        try:
+            path = [bytes.fromhex(p) for p in proof] if isinstance(proof, list) else None
+        except (TypeError, ValueError):
+            path = None
+        if (
+            path is None
+            or len(path) > MAX_PROOF
+            or any(len(p) != 32 for p in path)
+            or not inclusion_ok(seq - 1, size, _leaf(entry["entryHash"]), path, root)
+        ):
+            raise WritProblem(f"{where}: its Merkle proof doesn't lead to the checkpoint.")
+        full[seq] = entry
+        previous = entry
     return full
 
 
@@ -323,9 +540,14 @@ def verify_writ(path: Path, *, expected_key_id: str | None = None) -> Report:
                 raise WritProblem(f"{PUBLIC_KEY}: doesn't match the key in the manifest.")
             if ENTRIES not in contents:
                 raise WritProblem(f"{ENTRIES}: missing from the writ.")
-            full = _check_ledger(contents[ENTRIES], manifest, key)
             tenant = manifest.get("tenant") or {}
-            notes = _check_indexes(contents, full, tenant.get("id"))
+            if manifest["format"] == FORMAT_V1:
+                full = _check_ledger(contents[ENTRIES], manifest, key)
+                ledger_notes: list[str] = []
+            else:
+                checkpoint, ledger_notes = _check_checkpoint(contents, manifest, key)
+                full = _check_proven(contents[ENTRIES], checkpoint, key, tenant.get("id"))
+            notes = [*ledger_notes, *_check_indexes(contents, full, tenant.get("id"))]
     except WritProblem as problem:
         return Report(False, str(problem))
     except zipfile.BadZipFile:
@@ -339,9 +561,18 @@ def verify_writ(path: Path, *, expected_key_id: str | None = None) -> Report:
             f"Signed by key {key_id(key)}. Pass --key-id with the ID the tenant owner gives you "
             "(adj ledger key) to prove it's their key."
         )
+    if manifest["format"] == FORMAT_V1:
+        chain = (
+            f"ledger entries 1 to {ledger['headSeq']} form an unbroken signed chain "
+            f"(head {ledger['headHash'][:16]})"
+        )
+    else:
+        chain = (
+            f"{len(full)} signed ledger entries are proven in checkpoint {ledger['checkpointSeq']} "
+            f"(entries 1 to {ledger['treeSize']}, root {ledger['rootHash'][:16]})"
+        )
     message = (
-        f"Writ verified: {len(contents)} files match the signed manifest; ledger entries 1 to "
-        f"{ledger['headSeq']} form an unbroken signed chain (head {ledger['headHash'][:16]}); "
+        f"Writ verified: {len(contents)} files match the signed manifest; {chain}; "
         f"key {key_id(key)}."
     )
     return Report(True, message, notes)

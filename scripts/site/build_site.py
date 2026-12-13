@@ -272,6 +272,11 @@ def build_pages(out: Path, m: dict[str, Any], sha: str) -> None:
     )
     (target / "index.html").write_text(page, encoding="utf-8")
 
+    # The in-browser verifier: the same file that goes in every writ as verify.html.
+    verifier = out / "verify"
+    verifier.mkdir()
+    shutil.copy2(ROOT / "apps/api/adjudicator/writ_verify.html", verifier / "index.html")
+
 
 class InlineScripts(HTMLParser):
     """Collects the exact text of every inline <script> (any case), for CSP hashes.

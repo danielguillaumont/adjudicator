@@ -16,6 +16,13 @@
 - **Opt-in RFC 3161 timestamps** on checkpoints from a TSA you choose (`ADJ_TSA_URL`, `ADJ_TSA_ROOTS`). Only the checkpoint's 32-byte hash is sent. Tokens are verified before they're stored and re-verified offline (`adj ledger timestamp`, `adj ledger verify-timestamps`, the Ledger screen) (ADR 0024, `docs/timestamps.md`).
 - The demo's checkpoint is timestamped by a fictional in-process TSA.
 
+### v3 M3: Writs that verify themselves
+- **Writ format `adjudicator-writ/2`:** each ledger entry in a writ carries a Merkle proof to a signed checkpoint made at export, and other tenants' entries are left out entirely (only a count remains). With a TSA set, the checkpoint is timestamped and the token travels in the writ, with the `openssl ts -verify` command in its README (ADR 0025).
+- **Verify in a browser:** `verify.html`, in every writ and on the site at `/verify/`, runs the same checks as `verify.py` with no network and no install. CI checks the two agree, message for message, on good and tampered writs.
+- `verify.py` still verifies older `/1` writs.
+- **Fixed:** `verify.py` split ledger lines on Unicode line separators as well as newlines, so an entry whose text contained U+2028 could fail to verify.
+- The sample writ is regenerated in the new format, timestamped by the demo's fictional TSA.
+
 ## v2.0.0 — "Many Witnesses" (released 2026-12-13)
 
 ### v2 M0: Roadmap mode
