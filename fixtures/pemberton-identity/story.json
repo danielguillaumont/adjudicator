@@ -1,0 +1,1 @@
+{"counts":{"activeRoleAssignments":12,"applications":120,"eligibleRoleAssignments":6,"groups":291,"guests":150,"members":1852,"servicePrincipals":151},"snapshots":[{"path":"snapshot.json","takenAt":"2026-11-30T06:00:00Z"}],"tenant":{"displayName":"Pemberton Logistics (fictional)","primaryDomain":"pemberton.example","tenantGuid":"94ed0812-48c2-5296-a22b-6a074d733415"}}

@@ -906,7 +906,7 @@ def fake_graph(state: dict[str, Any]) -> Callable[[httpx.Request], httpx.Respons
         if len(segments) == 1 and segments[0] in state:
             return page(state[segments[0]], request)
         if segments[:2] == ["roleManagement", "directory"] and len(segments) == 3:
-            if segments[2] == "roleEligibilitySchedules":
+            if segments[2] == "roleEligibilitySchedules" and segments[2] not in state:
                 return httpx.Response(
                     403,
                     json={"error": {"code": "AadPremiumLicenseRequired", "message": "P2 needed."}},
