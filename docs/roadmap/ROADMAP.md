@@ -42,7 +42,7 @@ The outlines below are a starting point, not a contract. When building or resear
 ## 3. Version outlines
 
 ### v2 "Many Witnesses": every scanner, every tenant
-Full plan: `docs/roadmap/v2-plan.md` (written and ready).
+Full plan: `docs/roadmap/v2-plan.md`. Released as v2.0.0 (2026-12-13).
 - Prowler OCSF importer; ScubaGear v2.0 and Maester 2.x merged multi-tenant report support.
 - Microsoft TCM collector: snapshots, monitors and drifts preserved as signed evidence.
 - Multi-tenant portfolio for MSPs: tenant switcher, portfolio overview, per-tenant keys and salts.
@@ -50,6 +50,7 @@ Full plan: `docs/roadmap/v2-plan.md` (written and ready).
 - Bars: parser contract tests for every supported tool version; 3 fictional tenants; import throughput benchmark.
 
 ### v3 "Notarised": standards and independent proof
+Full plan: `docs/roadmap/v3-plan.md`. Released as v3.0.0 (2026-12-13).
 - **OSCAL:** import catalogs and profiles (NIST SP 800-53 rev5 and CSF 2.0, public domain) and export **Assessment Results** and **POA&M** (failing controls plus exceptions), validated against the official NIST OSCAL JSON schemas in CI.
 - **Merkle checkpoints:** periodic signed checkpoints over the ledger with **inclusion proofs**, so a single evidence item can be verified without the whole ledger. Property-tested.
 - **Independent timestamps (opt-in):** RFC 3161 timestamp tokens on checkpoints from a configurable timestamp authority. Only the checkpoint hash leaves the machine. Offline verification of tokens.
@@ -59,6 +60,7 @@ Full plan: `docs/roadmap/v2-plan.md` (written and ready).
 - Bars: OSCAL outputs validate in CI; in-browser verification matches `verify.py` on every sample writ; tamper tests for proofs and tokens.
 
 ### v4 "Blood Oath": Excommunicado grows into identity governance
+Full plan: `docs/roadmap/v4-plan.md` (written; M0 next).
 - **Workload identities:** service principals and app registrations with permission risk tiers (for example `RoleManagement.ReadWrite.Directory`, `Mail.ReadWrite`, `Application.ReadWrite.All`), owners, unused apps where sign-in data exists, secrets vs certificates, federated credentials.
 - **Path to Global Admin:** a graph of who can become a Global Admin or another tier-0 role: role-assignable groups, group owners, app owners holding privileged app permissions, PIM-eligible assignments. Visual and exportable. Read-only.
 - **Separation-of-duties rules as data** (TOML): toxic role combinations raise findings that feed reviews.
