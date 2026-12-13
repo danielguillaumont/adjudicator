@@ -1,6 +1,6 @@
 /** Pure helpers for frameworks and mappings. No imports, so Node's test runner can load it. */
 
-export type MappingOrigin = "curated" | "ai_suggested" | "owner";
+export type MappingOrigin = "curated" | "ai_suggested" | "owner" | "derived";
 export type MappingStatus = "pending" | "approved" | "rejected";
 
 export type MappingCounts = { approved: number; pending: number; rejected: number };
@@ -23,6 +23,7 @@ export const ORIGIN_LABELS: Record<MappingOrigin, string> = {
   curated: "Curated",
   ai_suggested: "AI suggestion",
   owner: "Added by you",
+  derived: "Derived (crosswalk)",
 };
 
 export const STATUS_LABELS: Record<MappingStatus, string> = {

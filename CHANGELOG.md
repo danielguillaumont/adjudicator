@@ -27,6 +27,11 @@
 - **OSCAL 1.2.3 Assessment Results and POA&M:** every writ now carries `oscal/assessment-results.json` (a finding per control, observations per check and document, evidence hashes) and, when anything is open, `oscal/poam.json` (open risks, and active exceptions as approved deviations with deadlines). Also `adj export oscal`, `GET /api/writs/oscal` and links on the Writs screen (ADR 0026, `docs/oscal.md`).
 - Statuses map to OSCAL without overclaiming: only a current Satisfied is "satisfied". Every export is validated against the official OSCAL schemas in CI.
 
+### v3 M5: OSCAL in, and crosswalks
+- **Import any OSCAL catalog** as a framework, optionally narrowed by a profile: for example SP 800-53 rev5 with its Low, Moderate or High baseline (`adj catalog import-oscal`). Recorded in the ledger (ADR 0027, `docs/oscal.md`).
+- **Crosswalks:** import an OSCAL mapping between two frameworks (`adj catalog import-crosswalk`) and checks approved for one framework count for the related controls of the other, as **derived** mappings that say why, follow the approvals they come from, and never override your decisions.
+- **Fixed:** the shipped CSF 2.0 catalog had "incident- related" in RC.RP-06, from the PDF extraction. Found by checking it against NIST's own OSCAL catalog, which a test now does.
+
 ## v2.0.0 — "Many Witnesses" (released 2026-12-13)
 
 ### v2 M0: Roadmap mode

@@ -1,0 +1,100 @@
+{
+  "mapping-collection": {
+    "uuid": "1895cd32-be4d-5a2c-80c6-01fac4d1191c",
+    "metadata": {
+      "title": "CSF 2.0 to Example Controls (fictional crosswalk)",
+      "last-modified": "2026-12-13T00:00:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3"
+    },
+    "provenance": {
+      "method": "human",
+      "matching-rationale": "semantic",
+      "status": "complete",
+      "mapping-description": "Fictional crosswalk for tests."
+    },
+    "mappings": [
+      {
+        "uuid": "6425ee5c-3b25-5c3f-8618-baee0c6c2e8b",
+        "source-resource": {
+          "type": "catalog",
+          "href": "https://example.org/csf.json"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "example-catalog.json"
+        },
+        "maps": [
+          {
+            "uuid": "8f5f59a1-71ee-5617-96cd-67758b011ecf",
+            "relationship": "subset-of",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "PR.AA-03"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ex-1"
+              },
+              {
+                "type": "control",
+                "id-ref": "ex-1.1"
+              }
+            ]
+          },
+          {
+            "uuid": "61a0a013-2cb7-5317-b25b-643c81b9f596",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "PR.AA-01"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ex-2"
+              }
+            ]
+          },
+          {
+            "uuid": "94a6e7b5-bae0-5321-abe1-81c8939dfb65",
+            "relationship": "no-relationship",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "DE.CM-01"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ex-3"
+              }
+            ]
+          },
+          {
+            "uuid": "d9e2de2c-bd1c-5cc9-bcad-08d6c5d27093",
+            "relationship": "equivalent-to",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "ZZ.ZZ-99"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ex-3"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

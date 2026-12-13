@@ -226,6 +226,129 @@ def _cmd_catalog_import_text(args: argparse.Namespace) -> int:
     return 0
 
 
+def _read_oscal(path_text: str, model: str) -> tuple[dict[str, object], Path, str]:
+    from adjudicator.oscal_import import OscalProblem, load, sha256_of
+
+    path = Path(path_text)
+    if not path.is_file():
+        raise OscalProblem(f"{path}: no such file.")
+    data = path.read_bytes()
+    return load(data, model=model, file_name=path.name), path, sha256_of(data)
+
+
+def _cmd_catalog_import_oscal(args: argparse.Namespace) -> int:
+    from adjudicator.catalogs import CatalogError, load_bundle
+    from adjudicator.database import get_session_factory
+    from adjudicator.oscal_import import OscalProblem, catalog_from_oscal
+    from adjudicator.oscal_store import import_catalog
+
+    settings = get_settings()
+    try:
+        document, path, sha256 = _read_oscal(args.catalog, "catalog")
+        profile, profile_path, profile_sha256 = (
+            _read_oscal(args.profile, "profile") if args.profile else (None, None, None)
+        )
+        catalog = catalog_from_oscal(
+            document,
+            key=args.key,
+            file_name=path.name,
+            sha256=sha256,
+            profile=profile,
+            name=args.name,
+            licence=args.licence,
+            source=args.source or "",
+        )
+        reserved = {c.key for c in load_bundle(settings.catalog_dir).catalogs}
+        with get_session_factory()() as session:
+            _framework, report = import_catalog(
+                session,
+                catalog,
+                data_dir=settings.data_dir,
+                actor="owner via CLI",
+                reserved=reserved,
+                profile_file=profile_path.name if profile_path else None,
+                profile_sha256=profile_sha256,
+            )
+    except (OscalProblem, CatalogError) as exc:
+        print(f"refused  {exc}", file=sys.stderr)
+        return 1
+    print(
+        f"Imported {catalog.key} ({catalog.name}, version {catalog.version}): "
+        f"{len(catalog.controls)} controls, {report.controls_added} new, "
+        f"{report.controls_updated} updated. Recorded in the ledger."
+    )
+    print("Map checks to it on the Frameworks screen, or import a crosswalk to derive mappings.")
+    return 0
+
+
+def _cmd_catalog_import_crosswalk(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.oscal_import import OscalProblem, crosswalk_from_oscal, oscal_ids
+    from adjudicator.oscal_store import import_crosswalk
+
+    settings = get_settings()
+    try:
+        document, path, sha256 = _read_oscal(args.mapping, "mapping-collection")
+        source_ids = (
+            oscal_ids(_read_oscal(args.source_catalog, "catalog")[0])
+            if args.source_catalog
+            else None
+        )
+        target_ids = (
+            oscal_ids(_read_oscal(args.target_catalog, "catalog")[0])
+            if args.target_catalog
+            else None
+        )
+        crosswalk = crosswalk_from_oscal(
+            document,
+            source_framework=args.source,
+            target_framework=args.target,
+            source_ids=source_ids,
+            target_ids=target_ids,
+        )
+        with get_session_factory()() as session:
+            report = import_crosswalk(
+                session,
+                crosswalk,
+                file_name=path.name,
+                sha256=sha256,
+                data_dir=settings.data_dir,
+                actor="owner via CLI",
+            )
+    except OscalProblem as exc:
+        print(f"refused  {exc}", file=sys.stderr)
+        return 1
+    print(
+        f"Imported {crosswalk.name!r}: {report.pairs} pairs, {report.added} new "
+        f"({args.source} -> {args.target})."
+    )
+    for label, refs in (("source", report.unknown_sources), ("target", report.unknown_targets)):
+        if refs:
+            shown = ", ".join(sorted(set(refs))[:10])
+            print(f"Skipped {len(set(refs))} unknown {label} controls: {shown}.")
+    derived = report.derived
+    if derived is not None:
+        print(
+            f"Derived mappings: {derived.added} added, {derived.restored} restored, "
+            f"{derived.withdrawn} withdrawn."
+        )
+    return 0
+
+
+def _cmd_catalog_derive(_args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.oscal_store import derive_mappings
+
+    settings = get_settings()
+    with get_session_factory()() as session:
+        report = derive_mappings(session, data_dir=settings.data_dir, actor="owner via CLI")
+    print(
+        f"Derived mappings: {report.added} added, {report.restored} restored, "
+        f"{report.withdrawn} withdrawn." + ("" if report.changed else " Nothing changed.")
+    )
+    return 0
+
+
 def _cmd_import(args: argparse.Namespace) -> int:
     import uuid
 
@@ -1027,6 +1150,42 @@ def build_parser() -> argparse.ArgumentParser:
         "file", metavar="FILE", help="A .csv file (columns ref,text) or a .json {ref: text}."
     )
     import_text.set_defaults(handler=_cmd_catalog_import_text)
+    import_oscal = catalog_commands.add_parser(
+        "import-oscal",
+        help="Import a framework from an OSCAL catalog (and optionally a profile/baseline).",
+    )
+    import_oscal.add_argument("catalog", metavar="CATALOG", help="An OSCAL catalog (.json).")
+    import_oscal.add_argument(
+        "--key", required=True, help="Framework key to create, e.g. nist-800-53-r5-moderate."
+    )
+    import_oscal.add_argument(
+        "--profile", help="An OSCAL profile (.json) selecting controls, e.g. a baseline."
+    )
+    import_oscal.add_argument("--name", help="Display name. Default: the document's title.")
+    import_oscal.add_argument(
+        "--licence",
+        default="Imported from OSCAL by the owner",
+        help="Licence note shown with the framework.",
+    )
+    import_oscal.add_argument("--source", help="Where the catalog came from (a URL).")
+    import_oscal.set_defaults(handler=_cmd_catalog_import_oscal)
+    import_crosswalk = catalog_commands.add_parser(
+        "import-crosswalk",
+        help="Import an OSCAL mapping collection between two frameworks; derives mappings.",
+    )
+    import_crosswalk.add_argument("mapping", metavar="MAPPING", help="An OSCAL mapping (.json).")
+    import_crosswalk.add_argument("--source", required=True, help="Source framework key.")
+    import_crosswalk.add_argument("--target", required=True, help="Target framework key.")
+    import_crosswalk.add_argument(
+        "--source-catalog", help="The source OSCAL catalog, to translate OSCAL control ids."
+    )
+    import_crosswalk.add_argument(
+        "--target-catalog", help="The target OSCAL catalog, to translate OSCAL control ids."
+    )
+    import_crosswalk.set_defaults(handler=_cmd_catalog_import_crosswalk)
+    catalog_commands.add_parser(
+        "derive", help="Recompute mappings derived from crosswalks."
+    ).set_defaults(handler=_cmd_catalog_derive)
 
     importer = commands.add_parser("import", help="Import tool output (a file or a folder).")
     import_tools = importer.add_subparsers(dest="tool", required=True, metavar="TOOL")

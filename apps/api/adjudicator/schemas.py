@@ -15,7 +15,7 @@ from pydantic.alias_generators import to_camel
 
 Tool = Literal["scubagear", "maester", "prowler", "tcm", "manual"]
 Outcome = Literal["pass", "fail", "warn", "manual", "skipped", "error", "not_applicable"]
-MappingOrigin = Literal["curated", "ai_suggested", "owner"]
+MappingOrigin = Literal["curated", "ai_suggested", "owner", "derived"]
 MappingStatus = Literal["pending", "approved", "rejected"]
 RulingDecision = Literal["effective", "ineffective", "not_applicable"]
 
