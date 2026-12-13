@@ -105,6 +105,22 @@ const SCREENS: Screen[] = [
     markers: ["Run imported", "verified", "Checkpoints"],
   },
   {
+    // v4: who holds or can obtain a tier-0 role, and the route.
+    name: "tier0",
+    url: fixed("/access/tier0"),
+    path: "/access/tier0",
+    heading: "Paths to tier 0",
+    markers: ["Snapshot of", "Global Administrator"],
+  },
+  {
+    // v4: toxic combinations from rules-as-data.
+    name: "sod",
+    url: fixed("/access/sod"),
+    path: "/access/sod",
+    heading: "Separation of duties",
+    markers: ["Snapshot of", "SOD-ENTRA-01"],
+  },
+  {
     // v4: apps and service principals with a named risk level and reasons.
     name: "workloads",
     url: fixed("/access/workloads"),

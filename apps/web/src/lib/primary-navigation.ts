@@ -16,6 +16,8 @@ export const destinations = {
   frameworks: { href: "/frameworks", label: "Frameworks", description: "Controls and check mappings" },
   snapshots: { href: "/access/snapshots", label: "Snapshots", description: "Who has access, from Microsoft Graph" },
   campaigns: { href: "/access/campaigns", label: "Campaigns", description: "Access reviews: keep or revoke each grant" },
+  tier0: { href: "/access/tier0", label: "Paths to tier 0", description: "Who can become a Global Administrator, and how" },
+  sod: { href: "/access/sod", label: "Separation of duties", description: "People who hold both sides of a toxic combination" },
   workloads: { href: "/access/workloads", label: "Workload identities", description: "Apps and service principals, riskiest first" },
   collection: { href: "/collection", label: "Collection", description: "Ingest tokens for scheduled collectors" },
   alerts: { href: "/alerts", label: "Alerts", description: "Webhooks and Microsoft Teams" },
@@ -25,7 +27,7 @@ export type Destination = keyof typeof destinations;
 
 export const navigationGroups: { label: string; items: Destination[] }[] = [
   { label: "Evidence", items: ["overview", "portfolio", "import", "runs", "dockets", "drift", "witnesses", "ledger", "writs", "requests"] },
-  { label: "Excommunicado · Access reviews", items: ["campaigns", "snapshots", "workloads"] },
+  { label: "Excommunicado · Access reviews", items: ["campaigns", "snapshots", "tier0", "sod", "workloads"] },
   { label: "Setup", items: ["frameworks", "collection", "alerts"] },
 ];
 

@@ -389,6 +389,30 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
             "Administrator. Details in <code>identity/workloads.json</code>.</p>"
         )
 
+    if content.tier0 is not None:
+        paths = content.tier0["paths"]
+        direct = sum(1 for path in paths if path["direct"])
+        add('<h2 id="tier0">Paths to tier 0</h2>')
+        add(
+            f"<p>{direct} principal{'s' if direct != 1 else ''} held a tier-0 role or "
+            f"permission directly and {len(paths) - direct} more could obtain one through "
+            "groups, ownership or app control. Routes in <code>identity/tier0.json</code>.</p>"
+        )
+
+    if content.sod is not None:
+        sod_matches = content.sod["matches"]
+        add('<h2 id="sod">Separation of duties</h2>')
+        if sod_matches:
+            add("<ul>")
+            for match in sod_matches:
+                add(f"<li>{escape(match['sentence'])}</li>")
+            add("</ul>")
+        else:
+            add(
+                f"<p>Nobody matched the {len(content.sod['rules'])} separation-of-duties rules.</p>"
+            )
+        add("<p>Rules, sources and matches in <code>identity/sod.json</code>.</p>")
+
     if content.request_lists:
         add('<h2 id="requests">Evidence requests</h2>')
         add(

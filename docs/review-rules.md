@@ -19,6 +19,8 @@ The code is `apps/api/adjudicator/access_review.py`, and each rule has a test ag
 | `app_privileged_no_owner` | An app registered in the tenant has a high-privilege Microsoft Graph permission and no owner. | Revoke | Legacy backup agent has Microsoft Graph: Directory.ReadWrite.All and no owner to answer for it. |
 | `credential_expiring` | An app registered in the tenant has a secret or certificate that ends within 30 days of the snapshot. Shown on each of the app's permissions. | Review | A credential of Payroll export (fictional) expires on 6 Dec 2026, within 30 days. |
 | `guest_unrecognised_domain` | A guest's home domain isn't a recognised partner domain, or a subdomain of one. Only applies once partner domains are set. | Revoke | This guest is from oldvendor-imaging.example, which isn't a recognised partner domain. |
+| `tier0_path` | The grant is a tier-0 role at directory scope, a Graph permission as good as Global Administrator, or membership or ownership of a group on a path to one ([tier0.md](tier0.md)). | Review | This grant is on a path to Global Administrator: Tier-0 admins: holds Global Administrator (active). |
+| `sod_conflict` | The principal matches a separation-of-duties rule and this grant carries one of its sides ([sod.md](sod.md)). | Review | Separation of duties: … matches SOD-ENTRA-01 (Assign roles and control apps). Assigns roles: Privileged Role Administrator (active); Controls apps: Cloud Application Administrator (active). |
 | `break_glass` | The account is marked as a break-glass account. | Keep | Marked as a break-glass account: keep it, and make sure every sign-in is alerted on. |
 
 ## What the rules never do

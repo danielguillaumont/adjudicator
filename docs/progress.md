@@ -15,7 +15,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" is complete on `main`** (commit c825091); its tag and GitHub release are waiting on Daniel (see "Waiting on Daniel").
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **Current:** v4 "Blood Oath" (`docs/roadmap/v4-plan.md`). **Next:** M2 paths to tier 0.
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **Current:** v4 "Blood Oath" (`docs/roadmap/v4-plan.md`). **Next:** M4 risk-ranked reviews.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -616,3 +616,15 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 **Delivered:** `workload.py` (pure: named levels and findings per service principal; tier-0-equivalent permissions with sources), `workload_store.py` (inputs from a stored snapshot), `GET /api/identity/snapshots/{id}/workloads`, the **Workload identities** screen (Excommunicado section; recorded in the static demo and screenshots), `identity/workloads.json` and a summary section in writs. The normaliser keeps credential start dates and `homeTenant`. Tests: every rule, Pemberton's three planted tier-0 apps are exactly the Critical ones, the API, and the writ. ADR 0029, `docs/workloads.md`.
 
 **Known gaps:** no service principal sign-in data (usage unknown); federated identity credentials aren't collected yet.
+
+### v4 M2: Paths to tier 0 (2026-12-13)
+
+**Delivered:** `tier0_paths.py` (pure: graph of member of / owner of / owns app / can act as edges, breadth-first from tier-0 targets, shortest route per principal), `tier0_store.py` (graph from a stored snapshot; `grant_routes` for reviews), `GET /api/identity/snapshots/{id}/tier0` (JSON or CSV), the **Paths to tier 0** screen (Excommunicado section; in the static demo and screenshots), and the `tier0_path` review recommendation. Tests: Pemberton's 16 planted holders found exactly with no decoys, nested groups, cycles, scoped roles ignored, app control, API and CSV, and campaign items flagged. ADR 0030, `docs/tier0.md`.
+
+**Known gaps:** shortest route only per principal (the review hook catches every grant on any route); no Azure resource or on-premises paths; app-scoped admin roles ignored.
+
+### v4 M3: Separation-of-duties rules as data (2026-12-13)
+
+**Delivered:** `sod.py` (pure: TOML rule loading with specific errors, matching through nested groups and group-held roles, expectation checks), `sod_store.py`, `sod_fixtures.py` (replays a fixture into a throwaway database), built-in rules `catalogs/sod/entra.toml` (SOD-ENTRA-01, -02), example tenant rules `fixtures/pemberton-identity/sod-rules.toml`, `adj sod list|test`, `GET /api/identity/snapshots/{id}/sod`, the **Separation of duties** screen, the `sod_conflict` review recommendation, and `identity/sod.json` + `identity/tier0.json` in writs with summary sections. ADR 0031, `docs/sod.md`. M2 and M3 were merged to `main` as one commit because they share the review and writ wiring.
+
+**Known gaps:** no SoD for entitlement-management access packages or Azure roles; rule edits aren't ledgered (they're files under version control or the data folder).

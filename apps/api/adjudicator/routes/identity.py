@@ -9,7 +9,7 @@ from __future__ import annotations
 import uuid
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from adjudicator.database import get_session
@@ -29,7 +29,12 @@ from adjudicator.schemas import (
     SnapshotGrants,
     SnapshotList,
     SnapshotSummary,
+    SodMatchRead,
+    SodReport,
+    SodRuleRead,
     TenantRead,
+    Tier0Path,
+    Tier0Report,
     WorkloadCounts,
     WorkloadList,
     WorkloadRead,
@@ -104,6 +109,60 @@ def workloads(session: SessionDep, snapshot_id: uuid.UUID) -> WorkloadList:
         taken_at=found.taken_at,
         counts=WorkloadCounts(**counts),
         workloads=[WorkloadRead.model_validate(as_json(a)) for a in assessments],
+    )
+
+
+@router.get("/snapshots/{snapshot_id}/tier0", response_model=Tier0Report)
+def tier0(
+    session: SessionDep,
+    snapshot_id: uuid.UUID,
+    output: Annotated[Literal["json", "csv"], Query(alias="format")] = "json",
+) -> Tier0Report | Response:
+    """Everyone who holds, or can obtain, a tier-0 role, with the shortest route."""
+    from adjudicator.review_sheets import write_table_csv
+    from adjudicator.tier0_store import as_json, snapshot_paths
+
+    found, tenant = _snapshot(session, snapshot_id)
+    paths = snapshot_paths(session, found, tenant.redaction_salt)
+    if output == "csv":
+        table = [["Principal", "Kind", "Route", "Steps"]]
+        table += [[p.node.label, p.node.kind, p.sentence(), str(len(p.steps))] for p in paths]
+        name = f"adjudicator-tier0-{found.taken_at.strftime('%Y%m%d')}.csv"
+        return Response(
+            write_table_csv(table),
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="{name}"'},
+        )
+    return Tier0Report(
+        snapshot_id=str(found.id),
+        taken_at=found.taken_at,
+        holders=len(paths),
+        direct=sum(1 for p in paths if p.direct),
+        paths=[Tier0Path.model_validate(as_json(p)) for p in paths],
+    )
+
+
+@router.get("/snapshots/{snapshot_id}/sod", response_model=SodReport)
+def separation_of_duties(session: SessionDep, snapshot_id: uuid.UUID) -> SodReport:
+    """Separation-of-duties rules and who matches them in this snapshot."""
+    from adjudicator.config import get_settings
+    from adjudicator.sod import RuleProblem
+    from adjudicator.sod_store import match_json, rule_json, rules_for, snapshot_matches
+
+    found, tenant = _snapshot(session, snapshot_id)
+    try:
+        rules = rules_for(get_settings())
+    except RuleProblem as problem:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            f"A separation-of-duties rule can't be used: {problem}",
+        ) from problem
+    matches = snapshot_matches(session, found, tenant.redaction_salt, rules)
+    return SodReport(
+        snapshot_id=str(found.id),
+        taken_at=found.taken_at,
+        rules=[SodRuleRead.model_validate(rule_json(r)) for r in rules],
+        matches=[SodMatchRead.model_validate(match_json(m)) for m in matches],
     )
 
 
