@@ -193,6 +193,9 @@ class WritContent:
     files: dict[str, bytes] = field(default_factory=dict)  # evidence and raw files
     # Answered evidence request lists for the tenant, as of status_at (v3 M6).
     request_lists: list[Any] = field(default_factory=list)
+    # Workload identity assessments from the tenant's latest identity snapshot taken by
+    # the end of the period (v4 M1); None if there's no snapshot.
+    workloads: dict[str, Any] | None = None
 
     @property
     def omitted_count(self) -> int:
@@ -337,6 +340,26 @@ def _proven_entries(
         _entry_json(stamp) if stamp else None,
         token,
     )
+
+
+def _workloads(session: Session, tenant: Tenant, at: datetime) -> dict[str, Any] | None:
+    from adjudicator.models import IdentitySnapshot
+    from adjudicator.workload_store import as_json, assess_snapshot
+
+    snapshot = session.scalar(
+        select(IdentitySnapshot)
+        .where(IdentitySnapshot.tenant_id == tenant.id, IdentitySnapshot.taken_at <= at)
+        .order_by(IdentitySnapshot.taken_at.desc())
+        .limit(1)
+    )
+    if snapshot is None:
+        return None
+    assessments = assess_snapshot(session, snapshot, tenant.redaction_salt)
+    return {
+        "snapshotTakenAt": _iso(snapshot.taken_at),
+        "snapshotArtifactSha256": snapshot.artifact_sha256,
+        "workloads": [as_json(a) for a in assessments],
+    }
 
 
 def _request_lists(session: Session, tenant: Tenant, at: datetime) -> list[Any]:
@@ -556,6 +579,7 @@ def collect(
         timestamp_entry=proven.timestamp_entry,
         timestamp_token=proven.timestamp_token,
         request_lists=_request_lists(session, tenant, status_at),
+        workloads=_workloads(session, tenant, status_at),
         controls=controls,
         results=results,
         runs=run_rows,
@@ -780,6 +804,8 @@ def package(
     if content.timestamp_token:
         files[writ_verify.TIMESTAMP_FILE] = content.timestamp_token
     files[oscal_export.AR_PATH] = _json_bytes(oscal_export.assessment_results(content))
+    if content.workloads is not None:
+        files["identity/workloads.json"] = _json_bytes(content.workloads)
     if content.request_lists:
         from adjudicator.request_lists import answered_table
         from adjudicator.review_sheets import write_table_csv

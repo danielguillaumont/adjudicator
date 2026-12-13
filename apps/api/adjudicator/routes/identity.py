@@ -30,6 +30,9 @@ from adjudicator.schemas import (
     SnapshotList,
     SnapshotSummary,
     TenantRead,
+    WorkloadCounts,
+    WorkloadList,
+    WorkloadRead,
 )
 
 router = APIRouter(prefix="/api/identity", tags=["Identity"])
@@ -84,6 +87,24 @@ def snapshot(session: SessionDep, snapshot_id: uuid.UUID) -> SnapshotDetail:
     """One snapshot: counts, gaps, privileged role holders, apps and guest domains."""
     found, tenant = _snapshot(session, snapshot_id)
     return SnapshotDetail.model_validate(snapshot_detail(session, found, tenant.redaction_salt))
+
+
+@router.get("/snapshots/{snapshot_id}/workloads", response_model=WorkloadList)
+def workloads(session: SessionDep, snapshot_id: uuid.UUID) -> WorkloadList:
+    """Every service principal with a named risk level and the findings that set it."""
+    from adjudicator.workload_store import as_json, assess_snapshot
+
+    found, tenant = _snapshot(session, snapshot_id)
+    assessments = assess_snapshot(session, found, tenant.redaction_salt)
+    counts = dict.fromkeys(("critical", "high", "medium", "low", "none"), 0)
+    for item in assessments:
+        counts[item.level] += 1
+    return WorkloadList(
+        snapshot_id=str(found.id),
+        taken_at=found.taken_at,
+        counts=WorkloadCounts(**counts),
+        workloads=[WorkloadRead.model_validate(as_json(a)) for a in assessments],
+    )
 
 
 @router.get("/snapshots/{snapshot_id}/grants", response_model=SnapshotGrants)

@@ -15,7 +15,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" is complete on `main`** (commit c825091); its tag and GitHub release are waiting on Daniel (see "Waiting on Daniel").
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **Current:** v4 "Blood Oath" (`docs/roadmap/v4-plan.md`). **Next:** M1 workload identities.
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **Current:** v4 "Blood Oath" (`docs/roadmap/v4-plan.md`). **Next:** M2 paths to tier 0.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -610,3 +610,9 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 ### v4 M0 (part 2): a 2,000-identity fictional tenant (2026-12-13)
 
 **Delivered:** `scripts/fixtures/generate_pemberton.py` builds Pemberton Logistics (fictional) in memory (1,852 members, 150 guests, 291 groups with nesting and four role-assignable groups, 151 service principals and 120 app registrations, active and PIM-eligible roles, an E5 licence) and records it through the real collector using `generate_identity.py`'s fake Graph (which now serves PIM eligibility when a state provides it; Harbourline's output is unchanged). `fixtures/pemberton-identity/expected.json` lists 16 tier-0 holders across 10 planted routes, 9 decoys and 4 SoD cases. Tests: deterministic regeneration, a complete replay with PIM, every expected name exists; storing the snapshot takes under a second on SQLite.
+
+### v4 M1: Workload identities (2026-12-13)
+
+**Delivered:** `workload.py` (pure: named levels and findings per service principal; tier-0-equivalent permissions with sources), `workload_store.py` (inputs from a stored snapshot), `GET /api/identity/snapshots/{id}/workloads`, the **Workload identities** screen (Excommunicado section; recorded in the static demo and screenshots), `identity/workloads.json` and a summary section in writs. The normaliser keeps credential start dates and `homeTenant`. Tests: every rule, Pemberton's three planted tier-0 apps are exactly the Critical ones, the API, and the writ. ADR 0029, `docs/workloads.md`.
+
+**Known gaps:** no service principal sign-in data (usage unknown); federated identity credentials aren't collected yet.

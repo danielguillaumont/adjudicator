@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: v4 "Blood Oath"
+
+### v4 M0: Plan and a 2,000-identity test tenant
+- `docs/roadmap/v4-plan.md`, and a deterministic fictional tenant (Pemberton Logistics, about 2,000 identities, 291 groups, 151 service principals, PIM) with its planted tier-0 routes and separation-of-duties cases written down.
+
+### v4 M1: Workload identities
+- **Workload identities screen:** every app and service principal with a named level (Critical to None) and the reasons: permissions as good as Global Administrator, high-impact permissions, no owner, third-party, secrets, long-lived or expiring credentials. Whether an app is used is shown as unknown, never guessed (ADR 0029, `docs/workloads.md`).
+- Writs carry the assessment (`identity/workloads.json`). Snapshots now keep credential start dates and whether an app belongs to this tenant.
+
 ## v3.0.0 — "Notarised" (released 2026-12-13)
 
 Proof that doesn't depend on trusting the owner: Merkle checkpoints, independent timestamps, writs that verify themselves in a browser, OSCAL in and out, and auditors' request lists answered from the ledger.

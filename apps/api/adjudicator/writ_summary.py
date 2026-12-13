@@ -376,6 +376,19 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
     unknown = sum(c.days - c.collected for c in content.coverage if c.runs)
     add(f"<li>{unknown} tool-days without a run (see Collection).</li></ul>")
 
+    if content.workloads is not None:
+        levels: dict[str, int] = {}
+        for item in content.workloads["workloads"]:
+            levels[item["level"]] = levels.get(item["level"], 0) + 1
+        taken = escape(content.workloads["snapshotTakenAt"][:10])
+        add('<h2 id="workloads">Workload identities</h2>')
+        add(
+            f"<p>From the identity snapshot of {taken}: "
+            f"{levels.get('critical', 0)} critical, {levels.get('high', 0)} high, "
+            f"{levels.get('medium', 0)} medium. Critical means a permission as good as Global "
+            "Administrator. Details in <code>identity/workloads.json</code>.</p>"
+        )
+
     if content.request_lists:
         add('<h2 id="requests">Evidence requests</h2>')
         add(

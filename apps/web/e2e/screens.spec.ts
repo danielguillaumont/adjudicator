@@ -105,6 +105,14 @@ const SCREENS: Screen[] = [
     markers: ["Run imported", "verified", "Checkpoints"],
   },
   {
+    // v4: apps and service principals with a named risk level and reasons.
+    name: "workloads",
+    url: fixed("/access/workloads"),
+    path: "/access/workloads",
+    heading: "Workload identities",
+    markers: ["Snapshot of", "Filter by level"],
+  },
+  {
     // v3: an auditor's evidence request list, answered from the ledger.
     name: "requests",
     url: fixed("/requests"),
