@@ -296,6 +296,35 @@ def _cmd_ledger_verify(args: argparse.Namespace) -> int:
     return 1
 
 
+def _cmd_ledger_checkpoint(_args: argparse.Namespace) -> int:
+    from adjudicator import checkpoints
+    from adjudicator.database import get_session_factory
+
+    with get_session_factory()() as session:
+        try:
+            made = checkpoints.create(session, data_dir=get_settings().data_dir, actor="cli")
+        except checkpoints.CheckpointProblem as error:
+            print(str(error), file=sys.stderr)
+            return 1
+    word = "Checkpoint" if made.created else "Nothing new since checkpoint"
+    print(f"{word} {made.seq}: entries 1 to {made.tree_size}, root {made.root_hash}")
+    return 0
+
+
+def _cmd_ledger_proof(args: argparse.Namespace) -> int:
+    from adjudicator import checkpoints
+    from adjudicator.database import get_session_factory
+
+    with get_session_factory()() as session:
+        try:
+            proof = checkpoints.inclusion(session, args.seq, args.checkpoint)
+        except checkpoints.CheckpointProblem as error:
+            print(str(error), file=sys.stderr)
+            return 1
+    print(json.dumps(proof, indent=2))
+    return 0 if checkpoints.verify_inclusion_document(proof) else 1
+
+
 def _cmd_ledger_key(_args: argparse.Namespace) -> int:
     from adjudicator.keys import public_key_id, public_key_pem
     from adjudicator.ledger import stored_public_key
@@ -993,6 +1022,17 @@ def build_parser() -> argparse.ArgumentParser:
     ledger_commands.add_parser(
         "key", help="Print the ledger's public key and key ID (to give to auditors)."
     ).set_defaults(handler=_cmd_ledger_key)
+    ledger_commands.add_parser(
+        "checkpoint", help="Append a signed Merkle tree head over every entry so far."
+    ).set_defaults(handler=_cmd_ledger_checkpoint)
+    proof = ledger_commands.add_parser(
+        "proof", help="Print an inclusion proof for one entry (JSON), checked before printing."
+    )
+    proof.add_argument("seq", type=int, help="The entry's sequence number.")
+    proof.add_argument(
+        "--checkpoint", type=int, help="A checkpoint entry (default: the latest that covers it)."
+    )
+    proof.set_defaults(handler=_cmd_ledger_proof)
 
     export = commands.add_parser("export", help="Export evidence.")
     export_commands = export.add_subparsers(dest="export_command", required=True, metavar="WHAT")

@@ -8,6 +8,10 @@
 - **Fixed:** with Maester 2.x, rows repeating the same test ID kept only the last one, so one user's failure could be hidden by another's pass. They're rolled up the same way now.
 - Check titles are scrubbed of UPNs/emails and GUIDs before they're stored, since titles are shared by every tenant.
 
+### v3 M1: Merkle checkpoints
+- **Checkpoints:** signed Merkle tree heads over the ledger (RFC 9162). Prove one entry with a short inclusion proof instead of the whole ledger, and prove a later checkpoint extends an earlier one (ADR 0023).
+- `adj ledger checkpoint`, `adj ledger proof SEQ`, a Checkpoints panel on the Ledger screen, and API routes. `adj ledger verify` recomputes every checkpoint's root. The demo ends with a checkpoint.
+
 ## v2.0.0 — "Many Witnesses" (released 2026-12-13)
 
 ### v2 M0: Roadmap mode

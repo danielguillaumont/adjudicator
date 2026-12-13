@@ -22,6 +22,23 @@ The **Ledger** screen runs the same check when it opens, and marks each entry it
 
 The signing key is `data/keys/ledger-ed25519.pem`. It is created the first time something is recorded, readable only by you, and never logged, committed or exported; evidence packs include only the public key. **If the key is lost, old entries can no longer be verified,** and Adjudicator refuses to create a new key while entries exist. Back up `data/keys/` together with the database. In Docker both live in the `adjudicator_data` and `adjudicator_pg` volumes.
 
+## Checkpoints and proofs (since v3)
+
+A **checkpoint** is a signed Merkle tree head: a ledger entry (**Checkpoint (Merkle tree head)**) holding the number of entries it covers and the RFC 9162 root over them. With it you can prove **one** entry without handing over the rest of the ledger, and prove that a later checkpoint extends an earlier one without changing anything.
+
+```powershell
+# PowerShell, from apps/api
+.\.venv\Scripts\adj ledger checkpoint      # covers every entry so far (no-op if nothing is new)
+.\.venv\Scripts\adj ledger proof 42        # an inclusion proof for entry 42, as JSON
+```
+
+```bash
+.venv/bin/adj ledger checkpoint
+.venv/bin/adj ledger proof 42
+```
+
+Or use **Create checkpoint** on the Ledger screen, `POST /api/ledger/checkpoints`, `GET /api/ledger/entries/{seq}/proof` and `GET /api/ledger/checkpoints/consistency?from=&to=`. `adj ledger verify` recomputes every checkpoint's root, so a checkpoint over a different history fails verification even when it's validly signed. The demo seed ends with a checkpoint. Details: [ADR 0023](adr/0023-ledger-checkpoints.md).
+
 ## What it can't prove on its own
 
 Someone with write access to the database could delete the newest entries, because nothing after them links to them. Keep the head printed by `adj ledger verify` somewhere else, or export a [writ](writs.md) (evidence pack). It carries the chain up to the head in a signed manifest, and the export itself is recorded as a **Writ exported** entry.

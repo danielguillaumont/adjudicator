@@ -1175,3 +1175,40 @@ class DisagreementReport(ApiModel):
     freshness_days: int
     groups: int
     rows: list[TenantDisagreementRow]
+
+
+class CheckpointRead(ApiModel):
+    seq: int
+    tree_size: int
+    root_hash: str
+    created_at: datetime
+    created: bool = False
+
+
+class CheckpointList(ApiModel):
+    algorithm: str
+    checkpoints: list[CheckpointRead]
+
+
+class InclusionProof(ApiModel):
+    seq: int
+    entry_hash: str
+    leaf_index: int
+    checkpoint_seq: int
+    tree_size: int
+    root_hash: str
+    algorithm: str
+    path: list[str]
+
+
+class CheckpointRef(ApiModel):
+    seq: int
+    tree_size: int
+    root_hash: str
+
+
+class ConsistencyProof(ApiModel):
+    first: CheckpointRef
+    second: CheckpointRef
+    algorithm: str
+    path: list[str]

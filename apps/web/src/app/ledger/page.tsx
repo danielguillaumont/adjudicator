@@ -10,6 +10,7 @@ import { PageBody, PageHeader } from "@/components/ui/page";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/ui/states";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { plainLabel } from "@/lib/branding";
+import { CheckpointsPanel } from "@/components/ledger/checkpoints-panel";
 import { type LedgerRow, type LedgerVerifyResult, getLedger, verifyLedger } from "@/lib/ledger";
 import { linkedArtifact, linkedHref, linkedSummary } from "@/lib/ledger-format";
 import { formatUtc, shortHash } from "@/lib/runs-format";
@@ -207,6 +208,12 @@ export default function LedgerPage() {
           description="Every import is recorded here in order. Each entry is hash-linked to the one before and signed with this installation's key, so any change is detectable."
         />
         <VerifyBanner verify={verify} onRetry={retryVerify} />
+        <CheckpointsPanel
+          onCreated={() => {
+            retryVerify();
+            chooseType(entryType);
+          }}
+        />
         <div className="mb-4 max-w-[260px]">
           <label htmlFor="entry-type" className="text-[12px] font-medium text-text-secondary">
             Entry type

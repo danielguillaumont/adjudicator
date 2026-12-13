@@ -67,6 +67,7 @@ ENTRY_TYPES: Final = {
     "tcm.drift_resolved": "Configuration drift fixed",
     "tcm.drift_gone": "Configuration drift no longer reported",
     "tcm.baseline_changed": "TCM baseline changed",
+    "ledger.checkpoint": "Checkpoint (Merkle tree head)",
 }
 
 
@@ -234,10 +235,15 @@ def verify_entries(
     artifact_check: ArtifactCheck | None = None,
 ) -> VerifyReport:
     """Walk the chain from entry 1 and report the first broken link precisely."""
+    from adjudicator import merkle
+
     expected_seq = 1
     expected_prev = GENESIS_HASH
     artifacts = 0
     head: EntryView | None = None
+    # Leaf hashes so far, to check each checkpoint's Merkle root (ADR 0023).
+    tree: list[bytes] = []
+    checkpoints = 0
 
     def broken(seq: int, message: str) -> VerifyReport:
         return VerifyReport(
@@ -282,6 +288,18 @@ def verify_entries(
                     entry.seq, f"Entry {entry.seq}: artifact {sha[:12]} {artifact_problem}."
                 )
             artifacts += 1
+        if entry.entry_type == "ledger.checkpoint":
+            size, claimed = entry.payload.get("treeSize"), entry.payload.get("rootHash")
+            if not isinstance(size, int) or not 0 < size <= len(tree):
+                return broken(entry.seq, f"Entry {entry.seq}: the checkpoint's tree size is wrong.")
+            if merkle.root(tree[:size]).hex() != claimed:
+                return broken(
+                    entry.seq,
+                    f"Entry {entry.seq}: the checkpoint's Merkle root doesn't match "
+                    f"entries 1 to {size}.",
+                )
+            checkpoints += 1
+        tree.append(merkle.leaf_hash(entry.entry_hash))
         head = entry
         expected_prev = entry.entry_hash
         expected_seq += 1
@@ -293,8 +311,16 @@ def verify_entries(
         head_seq=head.seq if head else None,
         head_hash=head.entry_hash if head else None,
         message=f"Ledger verified: {expected_seq - 1} entries, chain intact, all signatures valid, "
-        f"{artifacts} artifacts match their hashes.",
+        f"{artifacts} artifacts match their hashes{_checkpoint_note(checkpoints)}.",
     )
+
+
+def _checkpoint_note(count: int) -> str:
+    if not count:
+        return ""
+    if count == 1:
+        return ", 1 checkpoint matches its Merkle root"
+    return f", {count} checkpoints match their Merkle roots"
 
 
 def file_artifact_check(data_dir: Path, storage_paths: dict[str, str]) -> ArtifactCheck:

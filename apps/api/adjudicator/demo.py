@@ -503,6 +503,9 @@ def seed_demo(*, apply: bool) -> int:
         snapshots = seed_identity(session, settings.data_dir)
         tcm_runs = seed_tcm(session, settings.data_dir)
         others = seed_portfolio(session, settings.data_dir)
+        from adjudicator import checkpoints
+
+        head = checkpoints.create(session, data_dir=settings.data_dir, actor=ACTOR)
         reviews = seed_access_review(session, settings.data_dir)
     print(synced.message())
     print(
@@ -519,4 +522,5 @@ def seed_demo(*, apply: bool) -> int:
             f"Demo seed applied for {other.tenant}: {other.imported} runs imported, "
             f"{other.already_present} already present."
         )
+    print(f"Ledger checkpoint {head.seq} covers entries 1 to {head.tree_size}.")
     return 0

@@ -1,14 +1,17 @@
-"""The evidence ledger: a filterable list and full verification. Read-only."""
+"""The evidence ledger: a filterable list, full verification, checkpoints and proofs.
+
+The only write is a checkpoint, which appends a signed Merkle tree head (ADR 0023)."""
 
 from __future__ import annotations
 
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from adjudicator import checkpoints
 from adjudicator.config import get_settings
 from adjudicator.database import get_session
 from adjudicator.keys import public_key_id
@@ -20,7 +23,16 @@ from adjudicator.ledger import (
     verify_database,
 )
 from adjudicator.models import LedgerEntry, Tenant
-from adjudicator.schemas import LedgerPage, LedgerRow, LedgerVerifyResult
+from adjudicator.schemas import (
+    CheckpointList,
+    CheckpointRead,
+    ConsistencyProof,
+    InclusionProof,
+    LedgerPage,
+    LedgerRow,
+    LedgerVerifyResult,
+)
+from adjudicator.security import CLIENT_HEADER, actor_for
 
 router = APIRouter(prefix="/api/ledger", tags=["Ledger"])
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -104,3 +116,67 @@ def verify(session: SessionDep) -> LedgerVerifyResult:
         message=report.message,
         public_key_id=public_key_id(key) if key else None,
     )
+
+
+ClientDep = Annotated[str, Header(alias=CLIENT_HEADER)]
+
+
+def _problem(error: checkpoints.CheckpointProblem) -> HTTPException:
+    return HTTPException(status.HTTP_404_NOT_FOUND, str(error))
+
+
+def _read(c: checkpoints.Checkpoint) -> CheckpointRead:
+    return CheckpointRead(
+        seq=c.seq,
+        tree_size=c.tree_size,
+        root_hash=c.root_hash,
+        created_at=c.created_at,
+        created=c.created,
+    )
+
+
+@router.get("/checkpoints", response_model=CheckpointList)
+def list_checkpoints(session: SessionDep) -> CheckpointList:
+    """Signed Merkle tree heads over the ledger, oldest first."""
+    return CheckpointList(
+        algorithm=checkpoints.ALGORITHM,
+        checkpoints=[_read(c) for c in checkpoints.all_checkpoints(session)],
+    )
+
+
+@router.post("/checkpoints", response_model=CheckpointRead)
+def create_checkpoint(session: SessionDep, client: ClientDep) -> CheckpointRead:
+    """Checkpoint every entry so far (returns the last one if nothing is new)."""
+    try:
+        made = checkpoints.create(
+            session, data_dir=get_settings().data_dir, actor=actor_for(client)
+        )
+    except checkpoints.CheckpointProblem as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
+    return _read(made)
+
+
+@router.get("/checkpoints/consistency", response_model=ConsistencyProof)
+def consistency_proof(
+    session: SessionDep,
+    first: Annotated[int, Query(alias="from", ge=1)],
+    second: Annotated[int, Query(alias="to", ge=1)],
+) -> ConsistencyProof:
+    """Prove checkpoint ``to`` extends checkpoint ``from`` without changing it."""
+    try:
+        return ConsistencyProof.model_validate(checkpoints.consistency(session, first, second))
+    except checkpoints.CheckpointProblem as error:
+        raise _problem(error) from None
+
+
+@router.get("/entries/{seq}/proof", response_model=InclusionProof)
+def inclusion_proof(
+    seq: int,
+    session: SessionDep,
+    checkpoint: Annotated[int | None, Query(ge=1)] = None,
+) -> InclusionProof:
+    """Prove one entry is in a checkpoint, without the rest of the ledger."""
+    try:
+        return InclusionProof.model_validate(checkpoints.inclusion(session, seq, checkpoint))
+    except checkpoints.CheckpointProblem as error:
+        raise _problem(error) from None
