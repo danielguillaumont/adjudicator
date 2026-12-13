@@ -264,3 +264,22 @@ def test_optional_sources_count_only_once_collected() -> None:
     assert relevant_checks(["scuba:MS.AAD.1.1v1"], set()) == ["scuba:MS.AAD.1.1v1"]
     # Only optional checks and no collection: keep them, so the control reads "No results yet".
     assert relevant_checks(["prowler:x"], set()) == ["prowler:x"]
+
+
+def test_optional_source_checks_count_once_they_report() -> None:
+    from adjudicator.status import relevant_checks
+
+    refs = [
+        "maester:MT.1007",
+        "tcm:microsoft.entra.conditionalaccesspolicy",
+        "tcm:microsoft.exchange.sharedmailbox",
+    ]
+    # TCM collected, but shared mailboxes aren't in any baseline: not missing evidence.
+    reported = {"maester:MT.1007", "tcm:microsoft.entra.conditionalaccesspolicy"}
+    assert relevant_checks(refs, {"maester", "tcm"}, reported) == refs[:2]
+    # Without TCM, no TCM check counts, reported or not.
+    assert relevant_checks(refs, {"maester"}, reported) == refs[:1]
+    # Nothing left: keep everything so the control reads "No results yet".
+    assert relevant_checks(["tcm:microsoft.exchange.sharedmailbox"], {"tcm"}, set()) == [
+        "tcm:microsoft.exchange.sharedmailbox"
+    ]

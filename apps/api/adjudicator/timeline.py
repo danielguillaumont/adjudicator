@@ -19,17 +19,21 @@ from adjudicator.status import (
     ActiveException,
     CheckEvidence,
     ManualEvidence,
+    WitnessGroup,
+    check_tool,
     compute_status,
+    control_disagreements,
     relevant_checks,
 )
 
 DayStatusName = Literal[
-    "satisfied", "stale", "partial", "failing", "excepted", "no_evidence", "unknown"
+    "satisfied", "stale", "conflicting", "partial", "failing", "excepted", "no_evidence", "unknown"
 ]
 # The order coverage is reported in: the claim first, then what undermines it.
 COVERAGE_ORDER: Final[tuple[DayStatusName, ...]] = (
     "satisfied",
     "stale",
+    "conflicting",
     "partial",
     "failing",
     "excepted",
@@ -39,6 +43,7 @@ COVERAGE_ORDER: Final[tuple[DayStatusName, ...]] = (
 DAY_LABELS: Final[dict[str, str]] = {
     "satisfied": "Satisfied",
     "stale": "Stale",
+    "conflicting": "Conflicting",
     "partial": "Partial",
     "failing": "Failing",
     "excepted": "Excepted",
@@ -51,12 +56,6 @@ TOOL_LABELS: Final[dict[str, str]] = {
     "prowler": "Prowler",
     "tcm": "Microsoft TCM",
 }
-
-
-def check_tool(check_ref: str) -> str:
-    """The collection tool a check comes from, by its prefix."""
-    prefix = check_ref.split(":", 1)[0]
-    return "scubagear" if prefix == "scuba" else prefix
 
 
 @dataclass(frozen=True)
@@ -122,14 +121,20 @@ def daily_statuses(
     now: datetime,
     manual: Sequence[ManualEvidence] = (),
     exceptions: Sequence[ExceptionWindow] = (),
+    witness_groups: Mapping[str, Sequence[WitnessGroup]] | None = None,
 ) -> list[DayStatus]:
     """One status per day, using the same rules as the docket at the end of that day.
 
     ``run_times`` holds every run time per tool (the tenant's runs, not just the
     control's). A control without mapped checks has no runs to observe it, so
     every day is unknown. A satisfied day whose evidence has gone stale counts
-    as Stale, not Satisfied.
+    as Stale, not Satisfied. ``witness_groups`` maps a check to its witness groups;
+    ``results`` must then include the results of every check in those groups.
     """
+    groups = witness_groups or {}
+    witness_refs = sorted(
+        {w for ref in check_refs for g in groups.get(ref, ()) for w in g.checks} - set(check_refs)
+    )
     now = _aware(now)
     tools = {check_tool(r) for r in check_refs}
     # Only runs that have happened by ``now`` count.
@@ -140,7 +145,7 @@ def daily_statuses(
         tool: {t.astimezone(UTC).date() for t in stamps if t <= now}
         for tool, stamps in run_times_all.items()
     }
-    by_check: dict[str, list[ResultPoint]] = {ref: [] for ref in check_refs}
+    by_check: dict[str, list[ResultPoint]] = {ref: [] for ref in (*check_refs, *witness_refs)}
     for point in results:
         if point.check_ref in by_check:
             by_check[point.check_ref].append(point)
@@ -156,7 +161,8 @@ def daily_statuses(
         collected.update(
             check_tool(ref) for ref, stamps in times.items() if stamps and stamps[0] <= at
         )
-        day_refs = relevant_checks(check_refs, collected)
+        reported = {ref for ref, stamps in times.items() if stamps and stamps[0] <= at}
+        day_refs = relevant_checks(check_refs, collected, reported)
         tools = {check_tool(r) for r in day_refs}
         ran = sorted(t for t in tools if day in run_days.get(t, set()))
         if not tools:
@@ -165,14 +171,15 @@ def daily_statuses(
         if not ran or day > now.date():
             out.append(DayStatus(day, "unknown", (f"No {_tool_list(tools)} run on this day.",)))
             continue
-        evidence = []
-        for ref in day_refs:
+        latest: dict[str, CheckEvidence] = {}
+        for ref in (*day_refs, *witness_refs):
             index = bisect.bisect_right(times[ref], at) - 1
             if index < 0:
-                evidence.append(CheckEvidence(ref))
+                latest[ref] = CheckEvidence(ref)
             else:
                 p = by_check[ref][index]
-                evidence.append(CheckEvidence(ref, p.outcome, p.executed_at, p.result_id))
+                latest[ref] = CheckEvidence(ref, p.outcome, p.executed_at, p.result_id)
+        evidence = [latest[ref] for ref in day_refs]
         live = [e for e in exceptions if _aware(e.starts_at) <= at < _aware(e.expires_at)]
         active = max(live, key=lambda e: _aware(e.expires_at)) if live else None
         status = compute_status(
@@ -181,6 +188,11 @@ def daily_statuses(
             freshness_days=freshness_days,
             manual=[m for m in manual if _aware(m.collected_at) <= at],
             exception=ActiveException(active.expires_at, active.owner_name) if active else None,
+            disagreements=control_disagreements(
+                evidence, groups, latest, at=at, freshness_days=freshness_days
+            )
+            if groups
+            else (),
         )
         if status.status == "satisfied" and status.stale:
             out.append(DayStatus(day, "stale", status.stale_reasons))

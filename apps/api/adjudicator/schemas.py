@@ -280,7 +280,9 @@ class LedgerVerifyResult(ApiModel):
 
 # ------------------------------------------------------------------ dockets
 
-ControlStatusName = Literal["excepted", "failing", "partial", "satisfied", "no_evidence"]
+ControlStatusName = Literal[
+    "excepted", "failing", "conflicting", "partial", "satisfied", "no_evidence"
+]
 ReviewStatusName = Literal["current", "stale"]
 ExceptionStateName = Literal["active", "expired", "scheduled"]
 
@@ -527,7 +529,7 @@ class WritList(ApiModel):
 # ------------------------------------------------------------------ timelines (Phase 8)
 
 DayStatusName = Literal[
-    "satisfied", "stale", "partial", "failing", "excepted", "no_evidence", "unknown"
+    "satisfied", "stale", "conflicting", "partial", "failing", "excepted", "no_evidence", "unknown"
 ]
 
 

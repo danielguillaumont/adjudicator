@@ -31,7 +31,7 @@
     },
     {
       "day": 84,
-      "what": "The admin MFA policy drifts to report-only (TCM drift, still active)."
+      "what": "The admin MFA policy drifts to report-only (TCM drift, still active). Prowler's admin MFA check fails; Maester's MT.1006 still passes: Conflicting."
     }
   ],
   "files": [
@@ -460,7 +460,7 @@
       "tool": "prowler",
       "day": 90,
       "executed_at": "2026-11-29T08:15:00Z",
-      "sha256": "092d6991a465b3af6ecaa8303ed7aca3b0d886438102dd202675233a2b7fbbbf"
+      "sha256": "725feba45f7d9f445ad2eda75a62765390eef99b6ae17201453e2992673186ea"
     }
   ]
 }

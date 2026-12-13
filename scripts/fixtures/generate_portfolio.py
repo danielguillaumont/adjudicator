@@ -7,7 +7,8 @@
 - Ostrander Precision Manufacturing (fictional): a 400-seat manufacturer on Microsoft 365
   E5 (P2). Maester every other day, Prowler weekly and Microsoft TCM. Legacy
   authentication stays allowed all period for shop-floor scanners; an admin MFA policy
-  drifted to report-only on day 84 and is still active at the end.
+  drifted to report-only on day 84 and is still active at the end, so Prowler and Maester
+  disagree about admin MFA from then on (a Conflicting control).
 
 Everything is deterministic and fictional: domains under .example, GUIDs from UUIDv5 in a
 fixture namespace. Writes fixtures/larchmont/ and fixtures/ostrander/, each with a
@@ -170,6 +171,10 @@ def prowler_status(check_id: str, day: int) -> tuple[str, bool, str]:
         if day < OSTRANDER_MFA_ROLLOUT_DONE:
             return "FAIL", False, "37 users are not covered by an MFA Conditional Access policy."
         return "PASS", False, "Every user is covered by an MFA Conditional Access policy."
+    if check_id == "entra_admin_users_mfa_enabled" and day >= OSTRANDER_DRIFT_FROM:
+        # The admin MFA policy is report-only from day 84 (the TCM drift). Prowler counts
+        # only enforced policies; Maester's MT.1006 still passes: a witness disagreement.
+        return "FAIL", False, "The admin MFA policy is report-only, not enforced."
     if check_id == "defender_safelinks_policy_enabled":
         return "MANUAL", False, "Review the Safe Links policy by hand."
     return "PASS", False, "Configured as expected."
@@ -499,7 +504,10 @@ def write_ostrander(out: Path) -> dict[str, Any]:
             },
             {
                 "day": OSTRANDER_DRIFT_FROM,
-                "what": "The admin MFA policy drifts to report-only (TCM drift, still active).",
+                "what": (
+                    "The admin MFA policy drifts to report-only (TCM drift, still active). "
+                    "Prowler's admin MFA check fails; Maester's MT.1006 still passes: Conflicting."
+                ),
             },
         ],
         "files": files,

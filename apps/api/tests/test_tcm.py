@@ -333,3 +333,13 @@ def test_demo_seed_and_drift_api(engine: Engine, data_dir: Path, client: TestCli
 def test_drift_api_without_collections(engine: Engine, client: TestClient) -> None:
     body = client.get("/api/tcm/drifts").json()
     assert body["monitors"] == [] and body["drifts"] == []
+
+
+def test_older_aad_spelling_is_normalised() -> None:
+    assert tcm.resource_type("Microsoft.AAD.ConditionalAccessPolicy") == (
+        "microsoft.entra.conditionalaccesspolicy"
+    )
+    assert (
+        tcm.resource_type("microsoft.exchange.accepteddomain")
+        == "microsoft.exchange.accepteddomain"
+    )

@@ -1,0 +1,36 @@
+# Witness groups: checks from different tools that test the same setting.
+#
+# When fresh results inside one group disagree (one tool fails, another passes), the
+# controls those checks are mapped to show Conflicting (docs/statuses.md, ADR 0021).
+# A group is added only when each tool's own description plainly tests the same
+# setting. Sources, checked 2026-12-13:
+#   Maester:   maester365/maester tests/maester/entra/Test.MT.<id>.ps1 (Title)
+#   Prowler:   prowler-cloud/prowler prowler/providers/m365/services/.../<check>.metadata.json
+#   ScubaGear: CISA SCuBA baseline text (catalogs/cisa-scuba.yaml, CC0)
+# Near misses are recorded as not_equivalent so nobody adds them by accident.
+schema: adjudicator.witnesses/1
+groups:
+  - key: legacy-auth-blocked
+    title: Legacy authentication is blocked
+    checks:
+      - maester:MT.1009   # At least one Conditional Access policy is configured to block other legacy authentication.
+      - prowler:entra_legacy_authentication_blocked   # At least one Conditional Access policy blocks legacy authentication
+      - scuba:MS.AAD.1.1v1   # Legacy authentication SHALL be blocked.
+    note: Maester tests Exchange ActiveSync separately (MT.1010); the other two include it.
+  - key: mfa-all-users
+    title: MFA is required for all users
+    checks:
+      - maester:MT.1007   # At least one Conditional Access policy is configured to require MFA for all users.
+      - prowler:entra_users_mfa_enabled   # Multifactor authentication is enforced for all users
+    note: Prowler counts only enforced policies, not report-only ones.
+  - key: mfa-admins
+    title: MFA is required for administrators
+    checks:
+      - maester:MT.1006   # At least one Conditional Access policy is configured to require MFA for admins.
+      - prowler:entra_admin_users_mfa_enabled   # Users in administrative roles require MFA via Conditional Access
+    note: Prowler counts only enforced policies, not report-only ones.
+not_equivalent:
+  - checks: [prowler:admincenter_users_between_two_and_four_global_admins, scuba:MS.AAD.7.1v1]
+    why: Different limits (two to four Global Administrators versus two to eight).
+  - checks: [maester:MT.1007, scuba:MS.AAD.3.1v1]
+    why: ScubaGear requires phishing-resistant MFA; Maester accepts any MFA.

@@ -15,6 +15,8 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from adjudicator import witnesses
+from adjudicator.config import get_settings
 from adjudicator.dockets import _exceptions, _manual, _manual_evidence, approved_checks
 from adjudicator.drift import DriftEvent, drift_events
 from adjudicator.models import CheckResult, CollectionRun, Control, Tenant
@@ -95,7 +97,10 @@ def control_timelines(
     until = min(period.end_at - timedelta(microseconds=1), now)
     ids = [c.id for c in controls]
     checks = approved_checks(session, ids)
-    refs = sorted({ref for found in checks.values() for ref in found})
+    witness = witnesses.load(get_settings().catalog_dir)
+    groups_by_check = witness.by_check()
+    mapped_refs = {ref for found in checks.values() for ref in found}
+    refs = sorted(mapped_refs | witness.related(mapped_refs))
 
     points: list[ResultPoint] = []
     if refs:
@@ -145,6 +150,7 @@ def control_timelines(
                 ExceptionWindow(_aware(e.starts_at), _aware(e.expires_at), e.owner_name)
                 for e in exceptions.get(control.id, [])
             ],
+            witness_groups=groups_by_check,
         )
         wanted = set(mapped)
         out[control.id] = ControlTimeline(

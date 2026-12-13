@@ -63,8 +63,7 @@ from adjudicator.schemas import (
     TimelineDay,
 )
 from adjudicator.security import CLIENT_HEADER, actor_for
-from adjudicator.status import STATUS_ORDER
-from adjudicator.timeline import check_tool
+from adjudicator.status import STATUS_ORDER, check_tool
 
 router = APIRouter(prefix="/api", tags=["Dockets"])
 SessionDep = Annotated[Session, Depends(get_session)]
