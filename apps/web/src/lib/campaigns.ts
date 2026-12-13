@@ -272,3 +272,36 @@ export function saveBlob(blob: Blob, fileName: string): void {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
+
+export type ReviewerQuality = {
+  actor: string;
+  decisions: number;
+  items: number;
+  kept: number;
+  revoked: number;
+  needsInfo: number;
+  inBulk: number;
+  bySheet: number;
+  medianMsBetweenDecisions: number | null;
+  flags: { code: string; text: string }[];
+  rubberStamp: boolean;
+};
+
+export type CampaignQuality = {
+  rules: Record<string, number>;
+  reviewers: ReviewerQuality[];
+  rubberStamps: string[];
+  streaks: Record<string, { reviews: number; text: string }>;
+};
+
+export function getQuality(campaignId: string): Promise<CampaignQuality> {
+  return apiJson<CampaignQuality>(`/access/campaigns/${enc(campaignId)}/quality`);
+}
+
+export function delegateItems(campaignId: string, itemIds: string[], toReviewer: string): Promise<CampaignWrite> {
+  return send<CampaignWrite>(`/access/campaigns/${enc(campaignId)}/delegate`, "POST", { itemIds, toReviewer: toReviewer.trim() }, 60_000);
+}
+
+export function remindReviewers(campaignId: string): Promise<{ message: string; reviewers: Record<string, number> }> {
+  return send(`/access/campaigns/${enc(campaignId)}/reminders`, "POST", {}, 60_000);
+}

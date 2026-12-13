@@ -182,7 +182,21 @@ export function topSuggestion(recommendations: Recommendation[]): Suggestion | n
   return null;
 }
 
+export type RiskLevel = "high" | "elevated" | "routine";
+export type ItemRisk = { level: RiskLevel; points: number; reasons: { code: string; points: number; text: string }[] };
+
+export const RISK_LABELS: Record<RiskLevel, string> = { high: "High risk", elevated: "Elevated", routine: "Routine" };
+export const RISK_TONES: Record<RiskLevel, "danger" | "warning" | "neutral"> = { high: "danger", elevated: "warning", routine: "neutral" };
+
+/** "High risk · 7 points" plus each reason with its points; nothing for items frozen before v4. */
+export function riskSummary(risk: ItemRisk | undefined): { label: string; reasons: string[] } | null {
+  if (!risk || !(risk.level in RISK_LABELS)) return null;
+  const reasons = risk.reasons.map((r) => (r.points > 0 ? `${r.text} (+${r.points})` : r.text));
+  return { label: `${RISK_LABELS[risk.level]} · ${risk.points} ${risk.points === 1 ? "point" : "points"}`, reasons };
+}
+
 export type ItemFacts = {
+  risk?: ItemRisk;
   enabled?: boolean | null;
   lastSignIn?: string | null;
   signInUnknownReason?: string | null;
@@ -315,4 +329,20 @@ export function remediationDetail(row: {
     return `Checked in the identity snapshot of ${day(row.checkedAt)}.`;
   }
   return row.action ? `${row.action}.` : "";
+}
+
+/** "12 decisions · 11 kept, 1 revoked · median 4.2 s apart" for one reviewer. */
+export function qualityLine(q: {
+  decisions: number;
+  kept: number;
+  revoked: number;
+  inBulk: number;
+  bySheet: number;
+  medianMsBetweenDecisions: number | null;
+}): string {
+  const parts = [`${q.decisions} decision${q.decisions === 1 ? "" : "s"}`, `${q.kept} kept, ${q.revoked} revoked`];
+  if (q.inBulk) parts.push(`${q.inBulk} in bulk`);
+  if (q.bySheet) parts.push(`${q.bySheet} from a sheet`);
+  if (q.medianMsBetweenDecisions !== null) parts.push(`median ${(q.medianMsBetweenDecisions / 1000).toFixed(1)} s apart`);
+  return parts.join(" · ");
 }

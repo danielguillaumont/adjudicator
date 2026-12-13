@@ -4,23 +4,27 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { type Load, Notice, Tag, fieldClass, labelClass } from "@/components/access/parts";
+import { type Load, Notice, Tag, fieldClass, labelClass, listClass } from "@/components/access/parts";
 import { AppShell } from "@/components/shell/app-shell";
 import { Button, LinkButton } from "@/components/ui/buttons";
 import { PageBody, PageHeader, SectionTitle } from "@/components/ui/page";
 import { ErrorState, LoadingRows } from "@/components/ui/states";
 import {
   type CampaignDetail,
+  type CampaignQuality,
   type CampaignWrite,
   type RemediationView,
   type ReviewItem,
   completeCampaign,
   decide,
+  delegateItems,
   downloadScript,
   exportSheet,
   getCampaign,
+  getQuality,
   getRemediation,
   importSheet,
+  remindReviewers,
   saveBlob,
 } from "@/lib/campaigns";
 import {
@@ -48,6 +52,10 @@ import {
   remediationLine,
   shortcutDecision,
   topSuggestion,
+  RISK_LABELS,
+  RISK_TONES,
+  qualityLine,
+  riskSummary,
 } from "@/lib/campaigns-format";
 import { ASSIGNMENT_LABELS, KIND_LABELS } from "@/lib/identity-format";
 import { now } from "@/lib/clock";
@@ -93,6 +101,7 @@ function ItemRow({
           ) : null}
         </span>
         <span className="block truncate text-[12px] text-text-secondary">
+          {item.facts.risk && item.facts.risk.level !== "routine" ? `${RISK_LABELS[item.facts.risk.level]} · ` : ""}
           {item.resource.name}
           {item.resource.privileged ? " · privileged" : ""}
         </span>
@@ -103,6 +112,7 @@ function ItemRow({
 
 function ItemDetail({ campaign, item }: { campaign: CampaignDetail; item: ReviewItem }) {
   const facts = factLines(item.principal.kind, item.facts);
+  const risk = riskSummary(item.facts.risk);
   const after = item.reviewStatus ? ITEM_REVIEW_STATUS[item.reviewStatus] : null;
   return (
     <div className="space-y-5">
@@ -118,6 +128,21 @@ function ItemDetail({ campaign, item }: { campaign: CampaignDetail; item: Review
           {item.resource.privileged && <Tag tone="danger">Privileged</Tag>}
         </p>
       </header>
+      {risk && (
+        <section aria-labelledby="risk-title" className="rounded-[10px] border border-border-subtle px-3 py-2 text-[13px]">
+          <h3 id="risk-title" className="flex flex-wrap items-center gap-2 font-semibold text-text-primary">
+            <Tag tone={RISK_TONES[item.facts.risk!.level]}>{risk.label}</Tag>
+            <span className="font-normal text-text-muted">sets the queue order; not a probability</span>
+          </h3>
+          {risk.reasons.length > 0 && (
+            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-text-secondary">
+              {risk.reasons.map((reason) => (
+                <li key={reason}>{reason}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
       {facts.length > 0 && (
         <ul className="space-y-1 text-[13px] text-text-secondary">
           {facts.map((line) => (
@@ -465,6 +490,116 @@ function Excommunication({ campaignId }: { campaignId: string }) {
   );
 }
 
+function Quality({ campaign, refreshKey, onMessage }: { campaign: CampaignDetail; refreshKey: string; onMessage: (text: string) => void }) {
+  const [quality, setQuality] = useState<CampaignQuality | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [reminded, setReminded] = useState<Record<string, number> | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    getQuality(campaign.id)
+      .then((q) => {
+        setQuality(q);
+        setFailed(null);
+      })
+      .catch((error: Error) => setFailed(error.message));
+  }, [campaign.id, refreshKey]);
+  async function remind() {
+    setBusy(true);
+    try {
+      const result = await remindReviewers(campaign.id);
+      setReminded(result.reviewers);
+      onMessage(result.message);
+    } catch (error) {
+      onMessage(error instanceof Error ? error.message : "Couldn't record the reminder.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  const streaks = quality ? Object.keys(quality.streaks).length : 0;
+  return (
+    <section aria-labelledby="quality-title" className="space-y-3">
+      <h2 id="quality-title" className="text-[15px] font-semibold text-text-primary">
+        Review quality <span className="text-[13px] font-normal text-text-muted">· evidence of how decisions were made, never a penalty</span>
+      </h2>
+      {failed && <p className="text-[13px] text-danger-text">Can&apos;t load review quality: {failed}</p>}
+      {quality && quality.reviewers.length === 0 && <p className="text-[13px] text-text-secondary">No decisions yet.</p>}
+      {quality && quality.reviewers.length > 0 && (
+        <ul className={listClass}>
+          {quality.reviewers.map((r) => (
+            <li key={r.actor} className="px-3 py-2.5">
+              <p className="flex flex-wrap items-center gap-2">
+                <span className="font-technical text-text-primary [overflow-wrap:anywhere]">{r.actor}</span>
+                {r.rubberStamp && <Tag tone="warning">Possible rubber stamp</Tag>}
+              </p>
+              <p className="text-[12px] text-text-secondary">{qualityLine(r)}</p>
+              {r.flags.length > 0 && (
+                <ul className="mt-1 list-disc pl-5 text-[12px] text-text-secondary">
+                  {r.flags.map((f) => (
+                    <li key={f.code}>{f.text}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {streaks > 0 && (
+        <p className="text-[12px] text-text-secondary">
+          {streaks} item{streaks === 1 ? " has" : "s have"} been kept by the same reviewer {quality?.rules.streakReviews ?? 3} or more reviews running.
+        </p>
+      )}
+      {campaign.status !== "completed" && (
+        <WriteGate>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button onClick={() => void remind()} disabled={busy}>
+              {busy ? "Recording…" : "Record a reminder"}
+            </Button>
+            <span className="text-[12px] text-text-muted">Ledgers who still has items waiting; you pass it on.</span>
+          </div>
+          {reminded && (
+            <ul className="mt-2 text-[12px] text-text-secondary">
+              {Object.entries(reminded).map(([who, n]) => (
+                <li key={who}>
+                  {who}: {n} item{n === 1 ? "" : "s"} waiting
+                </li>
+              ))}
+            </ul>
+          )}
+        </WriteGate>
+      )}
+    </section>
+  );
+}
+
+function Delegate({ campaignId, itemIds, onDone }: { campaignId: string; itemIds: string[]; onDone: (result: CampaignWrite | string) => void }) {
+  const [to, setTo] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function submit() {
+    setBusy(true);
+    try {
+      onDone(await delegateItems(campaignId, itemIds, to));
+      setTo("");
+    } catch (error) {
+      onDone(error instanceof Error ? error.message : "Couldn't delegate those items.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="flex flex-wrap items-end gap-2">
+      <label className="min-w-0 flex-1">
+        <span className={labelClass}>Delegate the undecided ones to</span>
+        <input value={to} onChange={(e) => setTo(e.target.value)} maxLength={200} placeholder="Reviewer name" className={fieldClass} />
+      </label>
+      <Button onClick={() => void submit()} disabled={busy || !to.trim()}>
+        {busy ? "Delegating…" : "Delegate"}
+      </Button>
+    </div>
+  );
+}
+
+const LIST_PAGE = 250;
+
 function ReviewScreen() {
   const params = useSearchParams();
   const campaignId = params.get("campaign");
@@ -492,6 +627,13 @@ function ReviewScreen() {
   const editable = campaign !== null && campaign.status !== "completed";
   const items = useMemo(() => (campaign ? campaign.itemList.filter((i) => matchesItem(i, filter, query)) : []), [campaign, filter, query]);
   const current = campaign?.itemList.find((i) => i.id === selected) ?? items[0] ?? null;
+  // Large reviews (thousands of items) render in pages; the queue is risk-ranked, so the
+  // items that need attention are on the first page. The selected item is always shown.
+  const listKey = `${filter}\u0000${query}`;
+  const [paging, setPaging] = useState({ key: listKey, limit: LIST_PAGE });
+  const limit = paging.key === listKey ? paging.limit : LIST_PAGE; // a new filter starts again
+  const currentIndex = current ? items.findIndex((i) => i.id === current.id) : -1;
+  const shown = items.slice(0, Math.max(limit, currentIndex + 1));
   const currentId = current?.id ?? null;
   const targets = useMemo(() => (checked.size > 0 ? [...checked] : currentId ? [currentId] : []), [checked, currentId]);
   const anyPrivileged = useMemo(
@@ -645,7 +787,7 @@ function ReviewScreen() {
               <p className="text-[13px] text-text-secondary">No items match this filter.</p>
             ) : (
               <ul className="max-h-[70vh] divide-y divide-border-subtle overflow-y-auto rounded-[10px] border border-border-subtle" data-testid="review-items">
-                {items.map((item) => (
+                {shown.map((item) => (
                   <ItemRow
                     key={item.id}
                     item={item}
@@ -663,6 +805,13 @@ function ReviewScreen() {
                     }
                   />
                 ))}
+                {shown.length < items.length && (
+                  <li className="px-3 py-2.5">
+                    <button type="button" onClick={() => setPaging({ key: listKey, limit: limit + LIST_PAGE })} className="text-[13px] text-gold underline underline-offset-2">
+                      Show {Math.min(LIST_PAGE, items.length - shown.length)} more of {items.length - shown.length} remaining
+                    </button>
+                  </li>
+                )}
               </ul>
             )}
             {editable && <p className="text-[12px] text-text-muted">Shortcuts: K keep, R revoke, N needs info.</p>}
@@ -677,6 +826,23 @@ function ReviewScreen() {
                     Clear selection
                   </button>
                 </p>
+                {editable && (
+                  <WriteGate>
+                    <Delegate
+                      campaignId={campaign.id}
+                      itemIds={[...checked]}
+                      onDone={(result) => {
+                        if (typeof result === "string") {
+                          setMessage({ tone: "danger", text: result });
+                          return;
+                        }
+                        applied(result);
+                        setChecked(new Set());
+                        setMessage({ tone: "success", text: result.message });
+                      }}
+                    />
+                  </WriteGate>
+                )}
               </div>
             ) : (
               current && <ItemDetail campaign={campaign} item={current} />
@@ -696,6 +862,7 @@ function ReviewScreen() {
             )}
           </div>
         </div>
+        <Quality campaign={campaign} refreshKey={JSON.stringify(campaign.progress)} onMessage={(text) => setMessage({ tone: "success", text })} />
         {editable && (
           <WriteGate>
             <Sheets campaign={campaign} onImported={applied} />

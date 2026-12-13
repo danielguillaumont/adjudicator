@@ -34,7 +34,6 @@ import argparse
 import importlib.util
 import json
 import random
-import shutil
 import sys
 import uuid
 from datetime import UTC, datetime, timedelta
@@ -798,6 +797,89 @@ class Tenant:
                 delegated="User.Read" if index % 4 == 0 else None,
             )
 
+    # ------------------------------------------------------------ review labels
+
+    def review_labels(self) -> dict[str, Any]:
+        """What a careful reviewer should act on, from the story (v4 M4).
+
+        Written from what was planted, not from Adjudicator's rules, so the risk
+        ranking can be measured against it. "Act" means change it or scrutinise it:
+        every grant of a disabled or idle (90+ days, known) account, and the grants
+        that make up a planted tier-0 route or separation-of-duties conflict.
+        Everything else in a full review is labelled fine, including the decoys and
+        the break-glass accounts.
+        """
+        principals = []
+        for user in sorted(self.users, key=lambda u: u["id"]):
+            activity = user.get("signInActivity")
+            last = (
+                datetime.fromisoformat(activity["lastSignInDateTime"].replace("Z", "+00:00"))
+                if activity
+                else None
+            )
+            if not user["accountEnabled"]:
+                principals.append(
+                    {"objectId": user["id"], "name": user["displayName"], "why": "disabled"}
+                )
+            elif last is not None and (TAKEN - last).days >= 90:
+                principals.append(
+                    {"objectId": user["id"], "name": user["displayName"], "why": "idle 90+ days"}
+                )
+        sp_ids = {sp["displayName"]: sp["id"] for sp in self.service_principals}
+        group_ids = self.group_by_name
+
+        def person(name: str) -> str:
+            return self.uid(name)
+
+        route = "planted tier-0 route"
+        conflict = "planted separation-of-duties conflict"
+        grants = [
+            (group_ids["Tier-0 admins"], "Tier-0 admins", "Global Administrator", route),
+            (person("Teo Ravensworth"), "Teo Ravensworth", "Tier-0 admins", route),
+            (person("Ines Wakefield"), "Ines Wakefield", "Tier-0 admins", route),
+            (person("Noor Halloran"), "Noor Halloran", "Tier-0 admins", route),
+            (person("Orla Draycott"), "Orla Draycott", "Global Administrator", route),
+            (
+                person("Cyrus Petrakis"),
+                "Cyrus Petrakis",
+                "Privileged Authentication Administrator",
+                route,
+            ),
+            (person("Lumi Szabo"), "Lumi Szabo", "Privileged Role Administrator", route),
+            (person("Lumi Szabo"), "Lumi Szabo", "Cloud Application Administrator", conflict),
+            (person("Kasia Montague"), "Kasia Montague", "Application Administrator", route),
+            (
+                sp_ids["Directory Sync Helper"],
+                "Directory Sync Helper",
+                "Microsoft Graph: RoleManagement.ReadWrite.Directory",
+                route,
+            ),
+            (
+                sp_ids["Automation Runner"],
+                "Automation Runner",
+                "Microsoft Graph: AppRoleAssignment.ReadWrite.All",
+                route,
+            ),
+            (
+                sp_ids["Legacy HR Connector"],
+                "Legacy HR Connector",
+                "Microsoft Graph: Application.ReadWrite.All",
+                route,
+            ),
+            (person("Mira Castellan"), "Mira Castellan", "Payments - submit", conflict),
+            (person("Mira Castellan"), "Mira Castellan", "Payments - approve", conflict),
+        ]
+        return {
+            "about": (
+                "Fictional review labels for Pemberton Logistics. act = a careful reviewer "
+                "should change or scrutinise the grant; everything else is fine."
+            ),
+            "actOnEveryGrantOf": principals,
+            "actOnGrant": [
+                {"objectId": o, "name": n, "resource": r, "why": w} for o, n, r, w in grants
+            ],
+        }
+
     # -------------------------------------------------------------- expected
 
     def write_expected(self) -> None:
@@ -1044,10 +1126,14 @@ def _write(path: Path, data: Any) -> None:
     )
 
 
+GENERATED = ("snapshot.json", "story.json", "expected.json", "review-labels.json")
+
+
 def generate(out: Path) -> dict[str, Any]:
     tenant = build()
-    if out.exists():
-        shutil.rmtree(out)
+    # Replace only the generated files: README.md is written by hand.
+    for name in GENERATED:
+        (out / name).unlink(missing_ok=True)
     story = {
         "tenant": {"displayName": TENANT_NAME, "primaryDomain": DOMAIN, "tenantGuid": TENANT_ID},
         "snapshots": [{"path": "snapshot.json", "takenAt": iso(TAKEN)}],
@@ -1063,6 +1149,11 @@ def generate(out: Path) -> dict[str, Any]:
     }
     _write(out / "snapshot.json", record(tenant))
     _write(out / "story.json", story)
+    (out / "review-labels.json").write_text(
+        json.dumps(tenant.review_labels(), indent=1, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     (out / "expected.json").write_text(
         json.dumps(tenant.expected, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )

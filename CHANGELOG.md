@@ -18,6 +18,17 @@
 - `adj sod test` checks each rule's expected matches against a fictional fixture; `adj sod list`.
 - Access reviews flag both sides of a conflict (`sod_conflict`). Writs carry `identity/sod.json` and `identity/tier0.json`.
 
+### v4 M4: Risk-ranked reviews
+- **Every review item has a risk level** (High, Elevated, Routine) with the reasons and their points: tier-0 roles and paths, disabled or idle accounts, separation-of-duties conflicts, standing privileged access, guests, ownerless apps. The queue puts High first; reviewer sheets carry a Risk column. Not a probability, and unknown sign-in never counts (ADR 0032, `docs/risk.md`).
+- Measured against fictional review labels for the Pemberton tenant: 98.8 % precision and 100 % recall on 6,611 items, published with what that does and doesn't show.
+
+### v4 M5: Review-quality evidence
+- **Review quality on every access review:** per reviewer, decisions, kept and revoked, bulk and sheet use, and pace, from the ledger. Named flags (kept everything, fast, mostly bulk, high-risk kept in bulk) and a **possible rubber stamp** with the rules that fired. Evidence, never a penalty (ADR 0033, `docs/review-quality.md`).
+- Grants kept by the same reviewer three or more reviews running are noted.
+- **Delegate** undecided items to another reviewer and **record reminders**, both ledgered.
+- Completed-review reports are now `adjudicator.access-review.v2`, with risk levels and the quality summary; writs list each review in the period with its flags.
+- **Fixed:** on narrow screens the top bar could push past the edge with a long section name.
+
 ## v3.0.0 — "Notarised" (released 2026-12-13)
 
 Proof that doesn't depend on trusting the owner: Merkle checkpoints, independent timestamps, writs that verify themselves in a browser, OSCAL in and out, and auditors' request lists answered from the ledger.

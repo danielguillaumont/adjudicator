@@ -22,6 +22,38 @@ ADJ_BENCH_DATABASE_URL=postgresql+psycopg://postgres:x@127.0.0.1:55440/adj_bench
 | `ADJ_BENCH_DATABASE_URL` | SQLite in the temp folder | Use an empty PostgreSQL database instead (its tables are dropped first) |
 | `ADJ_BENCH_OUT` | `bench-results.json` | Where the JSON result goes |
 
+## v4 bar: a 2,000-identity tenant
+
+`scripts/bench/identity_2k.py` replays the fictional Pemberton Logistics tenant (1,852 members, 150 guests, 291 groups, 151 service principals, PIM) through the real collector into a fresh database, then runs v4's analysis, a full risk-ranked access review of every grant, and a writ. The browser timing uses `apps/web/e2e/bench-review.spec.ts` with the saved review response.
+
+```powershell
+python scripts/bench/identity_2k.py
+$env:ADJ_BENCH_DUMP_REVIEW = "review.json"; python scripts/bench/identity_2k.py
+cd apps/web; $env:ADJ_BENCH_REVIEW_JSON = "..\..\review.json"; npx playwright test --project=e2e e2e/bench-review.spec.ts
+```
+
+```bash
+python scripts/bench/identity_2k.py
+ADJ_BENCH_DUMP_REVIEW=review.json python scripts/bench/identity_2k.py
+cd apps/web && ADJ_BENCH_REVIEW_JSON=../../review.json npx playwright test --project=e2e e2e/bench-review.spec.ts
+```
+
+Measured 2026-12-13 on a 2-CPU Linux x86_64 cloud runner, Python 3.12.13:
+
+| Measure | SQLite | PostgreSQL 16 | Target |
+| --- | --- | --- | --- |
+| Collect and store the snapshot (recorded responses replayed) | 780 ms | 1.4 s | **≤ 10 s** |
+| Workload identities (151 service principals) | 12 ms | 13 ms |  |
+| Paths to tier 0 (16 holders found) | 305 ms | 338 ms |  |
+| Separation of duties (4 rules, 2 matches) | 374 ms | 350 ms |  |
+| Full access review, every grant ranked (6,611 items) | 1.8 s | 3.4 s | **≤ 15 s** |
+| Review screen's API response (6,611 items, 4.6 MB) | 881 ms | 984 ms | **≤ 3 s** |
+| Paths to tier 0 API | 412 ms | 293 ms |  |
+| 30-day writ with workloads, tier 0 and separation of duties | 795 ms | 1.0 s |  |
+| Review screen ready in Chrome (6,611 items; the first 250 rendered, risk-ranked) | 0.99 s | | **≤ 3 s** |
+
+Before paging, rendering all 6,611 rows took 7.8 s; the screen now renders 250 at a time ("Show 250 more"), and the selected item is always shown.
+
 ## v3 bar: the same year, with checkpoints, proofs and timestamps
 
 The year above, then a checkpoint over every entry, an inclusion proof for the middle entry, a timestamp from the in-process demo TSA (no network), the ledger verified again (now also recomputing the checkpoint's Merkle root), and a 90-day NIST CSF 2.0 writ for one tenant with every entry proven.

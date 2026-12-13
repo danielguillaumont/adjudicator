@@ -106,7 +106,7 @@ def test_xlsx_has_a_decision_dropdown_and_instructions() -> None:
         sheet = archive.read("xl/worksheets/sheet1.xml").decode()
         help_sheet = archive.read("xl/worksheets/sheet2.xml").decode()
     assert '<formula1>"keep,revoke,needs info"</formula1>' in sheet
-    assert 'sqref="I2:I4"' in sheet
+    assert 'sqref="J2:J4"' in sheet
     assert "Campaign: Q4 review. Please return it by 31 Oct 2026." in help_sheet
     assert "<f>" not in sheet  # no formulas, ever
 
@@ -115,7 +115,9 @@ def test_an_excel_resave_with_shared_strings_is_read() -> None:
     """Excel rewrites inline strings into sharedStrings.xml; the reader handles both."""
     original = rows(n=2)
     table = [[h for _, h in COLUMNS], *[r.cells() for r in original]]
-    table[1][8], table[1][9] = "revoke", "Left in June."
+    keys = [key for key, _ in COLUMNS]
+    table[1][keys.index("decision")] = "revoke"
+    table[1][keys.index("justification")] = "Left in June."
     strings: list[str] = []
     cells = []
     for r, line in enumerate(table, start=1):
