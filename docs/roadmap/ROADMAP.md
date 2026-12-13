@@ -60,7 +60,7 @@ Full plan: `docs/roadmap/v3-plan.md`. Released as v3.0.0 (2026-12-13).
 - Bars: OSCAL outputs validate in CI; in-browser verification matches `verify.py` on every sample writ; tamper tests for proofs and tokens.
 
 ### v4 "Blood Oath": Excommunicado grows into identity governance
-Full plan: `docs/roadmap/v4-plan.md` (written; M0 next).
+Full plan: `docs/roadmap/v4-plan.md`. Released as v4.0.0.
 - **Workload identities:** service principals and app registrations with permission risk tiers (for example `RoleManagement.ReadWrite.Directory`, `Mail.ReadWrite`, `Application.ReadWrite.All`), owners, unused apps where sign-in data exists, secrets vs certificates, federated credentials.
 - **Path to Global Admin:** a graph of who can become a Global Admin or another tier-0 role: role-assignable groups, group owners, app owners holding privileged app permissions, PIM-eligible assignments. Visual and exportable. Read-only.
 - **Separation-of-duties rules as data** (TOML): toxic role combinations raise findings that feed reviews.
@@ -69,6 +69,7 @@ Full plan: `docs/roadmap/v4-plan.md` (written; M0 next).
 - Bars: a 2,000-user fictional tenant fixture; labelled recommendation set with measured precision and recall; graph-path tests on hand-built tier-0 scenarios.
 
 ### v5 "Rules of the Table": your own checks, as data
+Full plan: `docs/roadmap/v5-plan.md` (written; M0 next).
 - **Custom checks as TOML/YAML** over collected data (identity snapshots, TCM snapshots, scanner results): fixed operators, no code execution, an `expect` block with records that must and must not match, `adj checks test`.
 - **Graph-native evidence the scanners skip:** Conditional Access policy snapshots with a human-readable diff, authentication methods policy, Microsoft Secure Score history as trend evidence.
 - **Evidence-as-code (GitOps):** mappings, exceptions, freshness windows and custom checks live in a Git repo; `adj policy sync` applies them, and the PR history becomes change-control evidence.
