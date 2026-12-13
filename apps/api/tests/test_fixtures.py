@@ -21,6 +21,7 @@ COMMITTED = FIXTURES / "harbourline"
 SAMPLE_TENANT = "ca08493a-c9c8-4db0-a9e8-d3b4bafac269"  # CISA's sample tenant, must never appear
 
 EMAIL = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
+CIS_REFS = re.compile(r'"CIS-[\d.]+":\s*\[[^\]]*\]')
 IPV4 = re.compile(r"\b(\d{1,3}(?:\.\d{1,3}){3})(?:/\d+)?\b")
 IPV6 = re.compile(r"\b([0-9a-f]{1,4}(?::[0-9a-f]{0,4}){2,7})(?:/\d+)?\b", re.I)
 DOC_NETS = [
@@ -214,7 +215,8 @@ def test_fixtures_contain_only_fictional_identifiers() -> None:
             assert domain.lower() in ALLOWED_EMAIL_DOMAINS or domain.lower().endswith(".example"), (
                 f"{name}: {domain}"
             )
-        for match in IPV4.findall(text):
+        # CIS control IDs such as 5.2.2.3 look like IPv4 addresses: skip the compliance lists.
+        for match in IPV4.findall(CIS_REFS.sub("", text)):
             if all(0 <= int(part) <= 255 for part in match.split(".")):
                 address = ipaddress.ip_address(match)
                 assert any(address in net for net in DOC_NETS), f"{name}: {match}"

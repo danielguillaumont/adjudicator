@@ -426,7 +426,10 @@ def write_larchmont(out: Path) -> dict[str, Any]:
         "events": [
             {
                 "day": LARCHMONT_BREAKGLASS_FROM,
-                "what": "A new Conditional Access policy forgets the break-glass exclusion (MT.1005 fails).",
+                "what": (
+                    "A new Conditional Access policy forgets the break-glass exclusion "
+                    "(MT.1005 fails)."
+                ),
             },
             {
                 "day": LARCHMONT_MAESTER_DAYS[-1],
@@ -445,7 +448,8 @@ def write_ostrander(out: Path) -> dict[str, Any]:
     )
     for day in OSTRANDER_PROWLER_DAYS:
         records = [prowler_finding(check, day, i) for i, check in enumerate(PROWLER_CHECKS)]
-        rel = f"prowler/prowler-output-{OSTRANDER['primary_domain']}-{day_at(day, 8, 15).strftime('%Y%m%d%H%M%S')}.ocsf.json"
+        stamp = day_at(day, 8, 15).strftime("%Y%m%d%H%M%S")
+        rel = f"prowler/prowler-output-{OSTRANDER['primary_domain']}-{stamp}.ocsf.json"
         digest = write_json(out / rel, records)
         files.append(
             {
@@ -480,7 +484,10 @@ def write_ostrander(out: Path) -> dict[str, Any]:
         "events": [
             {
                 "day": 1,
-                "what": "Legacy authentication stays allowed for shop-floor scanners (MT.1009, MT.1033 and Prowler fail).",
+                "what": (
+                    "Legacy authentication stays allowed for shop-floor scanners "
+                    "(MT.1009, MT.1033 and Prowler fail)."
+                ),
             },
             {
                 "day": OSTRANDER_PRIV_FROM,
