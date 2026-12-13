@@ -68,6 +68,7 @@ ENTRY_TYPES: Final = {
     "tcm.drift_gone": "Configuration drift no longer reported",
     "tcm.baseline_changed": "TCM baseline changed",
     "ledger.checkpoint": "Checkpoint (Merkle tree head)",
+    "ledger.timestamped": "Checkpoint timestamped (RFC 3161)",
 }
 
 

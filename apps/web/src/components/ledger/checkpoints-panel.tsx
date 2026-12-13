@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/buttons";
 import { SectionTitle } from "@/components/ui/page";
 import { WriteGate } from "@/components/ui/write-gate";
-import { type CheckpointList, createCheckpoint, getCheckpoints } from "@/lib/ledger";
+import { type CheckpointList, createCheckpoint, createTimestamp, getCheckpoints } from "@/lib/ledger";
 import { formatUtc, shortHash } from "@/lib/runs-format";
 
 type Load = { state: "loading" } | { state: "ready"; data: CheckpointList } | { state: "error"; message: string };
@@ -44,8 +44,26 @@ export function CheckpointsPanel({ onCreated }: { onCreated: () => void }) {
     }
   }
 
+  async function stamp() {
+    setBusy(true);
+    setNote(null);
+    try {
+      const made = await createTimestamp();
+      setNote(`Checkpoint ${made.checkpointSeq} timestamped by ${made.tsa} at ${formatUtc(made.genTime)}.`);
+      refresh();
+      onCreated();
+    } catch (error) {
+      setNote((error as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const list = load.state === "ready" ? load.data.checkpoints : [];
   const latest = list.length ? list[list.length - 1] : null;
+  const stamps = load.state === "ready" ? (load.data.timestamps ?? []) : [];
+  const lastStamp = stamps.length ? stamps[stamps.length - 1] : null;
+  const stampsOn = load.state === "ready" && Boolean(load.data.timestampsEnabled);
   return (
     <section aria-labelledby="checkpoints-title" className="mb-6">
       <SectionTitle aside="Merkle tree heads (RFC 9162)">
@@ -70,12 +88,25 @@ export function CheckpointsPanel({ onCreated }: { onCreated: () => void }) {
               </p>
             </>
           )}
+          {lastStamp && (
+            <p className={lastStamp.verified ? "text-success-text" : "text-danger-text"}>
+              {lastStamp.verified ? "✓" : "✕"} Checkpoint {lastStamp.checkpointSeq} timestamped by {lastStamp.tsa} at{" "}
+              {formatUtc(lastStamp.genTime)} (RFC 3161){lastStamp.verified ? ", verified offline." : `: ${lastStamp.message}`}
+            </p>
+          )}
           {note && <p role="status">{note}</p>}
         </div>
         <WriteGate>
-          <Button onClick={create} disabled={busy}>
-            {busy ? "Creating…" : "Create checkpoint"}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={create} disabled={busy}>
+              {busy ? "Working…" : "Create checkpoint"}
+            </Button>
+            {stampsOn && (
+              <Button onClick={stamp} disabled={busy} title="Sends only the checkpoint's 32-byte hash to your TSA">
+                Get a timestamp
+              </Button>
+            )}
+          </div>
         </WriteGate>
       </div>
     </section>

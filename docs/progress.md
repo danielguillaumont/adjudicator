@@ -566,3 +566,9 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 **Delivered:** `merkle.py` (RFC 9162 §2.1 tree, inclusion and consistency proofs and their verification, pure), with exhaustive small-size and Hypothesis tamper tests. `checkpoints.py`: a checkpoint is a `ledger.checkpoint` entry with tree size and root; inclusion and consistency proofs from the database; `verify_entries` recomputes every checkpoint root (a validly signed but wrong checkpoint fails). CLI `adj ledger checkpoint|proof`, API routes, a Checkpoints panel on the Ledger screen, and the demo seed ends with a checkpoint. ADR 0023 (deviation: no automatic checkpoint per import; at writ export from M3 instead).
 
 **Known gaps:** checkpoints aren't independently timestamped yet (M2). Proof generation rebuilds the tree from the database each time (fast at this scale; measured in the v3 bars).
+
+### v3 M2: Independent timestamps (2026-12-13)
+
+**Delivered:** `der.py` (bounded DER reader/writer, standard library), `timestamps.py` (TimeStampReq, TimeStampResp parsing, full offline verification: imprint, nonce, signed attributes, ESS binding, RSA/ECDSA/Ed25519 signature, time-stamping EKU, validity at genTime, chain to configured roots), `timestamping.py` (timestamp a checkpoint, verify every stored token), `demo_tsa.py` (fictional in-process TSA). CLI `adj ledger timestamp|verify-timestamps`, `POST /api/ledger/timestamps`, timestamps in `GET /api/ledger/checkpoints`, the Ledger screen's **Get a timestamp** (only with a TSA set). Settings `ADJ_TSA_URL`, `ADJ_TSA_ROOTS`, `ADJ_TSA_TIMEOUT_SECONDS`. The demo seed timestamps its checkpoint with the fictional TSA. Cross-checked locally against real Sigstore-staging and IdenTrust tokens. ADR 0024, `docs/timestamps.md`, threat model boundary 7.
+
+**Known gaps:** SHA-256 imprints only; no RSASSA-PSS; no revocation checking of TSA certificates (validity at genTime and the chain only).

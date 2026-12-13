@@ -325,6 +325,46 @@ def _cmd_ledger_proof(args: argparse.Namespace) -> int:
     return 0 if checkpoints.verify_inclusion_document(proof) else 1
 
 
+def _cmd_ledger_timestamp(args: argparse.Namespace) -> int:
+    from adjudicator import checkpoints, timestamping
+    from adjudicator import timestamps as ts
+    from adjudicator.database import get_session_factory
+
+    with get_session_factory()() as session:
+        try:
+            record = timestamping.timestamp_with_settings(
+                session, actor="cli", checkpoint_seq=args.checkpoint
+            )
+        except (
+            timestamping.TimestampingOff,
+            ts.TimestampError,
+            checkpoints.CheckpointProblem,
+        ) as error:
+            print(str(error), file=sys.stderr)
+            return 1
+    print(
+        f"Checkpoint {record.checkpoint_seq} timestamped by {record.tsa} at {record.gen_time} "
+        f"(ledger entry {record.seq})."
+    )
+    return 0
+
+
+def _cmd_ledger_verify_timestamps(_args: argparse.Namespace) -> int:
+    from adjudicator import timestamping
+    from adjudicator.database import get_session_factory
+
+    settings = get_settings()
+    roots = timestamping.configured_roots(settings.data_dir, settings.tsa_roots)
+    with get_session_factory()() as session:
+        results = timestamping.verify_all(session, settings.data_dir, roots)
+    if not results:
+        print("No timestamped checkpoints.")
+        return 0
+    for result in results:
+        print(f"{'ok    ' if result.ok else 'FAILED'} entry {result.seq}: {result.message}")
+    return 0 if all(r.ok for r in results) else 1
+
+
 def _cmd_ledger_key(_args: argparse.Namespace) -> int:
     from adjudicator.keys import public_key_id, public_key_pem
     from adjudicator.ledger import stored_public_key
@@ -1033,6 +1073,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--checkpoint", type=int, help="A checkpoint entry (default: the latest that covers it)."
     )
     proof.set_defaults(handler=_cmd_ledger_proof)
+    stamp = ledger_commands.add_parser(
+        "timestamp",
+        help="Get an RFC 3161 timestamp on the latest checkpoint (opt-in: ADJ_TSA_URL).",
+    )
+    stamp.add_argument("--checkpoint", type=int, help="A checkpoint entry (default: the latest).")
+    stamp.set_defaults(handler=_cmd_ledger_timestamp)
+    ledger_commands.add_parser(
+        "verify-timestamps", help="Re-verify every stored timestamp token offline."
+    ).set_defaults(handler=_cmd_ledger_verify_timestamps)
 
     export = commands.add_parser("export", help="Export evidence.")
     export_commands = export.add_subparsers(dest="export_command", required=True, metavar="WHAT")

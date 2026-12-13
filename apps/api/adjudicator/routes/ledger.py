@@ -11,7 +11,8 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from adjudicator import checkpoints
+from adjudicator import checkpoints, timestamping
+from adjudicator import timestamps as ts
 from adjudicator.config import get_settings
 from adjudicator.database import get_session
 from adjudicator.keys import public_key_id
@@ -31,6 +32,7 @@ from adjudicator.schemas import (
     LedgerPage,
     LedgerRow,
     LedgerVerifyResult,
+    TimestampRead,
 )
 from adjudicator.security import CLIENT_HEADER, actor_for
 
@@ -137,10 +139,46 @@ def _read(c: checkpoints.Checkpoint) -> CheckpointRead:
 
 @router.get("/checkpoints", response_model=CheckpointList)
 def list_checkpoints(session: SessionDep) -> CheckpointList:
-    """Signed Merkle tree heads over the ledger, oldest first."""
+    """Signed Merkle tree heads over the ledger, oldest first, with their RFC 3161
+    timestamps re-verified offline."""
+    settings = get_settings()
+    roots = timestamping.configured_roots(settings.data_dir, settings.tsa_roots)
+    records = {r.seq: r for r in timestamping.all_timestamps(session)}
+    checks = timestamping.verify_all(session, settings.data_dir, roots) if records else []
     return CheckpointList(
         algorithm=checkpoints.ALGORITHM,
         checkpoints=[_read(c) for c in checkpoints.all_checkpoints(session)],
+        timestamps=[
+            TimestampRead(
+                seq=check.seq,
+                checkpoint_seq=records[check.seq].checkpoint_seq,
+                tsa=records[check.seq].tsa,
+                gen_time=records[check.seq].gen_time,
+                verified=check.ok,
+                message=check.message,
+            )
+            for check in checks
+        ],
+        timestamps_enabled=bool(settings.tsa_url),
+    )
+
+
+@router.post("/timestamps", response_model=TimestampRead)
+def create_timestamp(session: SessionDep, client: ClientDep) -> TimestampRead:
+    """Timestamp the latest checkpoint with the configured TSA (opt-in; only a hash is sent)."""
+    try:
+        record = timestamping.timestamp_with_settings(session, actor=actor_for(client))
+    except timestamping.TimestampingOff as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
+    except (ts.TimestampError, checkpoints.CheckpointProblem) as error:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(error)) from None
+    return TimestampRead(
+        seq=record.seq,
+        checkpoint_seq=record.checkpoint_seq,
+        tsa=record.tsa,
+        gen_time=record.gen_time,
+        verified=True,
+        message="Verified when stored.",
     )
 
 

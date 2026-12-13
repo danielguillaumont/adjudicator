@@ -12,6 +12,10 @@
 - **Checkpoints:** signed Merkle tree heads over the ledger (RFC 9162). Prove one entry with a short inclusion proof instead of the whole ledger, and prove a later checkpoint extends an earlier one (ADR 0023).
 - `adj ledger checkpoint`, `adj ledger proof SEQ`, a Checkpoints panel on the Ledger screen, and API routes. `adj ledger verify` recomputes every checkpoint's root. The demo ends with a checkpoint.
 
+### v3 M2: Independent timestamps
+- **Opt-in RFC 3161 timestamps** on checkpoints from a TSA you choose (`ADJ_TSA_URL`, `ADJ_TSA_ROOTS`). Only the checkpoint's 32-byte hash is sent. Tokens are verified before they're stored and re-verified offline (`adj ledger timestamp`, `adj ledger verify-timestamps`, the Ledger screen) (ADR 0024, `docs/timestamps.md`).
+- The demo's checkpoint is timestamped by a fictional in-process TSA.
+
 ## v2.0.0 — "Many Witnesses" (released 2026-12-13)
 
 ### v2 M0: Roadmap mode

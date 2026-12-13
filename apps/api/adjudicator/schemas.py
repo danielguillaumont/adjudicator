@@ -1185,9 +1185,20 @@ class CheckpointRead(ApiModel):
     created: bool = False
 
 
+class TimestampRead(ApiModel):
+    seq: int
+    checkpoint_seq: int
+    tsa: str
+    gen_time: str
+    verified: bool
+    message: str
+
+
 class CheckpointList(ApiModel):
     algorithm: str
     checkpoints: list[CheckpointRead]
+    timestamps: list[TimestampRead] = Field(default_factory=list)
+    timestamps_enabled: bool = False
 
 
 class InclusionProof(ApiModel):
