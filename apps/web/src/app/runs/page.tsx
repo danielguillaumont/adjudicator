@@ -120,7 +120,7 @@ function RunsScreen() {
   const runId = params.get("run");
   const against = params.get("against") ?? undefined;
   const toolParam = params.get("tool");
-  const tool: Tool | undefined = toolParam === "maester" || toolParam === "scubagear" || toolParam === "prowler" ? toolParam : undefined;
+  const tool: Tool | undefined = toolParam === "maester" || toolParam === "scubagear" || toolParam === "prowler" || toolParam === "tcm" ? toolParam : undefined;
 
   const [runs, setRuns] = useState<Load<RunSummary[]>>({ state: "loading" });
   const [detail, setDetail] = useState<Load<RunDetail> | null>(null);
@@ -191,6 +191,7 @@ function RunsScreen() {
             <option value="maester">Maester</option>
             <option value="scubagear">ScubaGear</option>
             <option value="prowler">Prowler</option>
+            <option value="tcm">Microsoft TCM</option>
           </select>
           {runs.state === "loading" && <LoadingRows label="Loading runs" />}
           {runs.state === "error" && (

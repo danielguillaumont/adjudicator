@@ -13,7 +13,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pydantic.alias_generators import to_camel
 
-Tool = Literal["scubagear", "maester", "prowler", "manual"]
+Tool = Literal["scubagear", "maester", "prowler", "tcm", "manual"]
 Outcome = Literal["pass", "fail", "warn", "manual", "skipped", "error", "not_applicable"]
 MappingOrigin = Literal["curated", "ai_suggested", "owner"]
 MappingStatus = Literal["pending", "approved", "rejected"]
@@ -435,7 +435,7 @@ class FrameworkPostureRow(ApiModel):
 
 
 class ToolPostureRow(ApiModel):
-    tool: Literal["scubagear", "maester", "prowler"]
+    tool: Literal["scubagear", "maester", "prowler", "tcm"]
     latest_run_id: uuid.UUID | None
     latest_executed_at: datetime | None
     tool_version: str | None
@@ -448,7 +448,7 @@ class ToolPostureRow(ApiModel):
 class DriftRow(ApiModel):
     check_ref: str
     title: str
-    tool: Literal["scubagear", "maester", "prowler"]
+    tool: Literal["scubagear", "maester", "prowler", "tcm"]
     before: Outcome
     after: Outcome
     regression: bool
@@ -1065,3 +1065,37 @@ class AlertDeliveryResult(ApiModel):
     alert_count: int
     http_status: int | None
     error: str | None
+
+
+class ConfigDriftRead(ApiModel):
+    id: uuid.UUID
+    drift_uid: str
+    monitor_uid: str
+    monitor_name: str | None = None
+    resource_type: str
+    resource_name_redacted: str
+    instance_redacted: dict[str, Any]
+    properties_redacted: list[Any]
+    first_reported_at: datetime | None
+    first_seen_at: datetime
+    last_seen_at: datetime
+    status: Literal["active", "fixed", "gone"]
+    resolved_at: datetime | None
+    last_run_id: uuid.UUID
+
+
+class TcmMonitorRead(ApiModel):
+    monitor_uid: str
+    display_name: str
+    status: str
+    baseline_fingerprint: str | None
+    baseline_changed_at: datetime | None
+    first_seen_at: datetime
+    last_seen_at: datetime
+
+
+class ConfigDriftList(ApiModel):
+    tenant: TenantRead | None
+    monitors: list[TcmMonitorRead]
+    drifts: list[ConfigDriftRead]
+    counts: dict[str, int]

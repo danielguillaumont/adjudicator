@@ -1,0 +1,182 @@
+{
+ "schema": "adjudicator.tcm-raw/1",
+ "collector": "graph-tcm/1",
+ "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+ "takenAt": "2026-10-04T06:30:00Z",
+ "monitors": [
+  {
+   "id": "4ae1f362-f221-54d2-9be5-789b1a0beb2e",
+   "displayName": "Identity baseline",
+   "description": "Identity baseline (fictional)",
+   "status": "active",
+   "mode": "monitorOnly",
+   "monitorRunFrequencyInHours": 6,
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "createdDateTime": "2026-09-20T14:00:00.0000000Z",
+   "lastModifiedDateTime": "2026-09-20T14:00:00.0000000Z",
+   "inactivationReason": null,
+   "parameters": {},
+   "baseline": {
+    "id": "7969214e-ae90-555a-b7f6-ce9b18da0fc8",
+    "displayName": "Identity baseline baseline",
+    "description": "Fictional baseline for the Harbourline demo.",
+    "parameters": [],
+    "resources": [
+     {
+      "displayName": "Require MFA for all users",
+      "resourceType": "microsoft.entra.conditionalaccesspolicy",
+      "properties": {
+       "DisplayName": "Require MFA for all users",
+       "State": "Enabled",
+       "Ensure": "Present"
+      }
+     },
+     {
+      "displayName": "Block legacy authentication",
+      "resourceType": "microsoft.entra.conditionalaccesspolicy",
+      "properties": {
+       "DisplayName": "Block legacy authentication",
+       "State": "Enabled",
+       "ExcludeGroups": [],
+       "Ensure": "Present"
+      }
+     },
+     {
+      "displayName": "Authentication methods policy",
+      "resourceType": "microsoft.entra.authenticationmethodpolicy",
+      "properties": {
+       "Id": "authenticationMethodsPolicy",
+       "RegistrationEnforcement": "enabled"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "9e457ff5-8dc7-533b-86fa-9912a0377a24",
+   "displayName": "Exchange baseline",
+   "description": "Exchange baseline (fictional)",
+   "status": "active",
+   "mode": "monitorOnly",
+   "monitorRunFrequencyInHours": 6,
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "createdDateTime": "2026-09-20T14:00:00.0000000Z",
+   "lastModifiedDateTime": "2026-09-20T14:00:00.0000000Z",
+   "inactivationReason": null,
+   "parameters": {},
+   "baseline": {
+    "id": "22385af1-3a39-57a5-9052-5204fd983bc5",
+    "displayName": "Exchange baseline baseline",
+    "description": "Fictional baseline for the Harbourline demo.",
+    "parameters": [],
+    "resources": [
+     {
+      "displayName": "Accepted domain",
+      "resourceType": "microsoft.exchange.accepteddomain",
+      "properties": {
+       "Identity": "harbourline.example",
+       "DomainType": "Authoritative",
+       "Ensure": "Present"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "monitoringResults": [
+  {
+   "id": "95c85160-a3f1-5086-a987-8b7dc1182c19",
+   "monitorId": "4ae1f362-f221-54d2-9be5-789b1a0beb2e",
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "runInitiationDateTime": "2026-10-04T06:00:00.0000000Z",
+   "runCompletionDateTime": "2026-10-04T06:01:00.0000000Z",
+   "runStatus": "successful",
+   "driftsCount": 0
+  },
+  {
+   "id": "e6a9be36-b9ec-5d95-85e4-a4347b0a5cb6",
+   "monitorId": "9e457ff5-8dc7-533b-86fa-9912a0377a24",
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "runInitiationDateTime": "2026-10-04T06:00:00.0000000Z",
+   "runCompletionDateTime": "2026-10-04T06:01:00.0000000Z",
+   "runStatus": "successful",
+   "driftsCount": 0
+  },
+  {
+   "id": "57e89912-cadc-5a2c-99de-4ead99433859",
+   "monitorId": "4ae1f362-f221-54d2-9be5-789b1a0beb2e",
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "runInitiationDateTime": "2026-10-04T00:00:00.0000000Z",
+   "runCompletionDateTime": "2026-10-04T00:01:00.0000000Z",
+   "runStatus": "successful",
+   "driftsCount": 0
+  },
+  {
+   "id": "30a29d5c-2a31-50de-8a85-19557c8364be",
+   "monitorId": "9e457ff5-8dc7-533b-86fa-9912a0377a24",
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "runInitiationDateTime": "2026-10-04T00:00:00.0000000Z",
+   "runCompletionDateTime": "2026-10-04T00:01:00.0000000Z",
+   "runStatus": "successful",
+   "driftsCount": 0
+  },
+  {
+   "id": "39b771c6-2123-591b-be59-6491551fa7a9",
+   "monitorId": "4ae1f362-f221-54d2-9be5-789b1a0beb2e",
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "runInitiationDateTime": "2026-10-03T18:00:00.0000000Z",
+   "runCompletionDateTime": "2026-10-03T18:01:00.0000000Z",
+   "runStatus": "successful",
+   "driftsCount": 0
+  },
+  {
+   "id": "6e536b9c-806f-5ad9-a525-62e79ac56d55",
+   "monitorId": "9e457ff5-8dc7-533b-86fa-9912a0377a24",
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "runInitiationDateTime": "2026-10-03T18:00:00.0000000Z",
+   "runCompletionDateTime": "2026-10-03T18:01:00.0000000Z",
+   "runStatus": "successful",
+   "driftsCount": 0
+  },
+  {
+   "id": "ac9772ed-01db-5665-b28c-9bd8321e621c",
+   "monitorId": "4ae1f362-f221-54d2-9be5-789b1a0beb2e",
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "runInitiationDateTime": "2026-10-03T12:00:00.0000000Z",
+   "runCompletionDateTime": "2026-10-03T12:01:00.0000000Z",
+   "runStatus": "successful",
+   "driftsCount": 0
+  },
+  {
+   "id": "36b52d63-fe05-55c5-8461-37fd1c02dea4",
+   "monitorId": "9e457ff5-8dc7-533b-86fa-9912a0377a24",
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "runInitiationDateTime": "2026-10-03T12:00:00.0000000Z",
+   "runCompletionDateTime": "2026-10-03T12:01:00.0000000Z",
+   "runStatus": "successful",
+   "driftsCount": 0
+  }
+ ],
+ "drifts": [
+  {
+   "id": "0266432d-5c9d-591d-b52c-a59a93bf2a83",
+   "monitorId": "4ae1f362-f221-54d2-9be5-789b1a0beb2e",
+   "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "resourceType": "microsoft.entra.conditionalaccesspolicy",
+   "baselineResourceDisplayName": "Require MFA for all users",
+   "firstReportedDateTime": "2026-10-01T00:04:00.0000000Z",
+   "status": "fixed",
+   "resourceInstanceIdentifier": {
+    "DisplayName": "Require MFA for all users"
+   },
+   "driftedProperties": [
+    {
+     "propertyName": "State",
+     "currentValue": "Disabled",
+     "desiredValue": "Enabled"
+    }
+   ]
+  }
+ ],
+ "missing": []
+}

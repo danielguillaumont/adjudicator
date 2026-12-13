@@ -24,7 +24,7 @@ export type MappingRow = {
   id: string;
   checkRef: string;
   checkTitle: string;
-  tool: "scubagear" | "maester" | "prowler" | "manual";
+  tool: "scubagear" | "maester" | "prowler" | "tcm" | "manual";
   framework: string;
   frameworkName: string;
   controlRef: string;

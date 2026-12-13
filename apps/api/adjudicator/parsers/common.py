@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from typing import Any, Final, Literal
 
 Outcome = Literal["pass", "fail", "warn", "manual", "skipped", "error", "not_applicable"]
-ToolName = Literal["scubagear", "maester", "prowler"]
+ToolName = Literal["scubagear", "maester", "prowler", "tcm"]
 
 MAX_UPLOAD_BYTES: Final = 50 * 1024 * 1024
 MAX_JSON_DEPTH: Final = 64

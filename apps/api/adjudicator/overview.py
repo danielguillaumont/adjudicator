@@ -30,7 +30,7 @@ DRIFT_LIMIT: Final = 12
 EXPIRY_HORIZON_DAYS: Final = 30
 TOOLS: Final = ("maester", "scubagear")
 # Optional sources: shown only for tenants that have runs from them.
-OPTIONAL_TOOLS: Final = ("prowler",)
+OPTIONAL_TOOLS: Final = ("prowler", "tcm")
 
 
 @dataclass

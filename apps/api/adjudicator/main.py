@@ -22,6 +22,7 @@ from adjudicator.routes import (
     ledger,
     overview,
     runs,
+    tcm,
     writs,
 )
 from adjudicator.security import (
@@ -74,6 +75,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(collection.router)
     app.include_router(alerts.router)
+    app.include_router(tcm.router)
     return app
 
 

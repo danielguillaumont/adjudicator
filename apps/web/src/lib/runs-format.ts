@@ -2,7 +2,7 @@
  * Pure helpers for collection runs and uploads. No imports, so Node's test
  * runner can load this file directly.
  */
-export type Tool = "scubagear" | "maester" | "prowler";
+export type Tool = "scubagear" | "maester" | "prowler" | "tcm";
 export type Outcome = "pass" | "fail" | "warn" | "manual" | "skipped" | "error" | "not_applicable";
 
 export const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
@@ -11,6 +11,7 @@ export const TOOLS: Record<Tool, { label: string; file: string }> = {
   scubagear: { label: "ScubaGear", file: "ScubaResults_<id>.json from the ScubaGear output folder" },
   maester: { label: "Maester", file: "TestResults-<date>.json written by Invoke-Maester" },
   prowler: { label: "Prowler", file: "the .ocsf.json file from prowler m365 -M json-ocsf" },
+  tcm: { label: "Microsoft TCM", file: "a collection saved by adj collect tcm --save" },
 };
 
 /** Display order: what needs attention first. */

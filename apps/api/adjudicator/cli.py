@@ -518,6 +518,93 @@ def _cmd_import_identity(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_collect_tcm(args: argparse.Namespace) -> int:
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.graph_auth import (
+        SignInProblem,
+        certificate_token_provider,
+        device_code_token_provider,
+    )
+    from adjudicator.graph_client import GraphClient, GraphError
+    from adjudicator.importer import ImportRefused, import_run
+    from adjudicator.parsers import ParseError
+    from adjudicator.tcm_collect import PERMISSION, collect
+
+    settings = get_settings()
+    client_id = args.client_id or settings.graph_client_id
+    if not client_id:
+        print(
+            "error: no app (client) ID. Pass --client-id or set ADJ_GRAPH_CLIENT_ID "
+            "(see docs/tcm.md).",
+            file=sys.stderr,
+        )
+        return 2
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        if not tenant.tenant_guid:
+            print(
+                f"error: {tenant.display_name} has no Microsoft tenant ID yet. Import a Maester "
+                "or ScubaGear run for it first, so the tenant ID is known.",
+                file=sys.stderr,
+            )
+            return 2
+        if tenant.is_demo:
+            print(
+                "error: the demo tenant is fictional; there is nothing to collect.", file=sys.stderr
+            )
+            return 2
+        try:
+            if args.device_code:
+                provider = device_code_token_provider(
+                    tenant=tenant.tenant_guid,
+                    client_id=client_id,
+                    scopes=(f"https://graph.microsoft.com/{PERMISSION}",),
+                )
+            else:
+                certificate = args.certificate or settings.graph_certificate
+                if certificate is None:
+                    print(
+                        "error: pass --certificate PATH (a PEM with the private key and "
+                        "certificate) or --device-code. Client secrets are not supported.",
+                        file=sys.stderr,
+                    )
+                    return 2
+                provider = certificate_token_provider(
+                    tenant=tenant.tenant_guid, client_id=client_id, certificate=Path(certificate)
+                )
+            with GraphClient(provider) as client:
+                raw = collect(client, tenant_guid=tenant.tenant_guid)
+        except (SignInProblem, GraphError) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        data = json.dumps(raw, indent=1).encode("utf-8")
+        if args.save:
+            Path(args.save).write_bytes(data)
+            print(f"Saved the raw TCM collection (not redacted) to {args.save}.")
+        try:
+            outcome = import_run(
+                session,
+                tool="tcm",
+                data=data,
+                data_dir=settings.data_dir,
+                tenant_id=tenant.id,
+                actor="owner via CLI",
+            )
+        except (ParseError, ImportRefused) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        for item in raw.get("missing") or []:
+            print(f"missing  {item.get('section')}: {item.get('reason')}", file=sys.stderr)
+        print(outcome.message)
+        _alert_after(session, tenant)
+    return 0
+
+
 def _alert_after(session: Any, tenant: Any) -> None:
     from adjudicator.alerts_store import dispatch_quietly
 
@@ -864,6 +951,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     identity.add_argument("--save", help="Also save the raw snapshot (NOT redacted) to this file.")
     identity.set_defaults(handler=_cmd_collect_identity)
+    tcm_collect = collect_commands.add_parser(
+        "tcm",
+        help="Collect Microsoft TCM monitors, baselines and configuration drifts.",
+        description="Read-only (ConfigurationMonitoring.Read.All). Keeps drifts after "
+        "Microsoft deletes them. See docs/tcm.md.",
+    )
+    tcm_collect.add_argument("--tenant", help="Tenant id or primary domain. Default: the only one.")
+    tcm_collect.add_argument("--client-id", help="App (client) ID. Default: ADJ_GRAPH_CLIENT_ID.")
+    tcm_sign_in = tcm_collect.add_mutually_exclusive_group()
+    tcm_sign_in.add_argument(
+        "--certificate",
+        help="PEM with private key and certificate. Default: ADJ_GRAPH_CERTIFICATE.",
+    )
+    tcm_sign_in.add_argument(
+        "--device-code", action="store_true", help="Sign in with your own account in a browser."
+    )
+    tcm_collect.add_argument("--save", help="Also save the raw collection (NOT redacted) here.")
+    tcm_collect.set_defaults(handler=_cmd_collect_tcm)
 
     identity_tools = commands.add_parser("identity", help="Identity snapshots (local tools).")
     identity_commands = identity_tools.add_subparsers(

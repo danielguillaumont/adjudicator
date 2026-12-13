@@ -7,6 +7,7 @@ resolve the tenant -> idempotency check by SHA-256 -> store the raw artifact
 
 from __future__ import annotations
 
+import json
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -208,6 +209,17 @@ def _import_parsed(
             "outcomeCounts": dict(sorted(counts.items())),
         },
     )
+    if parsed.tool == "tcm":
+        from adjudicator import tcm_store
+
+        tcm_store.record_collection(
+            session,
+            tenant=tenant,
+            run=run,
+            document=json.loads(data.decode("utf-8-sig")),
+            data_dir=data_dir,
+            actor=actor,
+        )
     try:
         session.commit()
     except IntegrityError:
@@ -314,6 +326,7 @@ FILE_PATTERNS: dict[ToolName, str] = {
     "scubagear": "ScubaResults*.json",
     "maester": "TestResults-*.json",
     "prowler": "*.ocsf.json",
+    "tcm": "tcm-*.json",
 }
 
 

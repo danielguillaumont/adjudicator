@@ -83,6 +83,7 @@ test("record the read-only demo's data", async ({ page }) => {
     "/runs?tool=maester",
     "/runs?tool=scubagear",
     "/dockets",
+    "/drift",
     "/ledger",
     "/writs",
     "/frameworks",
