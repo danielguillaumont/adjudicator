@@ -73,6 +73,11 @@ class Settings(BaseSettings):
     session_idle_minutes: int = 120
     # Where people open the web app, used for links in alerts ("" = relative links).
     public_url: str = ""
+    # RFC 3161 timestamps on ledger checkpoints (ADR 0024). Off unless a TSA URL is set;
+    # only a checkpoint's 32-byte hash is sent. tsa_roots: PEM file of trusted TSA roots.
+    tsa_url: str = ""
+    tsa_roots: Path | None = None
+    tsa_timeout_seconds: float = 15.0
 
     def resolved_database_url(self) -> str:
         if self.database_url:

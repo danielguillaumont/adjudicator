@@ -20,6 +20,7 @@ from adjudicator import ledger, merkle
 from adjudicator.models import LedgerEntry
 
 CHECKPOINT: Final = "ledger.checkpoint"
+TIMESTAMPED: Final = "ledger.timestamped"
 ALGORITHM: Final = "RFC 9162 SHA-256"
 
 
@@ -62,9 +63,13 @@ def create(session: Session, *, data_dir: Path, actor: str) -> Checkpoint:
     size = session.scalar(select(func.count()).select_from(LedgerEntry)) or 0
     if size == 0:
         raise CheckpointProblem("The ledger is empty: there is nothing to checkpoint yet.")
-    last = session.scalar(select(LedgerEntry).order_by(LedgerEntry.seq.desc()).limit(1))
-    if last is not None and last.entry_type == CHECKPOINT and last.payload["treeSize"] == size - 1:
-        return _view(last)
+    # Nothing new since the last checkpoint (timestamps of it don't count as new).
+    for last in session.scalars(select(LedgerEntry).order_by(LedgerEntry.seq.desc()).limit(10)):
+        if last.entry_type == TIMESTAMPED:
+            continue
+        if last.entry_type == CHECKPOINT and last.payload["treeSize"] == last.seq - 1:
+            return _view(last)
+        break
     root = merkle.root(leaves(session, size)).hex()
     entry = ledger.append(
         session,

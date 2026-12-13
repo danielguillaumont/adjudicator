@@ -28,6 +28,7 @@ This covers what v1.0 ships: imports, the ledger and its signing key, rulings an
 3. **The data folder and the database.** Anyone with file-system or database access is outside what the app can stop. The ledger is designed so that their changes are **detected**, not prevented.
 4. **The writ, once it leaves.** An auditor receives a zip and has to be able to trust it without trusting us.
 5. **Microsoft Graph** (v1.1). Responses are untrusted input. The reader never acts on the tenant. Only remediation can, through a script the owner runs, or the CLI behind a feature flag with a separate app.
+7. **Time Stamping Authorities** (v3, opt-in). With `ADJ_TSA_URL` set, a checkpoint's 32-byte entry hash goes to that TSA and nothing else. Its responses are untrusted input: parsed with a bounded DER reader, and a token is stored only after it verifies against a root the owner configured. A TSA learns that *a* hash was timestamped at a time, not what it covers.
 6. **Collectors and webhooks** (v1.1). A collector on another machine reaches the API with an ingest token, over HTTPS once the app is exposed, which requires owner sign-in. Webhook receivers get redacted digests and nothing else.
 
 ## STRIDE

@@ -51,7 +51,13 @@ export function verifyLedger(): Promise<LedgerVerifyResult> {
 }
 
 export type Checkpoint = { seq: number; treeSize: number; rootHash: string; createdAt: string; created: boolean };
-export type CheckpointList = { algorithm: string; checkpoints: Checkpoint[] };
+export type CheckpointTimestamp = { seq: number; checkpointSeq: number; tsa: string; genTime: string; verified: boolean; message: string };
+export type CheckpointList = {
+  algorithm: string;
+  checkpoints: Checkpoint[];
+  timestamps?: CheckpointTimestamp[];
+  timestampsEnabled?: boolean;
+};
 
 /** Signed Merkle tree heads over the ledger (ADR 0023). */
 export function getCheckpoints(): Promise<CheckpointList> {
@@ -60,4 +66,9 @@ export function getCheckpoints(): Promise<CheckpointList> {
 
 export function createCheckpoint(): Promise<Checkpoint> {
   return apiJson<Checkpoint>("/ledger/checkpoints", { method: "POST", headers: writeHeaders() });
+}
+
+/** Opt-in RFC 3161 timestamp on the latest checkpoint; only its hash is sent (ADR 0024). */
+export function createTimestamp(): Promise<CheckpointTimestamp> {
+  return apiJson<CheckpointTimestamp>("/ledger/timestamps", { method: "POST", headers: writeHeaders() }, 60_000);
 }

@@ -106,6 +106,21 @@ def seed_portfolio(
     return reports
 
 
+def seed_timestamp(session: Session, data_dir: Path) -> Any:
+    """Timestamp the latest checkpoint with the fictional in-process demo TSA."""
+    from adjudicator import demo_tsa, timestamping
+
+    tsa = demo_tsa.load_or_create(data_dir)
+    return timestamping.timestamp(
+        session,
+        data_dir=data_dir,
+        actor=ACTOR,
+        respond=tsa.respond,
+        roots=[tsa.root],
+        tsa_url="in-process demo TSA (fictional)",
+    )
+
+
 def seed_suggestions(session: Session) -> int:
     """Pending example suggestions from the offline provider. Idempotent."""
     from adjudicator.ai_providers import OfflineProvider
@@ -505,8 +520,10 @@ def seed_demo(*, apply: bool) -> int:
         others = seed_portfolio(session, settings.data_dir)
         from adjudicator import checkpoints
 
-        head = checkpoints.create(session, data_dir=settings.data_dir, actor=ACTOR)
         reviews = seed_access_review(session, settings.data_dir)
+        # Last: a checkpoint over everything, timestamped by the fictional TSA.
+        head = checkpoints.create(session, data_dir=settings.data_dir, actor=ACTOR)
+        stamp = seed_timestamp(session, settings.data_dir)
     print(synced.message())
     print(
         f"Demo seed applied for {report.tenant}: {report.imported} runs imported, "
@@ -522,5 +539,8 @@ def seed_demo(*, apply: bool) -> int:
             f"Demo seed applied for {other.tenant}: {other.imported} runs imported, "
             f"{other.already_present} already present."
         )
-    print(f"Ledger checkpoint {head.seq} covers entries 1 to {head.tree_size}.")
+    print(
+        f"Ledger checkpoint {head.seq} covers entries 1 to {head.tree_size}; timestamped by "
+        f"{stamp.tsa}, in-process."
+    )
     return 0
