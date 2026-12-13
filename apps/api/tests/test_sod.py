@@ -22,10 +22,11 @@ from adjudicator.sod_store import snapshot_matches
 ROOT = Path(__file__).resolve().parents[3]
 BUILT_IN = ROOT / "catalogs" / "sod"
 PEMBERTON = ROOT / "fixtures" / "pemberton-identity"
+PEMBERTON_RULES = ROOT / "fixtures" / "pemberton-sod"
 
 
 def _rules():  # type: ignore[no-untyped-def]
-    return load_rules([BUILT_IN, PEMBERTON])
+    return load_rules([BUILT_IN, PEMBERTON_RULES])
 
 
 def test_rules_load_with_sources_frameworks_and_expectations() -> None:

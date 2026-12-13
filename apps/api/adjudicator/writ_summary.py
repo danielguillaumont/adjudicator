@@ -389,6 +389,31 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
             "Administrator. Details in <code>identity/workloads.json</code>.</p>"
         )
 
+    if content.review_quality:
+        add('<h2 id="review-quality">Access reviews</h2><ul>')
+        for review in content.review_quality:
+            notes = []
+            if review["rubberStamps"]:
+                n = review["rubberStamps"]
+                notes.append(
+                    f"{n} reviewer{'s' if n != 1 else ''} flagged as a possible rubber stamp"
+                )
+            if review["streaks"]:
+                notes.append(
+                    f"{review['streaks']} items kept by the same reviewer 3+ reviews running"
+                )
+            if not review["qualityRecorded"]:
+                notes.append("completed before review-quality evidence was recorded")
+            detail = "; ".join(notes) if notes else "no review-quality flags"
+            add(
+                f"<li>{escape(review['name'])}, completed {escape(review['completedAt'][:10])}: "
+                f"{review['items']} items, {escape(detail)}.</li>"
+            )
+        add(
+            "</ul><p>Each review's report, with how decisions were made, "
+            "is in its controls' evidence.</p>"
+        )
+
     if content.tier0 is not None:
         paths = content.tier0["paths"]
         direct = sum(1 for path in paths if path["direct"])

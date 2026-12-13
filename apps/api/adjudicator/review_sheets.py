@@ -47,12 +47,15 @@ COLUMNS: Final[tuple[tuple[str, str], ...]] = (
     ("access", "Access"),
     ("type", "Type"),
     ("privileged", "Privileged"),
+    ("risk", "Risk"),
     ("recommendation", "Recommendation"),
     ("decision", "Decision"),
     ("justification", "Justification"),
     ("check", "Check (don't edit)"),
 )
 SIGNED: Final = ("item", "reviewer", "principal", "access", "type")
+# Columns added after sheets were first issued: a sheet exported before them still imports.
+OPTIONAL: Final = frozenset({"risk"})
 HEADERS: Final = {header.lower(): key for key, header in COLUMNS}
 DECISION_WORDS: Final = {
     "keep": "keep",
@@ -80,6 +83,7 @@ class SheetRow:
     type: str
     privileged: str
     recommendation: str
+    risk: str = ""
     decision: str = ""
     justification: str = ""
     check: str = ""
@@ -215,7 +219,7 @@ _STYLES: Final = (
     '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>'
     "</styleSheet>"
 )
-_WIDTHS: Final = (38, 18, 26, 10, 40, 22, 11, 60, 14, 40, 34)
+_WIDTHS: Final = (38, 18, 26, 10, 40, 22, 11, 36, 60, 14, 40, 34)
 
 
 def instructions(campaign: str, due: str) -> list[list[str]]:
@@ -490,7 +494,7 @@ def read_sheet(data: bytes, filename: str) -> list[ParsedRow]:
     if not table:
         raise SheetRefused("The sheet is empty.")
     header = [HEADERS.get(cell.strip().lower()) for cell in table[0]]
-    missing = [h for key, h in COLUMNS if key not in header]
+    missing = [h for key, h in COLUMNS if key not in header and key not in OPTIONAL]
     if missing:
         raise SheetRefused(
             "This isn't a reviewer sheet from Adjudicator: the columns "

@@ -24,6 +24,7 @@ from adjudicator.campaigns import (
     coverage,
     create_campaign,
     decide,
+    delegate,
     export_sheet,
     get_campaign,
     group_choices,
@@ -31,6 +32,7 @@ from adjudicator.campaigns import (
     list_campaigns,
     parse_scope,
     preview,
+    remind,
     settings_view,
     update_settings,
 )
@@ -53,11 +55,14 @@ from adjudicator.schemas import (
     CampaignList,
     CampaignPreview,
     CampaignPreviewRequest,
+    CampaignQualityRead,
     CampaignSummary,
     CampaignWriteResponse,
     DecisionRequest,
+    DelegateRequest,
     GroupChoices,
     RemediationView,
+    ReminderResponse,
     ScriptRequest,
     SheetRequest,
     TenantRead,
@@ -247,6 +252,64 @@ def decisions(
     return CampaignWriteResponse(
         message=f"{DECISION_WORDS[body.decision]} recorded for {count} {noun}, {each}.",
         campaign=_detail(session, tenant, found),
+    )
+
+
+@router.get("/campaigns/{campaign_id}/quality", response_model=CampaignQualityRead)
+def campaign_quality_view(campaign_id: uuid.UUID, session: SessionDep) -> CampaignQualityRead:
+    """How decisions were made so far: pace, bulk use, flags and keep streaks (evidence only)."""
+    from adjudicator.review_quality_store import campaign_quality
+
+    found, _tenant = _campaign(session, campaign_id)
+    return CampaignQualityRead.model_validate(campaign_quality(session, found).to_json())
+
+
+@router.post("/campaigns/{campaign_id}/delegate", response_model=CampaignWriteResponse)
+def delegate_items(
+    campaign_id: uuid.UUID, body: DelegateRequest, session: SessionDep, client: ClientDep
+) -> CampaignWriteResponse:
+    found, tenant = _campaign(session, campaign_id)
+    try:
+        moved = delegate(
+            session,
+            tenant=tenant,
+            campaign=found,
+            item_ids=body.item_ids,
+            to_reviewer=body.to_reviewer,
+            actor=actor_for(client),
+            data_dir=get_settings().data_dir,
+        )
+    except CampaignProblem as error:
+        raise _problem(error) from None
+    noun = "item" if len(moved) == 1 else "items"
+    return CampaignWriteResponse(
+        message=f"{len(moved)} {noun} delegated to {body.to_reviewer.strip()}, ledgered.",
+        campaign=_detail(session, tenant, found),
+    )
+
+
+@router.post("/campaigns/{campaign_id}/reminders", response_model=ReminderResponse)
+def remind_reviewers(
+    campaign_id: uuid.UUID, session: SessionDep, client: ClientDep
+) -> ReminderResponse:
+    found, tenant = _campaign(session, campaign_id)
+    try:
+        waiting = remind(
+            session,
+            tenant=tenant,
+            campaign=found,
+            actor=actor_for(client),
+            data_dir=get_settings().data_dir,
+        )
+    except CampaignProblem as error:
+        raise _problem(error) from None
+    people = len(waiting)
+    return ReminderResponse(
+        message=(
+            f"Reminder recorded for {people} reviewer{'s' if people != 1 else ''}. "
+            "Pass it on: Adjudicator doesn't send it."
+        ),
+        reviewers=waiting,
     )
 
 

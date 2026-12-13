@@ -178,10 +178,13 @@ def test_a_completed_review_is_evidence_in_dockets_and_writs(
         documents = json.loads(archive.read("documents.json"))
         report_name = next(n for n in names if n.endswith(".json") and "/evidence/" in n)
         report = json.loads(archive.read(report_name))
+        summary = archive.read("summary.html").decode("utf-8")
+    assert 'id="review-quality"' in summary and "items" in summary
+    assert report["quality"]["reviewers"]  # how the decisions were made travels with them
     assert [d["controlRef"] for d in documents if d["mediaType"] == "application/json"] == [
         "PR.AA-05"
     ]
-    assert report["schema"] == "adjudicator.access-review.v1" and report["counts"]["revoke"] == 8
+    assert report["schema"] == "adjudicator.access-review.v2" and report["counts"]["revoke"] == 8
     assert "@harbourline.example" not in json.dumps(report)
 
 

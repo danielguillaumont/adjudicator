@@ -85,7 +85,7 @@ def test_generation_is_deterministic(tmp_path: Path) -> None:
     subprocess.run(
         [sys.executable, str(script), "--out", str(tmp_path / "p")], check=True, capture_output=True
     )
-    for name in ("snapshot.json", "story.json", "expected.json"):
+    for name in ("snapshot.json", "story.json", "expected.json", "review-labels.json"):
         assert (tmp_path / "p" / name).read_bytes() == (FIXTURE / name).read_bytes(), name
 
 

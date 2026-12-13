@@ -65,7 +65,7 @@ Decisions from a sheet are recorded as "<Reviewer> (offline sheet)". The import 
 A review can be completed when every item is **keep** or **revoke** (none undecided or **needs info**). Completing:
 
 1. freezes the decisions;
-2. stores a JSON report as an artifact (`adjudicator.access-review.v1`), with redacted tokens only;
+2. stores a JSON report as an artifact (`adjudicator.access-review.v2`), with redacted tokens only;
 3. appends `campaign.completed` to the ledger;
 4. attaches the report as evidence to the access-review controls, each with its own `document.added` entry:
 
@@ -133,3 +133,9 @@ Resolve a token on the local machine with `adj identity whois TOKEN`.
 | `POST /api/access/campaigns/{id}/remediation/script` | Download the revocation script (needs `includeRawIds: true`; ledgered) |
 
 Writes need the `X-Adjudicator-Client` header, like every other write.
+
+## Risk, quality, delegation (v4)
+
+- Every item has a risk level with reasons, and the queue shows High first ([risk.md](risk.md)).
+- Each review shows how decisions were made, with flags such as a possible rubber stamp, and lets you delegate undecided items and record reminders ([review-quality.md](review-quality.md)).
+

@@ -19,7 +19,7 @@ from typing import Any, Final
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from adjudicator import ledger
+from adjudicator import ledger, risk
 from adjudicator.access_review import (
     DEFAULT_REVIEWERS,
     GLOBAL_ADMIN_KEY,
@@ -71,7 +71,7 @@ from adjudicator.tier0_store import grant_routes
 HMAC_KEY_REF: Final = "review-sheets.key/v1"
 MAX_NAME: Final = 200
 MAX_JUSTIFICATION: Final = 4000
-REPORT_SCHEMA: Final = "adjudicator.access-review.v1"
+REPORT_SCHEMA: Final = "adjudicator.access-review.v2"
 # Where a completed access review counts as evidence (IDs only for SOC 2 and ISO).
 EVIDENCE_CONTROLS: Final = {
     "nist-csf-2": ("PR.AA-05",),
@@ -364,13 +364,17 @@ def plan_items(grants: Sequence[GrantFacts], scope: Scope, ctx: Context) -> list
         if group is None:
             continue
         recs = [r.to_json() for r in recommend(grant, ctx)]
-        planned.append(PlannedItem(group, grant, recs, facts(grant, ctx)))
+        item_facts = facts(grant, ctx)
+        item_facts["risk"] = risk.assess(grant, ctx, [r["code"] for r in recs]).to_json()
+        planned.append(PlannedItem(group, grant, recs, item_facts))
 
-    def order(item: PlannedItem) -> tuple[int, int, int, str, str]:
+    def order(item: PlannedItem) -> tuple[int, int, int, int, str, str]:
+        level = str(item.facts["risk"]["level"])
         revoke = any(r["suggestion"] == "revoke" for r in item.recommendations)
         return (
             ITEM_GROUPS.index(item.group),
-            0 if item.grant.privileged else 1,
+            risk.LEVELS.index(level),
+            -int(item.facts["risk"]["points"]),
             0 if revoke else (1 if item.recommendations else 2),
             item.grant.resource_name.lower(),
             item.grant.principal.label,
@@ -703,11 +707,108 @@ def decide(
                 "justificationSha256": _sha(text) if text else None,
                 "via": via,
                 "bulk": bulk,
+                "decidedAt": when.isoformat(),
             },
         )
     if commit:
         session.commit()
     return chosen
+
+
+# ------------------------------------------------------ delegation, reminders
+
+
+def delegate(
+    session: Session,
+    *,
+    tenant: Tenant,
+    campaign: ReviewCampaign,
+    item_ids: Sequence[uuid.UUID],
+    to_reviewer: str,
+    actor: str,
+    data_dir: Path,
+) -> list[ReviewItem]:
+    """Hand undecided items to another reviewer. Decided items stay with whoever decided."""
+    _open(campaign)
+    target = " ".join(to_reviewer.split())
+    if not target:
+        raise CampaignProblem("Name the reviewer to delegate to.")
+    if len(target) > 200:
+        raise CampaignProblem("A reviewer name is longer than 200 characters.")
+    by_id = {i.id: i for i in campaign.items}
+    if not item_ids or any(i not in by_id for i in item_ids):
+        raise CampaignProblem("Choose items that are part of this access review.")
+    chosen = [by_id[i] for i in dict.fromkeys(item_ids)]
+    decided = [i for i in chosen if i.decision in ("keep", "revoke")]
+    if decided:
+        raise CampaignProblem(
+            f"{len(decided)} of the chosen items already have a decision; "
+            "only undecided items can be delegated."
+        )
+    moved = [i for i in chosen if i.reviewer_label != target]
+    if not moved:
+        raise CampaignProblem(f"Those items are already with {target}.")
+    sources = sorted({i.reviewer_label for i in moved})
+    for item in moved:
+        item.reviewer_label = target
+    session.flush()
+    ledger.append(
+        session,
+        entry_type="campaign.delegated",
+        tenant_id=tenant.id,
+        actor=actor,
+        data_dir=data_dir,
+        payload={
+            "campaignId": str(campaign.id),
+            "name": campaign.name,
+            "from": sources,
+            "to": target,
+            "items": len(moved),
+            "itemIds": sorted(str(i.id) for i in moved),
+        },
+    )
+    session.commit()
+    return moved
+
+
+def remind(
+    session: Session,
+    *,
+    tenant: Tenant,
+    campaign: ReviewCampaign,
+    actor: str,
+    data_dir: Path,
+    now: datetime | None = None,
+) -> dict[str, int]:
+    """Record a reminder for every reviewer with items waiting. Returns reviewer -> items left.
+
+    Adjudicator doesn't send the reminder itself: the ledger records that it was due
+    and who it went to, and the screen shows the list to pass on.
+    """
+    _open(campaign)
+    waiting: Counter[str] = Counter(
+        i.reviewer_label for i in campaign.items if i.decision not in ("keep", "revoke")
+    )
+    if not waiting:
+        raise CampaignProblem("Every item has a decision; there's nobody to remind.")
+    when = _now(now)
+    days_left = (_aware(campaign.due_at) - when).days
+    ledger.append(
+        session,
+        entry_type="campaign.reminded",
+        tenant_id=tenant.id,
+        actor=actor,
+        data_dir=data_dir,
+        payload={
+            "campaignId": str(campaign.id),
+            "name": campaign.name,
+            "reviewers": dict(sorted(waiting.items())),
+            "dueAt": _aware(campaign.due_at).isoformat(),
+            "daysLeft": days_left,
+        },
+    )
+    session.commit()
+    return dict(sorted(waiting.items()))
 
 
 # ----------------------------------------------------------------- sheets
@@ -726,6 +827,7 @@ def _sheet_row(item: ReviewItem) -> SheetRow:
         access=item.resource_name,
         type=ASSIGNMENT_WORDS.get(item.assignment_type, item.assignment_type),
         privileged="Yes" if item.privileged else "No",
+        risk=risk.sheet_text((item.facts or {}).get("risk")),
         recommendation=" ".join(r["message"] for r in item.recommendations or []),
         decision=DECISION_LABELS[item.decision].lower() if item.decision else "",
         justification=item.justification or "",
@@ -858,10 +960,20 @@ def _report_scope(scope: dict[str, Any], salt: str) -> dict[str, Any]:
     return {"groups": scope.get("groups", []), "groupKeys": tokens}
 
 
-def report(campaign: ReviewCampaign, tenant: Tenant) -> dict[str, Any]:
-    """The completed review as evidence: redacted, with every decision."""
+def report(
+    campaign: ReviewCampaign, tenant: Tenant, quality: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """The completed review as evidence: redacted, with every decision and how it was made."""
     salt = tenant.redaction_salt
     items = list(campaign.items)
+    redacted_quality = None
+    if quality is not None:
+        redacted_quality = quality | {
+            "reviewers": [
+                r | {"actor": redact(r["actor"], salt)} for r in quality.get("reviewers", [])
+            ],
+            "rubberStamps": [redact(a, salt) for a in quality.get("rubberStamps", [])],
+        }
     return {
         "schema": REPORT_SCHEMA,
         "campaignId": str(campaign.id),
@@ -886,6 +998,7 @@ def report(campaign: ReviewCampaign, tenant: Tenant) -> dict[str, Any]:
                 "privileged": i.privileged,
                 "assignmentType": i.assignment_type,
                 "recommendations": [r["code"] for r in i.recommendations or []],
+                "risk": ((i.facts or {}).get("risk") or {}).get("level"),
                 "decision": i.decision,
                 "justification": redact(i.justification, salt) if i.justification else None,
                 "decidedBy": redact(i.decided_by or "", salt) or None,
@@ -893,6 +1006,7 @@ def report(campaign: ReviewCampaign, tenant: Tenant) -> dict[str, Any]:
             }
             for i in items
         ],
+        "quality": redacted_quality,
     }
 
 
@@ -917,7 +1031,10 @@ def complete(
     when = _now(now)
     campaign.status = "completed"
     campaign.completed_at = when
-    data = canonical_bytes(report(campaign, tenant))
+    from adjudicator.review_quality_store import campaign_quality
+
+    quality = campaign_quality(session, campaign).to_json()
+    data = canonical_bytes(report(campaign, tenant, quality))
     artifact = store_artifact(session, data_dir, data, "application/json")
     campaign.report_sha256 = artifact.sha256
     session.flush()

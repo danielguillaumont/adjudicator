@@ -82,6 +82,14 @@ export function linkedSummary(entryType: string, payload: LedgerPayload): string
     const revoke = typeof counts.revoke === "number" ? `, ${counts.revoke} to revoke` : "";
     return `Access review “${text(payload.name) ?? "untitled"}” completed${revoke}`;
   }
+  if (entryType === "campaign.delegated") {
+    const n = typeof payload.items === "number" ? payload.items : 0;
+    return `${n} review item${n === 1 ? "" : "s"} delegated to ${text(payload.to) ?? "another reviewer"}`;
+  }
+  if (entryType === "campaign.reminded") {
+    const reviewers = payload.reviewers && typeof payload.reviewers === "object" ? Object.keys(payload.reviewers as object).length : 0;
+    return `Reminder recorded for ${reviewers} reviewer${reviewers === 1 ? "" : "s"} with items waiting`;
+  }
   if (entryType === "remediation.planned") {
     const items = Array.isArray(payload.items) ? payload.items.length : 0;
     return `${items} revocation${items === 1 ? "" : "s"} planned`;

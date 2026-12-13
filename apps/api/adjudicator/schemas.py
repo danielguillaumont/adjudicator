@@ -1406,3 +1406,47 @@ class SodReport(ApiModel):
     taken_at: datetime
     rules: list[SodRuleRead]
     matches: list[SodMatchRead]
+
+
+# ------------------------------------------------------------ review quality (v4 M5)
+
+
+class DelegateRequest(ApiModel):
+    item_ids: list[uuid.UUID] = Field(min_length=1, max_length=5000)
+    to_reviewer: str = Field(min_length=1, max_length=200)
+
+
+class ReminderResponse(ApiModel):
+    message: str
+    reviewers: dict[str, int]
+
+
+class QualityFlag(ApiModel):
+    code: str
+    text: str
+
+
+class ReviewerQualityRead(ApiModel):
+    actor: str
+    decisions: int
+    items: int
+    kept: int
+    revoked: int
+    needs_info: int
+    in_bulk: int
+    by_sheet: int
+    median_ms_between_decisions: int | None
+    flags: list[QualityFlag]
+    rubber_stamp: bool
+
+
+class StreakRead(ApiModel):
+    reviews: int
+    text: str
+
+
+class CampaignQualityRead(ApiModel):
+    rules: dict[str, int]
+    reviewers: list[ReviewerQualityRead]
+    rubber_stamps: list[str]
+    streaks: dict[str, StreakRead]

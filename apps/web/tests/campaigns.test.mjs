@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import {
+import { qualityLine, riskSummary,
   campaignFormProblem,
   completionBlocker,
   dueFromDate,
@@ -190,4 +190,40 @@ test("revocation ledger entries are summarised and link to their review", () => 
   assert.equal(linkedSummary("remediation.planned", { items: [{}, {}] }), "2 revocations planned");
   assert.equal(linkedSummary("remediation.script_generated", { inScript: 7 }), "Revocation script downloaded, 7 revocations in it");
   assert.equal(linkedHref("remediation.executed", payload), "/access/campaigns/review?campaign=c1");
+});
+
+test("risk reads as a level with reasons, never a percentage", () => {
+  const risk = {
+    level: "high",
+    points: 7,
+    reasons: [
+      { code: "tier0_role", points: 5, text: "Global Administrator is a tier-0 role." },
+      { code: "standing_admin", points: 2, text: "Permanent assignment that could be eligible through PIM." },
+      { code: "sign_in_unknown", points: 0, text: "Sign-in activity unknown, so not counted." },
+    ],
+  };
+  const summary = riskSummary(risk);
+  assert.equal(summary.label, "High risk · 7 points");
+  assert.deepEqual(summary.reasons, [
+    "Global Administrator is a tier-0 role. (+5)",
+    "Permanent assignment that could be eligible through PIM. (+2)",
+    "Sign-in activity unknown, so not counted.",
+  ]);
+  assert.ok(!summary.label.includes("%"));
+  assert.equal(riskSummary(undefined), null);
+  assert.equal(riskSummary({ level: "routine", points: 1, reasons: [] }).label, "Routine · 1 point");
+});
+
+test("delegation and reminders read plainly in the ledger", () => {
+  assert.equal(linkedSummary("campaign.delegated", { items: 2, to: "Office lead" }), "2 review items delegated to Office lead");
+  assert.equal(linkedSummary("campaign.reminded", { reviewers: { A: 1, B: 3 } }), "Reminder recorded for 2 reviewers with items waiting");
+});
+
+test("a reviewer's quality line names pace only when it's measured", () => {
+  const base = { decisions: 30, kept: 29, revoked: 1, inBulk: 0, bySheet: 0, medianMsBetweenDecisions: 4200 };
+  assert.equal(qualityLine(base), "30 decisions · 29 kept, 1 revoked · median 4.2 s apart");
+  assert.equal(
+    qualityLine({ ...base, inBulk: 12, bySheet: 3, medianMsBetweenDecisions: null }),
+    "30 decisions · 29 kept, 1 revoked · 12 in bulk · 3 from a sheet",
+  );
 });

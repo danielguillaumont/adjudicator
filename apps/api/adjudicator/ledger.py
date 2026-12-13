@@ -56,6 +56,8 @@ ENTRY_TYPES: Final = {
     "campaign.sheet_exported": "Reviewer sheet exported",
     "campaign.sheet_imported": "Reviewer sheet imported",
     "campaign.completed": "Access review completed",
+    "campaign.delegated": "Review items delegated",
+    "campaign.reminded": "Reviewers reminded",
     "remediation.planned": "Revocations planned",
     "remediation.script_generated": "Revocation script generated",
     "remediation.dry_run": "Revocation dry run",

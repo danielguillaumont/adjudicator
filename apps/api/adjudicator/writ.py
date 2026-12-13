@@ -198,6 +198,7 @@ class WritContent:
     workloads: dict[str, Any] | None = None
     tier0: dict[str, Any] | None = None
     sod: dict[str, Any] | None = None
+    review_quality: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def omitted_count(self) -> int:
@@ -399,6 +400,46 @@ def _sod(session: Session, tenant: Tenant, at: datetime) -> dict[str, Any] | Non
         "rules": [rule_json(r) for r in rules],
         "matches": [match_json(m) for m in matches],
     }
+
+
+def _review_quality(
+    session: Session, data_dir: Path, tenant: Tenant, start: datetime, end: datetime
+) -> list[dict[str, Any]]:
+    """Access reviews completed in the period, with the quality summary frozen in their report."""
+    import json as _json
+
+    from adjudicator.models import ReviewCampaign
+
+    rows: list[dict[str, Any]] = []
+    campaigns = session.scalars(
+        select(ReviewCampaign)
+        .where(ReviewCampaign.tenant_id == tenant.id, ReviewCampaign.status == "completed")
+        .order_by(ReviewCampaign.completed_at)
+    )
+    for campaign in campaigns:
+        if campaign.completed_at is None or not campaign.report_sha256:
+            continue
+        done = campaign.completed_at
+        done = done if done.tzinfo else done.replace(tzinfo=UTC)
+        if not start <= done <= end:
+            continue
+        artifact = session.get(Artifact, campaign.report_sha256)
+        if artifact is None:
+            continue
+        report = _json.loads(read_blob(data_dir, artifact))
+        quality = report.get("quality") or {}
+        rows.append(
+            {
+                "name": campaign.name,
+                "completedAt": _iso(done),
+                "reportSha256": campaign.report_sha256,
+                "items": len(report.get("items") or []),
+                "rubberStamps": len(quality.get("rubberStamps") or []),
+                "streaks": len(quality.get("streaks") or {}),
+                "qualityRecorded": bool(quality),
+            }
+        )
+    return rows
 
 
 def _request_lists(session: Session, tenant: Tenant, at: datetime) -> list[Any]:
@@ -621,6 +662,7 @@ def collect(
         workloads=_workloads(session, tenant, status_at),
         tier0=_tier0(session, tenant, status_at),
         sod=_sod(session, tenant, status_at),
+        review_quality=_review_quality(session, data_dir, tenant, period.start_at, status_at),
         controls=controls,
         results=results,
         runs=run_rows,

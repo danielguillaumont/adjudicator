@@ -15,7 +15,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" is complete on `main`** (commit c825091); its tag and GitHub release are waiting on Daniel (see "Waiting on Daniel").
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **Current:** v4 "Blood Oath" (`docs/roadmap/v4-plan.md`). **Next:** M4 risk-ranked reviews.
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **Current:** v4 "Blood Oath" (`docs/roadmap/v4-plan.md`). **Next:** v4 bars and the v4.0.0 release.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -625,6 +625,20 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 
 ### v4 M3: Separation-of-duties rules as data (2026-12-13)
 
-**Delivered:** `sod.py` (pure: TOML rule loading with specific errors, matching through nested groups and group-held roles, expectation checks), `sod_store.py`, `sod_fixtures.py` (replays a fixture into a throwaway database), built-in rules `catalogs/sod/entra.toml` (SOD-ENTRA-01, -02), example tenant rules `fixtures/pemberton-identity/sod-rules.toml`, `adj sod list|test`, `GET /api/identity/snapshots/{id}/sod`, the **Separation of duties** screen, the `sod_conflict` review recommendation, and `identity/sod.json` + `identity/tier0.json` in writs with summary sections. ADR 0031, `docs/sod.md`. M2 and M3 were merged to `main` as one commit because they share the review and writ wiring.
+**Delivered:** `sod.py` (pure: TOML rule loading with specific errors, matching through nested groups and group-held roles, expectation checks), `sod_store.py`, `sod_fixtures.py` (replays a fixture into a throwaway database), built-in rules `catalogs/sod/entra.toml` (SOD-ENTRA-01, -02), example tenant rules `fixtures/pemberton-sod/sod-rules.toml`, `adj sod list|test`, `GET /api/identity/snapshots/{id}/sod`, the **Separation of duties** screen, the `sod_conflict` review recommendation, and `identity/sod.json` + `identity/tier0.json` in writs with summary sections. ADR 0031, `docs/sod.md`. M2 and M3 were merged to `main` as one commit because they share the review and writ wiring.
 
 **Known gaps:** no SoD for entitlement-management access packages or Azure roles; rule edits aren't ledgered (they're files under version control or the data folder).
+
+### v4 M4: Risk-ranked reviews (2026-12-13)
+
+**Delivered:** `risk.py` (pure: points per named reason, levels High ≥ 6 / Elevated 3–5 / Routine, break-glass override, unknown sign-in never counted), risk frozen in each review item's facts, queue ordered by level then points, a Risk column in reviewer sheets (optional on import, so older sheets still import), the level and reasons on the review screen, `risk_labels.py` and `fixtures/pemberton-identity/review-labels.json` (written by the fixture generator from its story), and `tests/test_risk_labels.py`, which checks the published table in `docs/risk.md` (6,611 items; precision 98.8 %, recall 100 %). The SoD example rules moved to `fixtures/pemberton-sod/` and the generator now replaces only its own files. ADR 0032.
+
+**Known gaps:** labels for disabled and idle accounts use the same facts as the rules; no per-tenant point overrides.
+
+### v4 M5: Review-quality evidence (2026-12-13)
+
+**Delivered:** `review_quality.py` (pure: per-reviewer counts, pace from one-at-a-time app decisions, flags `all_kept`, `fast`, `mostly_bulk`, `high_risk_kept_in_bulk`, possible rubber stamp, keep streaks), `review_quality_store.py` (decisions from `review.decided` ledger entries, which now carry `decidedAt`; streaks from earlier completed reviews), `GET /api/access/campaigns/{id}/quality`, `POST …/delegate` and `POST …/reminders` (ledger types `campaign.delegated`, `campaign.reminded`), the Review quality panel, delegation and reminders on the review screen, report schema `adjudicator.access-review.v2` (risk per item and the quality summary, redacted), and an Access reviews section in the writ summary. ADR 0033, `docs/review-quality.md`.
+
+**Known gaps:** reminders are recorded, not sent; thresholds aren't configurable per tenant.
+
+**CI note (M2/M3):** the `sod-mobile` screen check failed three times on the same 2-pixel overflow. CLAUDE.md says to stop and ask after three failures on one issue, but Daniel asked for no stops in this build, so it was investigated instead: the mobile top bar's right-hand group (tenant switcher, version) was being squeezed by the longest section label so far and spilled past the edge with CI's fallback font. Fixed in the context bar; local measurement now leaves 16 px spare.
