@@ -1339,3 +1339,70 @@ class WorkloadList(ApiModel):
     taken_at: datetime
     counts: WorkloadCounts
     workloads: list[WorkloadRead]
+
+
+# ------------------------------------------------------------------ paths to tier 0 (v4 M2)
+
+
+class Tier0Step(ApiModel):
+    from_: str = Field(alias="from")
+    relation: str
+    to: str
+
+
+class Tier0Path(ApiModel):
+    key: str
+    label: str
+    kind: str
+    direct: bool
+    reason: str
+    steps: list[Tier0Step]
+    sentence: str
+
+
+class Tier0Report(ApiModel):
+    snapshot_id: str
+    taken_at: datetime
+    holders: int
+    direct: int
+    paths: list[Tier0Path]
+
+
+# ------------------------------------------------------------- separation of duties (v4 M3)
+
+
+class SodRuleSide(ApiModel):
+    name: str
+    items: list[str]
+
+
+class SodRuleRead(ApiModel):
+    id: str
+    title: str
+    why: str
+    sides: list[SodRuleSide]
+    sources: list[dict[str, str]]
+    frameworks: dict[str, list[str]]
+    origin: str
+
+
+class SodHeldSide(ApiModel):
+    name: str
+    via: list[str]
+
+
+class SodMatchRead(ApiModel):
+    rule_id: str
+    rule_title: str
+    key: str
+    label: str
+    kind: str
+    sides: list[SodHeldSide]
+    sentence: str
+
+
+class SodReport(ApiModel):
+    snapshot_id: str
+    taken_at: datetime
+    rules: list[SodRuleRead]
+    matches: list[SodMatchRead]

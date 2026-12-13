@@ -20,7 +20,7 @@ export function ContextBar({
   return (
     <header className="sticky top-0 z-10 flex h-[52px] items-center border-b border-border-subtle bg-canvas/95 px-4 backdrop-blur-md sm:px-6 lg:ml-[232px] lg:px-8">
       <div className="flex w-full items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3 lg:hidden">
+        <div className="flex min-w-0 flex-1 items-center gap-3 lg:hidden">
           <button
             type="button"
             aria-label="Open navigation"
@@ -43,7 +43,8 @@ export function ContextBar({
           <span aria-hidden="true" className="text-border-strong">/</span>
           <span className="truncate">{sectionLabel}</span>
         </div>
-        <div className="flex min-w-0 items-center gap-3">
+        {/* Never squeezed: on narrow screens the section label truncates instead. */}
+        <div className="flex shrink-0 items-center gap-3">
           <TenantSwitcher />
           {owner && (
             <button

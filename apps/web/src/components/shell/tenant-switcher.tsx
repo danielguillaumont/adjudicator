@@ -37,7 +37,7 @@ export function TenantSwitcher() {
         aria-label="Tenant"
         value={current}
         onChange={(event) => openTenant(event.target.value || null)}
-        className="h-8 max-w-[220px] truncate rounded-[7px] border border-border bg-surface px-2 text-[12px] text-text-primary"
+        className="h-8 max-w-[150px] truncate rounded-[7px] sm:max-w-[220px] border border-border bg-surface px-2 text-[12px] text-text-primary"
       >
         <option value="">All tenants</option>
         {tenants.map((tenant) => (

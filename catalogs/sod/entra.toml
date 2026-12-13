@@ -1,0 +1,63 @@
+# Built-in separation-of-duties rules for Microsoft Entra ID (v4 M3, ADR 0031).
+# Written for Adjudicator. Framework references are IDs only.
+# Add your own rules (business groups, apps) as TOML files in <data dir>/sod/.
+
+[[rule]]
+id = "SOD-ENTRA-01"
+title = "Assign roles and control apps"
+why = """One person can take over an app (add a credential to it, or register a new one), \
+consent to Microsoft Graph application permissions for it, and assign directory roles, \
+with no second person in the loop. Grant role assignment and app management to different people."""
+frameworks = { nist-csf-2 = ["PR.AA-05"], soc2-tsc-2017 = ["CC6.3"], iso-27001-2022 = ["5.3"] }
+
+  [[rule.side]]
+  name = "Assigns roles"
+  roles = ["Privileged Role Administrator"]
+
+  [[rule.side]]
+  name = "Controls apps"
+  roles = ["Application Administrator", "Cloud Application Administrator"]
+
+  [[rule.source]]
+  title = "Microsoft Entra built-in roles: Application Administrator can add credentials and impersonate the app"
+  url = "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+
+  [[rule.source]]
+  title = "Least privileged roles by task: consent to Microsoft Graph application permissions needs Privileged Role Administrator"
+  url = "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/delegate-by-task"
+
+  [[rule.source]]
+  title = "NIST SP 800-53 Rev. 5, AC-5 Separation of duties"
+  url = "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=AC-05"
+
+  [rule.expect]
+  fixture = "pemberton-identity"
+  match = ["Lumi Szabo"]
+  no_match = ["Selin Corrigan", "Hugo Bergstrom"]
+
+[[rule]]
+id = "SOD-ENTRA-02"
+title = "Assign roles and run the reviews of them"
+why = """One person can grant privileged roles and also create, change or close the access \
+reviews meant to catch those grants. Give access reviews to someone who can't assign the roles under review."""
+frameworks = { nist-csf-2 = ["PR.AA-05"], soc2-tsc-2017 = ["CC6.3"], iso-27001-2022 = ["5.3"] }
+
+  [[rule.side]]
+  name = "Assigns roles"
+  roles = ["Privileged Role Administrator"]
+
+  [[rule.side]]
+  name = "Runs access reviews"
+  roles = ["Identity Governance Administrator"]
+
+  [[rule.source]]
+  title = "Microsoft Entra built-in roles: Identity Governance Administrator and Privileged Role Administrator"
+  url = "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+
+  [[rule.source]]
+  title = "NIST SP 800-53 Rev. 5, AC-5 Separation of duties"
+  url = "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=AC-05"
+
+  [rule.expect]
+  fixture = "pemberton-identity"
+  no_match = ["Lumi Szabo", "Selin Corrigan"]

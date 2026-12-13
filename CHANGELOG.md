@@ -9,6 +9,15 @@
 - **Workload identities screen:** every app and service principal with a named level (Critical to None) and the reasons: permissions as good as Global Administrator, high-impact permissions, no owner, third-party, secrets, long-lived or expiring credentials. Whether an app is used is shown as unknown, never guessed (ADR 0029, `docs/workloads.md`).
 - Writs carry the assessment (`identity/workloads.json`). Snapshots now keep credential start dates and whether an app belongs to this tenant.
 
+### v4 M2: Paths to tier 0
+- **Paths to tier 0 screen:** everyone who holds Global Administrator, Privileged Role or Privileged Authentication Administrator, or a Graph permission as good as one, and everyone who can obtain one through nested groups, ownership of a role-assignable group, owning an app or controlling apps as an app admin, with the shortest route in plain English. JSON and CSV export (ADR 0030, `docs/tier0.md`).
+- Access reviews flag grants on such a path (`tier0_path`).
+
+### v4 M3: Separation-of-duties rules as data
+- **Separation of duties screen:** people who hold both sides of a toxic combination, from rules written as TOML with sources and framework IDs. Built-in rules for assigning roles while controlling apps or running the reviews; add your own (payments, vendors) in the data folder. Nested groups and eligible roles count (ADR 0031, `docs/sod.md`).
+- `adj sod test` checks each rule's expected matches against a fictional fixture; `adj sod list`.
+- Access reviews flag both sides of a conflict (`sod_conflict`). Writs carry `identity/sod.json` and `identity/tier0.json`.
+
 ## v3.0.0 — "Notarised" (released 2026-12-13)
 
 Proof that doesn't depend on trusting the owner: Merkle checkpoints, independent timestamps, writs that verify themselves in a browser, OSCAL in and out, and auditors' request lists answered from the ledger.

@@ -516,3 +516,20 @@ def test_writ_has_a_coverage_table(story: Session, data_dir: Path) -> None:
     assert controls["GV.OC-01"]["dailyStatus"] == []
     assert 'id="coverage"' in summary
     assert "Satisfied on 85 of 90 days · Unknown 5" in summary
+
+
+def test_writ_carries_identity_analysis(story: Session, data_dir: Path, tmp_path: Path) -> None:
+    """Workloads, paths to tier 0 and separation of duties, from the last snapshot of the period."""
+    demo.seed_identity(story, data_dir)
+    exported = _export(story, data_dir)
+    files = _members(exported.data)
+    for name in ("identity/workloads.json", "identity/tier0.json", "identity/sod.json"):
+        assert name in files, name
+    tier0 = json.loads(files["identity/tier0.json"])
+    assert tier0["paths"] and all(p["sentence"] for p in tier0["paths"])
+    sod = json.loads(files["identity/sod.json"])
+    assert [r["id"] for r in sod["rules"]] == ["SOD-ENTRA-01", "SOD-ENTRA-02"]
+    summary = files["summary.html"].decode("utf-8")
+    assert 'id="tier0"' in summary and 'id="sod"' in summary
+    assert verify_writ(_save(tmp_path, exported.data)).ok
+    assert b"harbourline.example" not in files["identity/tier0.json"] + files["identity/sod.json"]

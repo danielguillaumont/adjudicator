@@ -386,6 +386,61 @@ def _cmd_requests_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_sod_test(args: argparse.Namespace) -> int:
+    """Check every rule's expect block against the fixtures it names."""
+
+    from adjudicator.config import ROOT_DIR
+    from adjudicator.sod import Match, RuleProblem, check_expectations, load_rules
+    from adjudicator.sod_fixtures import fixture_matches
+    from adjudicator.sod_store import rule_dirs
+
+    settings = get_settings()
+    dirs = [Path(d) for d in args.rules] if args.rules else rule_dirs(settings)
+    try:
+        rules = load_rules(dirs)
+    except RuleProblem as problem:
+        print(f"Rule problem: {problem}", file=sys.stderr)
+        return 1
+    fixtures_root = Path(args.fixtures) if args.fixtures else ROOT_DIR / "fixtures"
+    names = sorted({r.expect.fixture for r in rules if r.expect is not None})
+    matches: dict[str, list[Match]] = {}
+    resolvers: dict[str, Callable[[str], frozenset[str]]] = {}
+    for name in names:
+        folder = fixtures_root / name
+        if not (folder / "snapshot.json").is_file():
+            continue
+        matches[name], resolvers[name] = fixture_matches(folder, rules)
+    problems: list[str] = []
+    for name in names:
+        subset = [r for r in rules if r.expect is not None and r.expect.fixture == name]
+        problems += check_expectations(
+            subset, matches, resolvers.get(name, lambda n: frozenset({n}))
+        )
+    tested = sum(1 for r in rules if r.expect is not None)
+    for failure in problems:
+        print(f"FAIL {failure}")
+    if problems:
+        print(f"{len(problems)} expectation(s) failed across {tested} rule(s) with expect blocks.")
+        return 1
+    print(f"All {tested} rule(s) with expect blocks behave as expected ({len(rules)} loaded).")
+    return 0
+
+
+def _cmd_sod_list(args: argparse.Namespace) -> int:
+    from adjudicator.sod import RuleProblem
+    from adjudicator.sod_store import rules_for
+
+    try:
+        rules = rules_for(get_settings())
+    except RuleProblem as problem:
+        print(f"Rule problem: {problem}", file=sys.stderr)
+        return 1
+    for rule in rules:
+        sides = " + ".join(side.name for side in rule.sides)
+        print(f"{rule.id:14} {rule.title} ({sides}) [{rule.origin}]")
+    return 0
+
+
 def _cmd_requests_show(args: argparse.Namespace) -> int:
     import uuid
 
@@ -1430,6 +1485,20 @@ def build_parser() -> argparse.ArgumentParser:
     requests_export.add_argument("--format", choices=("csv", "xlsx"), default="xlsx")
     requests_export.add_argument("--out", help="Output file.")
     requests_export.set_defaults(handler=_cmd_requests_export)
+
+    sod = commands.add_parser("sod", help="Separation-of-duties rules.")
+    sod_commands = sod.add_subparsers(dest="sod_command", required=True, metavar="ACTION")
+    sod_commands.add_parser("list", help="List the loaded rules.").set_defaults(
+        handler=_cmd_sod_list
+    )
+    sod_test = sod_commands.add_parser(
+        "test", help="Check each rule's expect block against its fictional fixture."
+    )
+    sod_test.add_argument(
+        "--rules", action="append", help="A folder of rule files (repeatable). Default: loaded."
+    )
+    sod_test.add_argument("--fixtures", help="Fixtures folder. Default: the repo's fixtures/.")
+    sod_test.set_defaults(handler=_cmd_sod_test)
 
     verify_writ = commands.add_parser("verify", help="Verify a writ (evidence pack) offline.")
     verify_writ.add_argument("writ", type=Path, help="The writ .zip file.")

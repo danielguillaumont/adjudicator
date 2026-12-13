@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import uuid
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -32,6 +32,7 @@ from adjudicator.access_review import (
     PrincipalFacts,
     ReviewedItem,
     Scope,
+    SodHit,
     coverage_of,
     facts,
     global_admin_count,
@@ -65,6 +66,7 @@ from adjudicator.review_sheets import (
     write_csv,
     write_xlsx,
 )
+from adjudicator.tier0_store import grant_routes
 
 HMAC_KEY_REF: Final = "review-sheets.key/v1"
 MAX_NAME: Final = 200
@@ -261,8 +263,24 @@ def snapshot_grant_facts(
     return out
 
 
+def _sod_hits(session: Session, snapshot: IdentitySnapshot, salt: str) -> dict[str, list[SodHit]]:
+    from adjudicator.config import get_settings
+    from adjudicator.sod import RuleProblem
+    from adjudicator.sod_store import matches_by_principal, rules_for, snapshot_matches
+
+    try:
+        rules = rules_for(get_settings())
+    except RuleProblem as problem:
+        raise CampaignProblem(f"A separation-of-duties rule can't be used: {problem}") from problem
+    return matches_by_principal(snapshot_matches(session, snapshot, salt, rules))
+
+
 def context_for(
-    snapshot: IdentitySnapshot, settings: AccessSettings, grants: Sequence[GrantFacts]
+    snapshot: IdentitySnapshot,
+    settings: AccessSettings,
+    grants: Sequence[GrantFacts],
+    tier0_routes: Mapping[str, str] | None = None,
+    sod: Mapping[str, Sequence[SodHit]] | None = None,
 ) -> Context:
     roles_missing = any(m.get("section") == "roles" for m in snapshot.missing_scopes or [])
     return Context(
@@ -272,6 +290,8 @@ def context_for(
         break_glass=frozenset(settings.break_glass_object_ids or []),
         global_admin_limit=settings.global_admin_limit or 4,
         global_admin_count=global_admin_count(grants),
+        tier0_routes=dict(tier0_routes or {}),
+        sod=dict(sod or {}),
     )
 
 
@@ -367,7 +387,13 @@ def preview(session: Session, tenant: Tenant, scope: Scope) -> dict[str, Any]:
         )
     grants = snapshot_grant_facts(session, snapshot, tenant.redaction_salt)
     scope = _resolve_group_keys(scope, grants, tenant.redaction_salt)
-    ctx = context_for(snapshot, settings_for(session, tenant), grants)
+    ctx = context_for(
+        snapshot,
+        settings_for(session, tenant),
+        grants,
+        grant_routes(session, snapshot, tenant.redaction_salt),
+        _sod_hits(session, snapshot, tenant.redaction_salt),
+    )
     items = plan_items(grants, scope, ctx)
     counts = Counter(i.group for i in items)
     return {
@@ -410,7 +436,13 @@ def create_campaign(
     salt = tenant.redaction_salt
     grants = snapshot_grant_facts(session, snapshot, salt)
     scope = _resolve_group_keys(scope, grants, salt)
-    ctx = context_for(snapshot, settings_for(session, tenant), grants)
+    ctx = context_for(
+        snapshot,
+        settings_for(session, tenant),
+        grants,
+        grant_routes(session, snapshot, tenant.redaction_salt),
+        _sod_hits(session, snapshot, tenant.redaction_salt),
+    )
     items = plan_items(grants, scope, ctx)
     if not items:
         raise CampaignProblem("Nothing in the latest snapshot matches this scope.")

@@ -119,6 +119,19 @@ class Context:
     break_glass: frozenset[str] = frozenset()  # object IDs
     global_admin_limit: int = DEFAULT_GLOBAL_ADMIN_LIMIT
     global_admin_count: int = 0
+    # Resource key -> plain-English route to tier 0 (tier0_store.grant_routes).
+    tier0_routes: Mapping[str, str] = field(default_factory=dict)
+    # Principal key -> separation-of-duties matches (sod_store.matches_by_principal):
+    # (rule id, rule title, lower-case names that carry each side, sentence).
+    sod: Mapping[str, Sequence[SodHit]] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class SodHit:
+    rule_id: str
+    title: str
+    through: frozenset[str]
+    sentence: str
 
 
 @dataclass(frozen=True)
@@ -309,7 +322,30 @@ def recommend(grant: GrantFacts, ctx: Context) -> list[Recommendation]:
                     "review",
                 )
             )
+    for hit in ctx.sod.get(p.key, ()):
+        if grant.resource_name.lower() in hit.through or _permission(grant) in hit.through:
+            out.append(
+                Recommendation(
+                    "sod_conflict",
+                    f"Separation of duties: {hit.sentence}",
+                    "review",
+                )
+            )
+    route = ctx.tier0_routes.get(grant.resource_key)
+    if route and not (grant.is_role and grant.scope != "/"):
+        out.append(
+            Recommendation(
+                "tier0_path",
+                f"This grant is on a path to Global Administrator: {route}.",
+                "review",
+            )
+        )
     return out
+
+
+def _permission(grant: GrantFacts) -> str:
+    """The bare permission value of an app permission grant ("Microsoft Graph: X" -> "x")."""
+    return grant.resource_name.rsplit(": ", 1)[-1].lower()
 
 
 def global_admin_count(grants: Iterable[GrantFacts]) -> int:

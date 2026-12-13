@@ -1,0 +1,47 @@
+# Example tenant rules for Pemberton Logistics (fictional): business groups.
+# A real tenant keeps rules like these in <data dir>/sod/ (never committed).
+
+[[rule]]
+id = "SOD-PEMB-01"
+title = "Submit and approve payments"
+why = "The same person can enter a payment and approve it, so one person can pay anyone."
+frameworks = { soc2-tsc-2017 = ["CC6.3"], iso-27001-2022 = ["5.3"] }
+
+  [[rule.side]]
+  name = "Submits payments"
+  groups = ["Payments - submit"]
+
+  [[rule.side]]
+  name = "Approves payments"
+  groups = ["Payments - approve"]
+
+  [[rule.source]]
+  title = "NIST SP 800-53 Rev. 5, AC-5 Separation of duties"
+  url = "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=AC-05"
+
+  [rule.expect]
+  fixture = "pemberton-identity"
+  match = ["Mira Castellan"]
+  no_match = ["Rafe Kavanagh"]
+
+[[rule]]
+id = "SOD-PEMB-02"
+title = "Edit vendors and pay them"
+why = "Someone who can change a vendor's bank details and also submit payments can redirect money."
+frameworks = { soc2-tsc-2017 = ["CC6.3"], iso-27001-2022 = ["5.3"] }
+
+  [[rule.side]]
+  name = "Edits vendor master data"
+  groups = ["Vendor master - edit"]
+
+  [[rule.side]]
+  name = "Submits or approves payments"
+  groups = ["Payments - submit", "Payments - approve"]
+
+  [[rule.source]]
+  title = "NIST SP 800-53 Rev. 5, AC-5 Separation of duties"
+  url = "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=AC-05"
+
+  [rule.expect]
+  fixture = "pemberton-identity"
+  no_match = ["Rafe Kavanagh", "Mira Castellan"]

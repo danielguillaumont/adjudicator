@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { LEVEL_META, LEVEL_ORDER, levelCounts } from "../src/lib/workloads-format.ts";
+import { holdersLine, sodLine } from "../src/lib/tier0-format.ts";
 import { activeDestination, destinations, navigationGroups } from "../src/lib/primary-navigation.ts";
 
 test("every level has text, an icon and a tone", () => {
@@ -17,4 +18,17 @@ test("Workload identities sits with Excommunicado", () => {
   assert.equal(destinations.workloads.href, "/access/workloads");
   assert.ok(navigationGroups.find((g) => g.label.startsWith("Excommunicado"))?.items.includes("workloads"));
   assert.equal(activeDestination("/access/workloads"), "workloads");
+});
+
+test("tier-0 holders read plainly", () => {
+  assert.equal(holdersLine(16, 8), "8 hold a tier-0 role or permission directly; 8 more can obtain one.");
+  assert.equal(holdersLine(1, 1), "1 holds a tier-0 role or permission directly.");
+  assert.equal(holdersLine(0, 0), "Nobody holds or can obtain a tier-0 role.");
+  assert.equal(destinations.tier0.href, "/access/tier0");
+});
+
+test("separation-of-duties counts read plainly", () => {
+  assert.equal(sodLine(1, 4), "1 conflict across 4 rules.");
+  assert.equal(sodLine(0, 1), "Nobody matches any of the 1 rule.");
+  assert.equal(destinations.sod.href, "/access/sod");
 });

@@ -196,6 +196,8 @@ class WritContent:
     # Workload identity assessments from the tenant's latest identity snapshot taken by
     # the end of the period (v4 M1); None if there's no snapshot.
     workloads: dict[str, Any] | None = None
+    tier0: dict[str, Any] | None = None
+    sod: dict[str, Any] | None = None
 
     @property
     def omitted_count(self) -> int:
@@ -342,23 +344,60 @@ def _proven_entries(
     )
 
 
-def _workloads(session: Session, tenant: Tenant, at: datetime) -> dict[str, Any] | None:
+def _identity_snapshot(session: Session, tenant: Tenant, at: datetime) -> Any:
     from adjudicator.models import IdentitySnapshot
-    from adjudicator.workload_store import as_json, assess_snapshot
 
-    snapshot = session.scalar(
+    return session.scalar(
         select(IdentitySnapshot)
         .where(IdentitySnapshot.tenant_id == tenant.id, IdentitySnapshot.taken_at <= at)
         .order_by(IdentitySnapshot.taken_at.desc())
         .limit(1)
     )
-    if snapshot is None:
-        return None
-    assessments = assess_snapshot(session, snapshot, tenant.redaction_salt)
+
+
+def _snapshot_header(snapshot: Any) -> dict[str, Any]:
     return {
         "snapshotTakenAt": _iso(snapshot.taken_at),
         "snapshotArtifactSha256": snapshot.artifact_sha256,
-        "workloads": [as_json(a) for a in assessments],
+    }
+
+
+def _workloads(session: Session, tenant: Tenant, at: datetime) -> dict[str, Any] | None:
+    from adjudicator.workload_store import as_json, assess_snapshot
+
+    snapshot = _identity_snapshot(session, tenant, at)
+    if snapshot is None:
+        return None
+    assessments = assess_snapshot(session, snapshot, tenant.redaction_salt)
+    return _snapshot_header(snapshot) | {"workloads": [as_json(a) for a in assessments]}
+
+
+def _tier0(session: Session, tenant: Tenant, at: datetime) -> dict[str, Any] | None:
+    from adjudicator.tier0_store import as_json, snapshot_paths
+
+    snapshot = _identity_snapshot(session, tenant, at)
+    if snapshot is None:
+        return None
+    paths = snapshot_paths(session, snapshot, tenant.redaction_salt)
+    return _snapshot_header(snapshot) | {"paths": [as_json(p) for p in paths]}
+
+
+def _sod(session: Session, tenant: Tenant, at: datetime) -> dict[str, Any] | None:
+    from adjudicator.config import get_settings
+    from adjudicator.sod import RuleProblem
+    from adjudicator.sod_store import match_json, rule_json, rules_for, snapshot_matches
+
+    snapshot = _identity_snapshot(session, tenant, at)
+    if snapshot is None:
+        return None
+    try:
+        rules = rules_for(get_settings())
+    except RuleProblem as problem:
+        raise WritRefused(f"A separation-of-duties rule can't be used: {problem}") from problem
+    matches = snapshot_matches(session, snapshot, tenant.redaction_salt, rules)
+    return _snapshot_header(snapshot) | {
+        "rules": [rule_json(r) for r in rules],
+        "matches": [match_json(m) for m in matches],
     }
 
 
@@ -580,6 +619,8 @@ def collect(
         timestamp_token=proven.timestamp_token,
         request_lists=_request_lists(session, tenant, status_at),
         workloads=_workloads(session, tenant, status_at),
+        tier0=_tier0(session, tenant, status_at),
+        sod=_sod(session, tenant, status_at),
         controls=controls,
         results=results,
         runs=run_rows,
@@ -806,6 +847,10 @@ def package(
     files[oscal_export.AR_PATH] = _json_bytes(oscal_export.assessment_results(content))
     if content.workloads is not None:
         files["identity/workloads.json"] = _json_bytes(content.workloads)
+    if content.tier0 is not None:
+        files["identity/tier0.json"] = _json_bytes(content.tier0)
+    if content.sod is not None:
+        files["identity/sod.json"] = _json_bytes(content.sod)
     if content.request_lists:
         from adjudicator.request_lists import answered_table
         from adjudicator.review_sheets import write_table_csv
