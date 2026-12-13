@@ -19,12 +19,20 @@ A tour of the features, with links to the detail. The [README](../README.md) has
 - **Writs (evidence packs).** A signed zip for one framework and period: a self-contained report, the coverage table, the signed ledger entries behind it and `verify.py` for the auditor. See the [sample writ](sample-writ/README.md) and the [writ docs](writs.md).
 - **Frameworks and mappings.** NIST CSF 2.0, CISA SCuBA, CIS Microsoft 365, ISO/IEC 27001:2022 Annex A and SOC 2. Suggested check-to-control mappings are reviewed before they count. See [frameworks](frameworks.md).
 
+## Many tenants, many witnesses (since v2.0)
+
+- **More sources:** Prowler's Microsoft 365 results (JSON-OCSF, with its CIS 7.0 mappings), Maester multi-tenant reports (one run per tenant from one file), and a supported-versions table checked by tests ([importing.md](importing.md)). Prowler and TCM are optional: their checks count only for tenants that use them.
+- **Microsoft TCM collector:** `adj collect tcm` reads Tenant Configuration Management monitors, baselines and drifts, read-only. Every drift is kept after Microsoft deletes it, with opened, fixed, gone and baseline-changed entries in the ledger, and a **Drift** page ([tcm.md](tcm.md)).
+- **Portfolio:** every tenant on one screen, sorted by what needs attention, and a tenant switcher that scopes every screen. Tenant isolation is tested on every tenant-scoped read ([ADR 0020](adr/0020-portfolio-and-tenant-scope.md)).
+- **Witness agreement:** when two tools test the same setting and their fresh results disagree, the control is **Conflicting**, with both results and their runs. A Witnesses panel on every docket and a **Disagreements** screen with CSV ([statuses.md](statuses.md), [ADR 0021](adr/0021-witness-agreement.md)).
+- **Benchmarked:** a year of daily runs for three tenants from three scanners imports in under a minute ([benchmarks.md](benchmarks.md)).
+
 ## Excommunicado: access reviews (since v1.1)
 
 - **Identity snapshots** (`adj collect identity`): users, guests, roles, groups and app permissions, collected **read-only** with a certificate or device-code sign-in (no client secrets). Data your licence doesn't provide, such as sign-in activity or PIM, shows as **unknown**, never as "never signed in". See [identity](identity.md) and [Graph permissions](graph-permissions.md).
 - **Access reviews (campaigns).** Keep or revoke each grant (K / R / N), with a justification wherever it matters and deterministic [recommendations](review-rules.md), each explained in one sentence. Offline XLSX sheets for reviewers who never sign in, with tampered rows refused. Grants that appear after a review show as **unreviewed**. A completed review is evidence for NIST CSF PR.AA-05, SOC 2 CC6.2/CC6.3 and ISO 27001 A.5.15/A.5.18. See [access reviews](access-reviews.md).
 - **Excommunication (approved revocations).** Adjudicator **generates** a reviewed PowerShell script (with `-WhatIf`) and never changes your tenant by default. Guardrails in code: it never removes the last Global Admin, never touches break-glass accounts or your own account, never deletes anyone, and stops at the first unexpected error. The next snapshot **verifies** each revocation. Direct execution is an opt-in CLI feature with a separate app registration, a dry run and the tenant's domain typed back. See [remediation](remediation.md).
-- **Continuous collection and alerts.** A [collector script](collection.md) for Windows Scheduled Tasks uploads Maester and ScubaGear results with a revocable, upload-only ingest token. [Alerts](alerts.md) go to Microsoft Teams or a webhook for new privileged access, drift, stale rulings, overdue reviews and expiring app credentials. Payloads are redacted.
+- **Continuous collection and alerts.** A [collector script](collection.md) for Windows Scheduled Tasks uploads Maester, ScubaGear and (since v2) Prowler results with a revocable, upload-only ingest token. [Alerts](alerts.md) go to Microsoft Teams or a webhook for new privileged access, drift, stale rulings, overdue reviews and expiring app credentials. Payloads are redacted.
 
 ## Security model in full
 
