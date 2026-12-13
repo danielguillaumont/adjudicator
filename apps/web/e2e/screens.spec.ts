@@ -102,7 +102,15 @@ const SCREENS: Screen[] = [
     url: fixed("/ledger"),
     path: "/ledger",
     heading: "Ledger",
-    markers: ["Run imported", "verified"],
+    markers: ["Run imported", "verified", "Checkpoints"],
+  },
+  {
+    // v3: an auditor's evidence request list, answered from the ledger.
+    name: "requests",
+    url: fixed("/requests"),
+    path: "/requests",
+    heading: "Requests",
+    markers: ["Quarterly IT controls review (fictional)", "Answered with", "REQ-01"],
   },
   {
     name: "writs",
