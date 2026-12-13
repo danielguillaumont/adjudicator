@@ -14,6 +14,10 @@ Info                not_applicable
 ==================  ======================
 
 ``Tag`` and ``Block`` are kept in the result attributes.
+
+Multi-tenant reports from ``Merge-MtMaesterResult`` (Maester 2.1+) wrap one result per
+tenant in a ``Tenants`` array; ``parse_merged`` returns one run per tenant
+(docs/adr/0018-multi-tenant-reports.md).
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ from adjudicator.parsers.common import (
 )
 
 PARSER_VERSION: Final = "maester-1"
+MAX_TENANTS: Final = 500
 CHECK_PREFIX: Final = "maester:"
 
 _MAP: Final[dict[str, Outcome]] = {
@@ -50,6 +55,16 @@ def map_result(value: object) -> Outcome:
     if not isinstance(value, str):
         return "error"
     return _MAP.get(value.strip().lower(), "error")
+
+
+def looks_like_merged(document: object) -> bool:
+    """A ``Merge-MtMaesterResult`` report: ``{"Tenants": [<Maester result>, ...]}``."""
+    return (
+        isinstance(document, dict)
+        and isinstance(document.get("Tenants"), list)
+        and bool(document["Tenants"])
+        and all(looks_like_maester(t) for t in document["Tenants"])
+    )
 
 
 def looks_like_maester(document: object) -> bool:
@@ -114,12 +129,52 @@ def _result(test: dict[str, Any]) -> ParsedResult:
 
 
 def parse(data: bytes) -> ParsedRun:
+    """One Maester run. A merged report with a single tenant is accepted too."""
     document = decode_json(data, tool_label="Maester")
+    if looks_like_merged(document):
+        tenants = document["Tenants"]
+        if len(tenants) != 1:
+            raise ParseError(
+                f"This is a multi-tenant Maester report with {len(tenants)} tenants. "
+                "Import it as a whole to create one run per tenant."
+            )
+        return _parse_document(tenants[0], fallback_version=document.get("CurrentVersion"))
+    return _parse_document(document)
+
+
+def parse_merged(data: bytes) -> tuple[ParsedRun, ...]:
+    """Every tenant's run in a merged report, or the single run of a plain file."""
+    document = decode_json(data, tool_label="Maester")
+    if not looks_like_merged(document):
+        return (_parse_document(document),)
+    tenants = document["Tenants"]
+    if len(tenants) > MAX_TENANTS:
+        raise ParseError(f"The report has more than {MAX_TENANTS} tenants.")
+    runs = tuple(
+        _parse_document(t, fallback_version=document.get("CurrentVersion")) for t in tenants
+    )
+    ids = [r.tenant_guid for r in runs]
+    if any(i is None for i in ids):
+        raise ParseError(
+            "A tenant in this multi-tenant Maester report has no TenantId, so its results "
+            "can't be matched to a tenant. Import that tenant's own results file instead."
+        )
+    duplicates = sorted({i for i in ids if ids.count(i) > 1 and i is not None})
+    if duplicates:
+        raise ParseError(
+            f"Tenant {duplicates[0]} appears more than once in this multi-tenant report. "
+            "Import each run's own results file instead."
+        )
+    return runs
+
+
+def _parse_document(document: object, *, fallback_version: object = None) -> ParsedRun:
     if not looks_like_maester(document):
         raise ParseError(
             "This file doesn't look like Maester output: it needs Tests and ExecutedAt. "
             "Pick the TestResults-*.json file that Invoke-Maester writes."
         )
+    assert isinstance(document, dict)
     tests = document["Tests"]
     if len(tests) > MAX_RESULTS:
         raise ParseError(f"The file has more than {MAX_RESULTS} tests.")
@@ -135,7 +190,7 @@ def parse(data: bytes) -> ParsedRun:
     name = document.get("TenantName")
     return ParsedRun(
         tool="maester",
-        tool_version=_version(document.get("CurrentVersion")),
+        tool_version=_version(document.get("CurrentVersion") or fallback_version),
         parser_version=PARSER_VERSION,
         executed_at=parse_timestamp(document.get("ExecutedAt"), field_name="ExecutedAt"),
         tenant_guid=tenant.lower() if isinstance(tenant, str) and tenant else None,

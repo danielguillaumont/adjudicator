@@ -25,7 +25,7 @@ from adjudicator.alerts_store import dispatch_quietly
 from adjudicator.config import get_settings
 from adjudicator.database import get_session
 from adjudicator.drift import CHANGE_ORDER, RunOutcomes, diff_runs
-from adjudicator.importer import ImportRefused, import_run
+from adjudicator.importer import ImportRefused, import_runs
 from adjudicator.models import Check, CheckResult, CollectionRun, Tenant
 from adjudicator.parsers.common import MAX_UPLOAD_BYTES, ParseError
 from adjudicator.schemas import (
@@ -161,7 +161,7 @@ async def upload_run(
 ) -> ImportResponse:
     data = await _read_capped(file)
     try:
-        outcome = import_run(
+        outcomes = import_runs(
             session,
             tool=tool,
             data=data,
@@ -173,16 +173,25 @@ async def upload_run(
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error)) from None
     except ImportRefused as error:
         raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
-    if not outcome.created:
+    created = [o for o in outcomes if o.created]
+    if not created:
         response.status_code = status.HTTP_200_OK
-    else:
+    for outcome in created:
         dispatch_quietly(session, outcome.run.tenant, get_settings().public_url)
-    (summary,) = _summaries(session, [outcome.run])
+    summaries = _summaries(session, [o.run for o in outcomes])
+    if len(outcomes) == 1:
+        message = outcomes[0].message
+    else:
+        message = (
+            f"Multi-tenant report: {len(created)} of {len(outcomes)} tenant runs imported"
+            f"{'' if len(created) == len(outcomes) else ', the rest were already present'}."
+        )
     return ImportResponse(
-        created=outcome.created,
-        tenant_created=outcome.tenant_created,
-        message=outcome.message,
-        run=summary,
+        created=bool(created),
+        tenant_created=any(o.tenant_created for o in outcomes),
+        message=message,
+        run=summaries[0],
+        runs=summaries,
     )
 
 

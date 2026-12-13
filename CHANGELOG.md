@@ -11,6 +11,10 @@
 - The collector script runs Prowler with `-Tool Prowler` or `-Tool All`.
 - Prowler appears on the overview and in writs only for tenants that have Prowler runs.
 
+### v2 M2: Current scanner versions
+- **Maester multi-tenant reports:** a `Merge-MtMaesterResult` file imports as one run per tenant, stored once (ADR 0018). Uploads into a chosen tenant, and ingest-token uploads, take only that tenant's run.
+- A **supported versions** table in `docs/importing.md`, generated from the parser contract fixtures and checked by a test. ScubaGear 2.0 (including Power BI and Power Platform) and Maester 1.x and 2.1 are covered.
+
 ## v1.1.1 — "Brand and live demo" (released 2026-11-30)
 
 A brand, a public website with a live read-only demo, and a tighter README. No change to how Adjudicator handles evidence.

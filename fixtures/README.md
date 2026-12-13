@@ -60,6 +60,8 @@ Throughout the story:
 | --- | --- | --- |
 | `scubagear/v2.0.0/ScubaResults_sample.json` | Trimmed from CISA's `PowerShell/ScubaGear/Sample-Reports/ScubaResults_*.json` in [cisagov/ScubaGear](https://github.com/cisagov/ScubaGear) by `scripts/fixtures/vendor_scubagear_sample.py`. `Raw` is reduced to version fields; the sample tenant's ID, name, domain and report UUID are replaced with fictional ones. | CC0-1.0 |
 | `maester/v2.1/TestResults-contract.json` | Written by hand from the fields Maester's `ConvertTo-MtMaesterResult` emits (result schema 2.1), covering every result: Passed, Failed, Skipped, NotRun, Error, Investigate. | Written for this project |
+| `maester/v2.1/MultiTenantReport-contract.json` | `Merge-MtMaesterResult` shape (`Tenants[]` plus versions), built by `scripts/fixtures/write_maester_merged_contract.py` from the 2.1 contract file and a second fictional tenant, Larchmont Legal LLP (`larchmont.example`). | Written for this project |
+| `prowler/v5.56/prowler-output-harbourline.ocsf.json` | Prowler 5.56 JSON-OCSF records for Harbourline, in the shape Prowler's writer (`prowler/lib/outputs/ocsf/ocsf.py`) emits, built by `scripts/fixtures/write_prowler_contract.py`: passing, failing, mixed, manual and muted checks with CIS 7.0 IDs. | Written for this project |
 | `maester/v1.x/TestResults-contract.json` | Written by hand in the older shape (no `SchemaVersion`, `Index`, `Source` or `Investigate`), plus an `Info` result as produced by some custom tests. | Written for this project |
 
 Maester test IDs, titles and severities used in the generated fixtures come from the [Maester](https://github.com/maester365/maester) project (MIT licence). ScubaGear control IDs, requirement text and criticality come from the vendored CC0 sample.

@@ -232,7 +232,7 @@ def _cmd_import(args: argparse.Namespace) -> int:
     from sqlalchemy.exc import OperationalError, ProgrammingError
 
     from adjudicator.database import get_session_factory
-    from adjudicator.importer import ImportRefused, collect_files, import_run
+    from adjudicator.importer import ImportRefused, collect_files, import_runs
     from adjudicator.parsers import LABELS, ParseError
 
     try:
@@ -254,7 +254,7 @@ def _cmd_import(args: argparse.Namespace) -> int:
     with get_session_factory()() as session:
         for path in files:
             try:
-                outcome = import_run(
+                outcomes = import_runs(
                     session,
                     tool=args.tool,
                     data=path.read_bytes(),
@@ -272,8 +272,9 @@ def _cmd_import(args: argparse.Namespace) -> int:
                     "error: the database isn't set up. Run `adj db upgrade` first.", file=sys.stderr
                 )
                 return 2
-            label = "imported" if outcome.created else "present "
-            print(f"{label} {path.name}: {outcome.message}")
+            for outcome in outcomes:
+                label = "imported" if outcome.created else "present "
+                print(f"{label} {path.name}: {outcome.message}")
     return 1 if failures else 0
 
 

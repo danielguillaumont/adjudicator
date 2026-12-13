@@ -377,3 +377,52 @@ def test_fuzz_scubagear_shaped_documents(document: dict[str, Any]) -> None:
     assert run.results and all(r.check_ref.startswith("scuba:") for r in run.results)
     for result in run.results:
         assert "<script" not in result.title.lower()
+
+
+MAESTER_MERGED = CONTRACT / "maester" / "v2.1" / "MultiTenantReport-contract.json"
+
+
+def test_maester_multi_tenant_report_splits_into_one_run_per_tenant() -> None:
+    from adjudicator.parsers import parse_runs_for_tool
+
+    runs = parse_runs_for_tool("maester", MAESTER_MERGED.read_bytes())
+    assert [r.tenant_name for r in runs] == [
+        "Harbourline Dental Group (fictional)",
+        "Larchmont Legal LLP (fictional)",
+    ]
+    assert {r.tool_version for r in runs} == {"2.1.0"}
+    assert _by_ref(runs[0])["maester:MT.1007"].outcome == "fail"
+    assert _by_ref(runs[1])["maester:MT.1007"].outcome == "pass"
+    assert runs[1].tenant_domain == "larchmont.example"
+
+
+def test_maester_multi_tenant_report_needs_the_whole_import() -> None:
+    with pytest.raises(ParseError, match="multi-tenant Maester report with 2 tenants"):
+        maester.parse(MAESTER_MERGED.read_bytes())
+
+
+def test_maester_single_tenant_merged_report_is_one_run() -> None:
+    document = json.loads(MAESTER_MERGED.read_text(encoding="utf-8"))
+    document["Tenants"] = document["Tenants"][:1]
+    run = maester.parse(json.dumps(document).encode())
+    assert run.tenant_name == "Harbourline Dental Group (fictional)"
+
+
+def test_maester_merged_duplicate_or_missing_tenants_are_refused() -> None:
+    document = json.loads(MAESTER_MERGED.read_text(encoding="utf-8"))
+    document["Tenants"][1]["TenantId"] = document["Tenants"][0]["TenantId"]
+    with pytest.raises(ParseError, match="appears more than once"):
+        maester.parse_merged(json.dumps(document).encode())
+    document["Tenants"][1].pop("TenantId")
+    with pytest.raises(ParseError, match="has no TenantId"):
+        maester.parse_merged(json.dumps(document).encode())
+
+
+def test_supported_versions_table_matches_the_fixtures() -> None:
+    from adjudicator.supported_versions import table
+
+    docs = (ROOT / "docs" / "importing.md").read_text(encoding="utf-8")
+    assert table(CONTRACT) in docs, (
+        "docs/importing.md is out of date: paste the output of "
+        "adjudicator.supported_versions.table(fixtures/contract)."
+    )

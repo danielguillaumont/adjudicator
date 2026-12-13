@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 from adjudicator import ledger
 from adjudicator.artifacts import sha256_hex, store_artifact
 from adjudicator.models import Check, CheckResult, CollectionRun, Tenant
-from adjudicator.parsers import LABELS, ParsedRun, ToolName, parse_for_tool
+from adjudicator.parsers import LABELS, ParsedRun, ToolName, parse_runs_for_tool
 from adjudicator.parsers.common import MAX_UPLOAD_BYTES, ParseError
 from adjudicator.redaction import redact, redact_value
 
@@ -128,21 +128,20 @@ def _upsert_checks(session: Session, parsed: ParsedRun) -> None:
             check.help_url = result.help_url or check.help_url
 
 
-def import_run(
+def _import_parsed(
     session: Session,
     *,
     tool: ToolName,
+    parsed: ParsedRun,
     data: bytes,
+    digest: str,
     data_dir: Path,
-    tenant_id: uuid.UUID | None = None,
-    demo: bool = False,
-    actor: str = DEFAULT_ACTOR,
+    tenant_id: uuid.UUID | None,
+    demo: bool,
+    actor: str,
+    note: str = "",
 ) -> ImportOutcome:
-    """Import one file. Commits on success; importing the same file twice is a no-op."""
-    if len(data) > MAX_UPLOAD_BYTES:
-        raise ParseError(f"The file is larger than {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.")
-    parsed = parse_for_tool(tool, data)
-    digest = sha256_hex(data)
+    """Store one parsed run of ``data``. Commits on success."""
     tenant, tenant_created = resolve_tenant(session, parsed, tenant_id, demo=demo)
     if tenant_created:
         record_tenant_created(session, tenant, actor=actor, data_dir=data_dir)
@@ -227,8 +226,88 @@ def import_run(
         created=True,
         tenant_created=tenant_created,
         message=f"Imported the {_describe(run, tool)} with {len(parsed.results)} results "
-        f"into {tenant.display_name}.",
+        f"into {tenant.display_name}.{note}",
     )
+
+
+def import_runs(
+    session: Session,
+    *,
+    tool: ToolName,
+    data: bytes,
+    data_dir: Path,
+    tenant_id: uuid.UUID | None = None,
+    demo: bool = False,
+    actor: str = DEFAULT_ACTOR,
+) -> list[ImportOutcome]:
+    """Import every run in one file: one per tenant for a multi-tenant Maester report.
+
+    With ``tenant_id`` (an upload into a chosen tenant, or an ingest token), only that
+    tenant's run is imported from a multi-tenant report; the other tenants are skipped.
+    The file is stored once; importing it again is a no-op for each tenant.
+    """
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise ParseError(f"The file is larger than {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.")
+    runs = parse_runs_for_tool(tool, data)
+    digest = sha256_hex(data)
+    note = ""
+    if len(runs) > 1 and tenant_id is not None:
+        tenant = session.get(Tenant, tenant_id)
+        if tenant is None:
+            raise ImportRefused(
+                "That tenant doesn't exist. Pick a tenant from the list and try again."
+            )
+        mine = [r for r in runs if tenant.tenant_guid and r.tenant_guid == tenant.tenant_guid]
+        if not mine:
+            raise ImportRefused(
+                f"This multi-tenant report has {len(runs)} tenants, and none is "
+                f"{tenant.display_name}. Upload it without choosing a tenant to import them all."
+            )
+        skipped = len(runs) - 1
+        note = f" {skipped} other tenant{'s' if skipped != 1 else ''} in the report were skipped."
+        runs = (mine[0],)
+    return [
+        _import_parsed(
+            session,
+            tool=tool,
+            parsed=parsed,
+            data=data,
+            digest=digest,
+            data_dir=data_dir,
+            tenant_id=tenant_id,
+            demo=demo,
+            actor=actor,
+            note=note,
+        )
+        for parsed in runs
+    ]
+
+
+def import_run(
+    session: Session,
+    *,
+    tool: ToolName,
+    data: bytes,
+    data_dir: Path,
+    tenant_id: uuid.UUID | None = None,
+    demo: bool = False,
+    actor: str = DEFAULT_ACTOR,
+) -> ImportOutcome:
+    """Import a file holding one run (or one tenant's run, with ``tenant_id``)."""
+    outcomes = import_runs(
+        session,
+        tool=tool,
+        data=data,
+        data_dir=data_dir,
+        tenant_id=tenant_id,
+        demo=demo,
+        actor=actor,
+    )
+    if len(outcomes) != 1:
+        raise ImportRefused(
+            f"This file holds runs for {len(outcomes)} tenants; import it with import_runs."
+        )
+    return outcomes[0]
 
 
 FILE_PATTERNS: dict[ToolName, str] = {
