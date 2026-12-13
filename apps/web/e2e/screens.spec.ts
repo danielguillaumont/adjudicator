@@ -12,7 +12,8 @@ const VIEWPORTS = [
   { suffix: "-mobile", width: 390, height: 844 },
 ] as const;
 
-type Screen = ScreenExpectation & { name: string; url: (page: Page) => Promise<string> };
+// `scrollTo`: a test ID to bring into view before the screenshot, for screens whose subject is below the fold.
+type Screen = ScreenExpectation & { name: string; url: (page: Page) => Promise<string>; scrollTo?: string };
 
 const fixed = (url: string) => async () => url;
 
@@ -182,6 +183,21 @@ const SCREENS: Screen[] = [
     markers: ["Completed 20 Oct 2026: 54 kept, 8 to revoke", "Evidence for", "Recommendations", "Revoked (verified)"],
   },
   {
+    // v4: the same review, at its risk-ranked queue: High and Elevated first, each with its reasons.
+    name: "access-review-queue",
+    url: async (page) => {
+      const response = await page.request.get("/api/access/campaigns");
+      const list = (await response.json()) as { campaigns: { id: string; name: string }[] };
+      const autumn = list.campaigns.find((c) => c.name === "Autumn access review");
+      expect(autumn, "the demo seed has a completed access review").toBeTruthy();
+      return `/access/campaigns/review?campaign=${autumn?.id}`;
+    },
+    path: "/access/campaigns/review",
+    heading: "Autumn access review",
+    markers: ["sets the queue order; not a probability", "Recommendations"],
+    scrollTo: "review-items",
+  },
+  {
     name: "access-new",
     url: fixed("/access/campaigns/new"),
     path: "/access/campaigns/new",
@@ -254,6 +270,7 @@ for (const viewport of VIEWPORTS) {
       ).toEqual([]);
 
       if (info.project.name === "capture") {
+        if (screen.scrollTo) await page.getByTestId(screen.scrollTo).scrollIntoViewIfNeeded();
         await page.screenshot({ path: path.join(SHOTS, `${screen.name}${viewport.suffix}.png`), fullPage: false });
       }
     });

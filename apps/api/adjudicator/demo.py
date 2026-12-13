@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -330,6 +330,10 @@ def _revoke_reason(item: Any, leaving: frozenset[str] = frozenset()) -> str | No
     return None
 
 
+# Seconds between the demo reviewers' decisions, cycled: deterministic, roughly human.
+DEMO_PACE = (42, 75, 38, 96, 55, 64, 81, 47, 120, 58)
+
+
 def seed_access_review(
     session: Session, data_dir: Path, identity_dir: Path = IDENTITY_FIXTURE_DIR
 ) -> int:
@@ -440,8 +444,11 @@ def seed_access_review(
         now=datetime(2026, 10, 17, 11, 0, tzinfo=UTC),
     )
 
-    # Everyone else decides in the app, one by one, over the next days.
+    # Everyone else decides in the app, one by one, taking a minute or so over each
+    # (review-quality evidence reads the pace from the ledger, so it must look human).
+    decided_at = datetime(2026, 10, 16, 10, 0, tzinfo=UTC)
     for n, item in enumerate(i for i in campaign.items if i.decision is None):
+        decided_at += timedelta(seconds=DEMO_PACE[n % len(DEMO_PACE)])
         reason = _revoke_reason(item)
         decision = "revoke" if reason else "keep"
         why = reason or (DEMO_KEEP.get(item.item_group) if item.privileged else None)
@@ -456,7 +463,7 @@ def seed_access_review(
             justification=why,
             actor=item.reviewer_label,
             data_dir=data_dir,
-            now=datetime(2026, 10, 16, 10, 0, tzinfo=UTC).replace(hour=10 + n % 7),
+            now=decided_at,
         )
     complete(
         session,

@@ -24,7 +24,7 @@ Tamper-evident security evidence for Microsoft 365, and Entra access reviews wit
   <a href="https://github.com/danielguillaumont/adjudicator/releases/latest">Latest release</a>
 </p>
 
-Adjudicator turns your Maester, ScubaGear and Prowler runs, and Microsoft's own configuration drift records, into a signed, hash-chained evidence history with timestamped Merkle checkpoints. It maps that history to NIST CSF, CISA SCuBA, CIS, ISO 27001, SOC 2 or any OSCAL catalog, shows every tenant you look after on one screen, answers auditors' request lists, and packs the evidence into a pack an auditor can verify offline, even in a browser. **Excommunicado** (access reviews) does Entra access reviews from Microsoft Graph, without an Entra ID P2 licence.
+Adjudicator turns your Maester, ScubaGear and Prowler runs, and Microsoft's own configuration drift records, into a signed, hash-chained evidence history with timestamped Merkle checkpoints. It maps that history to NIST CSF, CISA SCuBA, CIS, ISO 27001, SOC 2 or any OSCAL catalog, shows every tenant you look after on one screen, answers auditors' request lists, and packs the evidence into a pack an auditor can verify offline, even in a browser. **Excommunicado** (access reviews) does Entra access reviews from Microsoft Graph, without an Entra ID P2 licence, ranked by risk, with every path to Global Administrator and every toxic combination laid out.
 
 ![The PR.AA-03 docket on 2 October 2026 in the fictional demo. MFA has been off since the day before, so the control is Failing, and the attestation recorded on 25 September is marked Stale with the reason.](docs/screenshots/docket-drift.png)
 
@@ -75,6 +75,20 @@ The ledger is signed by a key on your machine, so on its own it proves only that
 
 ![The Requests screen in the fictional demo: an auditor's quarterly request list with each request Provided, Partial or Missing, and the controls and documents that answer it.](docs/screenshots/requests.png)
 
+## Identity governance (v4)
+
+Excommunicado's reviews now start with what matters, from the snapshots it already collects (no new Graph permission):
+
+- **Paths to tier 0:** everyone who holds Global Administrator, Privileged Role or Privileged Authentication Administrator, or a Graph permission as good as one, and everyone who can *obtain* one through nested groups, group or app ownership, or app control, with the shortest route in one sentence.
+- **Separation of duties as data:** rules in TOML with a why, sources and framework IDs, and fictional holders that must and mustn't match, checked by `adj sod test`.
+- **Workload identities:** every app and service principal rated, with reasons. Whether an app is still used is unknown, never guessed.
+- **Risk-ranked reviews:** every item High, Elevated or Routine with its reasons; High first. Measured on a fictional 2,000-identity tenant: 98.8 % precision and 100 % recall against its labels ([what that shows](docs/risk.md)).
+- **Review-quality evidence:** pace, bulk use and a possible-rubber-stamp flag per reviewer, from the ledger, in the review's report and the writ.
+
+![The risk-ranked review queue in the fictional demo: a disabled Global Administrator first, marked High risk with each reason and its points, then Elevated items, with review quality below.](docs/screenshots/access-review-queue.png)
+
+*The demo's access review, High risk first: a disabled account still holding Global Administrator. Each reason shows its points; review quality is below. [Paths to tier 0 in the live demo](https://danielguillaumont.github.io/adjudicator/demo/access/tier0/).*
+
 ## Excommunicado (access reviews)
 
 Every quarter, auditors ask: "Show me someone checked who has access, and removed what shouldn't be there." Entra's built-in access reviews need P2 or ID Governance licences that many small businesses on Business Premium don't have. Excommunicado does it from Microsoft Graph, read-only, and records every decision in the ledger.
@@ -122,21 +136,22 @@ Details: [frameworks](docs/frameworks.md).
 
 ## Measured, not claimed
 
-Counted from the repository at v3.0.0. The [website](https://danielguillaumont.github.io/adjudicator/#measured) recomputes them on every build, linked to the exact commit.
+Counted from the repository at v4.0.0. The [website](https://danielguillaumont.github.io/adjudicator/#measured) recomputes them on every build, linked to the exact commit.
 
 | Number | What | Source |
 | --- | --- | --- |
-| 869 | API tests (pytest), run on SQLite and PostgreSQL in CI | [`apps/api/tests`](apps/api/tests) |
-| 51 | end-to-end tests in a real browser, with axe accessibility checks on every screen | [`apps/web/e2e`](apps/web/e2e) |
-| 94 | web unit tests | [`apps/web/tests`](apps/web/tests) |
+| 935 | API tests (pytest), run on SQLite and PostgreSQL in CI | [`apps/api/tests`](apps/api/tests) |
+| 57 | end-to-end tests in a real browser, with axe accessibility checks on every screen | [`apps/web/e2e`](apps/web/e2e) |
+| 102 | web unit tests | [`apps/web/tests`](apps/web/tests) |
 | 21 | collector tests (Pester) on Windows PowerShell 5.1 and PowerShell 7 | [`collectors/tests`](collectors/tests) |
 | 513 | framework controls catalogued: NIST CSF 106, SCuBA 109, CIS 144, ISO 27001 93, SOC 2 61 | [`catalogs/`](catalogs) |
 | 60 s | to import a year of daily runs for 3 tenants from 3 scanners (3,285 runs); then a checkpoint over all 3,289 entries takes 12 ms, one inclusion proof 9 ms, and verifying the whole ledger 0.8 s (SQLite, 2-CPU runner) | [`docs/benchmarks.md`](docs/benchmarks.md) |
-| 159 ms | to verify the sample writ end to end with its own `verify.py`: 35 files, 205 signed ledger entries with Merkle proofs and a timestamped checkpoint (median of 5, 2-CPU runner) | [`docs/sample-writ`](docs/sample-writ/README.md), [`scripts/site/measure.py`](scripts/site/measure.py) |
+| 1.8 s | to rank a full access review of 6,611 grants on a fictional 2,000-identity tenant; finding its paths to tier 0 takes 0.3 s, and the review screen is ready in about a second (SQLite, 2-CPU runner) | [`docs/benchmarks.md`](docs/benchmarks.md) |
+| 91 ms | to verify the sample writ end to end with its own `verify.py`: 38 files, 205 signed ledger entries with Merkle proofs and a timestamped checkpoint (median of 5, 2-CPU runner) | [`docs/sample-writ`](docs/sample-writ/README.md), [`scripts/site/measure.py`](scripts/site/measure.py) |
 
 ## Roadmap
 
-- **v4 "Blood Oath":** Excommunicado grows into identity governance.
+- **v4 "Blood Oath"** (released): Excommunicado grows into identity governance.
 - **v5 to v10:** your own checks as data, trust in the tool itself, an assistant with receipts, integrations, real-tenant field tests, and a public flagship release.
 
 The plan is in [`docs/roadmap/ROADMAP.md`](docs/roadmap/ROADMAP.md); progress is in [`docs/progress.md`](docs/progress.md) and the [changelog](CHANGELOG.md).
