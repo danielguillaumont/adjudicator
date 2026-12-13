@@ -13,7 +13,8 @@ Computed for one tenant, one control and one point in time, using **approved** m
 | Status | Rule |
 | --- | --- |
 | **Excepted** | An unexpired exception exists for the control. Takes precedence over everything below. |
-| **Failing** | The latest result of any mapped check is `fail`. |
+| **Failing** | The latest result of a mapped check is `fail`, and no other source contradicts that failure (see Conflicting). |
+| **Conflicting** | Two tools test the same setting and their fresh results disagree: one fails, the other passes. Shown with both results side by side; neither takes precedence. |
 | **Partial** | No `fail`, but at least one latest result is `warn`, `manual` or `error`, or some mapped checks have no result yet. |
 | **Satisfied** | Every mapped check's latest result is `pass` or `not_applicable`. |
 | **No evidence** | No mapped check has any result, and no manual evidence exists. |
@@ -30,9 +31,19 @@ Details that follow from these rules:
 - An **exception** applies from its start until its expiry (at most 365 days). After that the control returns to its computed status, and the exception moves to the Expired list.
 - Every status can be computed for any past moment: `?at=` on the API, or **View as of (UTC day)** on the Dockets screen, which shows the end of that day. The history shows what was known then. Past views are read-only.
 
+### Conflicting: when sources disagree
+
+Some settings are tested by more than one tool. **Witness groups** (`catalogs/witnesses/witnesses.yaml`) list checks from different tools that test the same setting, for example "Legacy authentication is blocked": Maester MT.1009, Prowler `entra_legacy_authentication_blocked` and ScubaGear MS.AAD.1.1v1. A group is added only when each tool's own description plainly tests the same setting; near misses (different thresholds, phishing-resistant versus any MFA) are recorded as not equivalent.
+
+- A group **disagrees** when, among results inside the control's freshness window, at least one tool fails and another passes (all its checks in the group `pass` or `not_applicable`). A warning, manual check or error neither agrees nor disagrees. A stale pass never contradicts a fresh fail.
+- A control is affected when one of its mapped checks, with a fresh result, is in a group that disagrees. The other tool's check doesn't have to be mapped to the control: it's a witness to the same setting.
+- **Precedence**, explicit and the same everywhere: Excepted first. Then **Failing**, if any mapped check failed and that failure isn't contradicted (a clear failure is never softened). Then **Conflicting**. Then the usual rules. A Failing control that also has a disagreement says so in its reasons.
+- The docket's **Witnesses** panel shows every source that tests the control, with each check's latest result and whether it's fresh, and the disagreement with both runs linked. The **Disagreements** screen and `GET /api/witnesses/disagreements` (also `?format=csv`) list every disagreement across tenants.
+- On a timeline, a Conflicting day is its own status. It is not counted as Satisfied.
+
 ### Optional sources
 
-Maester and ScubaGear are the core sources: their mapped checks always count, and a mapped check with no result yet makes a control Partial. **Prowler is optional.** Its mapped checks (for example, Prowler checks mapped to CIS recommendations) count towards a control only once the tenant has at least one Prowler run at or before the moment being shown. A tenant that never runs Prowler is not held to Prowler's checks, and its controls don't turn Partial just because Prowler support exists. The same rule applies to each day of a timeline. If every check mapped to a control is from an optional source the tenant hasn't used, the control reads "No results yet" rather than "No approved check mapping".
+Maester and ScubaGear are the core sources: their mapped checks always count, and a mapped check with no result yet makes a control Partial. **Prowler and Microsoft TCM are optional.** One of their mapped checks counts towards a control only once the tenant has collected from that source **and that check has reported a result** for the tenant, at or before the moment being shown. A TCM resource type nobody baselines, or a Prowler check outside the scan, isn't missing evidence. A tenant that never runs Prowler is not held to Prowler's checks, and its controls don't turn Partial just because Prowler support exists. The same rule applies to each day of a timeline. If every check mapped to a control is from an optional source the tenant hasn't used, the control reads "No results yet" rather than "No approved check mapping".
 
 ## Rulings (attestations)
 

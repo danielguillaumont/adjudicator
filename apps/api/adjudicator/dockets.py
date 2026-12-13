@@ -18,8 +18,9 @@ from typing import Final, Literal
 from sqlalchemy import and_, func, select
 from sqlalchemy.orm import Session
 
-from adjudicator import ledger
+from adjudicator import ledger, witnesses
 from adjudicator.artifacts import store_artifact
+from adjudicator.config import get_settings
 from adjudicator.models import (
     MAX_EXCEPTION_DAYS,
     RULING_DECISIONS,
@@ -41,8 +42,10 @@ from adjudicator.status import (
     ActiveException,
     CheckEvidence,
     ControlStatus,
+    Disagreement,
     ManualEvidence,
     compute_status,
+    control_disagreements,
     describe_changes,
     evidence_fingerprint,
     outcome_since,
@@ -273,6 +276,10 @@ class ControlDocket:
     active_exception: ControlException | None
     ruling: RulingView | None
     rulings: list[Ruling] = field(default_factory=list)
+    disagreements: list[Disagreement] = field(default_factory=list)
+    # Latest results of checks that share a witness group with a mapped check but
+    # aren't mapped to this control themselves (the Witnesses panel shows them).
+    witness_latest: dict[str, LatestResult] = field(default_factory=dict)
 
 
 def _changed_since(
@@ -339,9 +346,11 @@ def build_dockets(
     at = _aware(at)
     ids = [c.id for c in controls]
     checks = approved_checks(session, ids)
-    latest = latest_results(
-        session, tenant.id, {ref for refs in checks.values() for ref in refs}, at
-    )
+    witness = witnesses.load(get_settings().catalog_dir)
+    groups_by_check = witness.by_check()
+    mapped_refs = {ref for refs in checks.values() for ref in refs}
+    latest = latest_results(session, tenant.id, mapped_refs | witness.related(mapped_refs), at)
+    latest_evidence = {ref: found.evidence() for ref, found in latest.items()}
     manual = _manual(session, tenant.id, ids, at)
     excs = _exceptions(session, tenant.id, ids)
     rulings = _rulings(session, tenant.id, ids, at)
@@ -354,18 +363,27 @@ def build_dockets(
     )
     dockets: list[ControlDocket] = []
     for control in controls:
-        refs = relevant_checks(checks.get(control.id, []), collected)
+        refs = relevant_checks(checks.get(control.id, []), collected, latest)
         evidence = [latest[ref].evidence() if ref in latest else CheckEvidence(ref) for ref in refs]
         items = manual.get(control.id, [])
         manual_ev = _manual_evidence(items)
         active = _active(excs.get(control.id, []), at)
+        disagreements = control_disagreements(
+            evidence,
+            groups_by_check,
+            latest_evidence,
+            at=at,
+            freshness_days=control.freshness_days,
+        )
         status = compute_status(
             evidence,
             at=at,
             freshness_days=control.freshness_days,
             manual=manual_ev,
             exception=ActiveException(active.expires_at, active.owner_name) if active else None,
+            disagreements=disagreements,
         )
+        related = witness.related(refs) - set(refs)
         history = rulings.get(control.id, [])
         dockets.append(
             ControlDocket(
@@ -380,6 +398,8 @@ def build_dockets(
                 if history
                 else None,
                 rulings=history,
+                disagreements=disagreements,
+                witness_latest={ref: latest[ref] for ref in sorted(related) if ref in latest},
             )
         )
     return dockets

@@ -12,7 +12,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo".
-- **Current version:** v2 "Many Witnesses" (`docs/roadmap/v2-plan.md`). M0–M4 merged. **Next:** v2 M5 (witness agreement).
+- **Current version:** v2 "Many Witnesses" (`docs/roadmap/v2-plan.md`). M0–M5 merged. **Next:** v2 bars (benchmark, contract and fuzz tests, screenshots, site), then release v2.0.0.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -541,3 +541,9 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 **Delivered:** `GET /api/portfolio` and a Portfolio screen (attention lines, statuses per framework, source ages with a 7-day quiet flag, active drift, unreviewed privileged grants, last writ; unknown shown as unknown). A tenant switcher in the top bar with an "All tenants" option; `apiJson` adds the chosen `tenantId` to every tenant-scoped call; `?tenant=` links. API default without `tenantId` is the first tenant by name. Isolation test across 11 tenant-scoped reads. Two new fictional tenants (Larchmont Legal, Ostrander Precision) from `scripts/fixtures/generate_portfolio.py`, seeded by `adj demo seed`; the demo recorder records every tenant. One ledger chain kept (verify 0.8 s on the three-tenant demo). ADR 0020.
 
 **Known gaps:** no writ schedules, so the portfolio shows the last writ rather than the next one due. Per-tenant demo recordings cover controls for NIST CSF 2.0 and CIS only. Choosing a tenant is a browser preference, not a permission.
+
+### v2 M5: Witness agreement (2026-12-13)
+
+**Delivered:** the Conflicting status (pure logic in `status.py`: `find_disagreement`, `control_disagreements`, precedence Excepted > uncontradicted Failing > Conflicting). Witness groups in `catalogs/witnesses/witnesses.yaml` (3 groups, sourced; `not_equivalent` near misses; validated loader in `witnesses.py`). Dockets, timelines, writs, overview and portfolio use it. Witnesses panel data on the control detail; `GET /api/witnesses/disagreements` (JSON and CSV, CSV-injection safe); a Disagreements screen. Ostrander's story now ends with a live disagreement (CIS 5.2.2.1). Exhaustive status test over 512 witness combinations plus Hypothesis symmetry tests. Fix: optional sources count per check, and TCM `microsoft.aad.*` types are normalised to `microsoft.entra.*` (TCM curated mappings 12 → 8). ADR 0021.
+
+**Known gaps:** only three witness groups; more need sourced evidence per tool. The report uses the default freshness window rather than each control's own.

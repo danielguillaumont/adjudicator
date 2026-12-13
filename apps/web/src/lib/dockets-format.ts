@@ -1,6 +1,6 @@
 /** Pure helpers for the Docket screen (no React, no fetch) so they can be unit-tested. */
 
-export type ControlStatus = "failing" | "partial" | "no_evidence" | "excepted" | "satisfied";
+export type ControlStatus = "failing" | "conflicting" | "partial" | "no_evidence" | "excepted" | "satisfied";
 export type StatusFilter = ControlStatus | "stale" | "all";
 export type ReviewStatus = "current" | "stale";
 export type RulingDecision = "effective" | "ineffective" | "not_applicable";
@@ -22,6 +22,7 @@ type Tone = "danger" | "warning" | "neutral" | "info" | "success";
 /** Text and icon always; colour only reinforces (design system §20). */
 export const STATUS_META: Record<ControlStatus | "stale", { label: string; icon: string; tone: Tone }> = {
   failing: { label: "Failing", icon: "✕", tone: "danger" },
+  conflicting: { label: "Conflicting", icon: "⇄", tone: "danger" },
   partial: { label: "Partial", icon: "◐", tone: "warning" },
   no_evidence: { label: "No evidence", icon: "—", tone: "neutral" },
   excepted: { label: "Excepted", icon: "⊘", tone: "info" },
@@ -49,7 +50,7 @@ export const TONE_CLASSES: Record<Tone, string> = {
 };
 
 /** Worst first, the order of the navigator's filters. */
-export const FILTER_ORDER: StatusFilter[] = ["all", "failing", "partial", "stale", "no_evidence", "excepted", "satisfied"];
+export const FILTER_ORDER: StatusFilter[] = ["all", "failing", "conflicting", "partial", "stale", "no_evidence", "excepted", "satisfied"];
 
 export function filterLabel(filter: StatusFilter): string {
   return filter === "all" ? "All" : STATUS_META[filter].label;
@@ -78,7 +79,7 @@ export function filterControls<T extends FilterableRow>(rows: T[], filter: Statu
 
 export function filterCount(counts: Record<string, number>, filter: StatusFilter): number {
   if (filter === "all") {
-    return (["failing", "partial", "no_evidence", "excepted", "satisfied"] as const).reduce(
+    return (["failing", "conflicting", "partial", "no_evidence", "excepted", "satisfied"] as const).reduce(
       (sum, key) => sum + (counts[key] ?? 0),
       0,
     );

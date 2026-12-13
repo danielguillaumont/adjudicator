@@ -186,7 +186,7 @@
     "type_name": "Detection Finding: Create"
   },
   {
-    "message": "Configured as expected.",
+    "message": "The admin MFA policy is report-only, not enforced.",
     "metadata": {
       "event_code": "entra_admin_users_mfa_enabled",
       "product": {
@@ -205,8 +205,8 @@
     "severity_id": 4,
     "severity": "High",
     "status": "New",
-    "status_code": "PASS",
-    "status_detail": "Configured as expected.",
+    "status_code": "FAIL",
+    "status_detail": "The admin MFA policy is report-only, not enforced.",
     "status_id": 1,
     "unmapped": {
       "related_url": "",

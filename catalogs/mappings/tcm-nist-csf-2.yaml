@@ -1,8 +1,8 @@
 # Curated mappings: Microsoft TCM resource types -> NIST CSF 2.0 subcategories.
 # Written for Adjudicator. A TCM check passes while its resource type has no active
 # configuration drift from the monitor's baseline (docs/adr/0019-tcm-collector.md).
-# Resource type names are from Microsoft Learn's TCM pages (checked 2026-12-13); both the
-# current microsoft.entra.* and the older microsoft.aad.* spellings are listed.
+# Resource type names are from Microsoft Learn's TCM pages (checked 2026-12-13). The older
+# microsoft.aad.* spelling is normalised to microsoft.entra.* on import, so only that is listed.
 # Every monitored type also evidences PR.PS-01 (configuration management practices).
 schema: adjudicator.mappings/v1
 framework: nist-csf-2
@@ -14,22 +14,10 @@ mappings:
   - check: "tcm:microsoft.entra.conditionalaccesspolicy"
     control: "PR.PS-01"
     rationale: "Conditional Access policies are held to a monitored configuration baseline."
-  - check: "tcm:microsoft.aad.conditionalaccesspolicy"
-    control: "PR.AA-05"
-    rationale: "Conditional Access policies enforce access decisions; drift from the baseline weakens that enforcement."
-  - check: "tcm:microsoft.aad.conditionalaccesspolicy"
-    control: "PR.PS-01"
-    rationale: "Conditional Access policies are held to a monitored configuration baseline."
   - check: "tcm:microsoft.entra.authenticationmethodpolicy"
     control: "PR.AA-03"
     rationale: "The authentication methods policy decides how users authenticate."
   - check: "tcm:microsoft.entra.authenticationmethodpolicy"
-    control: "PR.PS-01"
-    rationale: "The authentication methods policy is held to a monitored configuration baseline."
-  - check: "tcm:microsoft.aad.authenticationmethodpolicy"
-    control: "PR.AA-03"
-    rationale: "The authentication methods policy decides how users authenticate."
-  - check: "tcm:microsoft.aad.authenticationmethodpolicy"
     control: "PR.PS-01"
     rationale: "The authentication methods policy is held to a monitored configuration baseline."
   - check: "tcm:microsoft.exchange.accepteddomain"

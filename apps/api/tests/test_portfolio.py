@@ -88,6 +88,7 @@ def test_portfolio_sorts_by_attention(three_tenants: dict[str, uuid.UUID]) -> No
     assert ostrander.active_drift == 1
     assert [s.tool for s in ostrander.sources] == ["maester", "scubagear", "prowler", "tcm"]
     assert "1 active configuration drift" in ostrander.attention
+    assert "1 conflicting control: sources disagree" in ostrander.attention
     harbourline = by_name["Harbourline"]
     assert harbourline.active_drift == 0
     for row in rows:

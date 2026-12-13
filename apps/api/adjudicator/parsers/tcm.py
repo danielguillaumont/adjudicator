@@ -52,7 +52,12 @@ def resource_type(value: object) -> str | None:
     if not isinstance(value, str):
         return None
     candidate = value.strip().lower()
-    return candidate if _TYPE.match(candidate) else None
+    if not _TYPE.match(candidate):
+        return None
+    # The older microsoft.aad.* spelling names the same Entra resources.
+    if candidate.startswith("microsoft.aad."):
+        candidate = "microsoft.entra." + candidate.removeprefix("microsoft.aad.")
+    return candidate
 
 
 def _text(value: object, limit: int = 300) -> str:

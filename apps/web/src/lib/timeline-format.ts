@@ -1,18 +1,19 @@
 /** Pure helpers for a control's timeline and period coverage (no React, no fetch). */
 
-export type DayStatus = "satisfied" | "stale" | "partial" | "failing" | "excepted" | "no_evidence" | "unknown";
+export type DayStatus = "satisfied" | "stale" | "conflicting" | "partial" | "failing" | "excepted" | "no_evidence" | "unknown";
 
 export type TimelineDay = { day: string; status: DayStatus; reasons: string[] };
 
 export const DEFAULT_TIMELINE_DAYS = 90;
 
 /** The claim first, then what undermines it (same order as the API and the writ). */
-export const DAY_ORDER: DayStatus[] = ["satisfied", "stale", "partial", "failing", "excepted", "no_evidence", "unknown"];
+export const DAY_ORDER: DayStatus[] = ["satisfied", "stale", "conflicting", "partial", "failing", "excepted", "no_evidence", "unknown"];
 
 /** Colour reinforces the label; every cell also carries its day and status as text. */
 export const DAY_META: Record<DayStatus, { label: string; cell: string }> = {
   satisfied: { label: "Satisfied", cell: "bg-success" },
   stale: { label: "Stale", cell: "bg-warning/45" },
+  conflicting: { label: "Conflicting", cell: "bg-danger/45" },
   partial: { label: "Partial", cell: "bg-warning" },
   failing: { label: "Failing", cell: "bg-danger" },
   excepted: { label: "Excepted", cell: "bg-info" },
