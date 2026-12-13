@@ -318,7 +318,9 @@ def verify_entries(
 def _checkpoint_note(count: int) -> str:
     if not count:
         return ""
-    return f", {count} checkpoint{'s' if count != 1 else ''} match their Merkle roots"
+    if count == 1:
+        return ", 1 checkpoint matches its Merkle root"
+    return f", {count} checkpoints match their Merkle roots"
 
 
 def file_artifact_check(data_dir: Path, storage_paths: dict[str, str]) -> ArtifactCheck:
