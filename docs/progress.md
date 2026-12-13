@@ -16,7 +16,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" is complete on `main`** (commit c825091); its tag and GitHub release are waiting on Daniel (see "Waiting on Daniel").
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **v4.0.0 "Blood Oath" is complete on `main`**; its tag waits on Daniel (3c). **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **Next:** M0 checks as data.
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **v4.0.0 "Blood Oath" is complete on `main`**; its tag waits on Daniel (3c). **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **Next:** M1 Conditional Access snapshots and diffs.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -651,3 +651,9 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 ### v5 plan (2026-12-13)
 
 **Delivered:** `docs/roadmap/v5-plan.md`: weaknesses W1–W5 (only other people's checks, Conditional Access seen second-hand, no Secure Score history or authentication methods policy, configuration only in the database, policy documents that don't age), a competition re-check with sources (Maester custom tests, Microsoft Zero Trust Assessment, ConditionalAccessIQ, idPowerToys, CISO Assistant), the Graph facts behind the three new read permissions (`Policy.Read.All`, `Policy.Read.AuthenticationMethod`, `SecurityEvents.Read.All`, checked 2026-12-13), milestones M0–M4, bars and out of scope. Granting the new permissions will be Daniel's step; everything is built on fictional recorded responses first.
+
+### v5 M0: Custom checks as data (2026-12-13)
+
+**Delivered:** `checks.py` (pure: TOML loading with specific errors, a closed operator set, select/forbid/require/min_count with unknowns, mandatory cases, the run document), `checks_store.py` (grant and principal records from a snapshot, including break-glass and tier-0 facts; owner mappings for the tenant's own checks), `parsers/checks.py` and the tool `checks` (migration 0012; labels in the API and web), built-in checks `catalogs/checks/entra.toml` (CHK-ENTRA-01 to 03) syncing as curated mappings, `adj checks list|test|run`. ADR 0034, `docs/checks.md`.
+
+**Known gaps:** checks run from the CLI only (no screen yet; results show on Runs and dockets); targets are identity records until M1 adds Conditional Access.

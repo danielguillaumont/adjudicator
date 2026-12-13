@@ -386,6 +386,108 @@ def _cmd_requests_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_checks_list(args: argparse.Namespace) -> int:
+    from adjudicator.checks import CheckProblem
+    from adjudicator.checks_store import checks_for
+
+    try:
+        checks = checks_for(get_settings())
+    except CheckProblem as problem:
+        print(f"Check problem: {problem}", file=sys.stderr)
+        return 1
+    for check in checks:
+        print(f"{check.id:14} {check.title} [{check.origin}]")
+        print(f"{'':14} {check.rule_text()}")
+    return 0
+
+
+def _cmd_checks_test(args: argparse.Namespace) -> int:
+    """Run every check's cases: fictional records with the outcome they must give."""
+    from adjudicator.checks import CheckProblem, check_cases, load_checks
+    from adjudicator.checks_store import check_dirs
+
+    dirs = [Path(d) for d in args.checks] if args.checks else check_dirs(get_settings())
+    try:
+        checks = load_checks(dirs)
+    except CheckProblem as problem:
+        print(f"Check problem: {problem}", file=sys.stderr)
+        return 1
+    problems = check_cases(checks)
+    for failure in problems:
+        print(f"FAIL {failure}")
+    cases = sum(len(c.cases) for c in checks)
+    if problems:
+        print(f"{len(problems)} of {cases} case(s) failed across {len(checks)} check(s).")
+        return 1
+    print(f"All {cases} case(s) of {len(checks)} check(s) give their expected outcome.")
+    return 0
+
+
+def _cmd_checks_run(args: argparse.Namespace) -> int:
+    """Evaluate every check against the latest identity snapshot and import the results."""
+    import json
+    from datetime import UTC, datetime
+
+    from adjudicator.campaigns import latest_snapshot
+    from adjudicator.checks import CheckProblem, load_checks, run_document
+    from adjudicator.checks_store import checks_for, ensure_tenant_mappings, run_checks
+    from adjudicator.database import get_session_factory
+    from adjudicator.dockets import NotFound
+    from adjudicator.importer import ImportRefused, import_run
+    from adjudicator.parsers import ParseError
+
+    settings = get_settings()
+    try:
+        checks = checks_for(settings)
+    except CheckProblem as problem:
+        print(f"Check problem: {problem}", file=sys.stderr)
+        return 1
+    with get_session_factory()() as session:
+        try:
+            tenant = _find_tenant(session, args.tenant)
+        except NotFound as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        snapshot = latest_snapshot(session, tenant)
+        if snapshot is None:
+            print(
+                "error: no identity snapshot yet. Run `adj collect identity` first.",
+                file=sys.stderr,
+            )
+            return 1
+        results = run_checks(session, snapshot, tenant, checks)
+        document = run_document(
+            results,
+            executed_at=datetime.now(UTC),
+            tenant_guid=str(tenant.tenant_guid) if tenant.tenant_guid else None,
+            tenant_name=tenant.display_name,
+            tenant_domain=tenant.primary_domain,
+            snapshot_id=str(snapshot.id),
+        )
+        try:
+            outcome = import_run(
+                session,
+                tool="checks",
+                data=json.dumps(document).encode("utf-8"),
+                data_dir=settings.data_dir,
+                tenant_id=tenant.id,
+                actor="owner via CLI",
+            )
+        except (ParseError, ImportRefused) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        own = load_checks([settings.data_dir / "checks"])  # the tenant's own, not built-in
+        added = ensure_tenant_mappings(
+            session, own, actor="owner via CLI", data_dir=settings.data_dir
+        )
+        for result in results:
+            print(f"{result.outcome:8} {result.check.id:14} {result.reason}")
+        print(outcome.message)
+        if added:
+            print(f"Mapped {added} of your own check(s) to the controls they name (ledgered).")
+    return 0
+
+
 def _cmd_sod_test(args: argparse.Namespace) -> int:
     """Check every rule's expect block against the fixtures it names."""
 
@@ -1485,6 +1587,26 @@ def build_parser() -> argparse.ArgumentParser:
     requests_export.add_argument("--format", choices=("csv", "xlsx"), default="xlsx")
     requests_export.add_argument("--out", help="Output file.")
     requests_export.set_defaults(handler=_cmd_requests_export)
+
+    checks_cmd = commands.add_parser("checks", help="Custom checks as data (docs/checks.md).")
+    checks_commands = checks_cmd.add_subparsers(
+        dest="checks_command", required=True, metavar="ACTION"
+    )
+    checks_commands.add_parser("list", help="List the loaded checks and their rules.").set_defaults(
+        handler=_cmd_checks_list
+    )
+    checks_test = checks_commands.add_parser("test", help="Run every check's cases.")
+    checks_test.add_argument(
+        "--checks", action="append", help="A folder of check files (repeatable)."
+    )
+    checks_test.set_defaults(handler=_cmd_checks_test)
+    checks_run = checks_commands.add_parser(
+        "run", help="Evaluate the checks on the latest identity snapshot and import the results."
+    )
+    checks_run.add_argument(
+        "--tenant", help="Tenant id or primary domain. Default: the only tenant."
+    )
+    checks_run.set_defaults(handler=_cmd_checks_run)
 
     sod = commands.add_parser("sod", help="Separation-of-duties rules.")
     sod_commands = sod.add_subparsers(dest="sod_command", required=True, metavar="ACTION")

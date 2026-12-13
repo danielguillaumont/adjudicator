@@ -13,7 +13,7 @@ export type FrameworkPosture = {
 };
 
 export type ToolPosture = {
-  tool: "scubagear" | "maester" | "prowler" | "tcm";
+  tool: "scubagear" | "maester" | "prowler" | "tcm" | "checks";
   latestRunId: string | null;
   latestExecutedAt: string | null;
   toolVersion: string | null;
@@ -26,7 +26,7 @@ export type ToolPosture = {
 export type DriftRow = {
   checkRef: string;
   title: string;
-  tool: "scubagear" | "maester" | "prowler" | "tcm";
+  tool: "scubagear" | "maester" | "prowler" | "tcm" | "checks";
   before: Outcome;
   after: Outcome;
   regression: boolean;

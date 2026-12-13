@@ -120,7 +120,7 @@ function RunsScreen() {
   const runId = params.get("run");
   const against = params.get("against") ?? undefined;
   const toolParam = params.get("tool");
-  const tool: Tool | undefined = toolParam === "maester" || toolParam === "scubagear" || toolParam === "prowler" || toolParam === "tcm" ? toolParam : undefined;
+  const tool: Tool | undefined = toolParam === "maester" || toolParam === "scubagear" || toolParam === "prowler" || toolParam === "tcm" || toolParam === "checks" ? toolParam : undefined;
 
   const [runs, setRuns] = useState<Load<RunSummary[]>>({ state: "loading" });
   const manyTenants = runs.state === "ready" && new Set(runs.data.map((r) => r.tenantId)).size > 1;
@@ -193,6 +193,7 @@ function RunsScreen() {
             <option value="scubagear">ScubaGear</option>
             <option value="prowler">Prowler</option>
             <option value="tcm">Microsoft TCM</option>
+            <option value="checks">Custom checks</option>
           </select>
           {runs.state === "loading" && <LoadingRows label="Loading runs" />}
           {runs.state === "error" && (

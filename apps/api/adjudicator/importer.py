@@ -327,6 +327,7 @@ FILE_PATTERNS: dict[ToolName, str] = {
     "maester": "TestResults-*.json",
     "prowler": "*.ocsf.json",
     "tcm": "tcm-*.json",
+    "checks": "checks-*.json",
 }
 
 

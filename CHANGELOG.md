@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: v5 "Rules of the Table"
+
+### v5 M0: Plan and custom checks as data
+- `docs/roadmap/v5-plan.md`: where v4 is weak, a competition re-check, the Graph facts behind three new read permissions, milestones and bars.
+- **Custom checks:** your own rules in TOML over the latest identity snapshot, with a fixed set of operators and no code, each with passing and failing cases. `adj checks list|test|run`; results are imported as a run (tool "Custom checks"), map to controls and travel in writs. Unknown data is never counted as passing. Three built-in Entra checks (ADR 0034, `docs/checks.md`).
+
 ## v4.0.0 — "Blood Oath" (released 2026-12-13)
 
 Excommunicado grows from access reviews into identity governance: who can become a Global Administrator and how, toxic combinations as rules with sources, apps rated as identities, a review queue ranked by risk with its accuracy measured, and evidence of how each review was done.

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final
@@ -66,6 +66,7 @@ CHECK_TOOLS: Final = {
     "scuba": "scubagear",
     "prowler": "prowler",
     "tcm": "tcm",
+    "custom": "checks",
 }
 
 
@@ -345,6 +346,7 @@ def auto_mappings(catalog: Catalog) -> list[CuratedMapping]:
         "maester": "Maester",
         "prowler": "Prowler",
         "tcm": "Microsoft TCM",
+        "checks": "Custom checks",
     }[tool]
     return [
         CuratedMapping(
@@ -375,4 +377,48 @@ def load_bundle(directory: Path) -> CatalogBundle:
     catalogs = load_catalogs(directory)
     mapping_dir = directory / "mappings"
     mapping_files = load_mapping_files(mapping_dir, catalogs) if mapping_dir.is_dir() else []
+    mapping_files += check_mapping_files(directory / "checks", catalogs)
     return CatalogBundle(tuple(catalogs), tuple(mapping_files))
+
+
+def check_mapping_files(directory: Path, catalogs: Sequence[Catalog]) -> list[MappingFile]:
+    """Built-in custom checks (v5 M0) declare their controls; they sync as curated mappings."""
+    from adjudicator.checks import CheckProblem, load_checks
+
+    if not directory.is_dir():
+        return []
+    try:
+        checks = load_checks([directory])
+    except CheckProblem as problem:
+        raise CatalogError(f"checks/{problem}") from problem
+    known = {c.key: c for c in catalogs}
+    hashes = {
+        path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(directory.glob("*.toml"))
+    }
+    grouped: dict[tuple[str, str], list[CuratedMapping]] = {}
+    for check in checks:
+        for framework, refs in check.controls.items():
+            catalog = known.get(framework)
+            if catalog is None:
+                raise CatalogError(
+                    f"checks/{check.origin}: {check.id} names unknown framework {framework!r}."
+                )
+            for ref in refs:
+                if catalog.control(ref) is None:
+                    raise CatalogError(
+                        f"checks/{check.origin}: {check.id}: {framework} has no control {ref!r}."
+                    )
+                grouped.setdefault((check.origin, framework), []).append(
+                    CuratedMapping(check.check_ref, ref, f"Custom check {check.id}: {check.title}")
+                )
+    return [
+        MappingFile(
+            framework=framework,
+            origin="curated",
+            mappings=tuple(rows),
+            file_name=f"../checks/{origin}#{framework}",
+            sha256=hashes[origin],
+        )
+        for (origin, framework), rows in sorted(grouped.items())
+    ]
