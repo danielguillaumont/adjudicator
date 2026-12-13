@@ -13,6 +13,12 @@
 - The demo shows its 1 October story as configuration: the MFA policy off for three days.
 - **Fixed (from M0):** built-in custom checks no longer turn a tenant's controls Partial before it has run `adj checks run`; custom checks are an optional source, like Prowler and TCM.
 
+### v5 M2: Sign-in methods and Secure Score history
+- **Sign-in methods screen:** which authentication methods are on and for whom, and every change ("SMS: on → off"). `adj collect auth-methods` (read-only, `Policy.Read.AuthenticationMethod`); snapshots are stored redacted and ledgered.
+- **Secure Score kept beyond Microsoft's 90 days:** `adj collect secure-score` (read-only, `SecurityEvents.Read.All`) stores each day once and never changes it. Shown as Microsoft's own number, never as a percentage or a status.
+- `adj posture import` for saved collections; writs carry `configuration/authentication-and-secure-score.json`.
+- New built-in check CHK-AM-01: SMS and voice call switched off. Checks can target `auth_methods` (ADR 0036, `docs/posture.md`).
+
 ## v4.0.0 — "Blood Oath" (released 2026-12-13)
 
 Excommunicado grows from access reviews into identity governance: who can become a Global Administrator and how, toxic combinations as rules with sources, apps rated as identities, a review queue ranked by risk with its accuracy measured, and evidence of how each review was done.

@@ -895,3 +895,39 @@ class CaSnapshot(Base):
     policy_count: Mapped[int] = mapped_column(Integer)
     missing: Mapped[list[Any]] = mapped_column(JSON, default=list)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class AuthMethodsSnapshot(Base):
+    """The authentication methods policy as collected (v5 M2): resolved, redacted, an artifact."""
+
+    __tablename__ = "auth_methods_snapshots"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    taken_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    artifact_sha256: Mapped[str] = mapped_column(ForeignKey("artifacts.sha256"))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class SecureScoreDay(Base):
+    """One day of Microsoft Secure Score (v5 M2), kept after Microsoft's 90 days.
+
+    Scores are Microsoft's doubles kept as exact text; Adjudicator never derives a status
+    or a percentage from them.
+    """
+
+    __tablename__ = "secure_score_days"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    day: Mapped[str] = mapped_column(String(10))
+    current_score: Mapped[str] = mapped_column(String(40))
+    max_score: Mapped[str] = mapped_column(String(40))
+    controls: Mapped[list[Any]] = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    __table_args__ = (UniqueConstraint("tenant_id", "day", name="uq_secure_score_tenant_day"),)

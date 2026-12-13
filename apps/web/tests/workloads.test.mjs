@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { LEVEL_META, LEVEL_ORDER, levelCounts } from "../src/lib/workloads-format.ts";
 import { holdersLine, sodLine } from "../src/lib/tier0-format.ts";
-import { stateCounts } from "../src/lib/ca-format.ts";
+import { daysKept, stateCounts } from "../src/lib/ca-format.ts";
 import { activeDestination, destinations, navigationGroups } from "../src/lib/primary-navigation.ts";
 
 test("every level has text, an icon and a tone", () => {
@@ -38,4 +38,10 @@ test("Conditional Access state counts read plainly", () => {
   assert.equal(stateCounts(["On", "On", "Report-only", "Off"]), "4 policies: 2 on, 1 report-only, 1 off.");
   assert.equal(stateCounts([]), "No policies.");
   assert.equal(destinations.ca.href, "/conditional-access");
+});
+
+test("Secure Score days kept are counted, never turned into a percentage", () => {
+  assert.equal(daysKept([{ day: "2026-07-03" }, { day: "2026-11-29" }]), "2 days kept, 3 Jul 2026 to 29 Nov 2026 (Microsoft keeps 90).");
+  assert.equal(daysKept([]), "No Secure Score days yet.");
+  assert.equal(destinations.posture.href, "/posture");
 });

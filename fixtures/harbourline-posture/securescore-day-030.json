@@ -1,0 +1,6217 @@
+{
+ "schema": "adjudicator.securescore-raw/1",
+ "scores": [
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-30T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-30",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-29T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-29",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-28T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-28",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-27T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-27",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-26T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-26",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-25T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-25",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-24T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-24",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-23T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-23",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-22T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-22",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-21T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-21",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-20T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-20",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-19T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-19",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-18T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-18",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-17T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-17",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-16T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-16",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-15T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-15",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-14T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-14",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-13T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-13",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-12T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-12",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-11T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-11",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-10T00:00:00Z",
+   "currentScore": 395.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-10",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-09T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-09",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-08T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-08",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-07T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-07",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-06T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-06",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-05T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-05",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-04T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-04",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-03T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-03",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-02T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-02",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-09-01T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-09-01",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-31T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-31",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-30T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-30",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-29T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-29",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-28T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-28",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-27T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-27",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-26T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-26",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-25T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-25",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-24T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-24",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-23T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-23",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-22T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-22",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-21T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-21",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 9
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-20T00:00:00Z",
+   "currentScore": 394.25,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-20",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-19T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-19",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-18T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-18",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-17T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-17",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-16T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-16",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-15T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-15",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-14T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-14",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-13T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-13",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-12T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-12",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-11T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-11",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-10T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-10",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-09T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-09",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-08T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-08",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-07T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-07",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-06T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-06",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-05T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-05",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-04T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-04",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-03T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-03",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-02T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-02",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-08-01T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-08-01",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-31T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-31",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-30T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-30",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-29T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-29",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-28T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-28",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-27T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-27",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-26T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-26",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-25T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-25",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-24T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-24",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-23T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-23",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-22T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-22",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-21T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-21",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-20T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-20",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-19T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-19",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-18T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-18",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-17T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-17",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-16T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-16",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-15T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-15",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-14T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-14",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-13T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-13",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-12T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-12",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-11T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-11",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-10T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-10",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-09T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-09",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-08T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-08",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-07T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-07",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-06T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-06",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-05T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-05",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-04T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-04",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  },
+  {
+   "activeUserCount": 58,
+   "averageComparativeScores": [],
+   "azureTenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13",
+   "controlScores": [
+    {
+     "controlCategory": "Identity",
+     "controlName": "AdminMFAV2",
+     "description": "",
+     "score": 10
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "BlockLegacyAuthentication",
+     "description": "",
+     "score": 8
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "MFARegistrationV2",
+     "description": "",
+     "score": 4.5
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SelfServicePasswordReset",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "OneAdmin",
+     "description": "",
+     "score": 1
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "IntegratedApps",
+     "description": "",
+     "score": 0
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "SigninRiskPolicy",
+     "description": "",
+     "score": 7
+    },
+    {
+     "controlCategory": "Identity",
+     "controlName": "UserRiskPolicy",
+     "description": "",
+     "score": 7
+    }
+   ],
+   "createdDateTime": "2026-07-03T00:00:00Z",
+   "currentScore": 389.75,
+   "enabledServices": [
+    "HasExchange",
+    "HasSharePoint",
+    "HasOD4B"
+   ],
+   "id": "d5ffead2-0555-4abc-b5f0-734ccd124d13_2026-07-03",
+   "licensedUserCount": 64,
+   "maxScore": 612,
+   "vendorInformation": {
+    "provider": "SecureScore",
+    "vendor": "Microsoft"
+   }
+  }
+ ],
+ "takenAt": "2026-09-30T05:45:00Z",
+ "tenantId": "d5ffead2-0555-4abc-b5f0-734ccd124d13"
+}

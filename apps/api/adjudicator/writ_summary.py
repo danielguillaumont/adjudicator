@@ -436,6 +436,28 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
             "<code>configuration/conditional-access.json</code>.</p>"
         )
 
+    if content.posture is not None:
+        posture = content.posture
+        add('<h2 id="posture">Authentication methods and Secure Score</h2>')
+        methods = posture.get("authenticationMethods")
+        if methods:
+            add("<ul>" + "".join(f"<li>{escape(m)}</li>" for m in methods["methods"]) + "</ul>")
+            for change in methods["changes"]:
+                add(
+                    f"<p>Changed {escape(change['seenAt'][:10])}: "
+                    f"{escape('; '.join(change['lines']))}.</p>"
+                )
+        score = posture["secureScore"]
+        if score["days"]:
+            first, last = score["days"][0], score["days"][-1]
+            add(
+                f"<p>Microsoft Secure Score (Microsoft's number, not an Adjudicator status): "
+                f"{escape(first['current'])} of {escape(first['max'])} points on "
+                f"{escape(first['day'])}, {escape(last['current'])} of {escape(last['max'])} on "
+                f"{escape(last['day'])}; {len(score['days'])} days kept.</p>"
+            )
+        add("<p>Details: <code>configuration/authentication-and-secure-score.json</code>.</p>")
+
     if content.tier0 is not None:
         paths = content.tier0["paths"]
         direct = sum(1 for path in paths if path["direct"])

@@ -23,6 +23,7 @@ from adjudicator.routes import (
     ledger,
     overview,
     portfolio,
+    posture,
     requests,
     runs,
     tcm,
@@ -84,6 +85,7 @@ def create_app() -> FastAPI:
     app.include_router(witnesses.router)
     app.include_router(requests.router)
     app.include_router(ca.router)
+    app.include_router(posture.router)
     return app
 
 

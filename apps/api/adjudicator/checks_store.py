@@ -128,6 +128,19 @@ def ca_records(session: Session, tenant: Tenant, data_dir: Path) -> list[dict[st
     return [check_record(p) for p in content(session, data_dir, snapshot)["policies"]]
 
 
+def auth_method_records(
+    session: Session, tenant: Tenant, data_dir: Path
+) -> list[dict[str, Any]] | None:
+    """Records for the ``auth_methods`` target, or None without a snapshot."""
+    from adjudicator.posture import method_record
+    from adjudicator.posture_store import auth_content, auth_snapshots
+
+    found = auth_snapshots(session, tenant)
+    if not found:
+        return None
+    return [method_record(m) for m in auth_content(session, data_dir, found[0])["methods"]]
+
+
 def run_checks(
     session: Session,
     snapshot: IdentitySnapshot,
@@ -139,13 +152,16 @@ def run_checks(
         snapshot_records(session, snapshot, tenant)
     )
     records["ca_policies"] = ca_records(session, tenant, data_dir)
+    records["auth_methods"] = auth_method_records(session, tenant, data_dir)
     results: list[Result] = []
     for check in checks:
         rows = records[check.target]
         if rows is None:
-            results.append(
-                Result(check, "unknown", "No Conditional Access snapshot yet (adj collect ca).")
-            )
+            missing = {
+                "ca_policies": "No Conditional Access snapshot yet (adj collect ca).",
+                "auth_methods": "No authentication methods snapshot (adj collect auth-methods).",
+            }
+            results.append(Result(check, "unknown", missing.get(check.target, "No data yet.")))
         else:
             results.append(evaluate(check, rows))
     return results

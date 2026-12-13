@@ -13,12 +13,13 @@ Items below are blocked on something only Daniel can do. Everything else continu
 5. **Social preview image.** Uploaded once by Daniel. A redesigned image was made on 2026-11-30; if it isn't in the repo's Settings → General → Social preview yet, upload `docs/brand/social-preview.png` (GitHub has no API for it).
 
 6b. **Grant `Policy.Read.All` (v5 M1, when you're ready).** Conditional Access collection (`adj collect ca`) needs this read-only permission on the reader app (docs/graph-permissions.md). Everything is built and tested on fictional recorded responses; nothing has been run against any tenant.
+6c. **Grant `Policy.Read.AuthenticationMethod` and `SecurityEvents.Read.All` (v5 M2, when you're ready).** For `adj collect auth-methods` and `adj collect secure-score` (docs/posture.md). Both read-only. Built and tested on fictional recorded responses only.
 
 ## Where we are
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" is complete on `main`** (commit c825091); its tag and GitHub release are waiting on Daniel (see "Waiting on Daniel").
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **v4.0.0 "Blood Oath" is complete on `main`**; its tag waits on Daniel (3c). **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **Next:** M2 authentication methods policy and Secure Score history.
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised" is complete on `main`**; its tag waits on Daniel (see "Waiting on Daniel" 3b). **v4.0.0 "Blood Oath" is complete on `main`**; its tag waits on Daniel (3c). **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **Paused after v5 M2 at Daniel's request (2026-12-13).** No scheduled task is running. **Next when resumed:** v5 M3 (see the v5 plan).
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -665,3 +666,9 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 **Delivered:** `ca_collect.py` (read-only; `Policy.Read.All`), `conditional_access.py` (pure: normalise from the documented schema, render in plain English, diff), `ca_store.py` (resolve IDs through the latest identity snapshot, redact, dedupe, ledger `ca.snapshot`), migration 0013 (`ca_snapshots`), `adj collect ca`, `adj ca import|show`, `GET /api/ca`, the Conditional Access screen, the `ca_policies` check target with CHK-CA-01/02, the writ file and summary section, a fictional fixture (`fixtures/harbourline-ca`, `scripts/fixtures/write_ca_fixtures.py`) seeded in the demo, and the permission documented and pinned. ADR 0035, `docs/conditional-access.md`. The compose CI's ledger range widened to 190–229 entries for the new demo entries.
 
 **Known gaps:** named locations and authentication strengths aren't diffed on their own (only as policies refer to them); the authentication strength's name relies on Graph returning it inline (assumption, ADR 0035).
+
+### v5 M2: Sign-in methods and Secure Score (2026-12-13)
+- Delivered: `posture.py` (pure: normalise, render, diff, score handling), `posture_collect.py` (two read-only collectors, 403 names the permission), `posture_store.py`, migration 0014, ledger types `auth_methods.snapshot` and `secure_score.recorded`, `GET /api/posture`, `adj collect auth-methods|secure-score`, `adj posture import`, writ file and summary section, check target `auth_methods` with CHK-AM-01, demo fixtures (150 score days; SMS off on 30 October), the Sign-in methods screen. ADR 0036, docs/posture.md.
+- Tests: tests/test_posture.py; permissions pinned in tests/test_v4_bars.py; count tests updated (+2 mappings).
+- Known gaps: Graph shapes are from documentation and fictional recordings; nothing was run against a tenant.
+- **Development paused here at Daniel's request.** To resume, start v5 M3 from docs/roadmap/v5-plan.md.

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Scale, BellRing, Bot, Crown, Split, ShieldCheck, ListChecks, Building2, Camera, ClipboardCheck, FileArchive, FileUp, FolderOpen, GitCompareArrows, History, KeyRound, LayoutDashboard, Library, ScrollText, type LucideIcon } from "lucide-react";
+import { Scale, BellRing, Bot, Crown, Split, ShieldCheck, Fingerprint, ListChecks, Building2, Camera, ClipboardCheck, FileArchive, FileUp, FolderOpen, GitCompareArrows, History, KeyRound, LayoutDashboard, Library, ScrollText, type LucideIcon } from "lucide-react";
 
 import { BrandMark } from "@/components/shell/brand-mark";
 import { PRODUCT_VERSION } from "@/lib/branding";
@@ -17,6 +17,7 @@ const icons: Record<Destination, LucideIcon> = {
   dockets: FolderOpen,
   drift: GitCompareArrows,
   ca: ShieldCheck,
+  posture: Fingerprint,
   witnesses: Scale,
   writs: FileArchive,
   requests: ListChecks,

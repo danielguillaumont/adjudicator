@@ -96,6 +96,7 @@ test("record the read-only demo's data", async ({ page }) => {
     "/access/tier0",
     "/access/sod",
     "/conditional-access",
+    "/posture",
     "/access/campaigns/new",
     "/access/campaigns/settings",
     "/collection",
@@ -191,6 +192,7 @@ test("record the read-only demo's data", async ({ page }) => {
       "/access/tier0",
       "/access/sod",
       "/conditional-access",
+      "/posture",
       "/collection",
       "/alerts",
     ]) {
