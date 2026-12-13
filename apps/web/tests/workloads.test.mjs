@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { LEVEL_META, LEVEL_ORDER, levelCounts } from "../src/lib/workloads-format.ts";
 import { holdersLine, sodLine } from "../src/lib/tier0-format.ts";
+import { stateCounts } from "../src/lib/ca-format.ts";
 import { activeDestination, destinations, navigationGroups } from "../src/lib/primary-navigation.ts";
 
 test("every level has text, an icon and a tone", () => {
@@ -31,4 +32,10 @@ test("separation-of-duties counts read plainly", () => {
   assert.equal(sodLine(1, 4), "1 conflict across 4 rules.");
   assert.equal(sodLine(0, 1), "Nobody matches any of the 1 rule.");
   assert.equal(destinations.sod.href, "/access/sod");
+});
+
+test("Conditional Access state counts read plainly", () => {
+  assert.equal(stateCounts(["On", "On", "Report-only", "Off"]), "4 policies: 2 on, 1 report-only, 1 off.");
+  assert.equal(stateCounts([]), "No policies.");
+  assert.equal(destinations.ca.href, "/conditional-access");
 });

@@ -15,6 +15,7 @@ from adjudicator.routes import (
     access,
     alerts,
     auth,
+    ca,
     collection,
     dockets,
     frameworks,
@@ -82,6 +83,7 @@ def create_app() -> FastAPI:
     app.include_router(portfolio.router)
     app.include_router(witnesses.router)
     app.include_router(requests.router)
+    app.include_router(ca.router)
     return app
 
 

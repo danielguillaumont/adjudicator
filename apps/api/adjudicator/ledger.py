@@ -50,6 +50,7 @@ ENTRY_TYPES: Final = {
     "request.decided": "Evidence request answered",
     "writ.exported": "Writ exported",
     "identity.snapshot": "Identity snapshot stored",
+    "ca.snapshot": "Conditional Access snapshot stored",
     "access.settings_changed": "Access review settings changed",
     "campaign.created": "Access review started",
     "review.decided": "Access decision recorded",

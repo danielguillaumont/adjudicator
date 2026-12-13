@@ -56,7 +56,7 @@ def test_sync_loads_frameworks_controls_and_curated_mappings(synced: Session) ->
     # 115 Prowler → CIS, 8 TCM → NIST CSF 2.0.
     assert (
         synced.scalar(select(func.count()).select_from(Mapping))
-        == 25 + 109 + 109 + 144 + 115 + 8 + 7  # + built-in custom checks (v5)
+        == 25 + 109 + 109 + 144 + 115 + 8 + 12  # + built-in custom checks (v5)
     )
     statuses = set(synced.scalars(select(Mapping.status)))
     assert statuses == {"approved"}
@@ -81,7 +81,7 @@ def test_sync_is_ledgered_once_and_is_idempotent(synced: Session, data_dir: Path
     payload = entries[0].payload
     assert payload["fingerprint"] == BUNDLE.fingerprint
     assert {c["key"] for c in payload["catalogs"]} == {c.key for c in BUNDLE.catalogs}
-    assert payload["changes"]["mappingsAdded"] == 387 + 115 + 8 + 7
+    assert payload["changes"]["mappingsAdded"] == 387 + 115 + 8 + 12
 
     again = sync_catalogs(synced, BUNDLE, data_dir=data_dir)
     assert not again.changed and again.ledger_seq is None
@@ -248,7 +248,7 @@ def test_frameworks_api_lists_and_describes(api: TestClient) -> None:
     assert set(frameworks) == {c.key for c in BUNDLE.catalogs}
     nist = frameworks["nist-csf-2"]
     assert nist["textIncluded"] and nist["aiAvailable"] and nist["controlCount"] == 106
-    assert nist["mappings"] == {"approved": 134 + 8 + 3, "pending": 0, "rejected": 0}
+    assert nist["mappings"] == {"approved": 134 + 8 + 5, "pending": 0, "rejected": 0}
     assert not frameworks["iso-27001-2022"]["aiAvailable"]
 
     detail = api.get("/api/frameworks/nist-csf-2").json()

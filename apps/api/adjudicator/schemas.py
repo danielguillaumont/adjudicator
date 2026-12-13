@@ -1450,3 +1450,38 @@ class CampaignQualityRead(ApiModel):
     reviewers: list[ReviewerQualityRead]
     rubber_stamps: list[str]
     streaks: dict[str, StreakRead]
+
+
+# ------------------------------------------------------------ Conditional Access (v5 M1)
+
+
+class CaSnapshotRead(ApiModel):
+    id: str
+    taken_at: datetime
+    policy_count: int
+    missing: list[str]
+
+
+class CaPolicyRead(ApiModel):
+    id: str
+    name: str
+    state: str
+    state_label: str
+    text: str
+    modified: str | None = None
+
+
+class CaChange(ApiModel):
+    at: datetime
+    snapshot_id: str
+    kind: Literal["added", "removed", "changed"]
+    policy: str
+    lines: list[str]
+
+
+class CaOverview(ApiModel):
+    tenant: TenantRead | None
+    snapshots: list[CaSnapshotRead]
+    current: CaSnapshotRead | None
+    policies: list[CaPolicyRead]
+    changes: list[CaChange]

@@ -117,11 +117,38 @@ def snapshot_records(
     return {"grants": grant_rows, "principals": sorted(people.values(), key=lambda r: r["label"])}
 
 
+def ca_records(session: Session, tenant: Tenant, data_dir: Path) -> list[dict[str, Any]] | None:
+    """Records for the ``ca_policies`` target, or None without a Conditional Access snapshot."""
+    from adjudicator.ca_store import content, latest
+    from adjudicator.conditional_access import check_record
+
+    snapshot = latest(session, tenant)
+    if snapshot is None:
+        return None
+    return [check_record(p) for p in content(session, data_dir, snapshot)["policies"]]
+
+
 def run_checks(
-    session: Session, snapshot: IdentitySnapshot, tenant: Tenant, checks: Sequence[Check]
+    session: Session,
+    snapshot: IdentitySnapshot,
+    tenant: Tenant,
+    checks: Sequence[Check],
+    data_dir: Path,
 ) -> list[Result]:
-    records = snapshot_records(session, snapshot, tenant)
-    return [evaluate(check, records[check.target]) for check in checks]
+    records: dict[str, list[dict[str, Any]] | None] = dict(
+        snapshot_records(session, snapshot, tenant)
+    )
+    records["ca_policies"] = ca_records(session, tenant, data_dir)
+    results: list[Result] = []
+    for check in checks:
+        rows = records[check.target]
+        if rows is None:
+            results.append(
+                Result(check, "unknown", "No Conditional Access snapshot yet (adj collect ca).")
+            )
+        else:
+            results.append(evaluate(check, rows))
+    return results
 
 
 def checks_for(settings: Settings) -> list[Check]:

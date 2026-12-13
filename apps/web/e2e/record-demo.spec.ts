@@ -95,6 +95,7 @@ test("record the read-only demo's data", async ({ page }) => {
     "/access/workloads",
     "/access/tier0",
     "/access/sod",
+    "/conditional-access",
     "/access/campaigns/new",
     "/access/campaigns/settings",
     "/collection",
@@ -153,6 +154,10 @@ test("record the read-only demo's data", async ({ page }) => {
     }
   }
 
+  // 5b. Conditional Access as it stood on each snapshot (v5 M1).
+  const ca = await api<{ snapshots: { id: string }[] }>(page, "/ca");
+  await fetchAll(page, ca.snapshots.map((s) => `/ca?${new URLSearchParams({ snapshotId: s.id })}`));
+
   // 6. Every access review (campaign).
   const campaigns = (await api<{ campaigns: { id: string }[] }>(page, "/access/campaigns")).campaigns;
   for (const c of campaigns) {
@@ -185,6 +190,7 @@ test("record the read-only demo's data", async ({ page }) => {
       "/access/workloads",
       "/access/tier0",
       "/access/sod",
+      "/conditional-access",
       "/collection",
       "/alerts",
     ]) {

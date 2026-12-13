@@ -26,6 +26,7 @@ FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline"
 IDENTITY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-identity"
 REQUESTS_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-requests"
 TCM_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-tcm"
+CA_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-ca"
 # The portfolio's other fictional tenants (v2 M4), each with its own story.json.
 PORTFOLIO_FIXTURE_DIRS = (ROOT_DIR / "fixtures" / "larchmont", ROOT_DIR / "fixtures" / "ostrander")
 ACTOR = "demo seed"
@@ -263,6 +264,21 @@ def seed_identity(
             raw = collect(client, tenant_guid=str(tenant.tenant_guid), clock=fixed_clock(taken_at))
         outcome = store_snapshot(session, tenant=tenant, raw=raw, data_dir=data_dir, actor=ACTOR)
         created += int(outcome.created)
+    return created
+
+
+def seed_ca(session: Session, data_dir: Path, ca_dir: Path = CA_FIXTURE_DIR) -> int:
+    """The fictional Conditional Access collections (v5 M1): the MFA policy off on 1 October."""
+    from adjudicator.ca_store import store
+
+    if not ca_dir.is_dir():
+        return 0
+    tenant = ensure_demo_tenant(session, load_story(FIXTURE_DIR), data_dir)
+    created = 0
+    for path in sorted(ca_dir.glob("ca-day-*.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        _snapshot, new = store(session, tenant=tenant, raw=raw, data_dir=data_dir, actor=ACTOR)
+        created += int(new)
     return created
 
 
@@ -578,6 +594,7 @@ def seed_demo(*, apply: bool) -> int:
         excepted = seed_exceptions(session, settings.data_dir)
         snapshots = seed_identity(session, settings.data_dir)
         tcm_runs = seed_tcm(session, settings.data_dir)
+        seed_ca(session, settings.data_dir)
         others = seed_portfolio(session, settings.data_dir)
         from adjudicator import checkpoints
 

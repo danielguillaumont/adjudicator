@@ -39,3 +39,15 @@ def test_every_sod_rule_has_a_passing_expect_block(capsys: pytest.CaptureFixture
     out = capsys.readouterr().out
     assert code == 0, out
     assert out.strip() == "All 4 rule(s) with expect blocks behave as expected (4 loaded)."
+
+
+def test_each_separate_collector_needs_exactly_one_documented_read_permission() -> None:
+    """TCM (v2) and Conditional Access (v5 M1) are separate commands, one permission each."""
+    from adjudicator.ca_collect import PERMISSION as CA
+    from adjudicator.tcm_collect import PERMISSION as TCM
+
+    assert (TCM, CA) == ("ConfigurationMonitoring.Read.All", "Policy.Read.All")
+    docs = (ROOT / "docs/graph-permissions.md").read_text(encoding="utf-8")
+    for permission in (TCM, CA):
+        assert f"| `{permission}` |" in docs
+        assert "Write" not in permission

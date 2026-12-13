@@ -6,6 +6,13 @@
 - `docs/roadmap/v5-plan.md`: where v4 is weak, a competition re-check, the Graph facts behind three new read permissions, milestones and bars.
 - **Custom checks:** your own rules in TOML over the latest identity snapshot, with a fixed set of operators and no code, each with passing and failing cases. `adj checks list|test|run`; results are imported as a run (tool "Custom checks"), map to controls and travel in writs. Unknown data is never counted as passing. Three built-in Entra checks (ADR 0034, `docs/checks.md`).
 
+### v5 M1: Conditional Access snapshots and diffs
+- **Conditional Access screen:** every policy in plain English, as it stood on each snapshot, and every change between them ("Require MFA for all users: On → Off"). `adj collect ca` (read-only, `Policy.Read.All`), `adj ca import|show`; snapshots are stored redacted and ledgered (ADR 0035, `docs/conditional-access.md`).
+- Custom checks can target Conditional Access policies; two built-in: an enforced legacy-authentication block and an enforced MFA policy for all users.
+- Writs carry `configuration/conditional-access.json` and list the period's changes.
+- The demo shows its 1 October story as configuration: the MFA policy off for three days.
+- **Fixed (from M0):** built-in custom checks no longer turn a tenant's controls Partial before it has run `adj checks run`; custom checks are an optional source, like Prowler and TCM.
+
 ## v4.0.0 — "Blood Oath" (released 2026-12-13)
 
 Excommunicado grows from access reviews into identity governance: who can become a Global Administrator and how, toxic combinations as rules with sources, apps rated as identities, a review queue ranked by risk with its accuracy measured, and evidence of how each review was done.

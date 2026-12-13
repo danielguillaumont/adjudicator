@@ -199,6 +199,7 @@ class WritContent:
     tier0: dict[str, Any] | None = None
     sod: dict[str, Any] | None = None
     review_quality: list[dict[str, Any]] = field(default_factory=list)
+    conditional_access: dict[str, Any] | None = None
 
     @property
     def omitted_count(self) -> int:
@@ -399,6 +400,40 @@ def _sod(session: Session, tenant: Tenant, at: datetime) -> dict[str, Any] | Non
     return _snapshot_header(snapshot) | {
         "rules": [rule_json(r) for r in rules],
         "matches": [match_json(m) for m in matches],
+    }
+
+
+def _conditional_access(
+    session: Session, data_dir: Path, tenant: Tenant, start: datetime, end: datetime
+) -> dict[str, Any] | None:
+    """Policies in force at the end of the period, and every change seen within it (v5 M1)."""
+    from adjudicator.ca_store import content, view
+    from adjudicator.conditional_access import diff
+    from adjudicator.models import CaSnapshot
+
+    rows = list(
+        session.scalars(
+            select(CaSnapshot)
+            .where(CaSnapshot.tenant_id == tenant.id, CaSnapshot.taken_at <= end)
+            .order_by(CaSnapshot.taken_at)
+        )
+    )
+    if not rows:
+        return None
+    changes: list[dict[str, Any]] = []
+    previous: dict[str, Any] | None = None
+    for snapshot in rows:
+        document = content(session, data_dir, snapshot)
+        if previous is not None and _aware(snapshot.taken_at) >= start:
+            for change in diff(previous["policies"], document["policies"]):
+                changes.append({"seenAt": _iso(snapshot.taken_at), **change})
+        previous = document
+    last = rows[-1]
+    return {
+        "snapshotTakenAt": _iso(last.taken_at),
+        "snapshotArtifactSha256": last.artifact_sha256,
+        "policies": view(content(session, data_dir, last)),
+        "changes": changes,
     }
 
 
@@ -663,6 +698,9 @@ def collect(
         tier0=_tier0(session, tenant, status_at),
         sod=_sod(session, tenant, status_at),
         review_quality=_review_quality(session, data_dir, tenant, period.start_at, status_at),
+        conditional_access=_conditional_access(
+            session, data_dir, tenant, period.start_at, status_at
+        ),
         controls=controls,
         results=results,
         runs=run_rows,
@@ -893,6 +931,8 @@ def package(
         files["identity/tier0.json"] = _json_bytes(content.tier0)
     if content.sod is not None:
         files["identity/sod.json"] = _json_bytes(content.sod)
+    if content.conditional_access is not None:
+        files["configuration/conditional-access.json"] = _json_bytes(content.conditional_access)
     if content.request_lists:
         from adjudicator.request_lists import answered_table
         from adjudicator.review_sheets import write_table_csv

@@ -879,3 +879,19 @@ for _dialect, _statements in (
     for _statement in _statements:
         _ddl = DDL(_statement)  # type: ignore[no-untyped-call]
         event.listen(LedgerEntry.__table__, "after_create", _ddl.execute_if(dialect=_dialect))
+
+
+class CaSnapshot(Base):
+    """A Conditional Access snapshot (v5 M1): policies resolved and redacted, as an artifact."""
+
+    __tablename__ = "ca_snapshots"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    taken_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    artifact_sha256: Mapped[str] = mapped_column(ForeignKey("artifacts.sha256"))
+    policy_count: Mapped[int] = mapped_column(Integer)
+    missing: Mapped[list[Any]] = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)

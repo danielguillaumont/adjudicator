@@ -40,7 +40,11 @@ NO_RESULT: Final = frozenset({"skipped"})
 
 # Sources a tenant may not use. Their mapped checks count towards a control only once
 # the tenant has collected from that source (docs/statuses.md, "Optional sources").
-OPTIONAL_SOURCES: Final[dict[str, str]] = {"prowler:": "prowler", "tcm:": "tcm"}
+OPTIONAL_SOURCES: Final[dict[str, str]] = {
+    "prowler:": "prowler",
+    "tcm:": "tcm",
+    "custom:": "checks",  # custom checks (v5) count once `adj checks run` has run
+}
 
 
 def relevant_checks(

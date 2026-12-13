@@ -87,3 +87,59 @@ controls = { nist-csf-2 = ["PR.AA-05"], iso-27001-2022 = ["5.18"] }
   name = "ownerless tier-0 app"
   expect = "fail"
   records = [{ label = "runner", kind = "service_principal", tier0 = true, owner_count = 0 }]
+
+[[check]]
+id = "CHK-CA-01"
+title = "An enforced Conditional Access policy blocks legacy authentication"
+why = """Legacy protocols (Exchange ActiveSync, older mail clients) can't do MFA, so a \
+password alone gets in. Report-only doesn't count: it blocks nothing."""
+target = "ca_policies"
+select = [
+  { field = "enabled", op = "is_true" },
+  { field = "blocks", op = "is_true" },
+  { field = "legacy_clients", op = "is_true" },
+  { field = "all_users", op = "is_true" },
+]
+min_count = 1
+controls = { nist-csf-2 = ["PR.AA-03"], iso-27001-2022 = ["8.5"] }
+
+  [[check.case]]
+  name = "an enforced block"
+  expect = "pass"
+  records = [{ label = "Block legacy", enabled = true, blocks = true, legacy_clients = true, all_users = true }]
+
+  [[check.case]]
+  name = "only in report-only"
+  expect = "fail"
+  records = [{ label = "Block legacy", enabled = false, blocks = true, legacy_clients = true, all_users = true }]
+
+[[check]]
+id = "CHK-CA-02"
+title = "An enforced Conditional Access policy requires MFA for all users"
+why = """Without a policy that requires MFA for everyone on every app, a stolen password is \
+enough. A policy that's off or report-only enforces nothing."""
+target = "ca_policies"
+select = [
+  { field = "enabled", op = "is_true" },
+  { field = "requires_mfa", op = "is_true" },
+  { field = "all_users", op = "is_true" },
+  { field = "all_apps", op = "is_true" },
+  { field = "risk_based", op = "is_false" },
+]
+min_count = 1
+controls = { nist-csf-2 = ["PR.AA-03"], iso-27001-2022 = ["8.5"], soc2-tsc-2017 = ["CC6.1"] }
+
+  [[check.case]]
+  name = "MFA for everyone"
+  expect = "pass"
+  records = [{ label = "MFA", enabled = true, requires_mfa = true, all_users = true, all_apps = true, risk_based = false }]
+
+  [[check.case]]
+  name = "MFA only for risky sign-ins"
+  expect = "fail"
+  records = [{ label = "Risky", enabled = true, requires_mfa = true, all_users = true, all_apps = true, risk_based = true }]
+
+  [[check.case]]
+  name = "MFA policy switched off"
+  expect = "fail"
+  records = [{ label = "MFA", enabled = false, requires_mfa = true, all_users = true, all_apps = true, risk_based = false }]
