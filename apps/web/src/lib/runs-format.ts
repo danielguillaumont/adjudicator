@@ -2,7 +2,7 @@
  * Pure helpers for collection runs and uploads. No imports, so Node's test
  * runner can load this file directly.
  */
-export type Tool = "scubagear" | "maester";
+export type Tool = "scubagear" | "maester" | "prowler";
 export type Outcome = "pass" | "fail" | "warn" | "manual" | "skipped" | "error" | "not_applicable";
 
 export const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
@@ -10,6 +10,7 @@ export const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
 export const TOOLS: Record<Tool, { label: string; file: string }> = {
   scubagear: { label: "ScubaGear", file: "ScubaResults_<id>.json from the ScubaGear output folder" },
   maester: { label: "Maester", file: "TestResults-<date>.json written by Invoke-Maester" },
+  prowler: { label: "Prowler", file: "the .ocsf.json file from prowler m365 -M json-ocsf" },
 };
 
 /** Display order: what needs attention first. */
@@ -39,7 +40,7 @@ export function uploadProblem(file: { name: string; size: number } | null): stri
   if (file.size === 0) return `${file.name} is empty. Pick the results file the tool wrote.`;
   if (file.size > MAX_UPLOAD_BYTES) return `${file.name} is larger than 50 MB. Upload only the JSON results file.`;
   if (!file.name.toLowerCase().endsWith(".json")) {
-    return `${file.name} isn't a .json file. ScubaGear and Maester results are JSON files.`;
+    return `${file.name} isn't a .json file. ScubaGear, Maester and Prowler results are JSON files.`;
   }
   return null;
 }

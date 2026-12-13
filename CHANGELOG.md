@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: v2 "Many Witnesses"
+
+### v2 M0: Roadmap mode
+- `docs/roadmap/ROADMAP.md` (v2-v10) and `docs/roadmap/v2-plan.md`. Phases 13-16 are folded into the roadmap.
+
+### v2 M1: Prowler importer
+- Import Prowler's Microsoft 365 results (`prowler m365 -M json-ocsf`) in the web app, the CLI (`adj import prowler`) and over HTTP. Findings are rolled up to one result per check; muted findings are kept as the owner's omission, never a pass (ADR 0017).
+- Prowler's CIS Microsoft 365 7.0 mappings ship as curated mappings to the CIS catalog (IDs only).
+- The collector script runs Prowler with `-Tool Prowler` or `-Tool All`.
+- Prowler appears on the overview and in writs only for tenants that have Prowler runs.
+
 ## v1.1.1 — "Brand and live demo" (released 2026-11-30)
 
 A brand, a public website with a live read-only demo, and a tighter README. No change to how Adjudicator handles evidence.

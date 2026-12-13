@@ -29,6 +29,8 @@ WINDOW_DAYS: Final = 30
 DRIFT_LIMIT: Final = 12
 EXPIRY_HORIZON_DAYS: Final = 30
 TOOLS: Final = ("maester", "scubagear")
+# Optional sources: shown only for tenants that have runs from them.
+OPTIONAL_TOOLS: Final = ("prowler",)
 
 
 @dataclass
@@ -112,7 +114,18 @@ def build_overview(session: Session, tenant: Tenant, at: datetime) -> Overview:
 
     tools: list[ToolPosture] = []
     drift_runs: list[CollectionRun] = []
-    for tool in TOOLS:
+    used_optional = set(
+        session.scalars(
+            select(CollectionRun.tool)
+            .where(
+                CollectionRun.tenant_id == tenant.id,
+                CollectionRun.tool.in_(OPTIONAL_TOOLS),
+                CollectionRun.executed_at <= at,
+            )
+            .distinct()
+        )
+    )
+    for tool in (*TOOLS, *(t for t in OPTIONAL_TOOLS if t in used_optional)):
         base = select(CollectionRun).where(
             CollectionRun.tenant_id == tenant.id,
             CollectionRun.tool == tool,

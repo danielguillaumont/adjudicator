@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Runs Maester and/or ScubaGear with your existing sign-in, then uploads the
+    Runs Maester, ScubaGear and/or Prowler with your existing sign-in, then uploads the
     JSON results to Adjudicator with an ingest token.
 
 .DESCRIPTION
@@ -12,8 +12,8 @@
     account (DPAPI), or pass it in the ADJ_INGEST_TOKEN environment variable
     (for example from a GitHub Actions secret). It is never printed.
 
-    Maester and ScubaGear must already be installed and able to sign in, as
-    you'd run them by hand. This script does not sign in to Microsoft 365 and
+    Maester and ScubaGear (PowerShell modules) and Prowler (pip install prowler)
+    must already be installed and able to sign in, as you'd run them by hand. This script does not sign in to Microsoft 365 and
     never changes your tenant.
 
 .PARAMETER AdjudicatorUrl
@@ -21,7 +21,11 @@
     any other host, so the token never crosses a network in clear text.
 
 .PARAMETER Tool
-    Maester, ScubaGear or Both.
+    Maester, ScubaGear, Prowler, Both (Maester and ScubaGear) or All.
+
+.PARAMETER ProwlerArguments
+    Sign-in arguments for prowler m365, e.g. @('--browser-auth', '--tenant-id', '<id>')
+    or @('--certificate-auth', '--certificate-path', '<pfx>'). Default: --az-cli-auth.
 
 .PARAMETER TokenPath
     A file written by:
@@ -29,7 +33,7 @@
 
 .PARAMETER ResultFile
     Upload this existing results file instead of running the tool (with
-    -Tool Maester or -Tool ScubaGear).
+    one tool, not Both or All).
 
 .EXAMPLE
     .\Invoke-AdjudicatorCollection.ps1 -AdjudicatorUrl http://127.0.0.1:3000 -Tool Maester -TokenPath "$env:USERPROFILE\.adjudicator\ingest-token.xml"
@@ -41,13 +45,14 @@
 [CmdletBinding()]
 param(
     [string]$AdjudicatorUrl,
-    [ValidateSet('Maester', 'ScubaGear', 'Both')]
+    [ValidateSet('Maester', 'ScubaGear', 'Prowler', 'Both', 'All')]
     [string]$Tool = 'Maester',
     [string]$TokenPath,
     [string]$OutputFolder,
     [string]$MaesterTestsPath,
     [string[]]$ScubaProductNames = @('aad', 'defender', 'exo', 'sharepoint', 'teams'),
     [hashtable]$ScubaParameters = @{},
+    [string[]]$ProwlerArguments = @('--az-cli-auth'),
     [string]$ResultFile,
     [int]$TimeoutSeconds = 300
 )
@@ -150,12 +155,38 @@ function Invoke-ScubaCollection {
     return $found.FullName
 }
 
+function Invoke-ProwlerCollection {
+    <# Runs prowler m365 with JSON-OCSF output and returns the path of the new .ocsf.json file. #>
+    param(
+        [Parameter(Mandatory)][string]$OutputFolder,
+        [string[]]$Arguments = @('--az-cli-auth')
+    )
+    if (-not (Test-AdjudicatorCommand 'prowler')) {
+        throw 'Prowler is not installed. Run: pip install prowler, then prowler m365 --help.'
+    }
+    $started = Get-Date
+    $all = @('m365') + $Arguments + @('-M', 'json-ocsf', '-o', $OutputFolder)
+    & prowler @all | Out-Null
+    # Prowler exits 3 when checks fail; that is a normal result, not an error.
+    if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 3) {
+        throw "Prowler exited with code $LASTEXITCODE. Run prowler m365 by hand to see why."
+    }
+    $found = Get-ChildItem -LiteralPath $OutputFolder -Recurse -File -Filter '*.ocsf.json' |
+        Where-Object { $_.LastWriteTime -ge $started.AddSeconds(-5) } |
+        Sort-Object LastWriteTime -Descending |
+        Select-Object -First 1
+    if (-not $found) {
+        throw "Prowler finished but no .ocsf.json file appeared under $OutputFolder. Run prowler m365 by hand to see why."
+    }
+    return $found.FullName
+}
+
 function New-AdjudicatorUploadRequest {
     <# The HTTP request for POST /api/ingest/runs (multipart: tool + file). #>
     param(
         [Parameter(Mandatory)][string]$BaseUrl,
         [Parameter(Mandatory)][string]$Token,
-        [Parameter(Mandatory)][ValidateSet('maester', 'scubagear')][string]$ToolName,
+        [Parameter(Mandatory)][ValidateSet('maester', 'scubagear', 'prowler')][string]$ToolName,
         [Parameter(Mandatory)][string]$Path
     )
     Add-Type -AssemblyName System.Net.Http
@@ -218,20 +249,25 @@ function Invoke-AdjudicatorCollection {
         [string]$MaesterTestsPath,
         [string[]]$ScubaProductNames = @('aad', 'defender', 'exo', 'sharepoint', 'teams'),
         [hashtable]$ScubaParameters = @{},
+        [string[]]$ProwlerArguments = @('--az-cli-auth'),
         [string]$ResultFile,
         [int]$TimeoutSeconds = 300
     )
     if (-not $AdjudicatorUrl) { throw 'Pass -AdjudicatorUrl, e.g. http://127.0.0.1:3000' }
     $base = Test-AdjudicatorUrl -Url $AdjudicatorUrl
     $token = Get-AdjudicatorToken -TokenPath $TokenPath
-    if ($ResultFile -and $Tool -eq 'Both') { throw 'With -ResultFile, choose -Tool Maester or -Tool ScubaGear.' }
+    if ($ResultFile -and $Tool -in @('Both', 'All')) { throw 'With -ResultFile, choose one tool: -Tool Maester, ScubaGear or Prowler.' }
     if (-not $OutputFolder) {
         $temp = [System.IO.Path]::GetTempPath()
         $OutputFolder = Join-Path $temp 'adjudicator-collection'
     }
     if (-not $ResultFile) { New-Item -ItemType Directory -Force -Path $OutputFolder | Out-Null }
 
-    $tools = if ($Tool -eq 'Both') { @('Maester', 'ScubaGear') } else { @($Tool) }
+    $tools = switch ($Tool) {
+        'Both' { @('Maester', 'ScubaGear') }
+        'All' { @('Maester', 'ScubaGear', 'Prowler') }
+        default { @($Tool) }
+    }
     $results = @()
     foreach ($name in $tools) {
         if ($ResultFile) {
@@ -241,6 +277,10 @@ function Invoke-AdjudicatorCollection {
         elseif ($name -eq 'Maester') {
             Write-Verbose 'Running Maester...'
             $path = Invoke-MaesterCollection -OutputFolder $OutputFolder -TestsPath $MaesterTestsPath
+        }
+        elseif ($name -eq 'Prowler') {
+            Write-Verbose 'Running Prowler...'
+            $path = Invoke-ProwlerCollection -OutputFolder $OutputFolder -Arguments $ProwlerArguments
         }
         else {
             Write-Verbose 'Running ScubaGear...'

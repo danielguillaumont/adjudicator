@@ -1,11 +1,12 @@
-# Importing ScubaGear and Maester results
+# Importing ScubaGear, Maester and Prowler results
 
-Adjudicator doesn't run the tools. You run ScubaGear or Maester as usual, then import the JSON file each one writes.
+Adjudicator doesn't run the tools. You run ScubaGear, Maester or Prowler as usual, then import the JSON file each one writes.
 
 | Tool | File to import |
 | --- | --- |
 | ScubaGear | `ScubaResults_<id>.json` in the output folder (`M365BaselineConformance_<date>/`) |
 | Maester | `TestResults-<date>.json` written by `Invoke-Maester` (in `test-results/` by default) |
+| Prowler | `prowler-output-<...>.ocsf.json` written by `prowler m365 -M json-ocsf` (in `output/`) |
 
 ## In the web app
 
@@ -19,19 +20,21 @@ A path can be a file or a folder; folders are searched recursively for matching 
 # PowerShell, from apps/api
 .\.venv\Scripts\adj import scubagear C:\ScubaGear\M365BaselineConformance_2026_09_05_07_02_11
 .\.venv\Scripts\adj import maester .\test-results\TestResults-2026-09-05-060411.json
+.\.venv\Scripts\adj import prowler .\output
 ```
 
 ```bash
 # bash, from apps/api
 .venv/bin/adj import scubagear ~/scubagear/M365BaselineConformance_2026_09_05_07_02_11
 .venv/bin/adj import maester ./test-results/TestResults-2026-09-05-060411.json
+.venv/bin/adj import prowler ./output
 ```
 
 Add `--tenant <id>` to import into a specific tenant; a file from a different Microsoft tenant is refused. The exit code is 0 when every file was imported or already present, 1 when any file was refused, and 2 for usage errors.
 
 ## Over HTTP
 
-`POST /api/runs` takes a multipart form with `tool` (`scubagear` or `maester`), `file` and an optional `tenantId`. Writes must send `X-Adjudicator-Client` (see `docs/adr/0005-local-api-request-guards.md`):
+`POST /api/runs` takes a multipart form with `tool` (`scubagear`, `maester` or `prowler`), `file` and an optional `tenantId`. Writes must send `X-Adjudicator-Client` (see `docs/adr/0005-local-api-request-guards.md`):
 
 ```bash
 curl -H "X-Adjudicator-Client: script" -F tool=maester -F "file=@TestResults-2026-09-05-060411.json" \
@@ -45,13 +48,24 @@ curl.exe -H "X-Adjudicator-Client: script" -F tool=maester -F "file=@TestResults
 
 The response is `201` for a new run and `200` when the same file was already imported. Errors are `413` (over 50 MB), `422` (not the claimed tool's output, with the reason) and `409` (wrong tenant).
 
+## Prowler
+
+Prowler writes one finding per check **per resource** (one per admin account, per group, per policy). Adjudicator stores one result per check, so findings are rolled up (`docs/adr/0017-prowler-import.md`):
+
+- any unmuted **FAIL** makes the check fail; otherwise any **MANUAL** makes it manual; otherwise it passes;
+- the result says how many resources were checked ("Prowler checked 12 resources: 2 fail, 10 pass") and keeps up to five failing details;
+- a check whose findings are all **muted** in Prowler is stored as skipped with the owner's override (`omitted`) and the original result, like ScubaGear's Omitted, so muting never turns a failure into a pass;
+- Prowler's own CIS Microsoft 365 7.0 mappings become curated mappings to the CIS catalog (`catalogs/mappings/prowler-cis-m365.yaml`, IDs only).
+
+Only Prowler's Microsoft 365 provider is accepted; output from other providers is refused by name. Supported: Prowler 5.x JSON-OCSF (contract fixture: `fixtures/contract/prowler/v5.56/`).
+
 ## What happens to the file
 
 - **The raw file is kept unchanged**, named by its SHA-256 under `data/artifacts/` and readable by the owner only. It is never shown in the UI and is exported only if you opt in for that export.
 - **Importing the same file twice does nothing.** The SHA-256 identifies it, and you get a clear "Already imported" message.
 - **Details are redacted before storage.** UPNs and email addresses, object IDs and IP addresses become stable tokens such as `user-3f9a0c1d2e4b`, salted per tenant. The same user always gets the same token, so repeated failures stay visible.
 - **Owner overrides are kept with the original.** When ScubaGear marks a policy Omitted or Incorrect result, both the tool's result and the adjusted one are stored. How each tool result maps to an outcome is in `docs/adr/0004-outcome-mapping.md`.
-- **Limits:** 50 MB per file, JSON nested at most 64 levels deep, at most 5,000 results per file.
+- **Limits:** 50 MB per file, JSON nested at most 64 levels deep, at most 5,000 results (checks) per file, and at most 200,000 Prowler findings.
 
 ## Demo data
 

@@ -46,6 +46,7 @@ from adjudicator.status import (
     describe_changes,
     evidence_fingerprint,
     outcome_since,
+    relevant_checks,
 )
 
 MAX_NOTE: Final = 2000
@@ -344,9 +345,16 @@ def build_dockets(
     manual = _manual(session, tenant.id, ids, at)
     excs = _exceptions(session, tenant.id, ids)
     rulings = _rulings(session, tenant.id, ids, at)
+    collected = set(
+        session.scalars(
+            select(CollectionRun.tool)
+            .where(CollectionRun.tenant_id == tenant.id, CollectionRun.executed_at <= at)
+            .distinct()
+        )
+    )
     dockets: list[ControlDocket] = []
     for control in controls:
-        refs = checks.get(control.id, [])
+        refs = relevant_checks(checks.get(control.id, []), collected)
         evidence = [latest[ref].evidence() if ref in latest else CheckEvidence(ref) for ref in refs]
         items = manual.get(control.id, [])
         manual_ev = _manual_evidence(items)

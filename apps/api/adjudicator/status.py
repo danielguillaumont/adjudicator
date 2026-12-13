@@ -36,6 +36,26 @@ NEEDS_ATTENTION: Final = frozenset({"warn", "manual", "error"})
 # A skipped check produced no evidence either way.
 NO_RESULT: Final = frozenset({"skipped"})
 
+# Sources a tenant may not use. Their mapped checks count towards a control only once
+# the tenant has collected from that source (docs/statuses.md, "Optional sources").
+OPTIONAL_SOURCES: Final[dict[str, str]] = {"prowler:": "prowler"}
+
+
+def relevant_checks(check_refs: Sequence[str], collected_tools: Iterable[str]) -> list[str]:
+    """``check_refs`` without checks from optional sources the tenant hasn't collected from.
+
+    When every mapped check is from such a source, all are kept, so the control reads
+    "No results yet" instead of "No approved check mapping".
+    """
+    seen = set(collected_tools)
+    kept = [
+        ref
+        for ref in check_refs
+        if all(not ref.startswith(p) or tool in seen for p, tool in OPTIONAL_SOURCES.items())
+    ]
+    return kept if kept else list(check_refs)
+
+
 OUTCOME_WORDS: Final[dict[str, str]] = {
     "pass": "passed",  # nosec B105 - an outcome word, not a password
     "fail": "failed",

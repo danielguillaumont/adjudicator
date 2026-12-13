@@ -4,18 +4,19 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from adjudicator.parsers import maester, scubagear
+from adjudicator.parsers import maester, prowler, scubagear
 from adjudicator.parsers.common import ParsedRun, ParseError, ToolName, decode_json
 
 PARSERS: dict[ToolName, Callable[[bytes], ParsedRun]] = {
     "scubagear": scubagear.parse,
     "maester": maester.parse,
+    "prowler": prowler.parse,
 }
-LABELS: dict[ToolName, str] = {"scubagear": "ScubaGear", "maester": "Maester"}
+LABELS: dict[ToolName, str] = {"scubagear": "ScubaGear", "maester": "Maester", "prowler": "Prowler"}
 
 
 def detect_tool(data: bytes) -> ToolName | None:
-    """Best guess at which tool wrote ``data``; None when neither."""
+    """Best guess at which tool wrote ``data``; None when none match."""
     try:
         document = decode_json(data, tool_label="tool")
     except ParseError:
@@ -24,6 +25,8 @@ def detect_tool(data: bytes) -> ToolName | None:
         return "scubagear"
     if maester.looks_like_maester(document):
         return "maester"
+    if prowler.looks_like_prowler(document):
+        return "prowler"
     return None
 
 

@@ -54,6 +54,7 @@ def test_every_shipped_catalog_and_mapping_file_validates() -> None:
     }
     assert {m.file_name for m in bundle.mapping_files} == {
         "maester-nist-csf-2.yaml",
+        "prowler-cis-m365.yaml",
         "scubagear-nist-csf-2.yaml",
     }
 
@@ -224,3 +225,14 @@ def test_nist_extractor_parses_the_publication_layout(tmp_path: Path) -> None:
     )
     assert controls[0]["family"] == "Govern (GV) / Organizational Context (GV.OC)"
     assert controls[1]["text"] == "Stakeholders are understood — including suppliers"
+
+
+def test_prowler_cis_mappings_only_use_ids() -> None:
+    """Derived from Prowler's metadata: IDs only, every row to a shipped CIS control."""
+    bundle = load_bundle(CATALOG_DIR)
+    prowler_file = next(m for m in bundle.mapping_files if m.file_name == "prowler-cis-m365.yaml")
+    assert prowler_file.framework == "cis-m365"
+    assert len(prowler_file.mappings) >= 100
+    for row in prowler_file.mappings:
+        assert row.check_ref.startswith("prowler:")
+        assert row.rationale.startswith("Prowler maps this check to CIS M365")

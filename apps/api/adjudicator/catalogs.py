@@ -30,7 +30,7 @@ MAX_RATIONALE: Final = 300
 
 _KEY = re.compile(r"^[a-z0-9][a-z0-9-]{1,58}$")
 _REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.\-]{0,79}$")
-_CHECK = re.compile(r"^(maester|scuba):[A-Za-z0-9][A-Za-z0-9.\-_]{0,110}$")
+_CHECK = re.compile(r"^(maester|scuba|prowler):[A-Za-z0-9][A-Za-z0-9.\-_]{0,110}$")
 _URL = re.compile(r"^https://[^\s]+$")
 
 _CATALOG_KEYS: Final = {
@@ -61,7 +61,7 @@ _FAMILY_KEYS: Final = {"ref", "name", "text"}
 _MAPPING_FILE_KEYS: Final = {"schema", "framework", "origin", "mappings"}
 _MAPPING_KEYS: Final = {"check", "control", "rationale"}
 
-CHECK_TOOLS: Final = {"maester": "maester", "scuba": "scubagear"}
+CHECK_TOOLS: Final = {"maester": "maester", "scuba": "scubagear", "prowler": "prowler"}
 
 
 class CatalogError(ValueError):
@@ -297,7 +297,10 @@ def validate_mapping_file(
         _unknown(here, row, _MAPPING_KEYS)
         check_ref = _text(here, row, "check", limit=120)
         if not _CHECK.match(check_ref):
-            raise CatalogError(f"{here}: check {check_ref!r} must look like 'maester:MT.1001'.")
+            raise CatalogError(
+                f"{here}: check {check_ref!r} must look like 'maester:MT.1001' "
+                "or 'prowler:<check_id>'."
+            )
         control_ref = _text(here, row, "control", limit=80)
         if catalog.control(control_ref) is None:
             raise CatalogError(f"{here}: {framework} has no control {control_ref!r}.")
@@ -332,7 +335,7 @@ def auto_mappings(catalog: Catalog) -> list[CuratedMapping]:
     if not catalog.auto_map_prefix:
         return []
     tool = check_tool(catalog.auto_map_prefix)
-    label = "ScubaGear" if tool == "scubagear" else "Maester"
+    label = {"scubagear": "ScubaGear", "maester": "Maester", "prowler": "Prowler"}[tool]
     return [
         CuratedMapping(
             check_ref=f"{catalog.auto_map_prefix}{control.ref}",

@@ -234,6 +234,7 @@ def import_run(
 FILE_PATTERNS: dict[ToolName, str] = {
     "scubagear": "ScubaResults*.json",
     "maester": "TestResults-*.json",
+    "prowler": "*.ocsf.json",
 }
 
 

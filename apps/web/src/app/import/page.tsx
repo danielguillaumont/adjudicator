@@ -54,7 +54,7 @@ function RecentRuns({ recent }: { recent: Recent }) {
   if (recent.runs.length === 0) {
     return (
       <EmptyState title="No runs yet">
-        <p>Imported ScubaGear and Maester runs appear here, newest first.</p>
+        <p>Imported ScubaGear, Maester and Prowler runs appear here, newest first.</p>
       </EmptyState>
     );
   }
@@ -136,7 +136,7 @@ export default function ImportPage() {
         <PageHeader
           eyebrow="Evidence"
           title="Import results"
-          description="Upload ScubaGear or Maester output. The file is kept unchanged and hashed; check details are redacted before they're stored."
+          description="Upload ScubaGear, Maester or Prowler output. The file is kept unchanged and hashed; check details are redacted before they're stored."
         />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
           <WriteGate><form onSubmit={onSubmit} noValidate className="space-y-5" aria-describedby="import-help">

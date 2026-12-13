@@ -1,4 +1,4 @@
-# Pester 5 tests for the collector. Invoke-Maester, Invoke-SCuBA and the upload
+# Pester 5 tests for the collector. Invoke-Maester, Invoke-SCuBA, prowler and the upload
 # are mocked: nothing signs in to Microsoft 365 and nothing leaves the machine.
 # Run: collectors/tests/Run-Tests.ps1 (Windows PowerShell 5.1 or PowerShell 7).
 
@@ -17,6 +17,8 @@ BeforeAll {
     if (-not (Get-Command Invoke-SCuBA -ErrorAction SilentlyContinue)) {
         function global:Invoke-SCuBA { param($ProductNames, $OutPath, [switch]$Quiet, $AppID, $CertificateThumbprint, $Organization) }
     }
+    # A function named prowler shadows any real Prowler CLI, so nothing can sign in.
+    function global:prowler { param([Parameter(ValueFromRemainingArguments = $true)]$Rest) }
 
     # A fictional token in the real shape (never a real one).
     $script:Token = 'adj_ingest_0123456789ab_' + ('A' * 43)
@@ -97,6 +99,14 @@ Describe 'Invoke-AdjudicatorCollection' {
             Set-Content -LiteralPath (Join-Path $folder 'ProviderSettingsExport.json') -Value '{}' -Encoding ascii
             Set-Content -LiteralPath (Join-Path $folder 'ScubaResults_21189b0e.json') -Value '{}' -Encoding ascii
         }
+        Mock prowler {
+            $outIndex = [array]::IndexOf(@($Rest), '-o')
+            $folder = Join-Path @($Rest)[$outIndex + 1] 'output'
+            New-Item -ItemType Directory -Force -Path $folder | Out-Null
+            Set-Content -LiteralPath (Join-Path $folder 'prowler-output-fictional.ocsf.json') -Value '[]' -Encoding ascii
+            $global:LASTEXITCODE = $script:ProwlerExit
+        }
+        $script:ProwlerExit = 0
     }
     AfterEach { Remove-Item Env:\ADJ_INGEST_TOKEN -ErrorAction SilentlyContinue }
 
@@ -121,6 +131,35 @@ Describe 'Invoke-AdjudicatorCollection' {
         Should -Invoke Send-AdjudicatorRun -Times 1 -Exactly -ParameterFilter {
             $ToolName -eq 'scubagear' -and $Path -like '*ScubaResults_21189b0e.json'
         }
+    }
+
+    It 'runs prowler m365 with JSON-OCSF output and uploads the .ocsf.json file' {
+        Invoke-AdjudicatorCollection -AdjudicatorUrl $script:Url -Tool Prowler -OutputFolder $script:Out -ProwlerArguments '--browser-auth', '--tenant-id', '00000000-0000-4000-8000-000000000002' | Out-Null
+        Should -Invoke prowler -Times 1 -Exactly -ParameterFilter {
+            (@($Rest) -join ' ') -eq "m365 --browser-auth --tenant-id 00000000-0000-4000-8000-000000000002 -M json-ocsf -o $($script:Out)"
+        }
+        Should -Invoke Send-AdjudicatorRun -Times 1 -Exactly -ParameterFilter {
+            $ToolName -eq 'prowler' -and $Path -like '*.ocsf.json'
+        }
+    }
+
+    It 'treats Prowler exit code 3 (checks failed) as a normal result' {
+        $script:ProwlerExit = 3
+        Invoke-AdjudicatorCollection -AdjudicatorUrl $script:Url -Tool Prowler -OutputFolder $script:Out | Out-Null
+        Should -Invoke Send-AdjudicatorRun -Times 1 -Exactly
+    }
+
+    It 'reports any other Prowler exit code and uploads nothing' {
+        $script:ProwlerExit = 1
+        { Invoke-AdjudicatorCollection -AdjudicatorUrl $script:Url -Tool Prowler -OutputFolder $script:Out } |
+            Should -Throw '*exited with code 1*'
+        Should -Invoke Send-AdjudicatorRun -Times 0 -Exactly
+    }
+
+    It 'runs all three tools with -Tool All' {
+        $results = Invoke-AdjudicatorCollection -AdjudicatorUrl $script:Url -Tool All -OutputFolder $script:Out
+        @($results).Count | Should -Be 3
+        Should -Invoke Send-AdjudicatorRun -Times 1 -Exactly -ParameterFilter { $ToolName -eq 'prowler' }
     }
 
     It 'runs both tools and uploads each' {

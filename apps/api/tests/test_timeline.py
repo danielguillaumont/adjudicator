@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -243,7 +244,7 @@ def test_story_coverage_is_exact(story: Session) -> None:
 
 
 def test_story_unknown_days_are_exactly_the_days_without_a_run(story: Session) -> None:
-    run_days: dict[str, set[date]] = {"maester": set(), "scubagear": set()}
+    run_days: dict[str, set[date]] = defaultdict(set)
     for run in story.scalars(select(CollectionRun)):
         run_days[run.tool].add(run.executed_at.date())
     for framework in ("nist-csf-2", "cisa-scuba", "cis-m365"):

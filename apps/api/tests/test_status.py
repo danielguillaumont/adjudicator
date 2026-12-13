@@ -250,3 +250,17 @@ def test_a_change_is_dated_when_the_new_outcome_began() -> None:
     assert outcome_since([]) is None
     assert outcome_since([("fail", oct2)]) == oct2
     assert outcome_since([("fail", oct2), ("pass", oct1), ("fail", OLD)]) == oct2
+
+
+def test_optional_sources_count_only_once_collected() -> None:
+    from adjudicator.status import relevant_checks
+
+    refs = ["maester:CIS.M365.1.1.1", "prowler:entra_admin_users_cloud_only"]
+    # A tenant that never ran Prowler isn't held to Prowler's checks...
+    assert relevant_checks(refs, {"maester"}) == ["maester:CIS.M365.1.1.1"]
+    # ...until it collects from Prowler.
+    assert relevant_checks(refs, {"maester", "prowler"}) == refs
+    # Core sources are never dropped, even before their first run.
+    assert relevant_checks(["scuba:MS.AAD.1.1v1"], set()) == ["scuba:MS.AAD.1.1v1"]
+    # Only optional checks and no collection: keep them, so the control reads "No results yet".
+    assert relevant_checks(["prowler:x"], set()) == ["prowler:x"]

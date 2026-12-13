@@ -2,7 +2,7 @@
 
 export type LedgerPayload = Record<string, unknown>;
 
-const TOOL_LABELS: Record<string, string> = { scubagear: "ScubaGear", maester: "Maester", manual: "Manual" };
+const TOOL_LABELS: Record<string, string> = { scubagear: "ScubaGear", maester: "Maester", prowler: "Prowler", manual: "Manual" };
 
 function text(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value : null;
