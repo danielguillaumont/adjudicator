@@ -24,6 +24,7 @@ COPY fixtures/harbourline-identity /srv/adjudicator/fixtures/harbourline-identit
 COPY fixtures/harbourline-requests /srv/adjudicator/fixtures/harbourline-requests
 COPY fixtures/harbourline-ca /srv/adjudicator/fixtures/harbourline-ca
 COPY fixtures/harbourline-posture /srv/adjudicator/fixtures/harbourline-posture
+COPY fixtures/harbourline-policy /srv/adjudicator/fixtures/harbourline-policy
 COPY catalogs /srv/adjudicator/catalogs
 COPY apps/api/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN pip install --no-deps -e . && chmod 0755 /usr/local/bin/docker-entrypoint.sh

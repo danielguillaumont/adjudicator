@@ -545,6 +545,8 @@ def create_exception(
     data_dir: Path,
     starts_at: datetime | None = None,
     now: datetime | None = None,
+    policy_key: str | None = None,
+    commit: bool = True,
 ) -> ControlException:
     clean_reason = _clean(justification, what="A justification", limit=MAX_NOTE)
     clean_owner = _clean(owner_name, what="An owner name", limit=MAX_OWNER)
@@ -567,26 +569,69 @@ def create_exception(
         starts_at=start,
         expires_at=expires,
         created_at=current,
+        policy_key=policy_key,
     )
     session.add(exc)
     session.flush()
+    payload: dict[str, object] = {
+        "exceptionId": str(exc.id),
+        "framework": framework.key,
+        "controlRef": control.ref,
+        "startsAt": start.isoformat(),
+        "expiresAt": expires.isoformat(),
+        "justificationSha256": _sha256(clean_reason),
+        "ownerNameSha256": _sha256(clean_owner),
+    }
+    if policy_key is not None:
+        payload["policyKey"] = policy_key
     ledger.append(
         session,
         entry_type="exception.created",
         tenant_id=tenant.id,
         actor=actor,
         data_dir=data_dir,
+        payload=payload,
+    )
+    if commit:
+        session.commit()
+    return exc
+
+
+def end_exception(
+    session: Session,
+    exc: ControlException,
+    *,
+    reason: str,
+    actor: str,
+    data_dir: Path,
+    now: datetime | None = None,
+) -> ControlException:
+    """End an exception early: its expiry becomes now. Ledgered; the row is never deleted."""
+    current = _aware(now or utcnow())
+    if _aware(exc.expires_at) <= current:
+        raise DocketProblem("This exception has already ended.")
+    control = session.get(Control, exc.control_id)
+    if control is None:
+        raise NotFound("No such control.")
+    previous = _aware(exc.expires_at)
+    exc.expires_at = current
+    session.flush()
+    ledger.append(
+        session,
+        entry_type="exception.ended",
+        tenant_id=exc.tenant_id,
+        actor=actor,
+        data_dir=data_dir,
         payload={
             "exceptionId": str(exc.id),
-            "framework": framework.key,
+            "framework": control.framework.key,
             "controlRef": control.ref,
-            "startsAt": start.isoformat(),
-            "expiresAt": expires.isoformat(),
-            "justificationSha256": _sha256(clean_reason),
-            "ownerNameSha256": _sha256(clean_owner),
+            "endedAt": current.isoformat(),
+            "wasExpiring": previous.isoformat(),
+            "reason": _clean(reason, what="A reason", limit=MAX_NOTE),
+            **({"policyKey": exc.policy_key} if exc.policy_key else {}),
         },
     )
-    session.commit()
     return exc
 
 

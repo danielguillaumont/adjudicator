@@ -42,6 +42,8 @@ ENTRY_TYPES: Final = {
     "mapping.decided": "Mapping decided",
     "ruling.recorded": "Ruling recorded",
     "exception.created": "Exception created",
+    "exception.ended": "Exception ended",
+    "policy.synced": "Policy repository applied",
     "catalog.synced": "Catalogs loaded",
     "catalog.imported": "Catalog imported (OSCAL)",
     "crosswalk.imported": "Crosswalk imported (OSCAL)",

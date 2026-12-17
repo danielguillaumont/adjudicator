@@ -27,6 +27,7 @@ IDENTITY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-identity"
 REQUESTS_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-requests"
 TCM_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-tcm"
 CA_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-ca"
+POLICY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-policy"
 POSTURE_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-posture"
 # The portfolio's other fictional tenants (v2 M4), each with its own story.json.
 PORTFOLIO_FIXTURE_DIRS = (ROOT_DIR / "fixtures" / "larchmont", ROOT_DIR / "fixtures" / "ostrander")
@@ -281,6 +282,78 @@ def seed_ca(session: Session, data_dir: Path, ca_dir: Path = CA_FIXTURE_DIR) -> 
         _snapshot, new = store(session, tenant=tenant, raw=raw, data_dir=data_dir, actor=ACTOR)
         created += int(new)
     return created
+
+
+def _fictional_sha(text: str) -> str:
+    import hashlib
+
+    return hashlib.sha1(f"fictional commit: {text}".encode(), usedforsecurity=False).hexdigest()
+
+
+def seed_policy(session: Session, data_dir: Path, fixture_dir: Path = POLICY_FIXTURE_DIR) -> int:
+    """The policy repository's story (v5 M3): two syncs, then a change made in the UI.
+
+    The repository is fictional and has no Git history on disk: the commits come from the
+    story, and each sync is applied through the same code as `adj policy sync`.
+    """
+    import copy
+
+    from adjudicator.config import get_settings
+    from adjudicator.dockets import create_exception, get_control, get_framework
+    from adjudicator.policy_git import GitState
+    from adjudicator.policy_repo import Repo, sha256_text
+    from adjudicator.policy_store import current, latest, sync, tenant_for
+
+    story = json.loads((fixture_dir / "story.json").read_text(encoding="utf-8"))
+    tenant = tenant_for(session, "harbourline.example")
+    if latest(session, tenant) is not None:
+        return 0
+    catalog_dir = get_settings().catalog_dir
+    repo: Repo | None = None
+    applied = 0
+    for entry in story["syncs"]:
+        at = datetime.fromisoformat(entry["at"].replace("Z", "+00:00"))
+        if repo is None:
+            repo = current(session, tenant, data_dir, now=at)
+        doc = copy.deepcopy(repo.doc)
+        files = dict(repo.files)
+        edits = entry["edits"]
+        if edits.get("end_ui_exceptions"):
+            doc["exceptions"] = [r for r in doc["exceptions"] if not r["id"].startswith("UI-")]
+        doc["exceptions"] = sorted(
+            doc["exceptions"] + edits.get("exceptions", []), key=lambda r: r["id"]
+        )
+        for framework, table in edits.get("freshness", {}).items():
+            doc["freshness"].setdefault(framework, {}).update(table)
+        for row in edits.get("mappings", []):
+            rows = doc["mappings"].setdefault(row["framework"], [])
+            rows.append({k: row[k] for k in ("check", "control", "rationale")})
+            rows.sort(key=lambda r: (r["check"], r["control"]))
+        for rel in edits.get("files", []):
+            files[rel] = (fixture_dir / rel).read_text(encoding="utf-8")
+        doc["files"] = {rel: sha256_text(text) for rel, text in sorted(files.items())}
+        repo = Repo(doc=doc, files=files)
+        commits = [{**c, "sha": _fictional_sha(c["subject"])} for c in entry["commits"]]
+        git = GitState.of(commits[0], commits)
+        sync(session, repo, git, data_dir=data_dir, catalog_dir=catalog_dir, now=at)
+        applied += 1
+    ui = story["ui_exception"]
+    at = datetime.fromisoformat(ui["at"].replace("Z", "+00:00"))
+    framework = get_framework(session, ui["framework"])
+    create_exception(
+        session,
+        tenant=tenant,
+        framework=framework,
+        control=get_control(session, framework, ui["control"]),
+        justification=ui["justification"],
+        owner_name=ui["owner_name"],
+        starts_at=datetime.fromisoformat(ui["starts"].replace("Z", "+00:00")),
+        expires_at=datetime.fromisoformat(ui["expires"].replace("Z", "+00:00")),
+        now=at,
+        actor=ACTOR,
+        data_dir=data_dir,
+    )
+    return applied
 
 
 def seed_posture(session: Session, data_dir: Path, posture_dir: Path = POSTURE_FIXTURE_DIR) -> int:
@@ -616,6 +689,7 @@ def seed_demo(*, apply: bool) -> int:
         tcm_runs = seed_tcm(session, settings.data_dir)
         seed_ca(session, settings.data_dir)
         seed_posture(session, settings.data_dir)
+        seed_policy(session, settings.data_dir)
         others = seed_portfolio(session, settings.data_dir)
         from adjudicator import checkpoints
 

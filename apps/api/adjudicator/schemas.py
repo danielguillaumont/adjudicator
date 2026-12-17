@@ -1517,3 +1517,30 @@ class PostureOverview(ApiModel):
     score: str | None
     days: list[SecureScoreDayRead]
     score_changes: list[str]
+
+
+# ------------------------------------------------------- policy repository (v5 M3)
+
+
+class PolicyCommitRead(ApiModel):
+    sha: str
+    author: str
+    committed_at: str
+    subject: str
+
+
+class PolicySyncRead(ApiModel):
+    id: str
+    synced_at: datetime
+    commit: str
+    author: str
+    committed_at: str
+    changes: list[str]
+    commits: list[PolicyCommitRead]
+
+
+class PolicyOverview(ApiModel):
+    tenant: TenantRead | None
+    managed: bool
+    syncs: list[PolicySyncRead]
+    drift: list[str]

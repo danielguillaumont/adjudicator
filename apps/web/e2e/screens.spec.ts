@@ -36,7 +36,8 @@ const SCREENS: Screen[] = [
     name: "runs",
     // The most recent run that changed something, so the diff has content.
     url: async (page) => {
-      const response = await page.request.get("/api/overview");
+      // As of the demo's last day, so the 30-day drift window doesn't empty as time passes.
+      const response = await page.request.get("/api/overview?at=2026-11-30T00:00:00Z");
       const overview = (await response.json()) as { drift: { runId: string; tool: string }[] };
       const run = overview.drift.find((d) => d.tool === "maester") ?? overview.drift[0];
       expect(run, "the demo seed has drift to show").toBeTruthy();
@@ -112,6 +113,14 @@ const SCREENS: Screen[] = [
     path: "/access/tier0",
     heading: "Paths to tier 0",
     markers: ["Snapshot of", "Global Administrator"],
+  },
+  {
+    // v5: the policy repository, its ledgered syncs and drift from it.
+    name: "policy",
+    url: fixed("/policy"),
+    path: "/policy",
+    heading: "Policy repository",
+    markers: ["(nist-csf-2 PR.AA-03): added in Adjudicator, not in the repository.", "Compliance reviewer (fictional)", "Merge pull request #2", "Freshness nist-csf-2 GV.PO-01: 7 → 90 days."],
   },
   {
     // v5: sign-in methods and Microsoft's Secure Score, kept past 90 days.
