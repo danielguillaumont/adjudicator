@@ -16,7 +16,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" released** 2026-12-13 (tag on c825091).
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised"** (198c075) and **v4.0.0 "Blood Oath"** (f6c8f98) released 2026-12-13. **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **Resumed 2026-12-17.** **Next:** v5.0.0 release (bars, README, site, screenshots), then the v6 plan.
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised"** (198c075) and **v4.0.0 "Blood Oath"** (f6c8f98) released 2026-12-13. **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **v5.0.0 "Rules of the Table" released** 2026-12-17. **Next:** the v6 plan (`docs/roadmap/v6-plan.md`), per `docs/roadmap/ROADMAP.md`.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -677,3 +677,8 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 ### v5 M4: Policy documents with review cadences (2026-12-17)
 - Delivered: `documents.py` (pure: cadences, states), `documents_store.py` (register, review, evidence for dockets and timelines, reminders, writ view), migration 0016, ledger types `document.registered` and `document.reviewed`, the Stale rule for overdue documents in `status.compute_status`, alert kind `document_review`, `GET/POST /api/documents`, `adj documents list|review`, the Policy documents screen, writ file `documents/policy-documents.json`, demo documents (fixtures/harbourline-documents). ADR 0038, docs/documents.md.
 - Known gaps: documents aren't in the policy repository yet; no file upload on the document itself (files attach to controls as before).
+
+### v5.0.0 "Rules of the Table" (2026-12-17)
+- Every v5 bar: built-in and sample checks pass their cases (`adj checks test` in the suite) and every separation-of-duties rule passes `adj sod test`; CA rendering and diff golden tests cover the documented schema and a fixture with known changes gives exactly the expected lines; the three new permissions are documented, read-only and pinned by a test, nothing else added; `adj policy sync` round trip is byte for byte and a UI change shows as drift; the demo keeps 150 days of Secure Score with Microsoft's own number; README, features, site, demo, release notes and screenshots show custom checks, a CA diff, the policy repository and policy documents.
+- Sample writ regenerated: key `30e9e8df6e5f82aa`, 42 files, 222 entries with proofs, verifies in 91 ms; timestamp checked with OpenSSL.
+- Versions 5.0.0; `docs/releases/v5.0.0.md`. Fixed along the way: the runs screen test now reads the overview as of the demo's last day (its 30-day drift window had emptied as time passed); `semver` 7.8.6 for GHSA-rfgr-cjwv-66j6.

@@ -89,6 +89,22 @@ Excommunicado's reviews now start with what matters, from the snapshots it alrea
 
 *The demo's access review, High risk first: a disabled account still holding Global Administrator. Each reason shows its points; review quality is below. [Paths to tier 0 in the live demo](https://danielguillaumont.github.io/adjudicator/demo/access/tier0/).*
 
+## Your own rules, as evidence (v5)
+
+Scanners decide what they test. v5 lets you state your own rules, holds the Microsoft 365 configuration the scanners only sample, and puts the settings that decide a status under change control:
+
+- **Custom checks as data:** rules in TOML over the latest snapshots, with a fixed set of operators, no code and no network, each with passing and failing cases (`adj checks test`). Results count like a scanner's; unknown is never passing.
+- **Conditional Access in plain English:** every policy as a sentence ("Requires multifactor authentication for all users except group Break-glass accounts, for all cloud apps.") and every change between snapshots ("Require MFA for all users: On → Off"), signed in the ledger.
+- **Sign-in methods and Secure Score:** which authentication methods are on and for whom, with every change; Microsoft Secure Score kept beyond Microsoft's 90 days, shown as Microsoft's own number, never a percentage.
+- **Evidence as code:** mappings, exceptions, freshness windows, checks and separation-of-duties rules as reviewed files in Git. `adj policy plan` and `adj policy sync` apply a commit and ledger it with its author; changes made in the UI since show as drift.
+- **Policy documents with review dates:** a policy past its review date makes the controls it supports Stale, with the reason; reminders go to Teams or a webhook.
+
+Three new Graph permissions, each read-only and for its own command: `Policy.Read.All`, `Policy.Read.AuthenticationMethod`, `SecurityEvents.Read.All` ([graph-permissions.md](docs/graph-permissions.md)).
+
+![Conditional Access in the fictional demo: each policy in plain English, and the 1 October change that turned MFA for all users off for three days.](docs/screenshots/conditional-access.png)
+
+*Conditional Access in the demo: each policy as a sentence, and the day "Require MFA for all users" went from On to Off. [Policy repository in the live demo](https://danielguillaumont.github.io/adjudicator/demo/policy/).*
+
 ## Excommunicado (access reviews)
 
 Every quarter, auditors ask: "Show me someone checked who has access, and removed what shouldn't be there." Entra's built-in access reviews need P2 or ID Governance licences that many small businesses on Business Premium don't have. Excommunicado does it from Microsoft Graph, read-only, and records every decision in the ledger.
@@ -136,23 +152,24 @@ Details: [frameworks](docs/frameworks.md).
 
 ## Measured, not claimed
 
-Counted from the repository at v4.0.0. The [website](https://danielguillaumont.github.io/adjudicator/#measured) recomputes them on every build, linked to the exact commit.
+Counted from the repository at v5.0.0. The [website](https://danielguillaumont.github.io/adjudicator/#measured) recomputes them on every build, linked to the exact commit.
 
 | Number | What | Source |
 | --- | --- | --- |
-| 935 | API tests (pytest), run on SQLite and PostgreSQL in CI | [`apps/api/tests`](apps/api/tests) |
-| 57 | end-to-end tests in a real browser, with axe accessibility checks on every screen | [`apps/web/e2e`](apps/web/e2e) |
-| 102 | web unit tests | [`apps/web/tests`](apps/web/tests) |
+| 1,009 | API tests (pytest), run on SQLite and PostgreSQL in CI | [`apps/api/tests`](apps/api/tests) |
+| 67 | end-to-end tests in a real browser, with axe accessibility checks on every screen | [`apps/web/e2e`](apps/web/e2e) |
+| 106 | web unit tests | [`apps/web/tests`](apps/web/tests) |
 | 21 | collector tests (Pester) on Windows PowerShell 5.1 and PowerShell 7 | [`collectors/tests`](collectors/tests) |
 | 513 | framework controls catalogued: NIST CSF 106, SCuBA 109, CIS 144, ISO 27001 93, SOC 2 61 | [`catalogs/`](catalogs) |
 | 60 s | to import a year of daily runs for 3 tenants from 3 scanners (3,285 runs); then a checkpoint over all 3,289 entries takes 12 ms, one inclusion proof 9 ms, and verifying the whole ledger 0.8 s (SQLite, 2-CPU runner) | [`docs/benchmarks.md`](docs/benchmarks.md) |
 | 1.8 s | to rank a full access review of 6,611 grants on a fictional 2,000-identity tenant; finding its paths to tier 0 takes 0.3 s, and the review screen is ready in about a second (SQLite, 2-CPU runner) | [`docs/benchmarks.md`](docs/benchmarks.md) |
-| 91 ms | to verify the sample writ end to end with its own `verify.py`: 38 files, 205 signed ledger entries with Merkle proofs and a timestamped checkpoint (median of 5, 2-CPU runner) | [`docs/sample-writ`](docs/sample-writ/README.md), [`scripts/site/measure.py`](scripts/site/measure.py) |
+| 91 ms | to verify the sample writ end to end with its own `verify.py`: 42 files, 222 signed ledger entries with Merkle proofs and a timestamped checkpoint (median of 5, 2-CPU runner) | [`docs/sample-writ`](docs/sample-writ/README.md), [`scripts/site/measure.py`](scripts/site/measure.py) |
 
 ## Roadmap
 
 - **v4 "Blood Oath"** (released): Excommunicado grows into identity governance.
-- **v5 to v10:** your own checks as data, trust in the tool itself, an assistant with receipts, integrations, real-tenant field tests, and a public flagship release.
+- **v5 "Rules of the Table"** (released): your own checks as data, Conditional Access and sign-in methods as evidence, and evidence as code.
+- **v6 to v10:** trust in the tool itself, an assistant with receipts, integrations, real-tenant field tests, and a public flagship release.
 
 The plan is in [`docs/roadmap/ROADMAP.md`](docs/roadmap/ROADMAP.md); progress is in [`docs/progress.md`](docs/progress.md) and the [changelog](CHANGELOG.md).
 

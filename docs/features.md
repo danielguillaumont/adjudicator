@@ -50,6 +50,14 @@ A tour of the features, with links to the detail. The [README](../README.md) has
 - **Risk-ranked reviews.** Every item High, Elevated or Routine with each reason and its points, High first; precision and recall measured on a labelled 2,000-identity fixture. See [risk](risk.md).
 - **Review-quality evidence.** Pace, bulk use, named flags and a possible-rubber-stamp flag per reviewer from the ledger; keep streaks; delegation and reminders, ledgered. In the review's report and every writ. See [review quality](review-quality.md).
 
+## Your own rules, as evidence (since v5.0)
+
+- **Custom checks as data.** TOML rules over identity grants and principals, Conditional Access policies and sign-in methods, with a fixed set of operators, no code and no network; each check carries passing and failing cases run by `adj checks test`. Results import as a run and map to controls. See [checks](checks.md).
+- **Conditional Access snapshots.** Every policy in plain English and every change between snapshots, collected read-only (`Policy.Read.All`), stored redacted and ledgered. See [Conditional Access](conditional-access.md).
+- **Sign-in methods and Secure Score.** The authentication methods policy with its changes (`Policy.Read.AuthenticationMethod`), and Microsoft Secure Score kept day by day beyond Microsoft's 90 days (`SecurityEvents.Read.All`), shown as Microsoft's number. See [posture](posture.md).
+- **Evidence as code.** Mappings, exceptions, freshness windows, checks and separation-of-duties rules in a reviewed Git repository; `adj policy plan|sync|drift`, each sync ledgered with its commit and author; writs carry the commit history. See [policy repository](policy-repository.md).
+- **Policy documents.** Owners, versions and review cadences; overdue documents make their controls Stale; reviews are ledgered; reminders through alert channels. See [documents](documents.md).
+
 ## Security model in full
 
 1. **Local first.** Every service binds to `127.0.0.1`, and writes need a client header. To let collectors on other machines in, turn on owner sign-in first: Argon2id, strict cookies, CSRF tokens, rate-limited. `adj serve` refuses to listen elsewhere without it. Ingest tokens can only upload. See [collection](collection.md).
