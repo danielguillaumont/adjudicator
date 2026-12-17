@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: v5 "Rules of the Table"
+## v5.0.0 — "Rules of the Table" (released 2026-12-17)
 
 ### v5 M0: Plan and custom checks as data
 - `docs/roadmap/v5-plan.md`: where v4 is weak, a competition re-check, the Graph facts behind three new read permissions, milestones and bars.

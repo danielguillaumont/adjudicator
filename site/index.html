@@ -164,7 +164,29 @@
   </div>
 </section>
 
-<section class="band alt" id="excommunicado" aria-labelledby="ex-title">
+<section class="band alt" id="rules" aria-labelledby="rules-title">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">New in v5</p>
+      <h2 id="rules-title">Your own rules, as evidence</h2>
+      <p>Scanners decide what they test. Adjudicator now lets you state your own rules, holds the configuration the scanners only sample, and puts what decides a status under change control.</p>
+      <ul class="points">
+        <li><strong>Custom checks as data.</strong> Rules in TOML with passing and failing cases, no code and no network. Results count like a scanner's.</li>
+        <li><strong>Conditional Access in plain English.</strong> Every policy as a sentence, every change between snapshots, signed.</li>
+        <li><strong>Secure Score kept beyond 90 days,</strong> shown as Microsoft's own number, and every change to sign-in methods.</li>
+        <li><strong>Evidence as code.</strong> Mappings, exceptions and freshness windows in a reviewed Git repository; each sync ledgered with its commit; UI changes show as drift.</li>
+        <li><strong>Policy documents with review dates.</strong> An overdue policy makes its controls Stale, with the reason.</li>
+      </ul>
+      <p><a href="demo/conditional-access/">Conditional Access in the demo</a> · <a href="demo/policy/">Policy repository</a> · <a href="demo/documents/">Policy documents</a></p>
+    </div>
+    <figure class="shot">
+      <img src="assets/shots/conditional-access.png" alt="Conditional Access in the fictional demo: each policy in plain English, and the 1 October change that turned MFA for all users off for three days." width="1440" height="1000" loading="lazy">
+      <figcaption>The demo's Conditional Access: each policy as a sentence, and the day MFA for all users was switched off.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="excommunicado" aria-labelledby="ex-title">
   <div class="wrap two">
     <div>
       <p class="eyebrow"><img class="eyebrow-mark" src="assets/brand/excommunicado.svg" alt="" width="22" height="22"> Excommunicado</p>
@@ -190,7 +212,7 @@
   </div>
 </section>
 
-<section class="band" id="security" aria-labelledby="sec-title">
+<section class="band alt" id="security" aria-labelledby="sec-title">
   <div class="wrap">
     <p class="eyebrow">Security model</p>
     <h2 id="sec-title">Built to be trusted with a tenant's evidence</h2>
@@ -205,7 +227,7 @@
   </div>
 </section>
 
-<section class="band alt" id="measured" aria-labelledby="measured-title">
+<section class="band" id="measured" aria-labelledby="measured-title">
   <div class="wrap">
     <p class="eyebrow">Measured, not claimed</p>
     <h2 id="measured-title">Numbers from this build</h2>
@@ -216,7 +238,7 @@
   </div>
 </section>
 
-<section class="band" id="licensing" aria-labelledby="lic-title">
+<section class="band alt" id="licensing" aria-labelledby="lic-title">
   <div class="wrap two">
     <div>
       <p class="eyebrow">Framework licensing</p>
@@ -233,7 +255,7 @@
   </div>
 </section>
 
-<section class="band alt" id="start" aria-labelledby="start-title">
+<section class="band" id="start" aria-labelledby="start-title">
   <div class="wrap">
     <p class="eyebrow">Quick start</p>
     <h2 id="start-title">Run it locally in 60 seconds</h2>
