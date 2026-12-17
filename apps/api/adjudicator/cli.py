@@ -1110,6 +1110,67 @@ def _cmd_policy_drift(args: argparse.Namespace) -> int:
     return 1 if lines and args.fail_on_drift else 0
 
 
+def _cmd_documents_list(args: argparse.Namespace) -> int:
+    """Every policy document with its review state, overdue first."""
+    from datetime import UTC, datetime
+
+    from adjudicator.database import get_session_factory
+    from adjudicator.documents_store import overview
+
+    with get_session_factory()() as session:
+        tenant = _find_tenant(session, args.tenant)
+        if tenant is None:
+            return 1
+        rows = overview(session, tenant, datetime.now(UTC))
+    if not rows:
+        print("No policy documents yet. Add them in the app (Policy documents).")
+        return 0
+    for row in rows:
+        print(f"{row['stateLabel'] or 'Not reviewed':12} {row['title']} (version {row['version']})")
+        print(f"{'':12} {row['reason']} Owner: {row['owner']}; reviewed {row['cadence']}.")
+    overdue = sum(1 for r in rows if r["state"] == "overdue")
+    return 1 if overdue and args.fail_on_overdue else 0
+
+
+def _cmd_documents_review(args: argparse.Namespace) -> int:
+    """Record a review of a policy document (ledgered)."""
+    from sqlalchemy import select
+
+    from adjudicator.database import get_session_factory
+    from adjudicator.documents import DocumentProblem
+    from adjudicator.documents_store import record_review
+    from adjudicator.models import PolicyDocument
+
+    settings = get_settings()
+    with get_session_factory()() as session:
+        tenant = _find_tenant(session, args.tenant)
+        if tenant is None:
+            return 1
+        document = session.scalar(
+            select(PolicyDocument).where(
+                PolicyDocument.tenant_id == tenant.id, PolicyDocument.title == args.title
+            )
+        )
+        if document is None:
+            print(f"No policy document called {args.title!r}.", file=sys.stderr)
+            return 1
+        try:
+            record_review(
+                session,
+                document,
+                reviewer=args.reviewer,
+                version=args.version,
+                note=args.note or "",
+                actor=f"cli:{args.reviewer}",
+                data_dir=settings.data_dir,
+            )
+        except DocumentProblem as problem:
+            print(f"Review refused: {problem}", file=sys.stderr)
+            return 1
+    print(f"Review of “{args.title}” (version {args.version}) recorded in the ledger.")
+    return 0
+
+
 def _find_tenant(session: Any, value: str | None) -> Any:
     """A tenant by id, primary domain or display name; the only one when omitted."""
     import uuid
@@ -2074,6 +2135,26 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sod_test.add_argument("--fixtures", help="Fixtures folder. Default: the repo's fixtures/.")
     sod_test.set_defaults(handler=_cmd_sod_test)
+
+    documents_cmd = commands.add_parser(
+        "documents", help="Policy documents with review cadences (docs/documents.md)."
+    )
+    documents_commands = documents_cmd.add_subparsers(
+        dest="documents_command", required=True, metavar="ACTION"
+    )
+    documents_list = documents_commands.add_parser("list", help="List documents, overdue first.")
+    documents_list.add_argument("--tenant", help="Tenant id or primary domain.")
+    documents_list.add_argument(
+        "--fail-on-overdue", action="store_true", help="Exit 1 when a review is overdue."
+    )
+    documents_list.set_defaults(handler=_cmd_documents_list)
+    documents_review = documents_commands.add_parser("review", help="Record a review (ledgered).")
+    documents_review.add_argument("--tenant", help="Tenant id or primary domain.")
+    documents_review.add_argument("--title", required=True, help="The document's title.")
+    documents_review.add_argument("--reviewer", required=True, help="Who reviewed it.")
+    documents_review.add_argument("--version", required=True, help="The version reviewed.")
+    documents_review.add_argument("--note", help="What changed, in a line.")
+    documents_review.set_defaults(handler=_cmd_documents_review)
 
     policy = commands.add_parser(
         "policy", help="Evidence as code: a reviewed policy repository (docs/policy-repository.md)."

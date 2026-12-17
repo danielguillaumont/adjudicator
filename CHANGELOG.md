@@ -26,6 +26,13 @@
 - Writs carry `configuration/policy-repository.json`: each sync in the period with its commits and changes, and the drift at export.
 - The demo has the story: the repository started on 2 November, a reviewed pull request on 20 November (an exception renewed, a 90-day freshness window, the team's own check), and an exception added in the UI on 25 November showing as drift.
 
+### v5 M4: Policy documents with review cadences
+- **Policy documents:** policies and standards with an owner, a version and a review cadence, attached to the controls they support. States are named: Current, Due soon, Overdue (ADR 0038, `docs/documents.md`).
+- A document past its review date makes the controls it supports **Stale**, with the reason. Each review is a ledgered ruling on the document.
+- **Reminders** through the existing Teams and webhook channels: new alert kind "Policy documents due for review".
+- New **Policy documents** screen, `adj documents list|review`, and `documents/policy-documents.json` in writs.
+- The demo's information security policy is overdue since 30 October, so its controls show as Stale.
+
 ## v4.0.0 — "Blood Oath" (released 2026-12-13)
 
 Excommunicado grows from access reviews into identity governance: who can become a Global Administrator and how, toxic combinations as rules with sources, apps rated as identities, a review queue ranked by risk with its accuracy measured, and evidence of how each review was done.

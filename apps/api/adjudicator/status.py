@@ -227,6 +227,8 @@ class ManualEvidence:
     sha256: str
     title: str
     collected_at: datetime
+    # A policy document's next review date (v5 M4): past it, the evidence is stale.
+    review_due: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -295,9 +297,20 @@ def compute_status(
             f"{freshness_days} days (oldest from {_day(oldest)}).",
         )
 
+    overdue = sorted(
+        (m for m in manual if m.review_due is not None and _aware(m.review_due) <= at),
+        key=lambda m: m.title,
+    )
+    stale_reasons += tuple(
+        f"Policy document “{m.title}” was due for review on {_day(m.review_due)}."
+        for m in overdue
+        if m.review_due is not None
+    )
+    is_stale = bool(old) or bool(overdue)
+
     if exception is not None:
         reason = f"Exception owned by {exception.owner_name} until {_day(exception.expires_at)}."
-        return ControlStatus("excepted", bool(old), (reason,), stale_reasons)
+        return ControlStatus("excepted", is_stale, (reason,), stale_reasons)
 
     failed = [c for c in with_result if c.outcome == "fail"]
     contradicted = {e.check_ref for d in disagreements for e in d.failing}
@@ -309,14 +322,14 @@ def compute_status(
         )
         # A disagreement never hides behind a failure: say so alongside it.
         reasons += tuple(d.describe() for d in disagreements)
-        return ControlStatus("failing", bool(old), reasons, stale_reasons)
+        return ControlStatus("failing", is_stale, reasons, stale_reasons)
 
     if disagreements:
         reasons = (
             *(d.describe() for d in disagreements),
             "Neither result takes precedence: compare both runs.",
         )
-        return ControlStatus("conflicting", bool(old), reasons, stale_reasons)
+        return ControlStatus("conflicting", is_stale, reasons, stale_reasons)
 
     if not with_result:
         if manual:
@@ -324,7 +337,7 @@ def compute_status(
                 f"Only manual evidence ({len(manual)} file{'s' if len(manual) != 1 else ''}); "
                 "no check results.",
             )
-            return ControlStatus("partial", False, reasons, ())
+            return ControlStatus("partial", is_stale, reasons, stale_reasons)
         if not items:
             reason = "No approved check mapping and no manual evidence."
         else:
@@ -340,7 +353,7 @@ def compute_status(
         ]
         if missing:
             reasons_list.append(f"No result yet for {_list([c.check_ref for c in missing])}.")
-        return ControlStatus("partial", bool(old), tuple(reasons_list), stale_reasons)
+        return ControlStatus("partial", is_stale, tuple(reasons_list), stale_reasons)
 
     count = len(with_result)
     reason = (
@@ -348,7 +361,7 @@ def compute_status(
         if count != 1
         else f"{_short(with_result[0].check_ref)} passed or was not applicable."
     )
-    return ControlStatus("satisfied", bool(old), (reason,), stale_reasons)
+    return ControlStatus("satisfied", is_stale, (reason,), stale_reasons)
 
 
 # ------------------------------------------------------------ fingerprints

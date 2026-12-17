@@ -123,6 +123,9 @@ def current_alerts(session: Session, tenant: Tenant, now: datetime | None = None
             )
         )
     alerts.extend(_expiring_credentials(session, tenant))
+    from adjudicator.documents_store import reminder_alerts
+
+    alerts.extend(reminder_alerts(session, tenant, now))
     return alerts
 
 

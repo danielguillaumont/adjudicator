@@ -1,0 +1,37 @@
+{
+  "note": "Fictional policy documents for the Harbourline demo (v5 M4). Titles and owners are invented; the documents themselves don't exist.",
+  "documents": [
+    {
+      "title": "Information security policy",
+      "owner": "Practice manager (fictional)",
+      "location": "SharePoint > Policies > Information security policy.pdf (fictional)",
+      "review_every": "annually",
+      "controls": [["nist-csf-2", "GV.PO-01"], ["iso-27001-2022", "5.1"], ["soc2-tsc-2017", "CC5.3"]],
+      "reviews": [
+        {"at": "2024-10-28T15:00:00Z", "reviewer": "Practice manager (fictional)", "version": "3.0", "note": ""},
+        {"at": "2025-10-30T15:00:00Z", "reviewer": "Practice manager (fictional)", "version": "3.1", "note": "Added the break-glass account procedure."}
+      ]
+    },
+    {
+      "title": "Access control standard",
+      "owner": "IT lead (fictional)",
+      "location": "SharePoint > Policies > Access control standard.docx (fictional)",
+      "review_every": "quarterly",
+      "controls": [["nist-csf-2", "PR.AA-05"], ["iso-27001-2022", "5.15"]],
+      "reviews": [
+        {"at": "2026-06-16T14:00:00Z", "reviewer": "IT lead (fictional)", "version": "1.9", "note": ""},
+        {"at": "2026-09-15T14:00:00Z", "reviewer": "IT lead (fictional)", "version": "2.0", "note": "Quarterly access reviews now run in Adjudicator."}
+      ]
+    },
+    {
+      "title": "Acceptable use policy",
+      "owner": "Practice manager (fictional)",
+      "location": "Staff handbook, section 4 (fictional)",
+      "review_every": "annually",
+      "controls": [["iso-27001-2022", "5.10"]],
+      "reviews": [
+        {"at": "2026-06-01T13:00:00Z", "reviewer": "Practice manager (fictional)", "version": "1.4", "note": "No changes."}
+      ]
+    }
+  ]
+}

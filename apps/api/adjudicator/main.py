@@ -18,6 +18,7 @@ from adjudicator.routes import (
     ca,
     collection,
     dockets,
+    documents,
     frameworks,
     identity,
     ledger,
@@ -88,6 +89,7 @@ def create_app() -> FastAPI:
     app.include_router(ca.router)
     app.include_router(posture.router)
     app.include_router(policy.router)
+    app.include_router(documents.router)
     return app
 
 

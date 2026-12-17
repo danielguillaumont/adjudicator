@@ -18,7 +18,7 @@ from typing import Final, Literal
 from sqlalchemy import and_, func, select
 from sqlalchemy.orm import Session
 
-from adjudicator import ledger, witnesses
+from adjudicator import documents_store, ledger, witnesses
 from adjudicator.artifacts import store_artifact
 from adjudicator.config import get_settings
 from adjudicator.models import (
@@ -280,6 +280,8 @@ class ControlDocket:
     # Latest results of checks that share a witness group with a mapped check but
     # aren't mapped to this control themselves (the Witnesses panel shows them).
     witness_latest: dict[str, LatestResult] = field(default_factory=dict)
+    # Policy documents attached to the control, as evidence (v5 M4).
+    documents: list[ManualEvidence] = field(default_factory=list)
 
 
 def _changed_since(
@@ -352,6 +354,7 @@ def build_dockets(
     latest = latest_results(session, tenant.id, mapped_refs | witness.related(mapped_refs), at)
     latest_evidence = {ref: found.evidence() for ref, found in latest.items()}
     manual = _manual(session, tenant.id, ids, at)
+    docs = documents_store.evidence_for(session, tenant.id, ids, at)
     excs = _exceptions(session, tenant.id, ids)
     rulings = _rulings(session, tenant.id, ids, at)
     collected = set(
@@ -366,7 +369,8 @@ def build_dockets(
         refs = relevant_checks(checks.get(control.id, []), collected, latest)
         evidence = [latest[ref].evidence() if ref in latest else CheckEvidence(ref) for ref in refs]
         items = manual.get(control.id, [])
-        manual_ev = _manual_evidence(items)
+        control_docs = docs.get(control.id, [])
+        manual_ev = _manual_evidence(items) + control_docs
         active = _active(excs.get(control.id, []), at)
         disagreements = control_disagreements(
             evidence,
@@ -400,6 +404,7 @@ def build_dockets(
                 rulings=history,
                 disagreements=disagreements,
                 witness_latest={ref: latest[ref] for ref in sorted(related) if ref in latest},
+                documents=control_docs,
             )
         )
     return dockets
@@ -497,7 +502,7 @@ def record_ruling(
         docket.latest[ref].evidence() if ref in docket.latest else CheckEvidence(ref)
         for ref in docket.checks
     ]
-    fp = evidence_fingerprint(evidence, _manual_evidence(docket.manual))
+    fp = evidence_fingerprint(evidence, _manual_evidence(docket.manual) + docket.documents)
     ruling = Ruling(
         control_id=control.id,
         tenant_id=tenant.id,

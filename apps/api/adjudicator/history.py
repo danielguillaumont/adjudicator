@@ -15,7 +15,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from adjudicator import witnesses
+from adjudicator import documents_store, witnesses
 from adjudicator.config import get_settings
 from adjudicator.dockets import _exceptions, _manual, _manual_evidence, approved_checks
 from adjudicator.drift import DriftEvent, drift_events
@@ -133,6 +133,7 @@ def control_timelines(
     ]
 
     manual = _manual(session, tenant.id, ids, until)
+    docs = documents_store.evidence_for(session, tenant.id, ids, until)
     exceptions = _exceptions(session, tenant.id, ids)
     days = period.each_day()
     out: dict[uuid.UUID, ControlTimeline] = {}
@@ -145,7 +146,7 @@ def control_timelines(
             days=days,
             freshness_days=control.freshness_days,
             now=now,
-            manual=_manual_evidence(manual.get(control.id, [])),
+            manual=_manual_evidence(manual.get(control.id, [])) + docs.get(control.id, []),
             exceptions=[
                 ExceptionWindow(_aware(e.starts_at), _aware(e.expires_at), e.owner_name)
                 for e in exceptions.get(control.id, [])

@@ -1032,7 +1032,12 @@ class IngestResponse(ApiModel):
 # ------------------------------------------------------------------ alerts
 
 AlertKindName = Literal[
-    "privileged_grant", "drift", "stale_ruling", "overdue_campaign", "expiring_credential"
+    "privileged_grant",
+    "drift",
+    "stale_ruling",
+    "overdue_campaign",
+    "expiring_credential",
+    "document_review",
 ]
 
 
@@ -1544,3 +1549,69 @@ class PolicyOverview(ApiModel):
     managed: bool
     syncs: list[PolicySyncRead]
     drift: list[str]
+
+
+# --------------------------------------------------------- policy documents (v5 M4)
+
+
+class DocumentControlRef(ApiModel):
+    framework: str
+    ref: str
+
+
+class DocumentControlRead(DocumentControlRef):
+    title: str
+
+
+class DocumentReviewRead(ApiModel):
+    reviewed_at: datetime
+    reviewer: str
+    version: str
+    note: str
+
+
+class DocumentRead(ApiModel):
+    id: str
+    title: str
+    owner: str
+    location: str
+    review_every_days: int
+    cadence: str
+    version: str | None
+    state: str | None  # current, due_soon, overdue
+    state_label: str | None
+    reason: str | None
+    last_reviewed: datetime | None
+    next_review: datetime | None
+    controls: list[DocumentControlRead]
+    reviews: list[DocumentReviewRead]
+
+
+class DocumentsOverview(ApiModel):
+    tenant: TenantRead | None
+    at: datetime
+    documents: list[DocumentRead]
+
+
+class DocumentCreate(ApiModel):
+    tenant_id: uuid.UUID | None = None
+    title: str
+    owner: str
+    location: str = ""
+    review_every: str  # days, or "monthly", "quarterly", "twice a year", "annually"...
+    version: str
+    last_reviewed_at: datetime
+    controls: list[DocumentControlRef]
+
+
+class DocumentReviewCreate(ApiModel):
+    tenant_id: uuid.UUID | None = None
+    reviewer: str
+    version: str
+    note: str = ""
+    reviewed_at: datetime | None = None
+
+
+class DocumentWriteResponse(ApiModel):
+    message: str
+    document: DocumentRead

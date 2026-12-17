@@ -16,7 +16,7 @@ Items below are blocked on something only Daniel can do. Everything else continu
 
 - **Mode:** roadmap mode (since 2026-12-12). The phase plan is complete through Phase 12B; Phases 13–16 are folded into v7/v9/v10. Source of truth: `docs/roadmap/ROADMAP.md` and the current `docs/roadmap/vN-plan.md`.
 - **Released:** v1.1.1 "Brand and live demo". **v2.0.0 "Many Witnesses" released** 2026-12-13 (tag on c825091).
-- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised"** (198c075) and **v4.0.0 "Blood Oath"** (f6c8f98) released 2026-12-13. **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **Resumed 2026-12-17.** **Next:** v5 M4 policy documents with review cadences, then v5.0.0.
+- **Current version:** v3 "Notarised" (`docs/roadmap/v3-plan.md`). **v3.0.0 "Notarised"** (198c075) and **v4.0.0 "Blood Oath"** (f6c8f98) released 2026-12-13. **Current:** v5 "Rules of the Table" (`docs/roadmap/v5-plan.md`). **Resumed 2026-12-17.** **Next:** v5.0.0 release (bars, README, site, screenshots), then the v6 plan.
 - **Live site:** https://danielguillaumont.github.io/adjudicator/ (demo at `/demo/`, sample writ at `/sample-writ/`), deployed by `.github/workflows/pages.yml` on pushes to `main`.
 - **Local test database:** on the laptop, the `adjudicator-test-pg` container on `127.0.0.1:55440`; in a cloud session, a local PostgreSQL on the same port. `ADJ_TEST_POSTGRES_URL=postgresql+psycopg://postgres:test-only@127.0.0.1:55440/adj_test`.
 
@@ -673,3 +673,7 @@ Inserted before Phase 13 at Daniel's request. It brings the site and README part
 - Delivered: `policy_repo.py` (pure: read, validate, canonical render, plain-English diff), `policy_git.py` (read-only Git with fixed arguments), `policy_store.py` (current state, plan, one-transaction sync, drift, writ view), migration 0015 (`policy_syncs`, `exceptions.policy_key`), ledger types `policy.synced` and `exception.ended`, `dockets.end_exception`, `adj policy export|plan|sync|drift`, `GET /api/policy`, the Policy repository screen, writ file `configuration/policy-repository.json` and summary section, demo story (fixtures/harbourline-policy). ADR 0037, docs/policy-repository.md.
 - Tests: tests/test_policy_repository.py (round trip byte for byte, refusal of uncommitted changes, problems stop a sync, nothing deleted, drift, demo, API, writ, CLI).
 - Known gaps: the screen is read-only (syncing is a CLI step by design); separation-of-duties `expect` blocks are checked by `adj sod test`, not by `plan`.
+
+### v5 M4: Policy documents with review cadences (2026-12-17)
+- Delivered: `documents.py` (pure: cadences, states), `documents_store.py` (register, review, evidence for dockets and timelines, reminders, writ view), migration 0016, ledger types `document.registered` and `document.reviewed`, the Stale rule for overdue documents in `status.compute_status`, alert kind `document_review`, `GET/POST /api/documents`, `adj documents list|review`, the Policy documents screen, writ file `documents/policy-documents.json`, demo documents (fixtures/harbourline-documents). ADR 0038, docs/documents.md.
+- Known gaps: documents aren't in the policy repository yet; no file upload on the document itself (files attach to controls as before).
