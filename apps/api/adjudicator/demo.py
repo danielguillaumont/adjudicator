@@ -27,6 +27,7 @@ IDENTITY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-identity"
 REQUESTS_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-requests"
 TCM_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-tcm"
 CA_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-ca"
+DOCUMENTS_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-documents"
 POLICY_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-policy"
 POSTURE_FIXTURE_DIR = ROOT_DIR / "fixtures" / "harbourline-posture"
 # The portfolio's other fictional tenants (v2 M4), each with its own story.json.
@@ -282,6 +283,59 @@ def seed_ca(session: Session, data_dir: Path, ca_dir: Path = CA_FIXTURE_DIR) -> 
         _snapshot, new = store(session, tenant=tenant, raw=raw, data_dir=data_dir, actor=ACTOR)
         created += int(new)
     return created
+
+
+def seed_documents(
+    session: Session, data_dir: Path, fixture_dir: Path = DOCUMENTS_FIXTURE_DIR
+) -> int:
+    """The demo's policy documents (v5 M4), each review recorded when it happened."""
+    from adjudicator.documents import parse_cadence
+    from adjudicator.documents_store import record_review, register
+    from adjudicator.models import PolicyDocument
+    from adjudicator.policy_store import tenant_for
+
+    story = json.loads((fixture_dir / "documents.json").read_text(encoding="utf-8"))
+    tenant = tenant_for(session, "harbourline.example")
+    added = 0
+    for entry in story["documents"]:
+        if session.scalar(
+            select(PolicyDocument.id).where(
+                PolicyDocument.tenant_id == tenant.id, PolicyDocument.title == entry["title"]
+            )
+        ):
+            continue
+        first, *later = entry["reviews"]
+        when = datetime.fromisoformat(first["at"].replace("Z", "+00:00"))
+        document = register(
+            session,
+            tenant=tenant,
+            title=entry["title"],
+            owner=entry["owner"],
+            location=entry["location"],
+            review_every_days=parse_cadence(entry["review_every"]),
+            controls=[(f, r) for f, r in entry["controls"]],
+            last_reviewed_at=when,
+            version=first["version"],
+            reviewer=first["reviewer"],
+            actor=ACTOR,
+            data_dir=data_dir,
+            now=when,
+        )
+        for review in later:
+            at = datetime.fromisoformat(review["at"].replace("Z", "+00:00"))
+            record_review(
+                session,
+                document,
+                reviewer=review["reviewer"],
+                version=review["version"],
+                note=review["note"],
+                reviewed_at=at,
+                actor=ACTOR,
+                data_dir=data_dir,
+                now=at,
+            )
+        added += 1
+    return added
 
 
 def _fictional_sha(text: str) -> str:
@@ -690,6 +744,7 @@ def seed_demo(*, apply: bool) -> int:
         seed_ca(session, settings.data_dir)
         seed_posture(session, settings.data_dir)
         seed_policy(session, settings.data_dir)
+        seed_documents(session, settings.data_dir)
         others = seed_portfolio(session, settings.data_dir)
         from adjudicator import checkpoints
 

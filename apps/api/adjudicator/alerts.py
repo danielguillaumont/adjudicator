@@ -17,7 +17,12 @@ from typing import Any, Final, Literal
 from urllib.parse import urlsplit
 
 AlertKind = Literal[
-    "drift", "stale_ruling", "privileged_grant", "overdue_campaign", "expiring_credential"
+    "drift",
+    "stale_ruling",
+    "privileged_grant",
+    "overdue_campaign",
+    "expiring_credential",
+    "document_review",
 ]
 ALERT_KINDS: Final[tuple[AlertKind, ...]] = (
     "privileged_grant",
@@ -25,6 +30,7 @@ ALERT_KINDS: Final[tuple[AlertKind, ...]] = (
     "stale_ruling",
     "overdue_campaign",
     "expiring_credential",
+    "document_review",
 )
 KIND_LABELS: Final[dict[str, str]] = {
     "privileged_grant": "New privileged access since the last access review",
@@ -32,6 +38,7 @@ KIND_LABELS: Final[dict[str, str]] = {
     "stale_ruling": "Stale rulings (attestations past their review date)",
     "overdue_campaign": "Overdue access reviews",
     "expiring_credential": "App credentials expiring within 30 days",
+    "document_review": "Policy documents due for review within 30 days or overdue",
     "test": "Test alert",
 }
 DIGEST_LIMIT: Final = 20

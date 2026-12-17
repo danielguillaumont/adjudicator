@@ -52,6 +52,7 @@ from adjudicator.artifacts import read_blob
 from adjudicator.branding import PRODUCT_NAME
 from adjudicator.checkpoints import Checkpoint
 from adjudicator.dockets import ControlDocket, check_titles, framework_dockets
+from adjudicator.documents_store import period_view as documents_period_view
 from adjudicator.drift import cadence, day_coverage, drift_events
 from adjudicator.history import control_timelines
 from adjudicator.keys import load_or_create, public_key_id, public_key_pem
@@ -203,6 +204,7 @@ class WritContent:
     conditional_access: dict[str, Any] | None = None
     posture: dict[str, Any] | None = None
     policy: dict[str, Any] | None = None
+    policy_documents: dict[str, Any] | None = None
 
     @property
     def omitted_count(self) -> int:
@@ -762,6 +764,9 @@ def collect(
         policy=policy_period_view(
             session, tenant, data_dir, start=period.start_at, end=status_at, now=status_at
         ),
+        policy_documents=documents_period_view(
+            session, tenant, start=period.start_at, end=status_at
+        ),
         conditional_access=_conditional_access(
             session, data_dir, tenant, period.start_at, status_at
         ),
@@ -1001,6 +1006,8 @@ def package(
         files["configuration/authentication-and-secure-score.json"] = _json_bytes(content.posture)
     if content.policy is not None:
         files["configuration/policy-repository.json"] = _json_bytes(content.policy)
+    if content.policy_documents is not None:
+        files["documents/policy-documents.json"] = _json_bytes(content.policy_documents)
     if content.request_lists:
         from adjudicator.request_lists import answered_table
         from adjudicator.review_sheets import write_table_csv

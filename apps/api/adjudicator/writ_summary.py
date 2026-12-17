@@ -458,6 +458,25 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
             )
         add("<p>Details: <code>configuration/authentication-and-secure-score.json</code>.</p>")
 
+    if content.policy_documents is not None:
+        add('<h2 id="policy-documents">Policy documents</h2>')
+        items = []
+        for doc in content.policy_documents["documents"]:
+            reviewed = "; ".join(
+                f"{r['reviewedAt'][:10]} by {r['reviewer']} (version {r['version']})"
+                for r in doc["reviewsInPeriod"]
+            )
+            items.append(
+                f"<li><strong>{escape(doc['title'])}</strong>, version "
+                f"{escape(doc['version'] or '')}, owner {escape(doc['owner'])}, reviewed "
+                f"{escape(doc['cadence'])}: {escape(doc['stateLabel'] or '')}. "
+                f"{escape(doc['reason'] or '')}"
+                + (f" Reviewed in the period: {escape(reviewed)}." if reviewed else "")
+                + "</li>"
+            )
+        add("<ul>" + "".join(items) + "</ul>")
+        add("<p>Details: <code>documents/policy-documents.json</code>.</p>")
+
     if content.policy is not None:
         policy = content.policy
         add('<h2 id="policy">Policy repository (change control)</h2>')

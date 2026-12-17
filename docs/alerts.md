@@ -11,6 +11,7 @@ Adjudicator can post alerts to a **generic webhook** (JSON) or to **Microsoft Te
 | Stale rulings | A ruling (attestation) is past its review date, or its evidence changed. |
 | Overdue access reviews | An access review (campaign) is still open after its due date. |
 | App credentials expiring within 30 days | An app registration's secret or certificate ends within 30 days of the latest snapshot. |
+| Policy documents due for review within 30 days or overdue | A policy document's next review date is within 30 days, or has passed ([documents.md](documents.md)). One reminder when it's due soon and one when it's overdue. |
 
 Each alert goes to a channel **once**. Each channel chooses which kinds it receives.
 

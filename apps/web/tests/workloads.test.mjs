@@ -53,3 +53,18 @@ test("policy repository: short hashes and a drift summary", async () => {
   assert.equal(driftSummary(["a"]), "1 difference from the repository.");
   assert.equal(destinations.policy.href, "/policy");
 });
+
+test("policy documents: controls are parsed with a plain-English problem, states have tones", async () => {
+  const { parseControls, stateTone } = await import("../src/lib/documents-format.ts");
+  assert.deepEqual(parseControls("nist-csf-2 GV.PO-01, iso-27001-2022 5.1"), {
+    controls: [
+      { framework: "nist-csf-2", ref: "GV.PO-01" },
+      { framework: "iso-27001-2022", ref: "5.1" },
+    ],
+  });
+  assert.match(parseControls("").problem, /at least one control/);
+  assert.match(parseControls("GV.PO-01").problem, /framework key and a control/);
+  assert.equal(stateTone("overdue"), "danger");
+  assert.equal(stateTone("due_soon"), "warning");
+  assert.equal(destinations.documents.href, "/documents");
+});

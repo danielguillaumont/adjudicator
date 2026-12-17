@@ -956,3 +956,67 @@ class PolicySync(Base):
     change_count: Mapped[int] = mapped_column(Integer)
     artifact_sha256: Mapped[str] = mapped_column(ForeignKey("artifacts.sha256"))
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class PolicyDocument(Base):
+    """A policy document with a review cadence (v5 M4), attached to controls as evidence.
+
+    It has no file of its own: ``location`` says where the approved copy lives (a
+    SharePoint path, a document ID). Files can still be attached to a control as evidence.
+    """
+
+    __tablename__ = "policy_documents"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    title: Mapped[str] = mapped_column(String(200))
+    owner: Mapped[str] = mapped_column(String(200))
+    location: Mapped[str] = mapped_column(String(500), default="")
+    review_every_days: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    controls: Mapped[list[PolicyDocumentControl]] = relationship(
+        back_populates="document", cascade="all, delete-orphan"
+    )
+    reviews: Mapped[list[PolicyDocumentReview]] = relationship(
+        back_populates="document", order_by="PolicyDocumentReview.reviewed_at"
+    )
+
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "title", name="uq_policy_document_title"),
+        CheckConstraint("review_every_days > 0", name="policy_document_cadence_positive"),
+    )
+
+
+class PolicyDocumentControl(Base):
+    __tablename__ = "policy_document_controls"
+
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("policy_documents.id", ondelete="CASCADE"), primary_key=True
+    )
+    control_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("controls.id", ondelete="CASCADE"), primary_key=True
+    )
+
+    document: Mapped[PolicyDocument] = relationship(back_populates="controls")
+    control: Mapped[Control] = relationship()
+
+
+class PolicyDocumentReview(Base):
+    """One review of a policy document: who, when, which version. Ledgered."""
+
+    __tablename__ = "policy_document_reviews"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("policy_documents.id", ondelete="CASCADE"), index=True
+    )
+    reviewed_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    reviewer: Mapped[str] = mapped_column(String(200))
+    version: Mapped[str] = mapped_column(String(40))
+    note: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    document: Mapped[PolicyDocument] = relationship(back_populates="reviews")

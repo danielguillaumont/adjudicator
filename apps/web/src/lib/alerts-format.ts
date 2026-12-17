@@ -1,6 +1,6 @@
 /** Pure helpers for the Collection and Alerts screens. */
 
-export type AlertKind = "privileged_grant" | "drift" | "stale_ruling" | "overdue_campaign" | "expiring_credential";
+export type AlertKind = "privileged_grant" | "drift" | "stale_ruling" | "overdue_campaign" | "expiring_credential" | "document_review";
 export type ChannelKind = "generic" | "teams";
 
 export type Delivery = {

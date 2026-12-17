@@ -115,6 +115,14 @@ const SCREENS: Screen[] = [
     markers: ["Snapshot of", "Global Administrator"],
   },
   {
+    // v5: policy documents with review dates; the overdue one makes controls Stale.
+    name: "documents",
+    url: fixed("/documents"),
+    path: "/documents",
+    heading: "Policy documents",
+    markers: ["Information security policy", "Overdue", "Access control standard", "reviewed quarterly"],
+  },
+  {
     // v5: the policy repository, its ledgered syncs and drift from it.
     name: "policy",
     url: fixed("/policy"),

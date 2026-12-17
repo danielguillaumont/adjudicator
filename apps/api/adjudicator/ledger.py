@@ -44,6 +44,8 @@ ENTRY_TYPES: Final = {
     "exception.created": "Exception created",
     "exception.ended": "Exception ended",
     "policy.synced": "Policy repository applied",
+    "document.registered": "Policy document added",
+    "document.reviewed": "Policy document reviewed",
     "catalog.synced": "Catalogs loaded",
     "catalog.imported": "Catalog imported (OSCAL)",
     "crosswalk.imported": "Crosswalk imported (OSCAL)",
