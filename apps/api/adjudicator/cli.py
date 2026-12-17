@@ -989,6 +989,127 @@ def _cmd_ledger_key(_args: argparse.Namespace) -> int:
     return 0
 
 
+def _policy_repo(args: argparse.Namespace) -> Any:
+    from adjudicator.policy_repo import read_repo
+
+    return read_repo(Path(args.repo))
+
+
+def _cmd_policy_export(args: argparse.Namespace) -> int:
+    """Write Adjudicator's current policy as repository files (a starting point)."""
+    from datetime import UTC, datetime
+
+    from adjudicator.database import get_session_factory
+    from adjudicator.policy_repo import write_repo
+    from adjudicator.policy_store import current
+
+    root = Path(args.repo)
+    if root.exists() and any(root.glob("*.toml")) and not args.force:
+        print(f"{root} already holds policy files. Use --force to overwrite them.", file=sys.stderr)
+        return 1
+    settings = get_settings()
+    with get_session_factory()() as session:
+        tenant = _find_tenant(session, args.tenant)
+        if tenant is None:
+            return 1
+        repo = current(session, tenant, settings.data_dir, now=datetime.now(UTC))
+    written = write_repo(root, repo)
+    print(f"Wrote {len(written)} files to {root}. Commit them, then run `adj policy plan`.")
+    return 0
+
+
+def _print_policy_plan(plan: Any) -> None:
+    from adjudicator.policy_repo import summary
+
+    print(f"Tenant: {plan.tenant.display_name} ({plan.tenant.primary_domain})")
+    for note in plan.notes:
+        print(f"Note: {note}")
+    for change in plan.changes:
+        print(f"  {change.text}")
+    print(summary(plan.changes))
+    for problem in plan.problems:
+        print(f"Problem: {problem}")
+
+
+def _cmd_policy_plan(args: argparse.Namespace) -> int:
+    """What a sync would change. Nothing is applied."""
+    from adjudicator.database import get_session_factory
+    from adjudicator.policy_repo import PolicyProblem
+    from adjudicator.policy_store import plan
+
+    settings = get_settings()
+    try:
+        repo = _policy_repo(args)
+        with get_session_factory()() as session:
+            result = plan(
+                session, repo, data_dir=settings.data_dir, catalog_dir=settings.catalog_dir
+            )
+            _print_policy_plan(result)
+    except PolicyProblem as problem:
+        print(f"Policy problem: {problem}", file=sys.stderr)
+        return 1
+    if result.problems:
+        print("Nothing would be applied until the problems are fixed.")
+        return 1
+    print("Nothing was applied. Run `adj policy sync` to apply.")
+    return 0
+
+
+def _cmd_policy_sync(args: argparse.Namespace) -> int:
+    """Apply the repository at its current commit and ledger the sync."""
+    from adjudicator.database import get_session_factory
+    from adjudicator.policy_git import PolicyGitProblem, read_state
+    from adjudicator.policy_repo import PolicyProblem, summary
+    from adjudicator.policy_store import latest, sync, tenant_for
+
+    settings = get_settings()
+    try:
+        repo = _policy_repo(args)
+        with get_session_factory()() as session:
+            previous = latest(session, tenant_for(session, repo.doc["tenant"]))
+            git = read_state(Path(args.repo), since=previous.commit_sha if previous else None)
+            result = sync(
+                session, repo, git, data_dir=settings.data_dir, catalog_dir=settings.catalog_dir
+            )
+    except (PolicyProblem, PolicyGitProblem) as problem:
+        print(f"Policy problem: {problem}", file=sys.stderr)
+        return 1
+    for note in result.notes:
+        print(f"Note: {note}")
+    for change in result.changes:
+        print(f"  {change.text}")
+    if result.sync is None:
+        print("Nothing to apply.")
+        return 0
+    print(
+        f"Applied commit {git.head.sha[:12]} by {git.head.author}: {summary(result.changes)} "
+        "Ledgered as policy.synced."
+    )
+    return 0
+
+
+def _cmd_policy_drift(args: argparse.Namespace) -> int:
+    """Changes made in Adjudicator since the last sync."""
+    from adjudicator.database import get_session_factory
+    from adjudicator.policy_store import drift, latest
+
+    settings = get_settings()
+    with get_session_factory()() as session:
+        tenant = _find_tenant(session, args.tenant)
+        if tenant is None:
+            return 1
+        last = latest(session, tenant)
+        lines = drift(session, tenant, settings.data_dir)
+    if last is None or lines is None:
+        print("This tenant has never been synced from a policy repository.")
+        return 0
+    print(f"Last sync: commit {last.commit_sha[:12]} by {last.author}.")
+    for line in lines:
+        print(f"  {line}")
+    print("No drift." if not lines else f"{len(lines)} difference(s) from the repository.")
+    return 1 if lines and args.fail_on_drift else 0
+
+
 def _find_tenant(session: Any, value: str | None) -> Any:
     """A tenant by id, primary domain or display name; the only one when omitted."""
     import uuid
@@ -1953,6 +2074,34 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sod_test.add_argument("--fixtures", help="Fixtures folder. Default: the repo's fixtures/.")
     sod_test.set_defaults(handler=_cmd_sod_test)
+
+    policy = commands.add_parser(
+        "policy", help="Evidence as code: a reviewed policy repository (docs/policy-repository.md)."
+    )
+    policy_commands = policy.add_subparsers(dest="policy_command", required=True, metavar="ACTION")
+    policy_export = policy_commands.add_parser(
+        "export", help="Write the current mappings, exceptions, freshness and rules as files."
+    )
+    policy_export.add_argument("--repo", required=True, help="Folder to write (a Git clone).")
+    policy_export.add_argument("--tenant", help="Tenant id or primary domain.")
+    policy_export.add_argument("--force", action="store_true", help="Overwrite policy files.")
+    policy_export.set_defaults(handler=_cmd_policy_export)
+    policy_plan = policy_commands.add_parser("plan", help="Show what a sync would change.")
+    policy_plan.add_argument("--repo", required=True, help="The policy repository folder.")
+    policy_plan.set_defaults(handler=_cmd_policy_plan)
+    policy_sync = policy_commands.add_parser(
+        "sync", help="Apply the repository at its current commit (ledgered)."
+    )
+    policy_sync.add_argument("--repo", required=True, help="The policy repository folder.")
+    policy_sync.set_defaults(handler=_cmd_policy_sync)
+    policy_drift = policy_commands.add_parser(
+        "drift", help="Changes made in Adjudicator since the last sync."
+    )
+    policy_drift.add_argument("--tenant", help="Tenant id or primary domain.")
+    policy_drift.add_argument(
+        "--fail-on-drift", action="store_true", help="Exit 1 when there is drift (for CI)."
+    )
+    policy_drift.set_defaults(handler=_cmd_policy_drift)
 
     verify_writ = commands.add_parser("verify", help="Verify a writ (evidence pack) offline.")
     verify_writ.add_argument("writ", type=Path, help="The writ .zip file.")

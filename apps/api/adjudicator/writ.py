@@ -72,6 +72,7 @@ from adjudicator.models import (
 from adjudicator.overview import runs_with_outcomes
 from adjudicator.period import Period, PeriodProblem
 from adjudicator.period import parse_period as _parse_period
+from adjudicator.policy_store import period_view as policy_period_view
 from adjudicator.provenance import canonical_bytes, sha256_bytes
 from adjudicator.redaction import redact
 from adjudicator.status import STATUS_LABELS
@@ -201,6 +202,7 @@ class WritContent:
     review_quality: list[dict[str, Any]] = field(default_factory=list)
     conditional_access: dict[str, Any] | None = None
     posture: dict[str, Any] | None = None
+    policy: dict[str, Any] | None = None
 
     @property
     def omitted_count(self) -> int:
@@ -757,6 +759,9 @@ def collect(
         sod=_sod(session, tenant, status_at),
         review_quality=_review_quality(session, data_dir, tenant, period.start_at, status_at),
         posture=_posture(session, data_dir, tenant, period.start_at, status_at),
+        policy=policy_period_view(
+            session, tenant, data_dir, start=period.start_at, end=status_at, now=status_at
+        ),
         conditional_access=_conditional_access(
             session, data_dir, tenant, period.start_at, status_at
         ),
@@ -994,6 +999,8 @@ def package(
         files["configuration/conditional-access.json"] = _json_bytes(content.conditional_access)
     if content.posture is not None:
         files["configuration/authentication-and-secure-score.json"] = _json_bytes(content.posture)
+    if content.policy is not None:
+        files["configuration/policy-repository.json"] = _json_bytes(content.policy)
     if content.request_lists:
         from adjudicator.request_lists import answered_table
         from adjudicator.review_sheets import write_table_csv

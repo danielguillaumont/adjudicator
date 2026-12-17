@@ -1,0 +1,74 @@
+{
+  "note": "Fictional. The Harbourline policy repository's history for the demo (v5 M3).",
+  "syncs": [
+    {
+      "at": "2026-11-02T15:10:00Z",
+      "commits": [
+        {
+          "author": "IT lead (fictional)",
+          "committedAt": "2026-11-02T14:58:00Z",
+          "subject": "Start the policy repository from Adjudicator's current settings"
+        }
+      ],
+      "edits": {}
+    },
+    {
+      "at": "2026-11-20T16:30:00Z",
+      "commits": [
+        {
+          "author": "Compliance reviewer (fictional)",
+          "committedAt": "2026-11-20T16:12:00Z",
+          "subject": "Merge pull request #2: our own check and the March change window"
+        },
+        {
+          "author": "IT lead (fictional)",
+          "committedAt": "2026-11-19T21:40:00Z",
+          "subject": "Plan the March email gateway change window as an exception"
+        },
+        {
+          "author": "IT lead (fictional)",
+          "committedAt": "2026-11-18T18:05:00Z",
+          "subject": "Add our own check: no disabled account keeps a privileged role"
+        }
+      ],
+      "edits": {
+        "exceptions": [
+          {
+            "id": "EXC-2027-01",
+            "framework": "cisa-scuba",
+            "control": "MS.EXO.4.1v1",
+            "owner": "IT lead (fictional)",
+            "starts": "2027-03-01T00:00:00Z",
+            "expires": "2027-03-31T00:00:00Z",
+            "justification": "The email gateway moves to the new provider in March; DMARC reporting is paused for the cut-over. Review before expiry."
+          }
+        ],
+        "freshness": {
+          "nist-csf-2": {
+            "GV.PO-01": 90
+          }
+        },
+        "files": [
+          "checks/harbourline.toml"
+        ],
+        "mappings": [
+          {
+            "framework": "nist-csf-2",
+            "check": "custom:CHK-HL-01",
+            "control": "PR.AA-05",
+            "rationale": "Our own check: a disabled account keeps no privileged role, so access is removed when people leave."
+          }
+        ]
+      }
+    }
+  ],
+  "ui_exception": {
+    "at": "2026-11-25T10:00:00Z",
+    "starts": "2027-04-01T00:00:00Z",
+    "framework": "nist-csf-2",
+    "control": "PR.AA-03",
+    "owner_name": "Practice manager (fictional)",
+    "expires": "2027-04-30T00:00:00Z",
+    "justification": "Front-desk tablets are replaced in April; the old ones can't use the Authenticator app during the swap."
+  }
+}

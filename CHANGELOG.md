@@ -19,6 +19,13 @@
 - `adj posture import` for saved collections; writs carry `configuration/authentication-and-secure-score.json`.
 - New built-in check CHK-AM-01: SMS and voice call switched off. Checks can target `auth_methods` (ADR 0036, `docs/posture.md`).
 
+### v5 M3: Evidence as code (a reviewed policy repository)
+- **Policy repository:** mappings, exceptions, freshness windows, custom checks and separation-of-duties rules as reviewed TOML files in Git. `adj policy export|plan|sync|drift` (ADR 0037, `docs/policy-repository.md`).
+- Each sync is one transaction, ledgered with the commit and author it applied; a sync refuses uncommitted changes. Nothing is deleted: mappings are rejected, exceptions ended (new `exception.ended` ledger entry), rule files moved aside.
+- **Drift:** changes made in the UI since the last sync are listed on the new **Policy repository** screen and by `adj policy drift --fail-on-drift`.
+- Writs carry `configuration/policy-repository.json`: each sync in the period with its commits and changes, and the drift at export.
+- The demo has the story: the repository started on 2 November, a reviewed pull request on 20 November (an exception renewed, a 90-day freshness window, the team's own check), and an exception added in the UI on 25 November showing as drift.
+
 ## v4.0.0 — "Blood Oath" (released 2026-12-13)
 
 Excommunicado grows from access reviews into identity governance: who can become a Global Administrator and how, toxic combinations as rules with sources, apps rated as identities, a review queue ranked by risk with its accuracy measured, and evidence of how each review was done.

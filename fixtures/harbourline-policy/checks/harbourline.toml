@@ -1,0 +1,27 @@
+# Harbourline Dental Group (fictional): the team's own checks, reviewed in the policy repository.
+
+[[check]]
+id = "CHK-HL-01"
+title = "No disabled account still holds a privileged role"
+why = """A leaver's account is disabled on their last day; the roles it held should go \
+the same day, so re-enabling it can't quietly restore admin access."""
+target = "grants"
+select = [
+  { field = "principal.enabled", op = "is_false" },
+  { field = "resource.privileged", op = "is_true" },
+]
+forbid = true
+controls = { nist-csf-2 = ["PR.AA-05"] }
+
+  [[check.case]]
+  name = "disabled accounts without privileged roles"
+  expect = "pass"
+  records = [
+    { label = "leaver-1", "principal.enabled" = false, "resource.privileged" = false },
+    { label = "ann", "principal.enabled" = true, "resource.privileged" = true },
+  ]
+
+  [[check.case]]
+  name = "a disabled account with a privileged role"
+  expect = "fail"
+  records = [{ label = "leaver-1", "principal.enabled" = false, "resource.privileged" = true }]

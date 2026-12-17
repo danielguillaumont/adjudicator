@@ -423,6 +423,8 @@ class ControlException(Base):
     starts_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    # The exception's id in the policy repository (v5 M3); null when made in the UI.
+    policy_key: Mapped[str | None] = mapped_column(String(60))
 
 
 class IdentitySnapshot(Base):
@@ -931,3 +933,26 @@ class SecureScoreDay(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
     __table_args__ = (UniqueConstraint("tenant_id", "day", name="uq_secure_score_tenant_day"),)
+
+
+class PolicySync(Base):
+    """One ``adj policy sync`` (v5 M3): the commit applied and the state it left.
+
+    The artifact holds the applied policy document, the commits since the previous
+    sync and the changes made, so drift (changes made in the UI since) can be shown
+    without the repository.
+    """
+
+    __tablename__ = "policy_syncs"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="RESTRICT"), index=True
+    )
+    synced_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    commit_sha: Mapped[str] = mapped_column(String(64))
+    author: Mapped[str] = mapped_column(String(200))
+    committed_at: Mapped[str] = mapped_column(String(40))
+    change_count: Mapped[int] = mapped_column(Integer)
+    artifact_sha256: Mapped[str] = mapped_column(ForeignKey("artifacts.sha256"))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)

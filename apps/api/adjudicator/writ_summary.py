@@ -458,6 +458,42 @@ def render_summary(content: WritContent, *, preview: bool = False) -> str:
             )
         add("<p>Details: <code>configuration/authentication-and-secure-score.json</code>.</p>")
 
+    if content.policy is not None:
+        policy = content.policy
+        add('<h2 id="policy">Policy repository (change control)</h2>')
+        syncs = policy["syncs"]
+        if syncs:
+            add(
+                f"<p>{len(syncs)} sync{'s' if len(syncs) != 1 else ''} from the reviewed policy "
+                "repository in the period, each ledgered with the commit it applied:</p>"
+            )
+            items = []
+            for sync in syncs:
+                commits = "".join(
+                    f"<li><code>{escape(c['sha'][:12])}</code> {escape(c['author'])}, "
+                    f"{escape(c['committedAt'][:10])}: {escape(c['subject'])}</li>"
+                    for c in sync["commits"]
+                )
+                changes = "; ".join(sync["changes"]) or "no changes"
+                items.append(
+                    f"<li>{escape(sync['syncedAt'][:10])}: commit "
+                    f"<code>{escape(sync['commit'][:12])}</code> by {escape(sync['author'])}. "
+                    f"{escape(changes)}<ul>{commits}</ul></li>"
+                )
+            add("<ul>" + "".join(items) + "</ul>")
+        else:
+            add("<p>No syncs from the policy repository in the period.</p>")
+        drift = policy["driftAtExport"]
+        if drift:
+            add(
+                "<p>Changed in Adjudicator but not in the repository at export: "
+                + escape("; ".join(drift))
+                + "</p>"
+            )
+        else:
+            add("<p>No drift from the repository at export.</p>")
+        add("<p>Details: <code>configuration/policy-repository.json</code>.</p>")
+
     if content.tier0 is not None:
         paths = content.tier0["paths"]
         direct = sum(1 for path in paths if path["direct"])

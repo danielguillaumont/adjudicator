@@ -45,3 +45,11 @@ test("Secure Score days kept are counted, never turned into a percentage", () =>
   assert.equal(daysKept([]), "No Secure Score days yet.");
   assert.equal(destinations.posture.href, "/posture");
 });
+
+test("policy repository: short hashes and a drift summary", async () => {
+  const { driftSummary, shortSha } = await import("../src/lib/policy-format.ts");
+  assert.equal(shortSha("b78cdf8609d1a0c968e6caf128d114b1604ea754"), "b78cdf8609d1");
+  assert.equal(driftSummary([]), "No drift: Adjudicator matches the repository.");
+  assert.equal(driftSummary(["a"]), "1 difference from the repository.");
+  assert.equal(destinations.policy.href, "/policy");
+});
